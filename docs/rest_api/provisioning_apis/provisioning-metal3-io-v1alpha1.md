@@ -57,7 +57,7 @@ Type
 | `virtualMediaViaExternalNetwork` | `boolean` | VirtualMediaViaExternalNetwork flag when set to "true" allows for workers to boot via Virtual Media and contact metal3 over the External Network. When the flag is set to "false" (which is the default), virtual media deployments can still happen based on the configuration specified in the ProvisioningNetwork i.e when in Disabled mode, over the External Network and over Provisioning Network when in Managed mode. PXE deployments will always use the Provisioning Network and will not be affected by this flag. |
 | `watchAllNamespaces` | `boolean` | WatchAllNamespaces provides a way to explicitly allow use of this Provisioning configuration across all Namespaces. It is an optional configuration which defaults to false and in that state will be used to provision baremetal hosts in only the openshift-machine-api namespace. When set to true, this provisioning configuration would be used for baremetal hosts across all namespaces. |
 
-### .spec.preProvisioningOSDownloadURLs {#_specpreprovisioningosdownloadurls}
+### .spec.preProvisioningOSDownloadURLs {#_spec_preprovisioningosdownloadurls}
 
 Description
 : PreprovisioningOSDownloadURLs is set of CoreOS Live URLs that would be necessary to provision a worker either using virtual media or PXE.
@@ -74,7 +74,7 @@ Type
 | `kernelURL` | `string` | KernelURL is an Image URL to be used for PXE deployments |
 | `rootfsURL` | `string` | RootfsURL Image URL to be used for PXE deployments |
 
-### .spec.prometheusExporter {#_specprometheusexporter}
+### .spec.prometheusExporter {#_spec_prometheusexporter}
 
 Description
 : PrometheusExporter configures sensor data collection and Prometheus metrics export. When enabled, this configures Ironic to collect sensor data, deploys the ironic-prometheus-exporter container, and creates supporting resources (ServiceMonitor, Service ports) to expose hardware sensor metrics for Prometheus.
@@ -93,7 +93,7 @@ Required
 | `enabled` | `boolean` | Enabled controls whether sensor data collection is active. When true, configures Ironic to collect sensor data, deploys the ironic-prometheus-exporter container, and creates supporting resources. |
 | `sensorCollectionInterval` | `integer` | SensorCollectionInterval defines how often (in seconds) sensor data is collected from BMCs using Ironic. Must be at least 60 seconds. |
 
-### .spec.unsupportedConfigOverrides {#_specunsupportedconfigoverrides}
+### .spec.unsupportedConfigOverrides {#_spec_unsupportedconfigoverrides}
 
 Description
 : UnsupportedConfigOverrides are site-specific overrides that are not officially supported in the Metal platform and may cause the deployment to fail. Carefully check the description of each field you modify to understand its implications for stability and upgradability of your cluster. When reporting a bug, please make sure to reproduce it with UnsupportedConfigOverrides set to nil.
@@ -128,7 +128,7 @@ Type
 | `readyReplicas` | `integer` | readyReplicas indicates how many replicas are ready and at the desired state |
 | `version` | `string` | version is the level this availability applies to |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions is a list of conditions and their status
@@ -138,7 +138,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : OperatorCondition is just the standard condition fields.
@@ -161,7 +161,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.generations {#_statusgenerations}
+### .status.generations {#_status_generations}
 
 Description
 : generations are used to determine when an item needs to be reconciled or has changed in a way that needs a reaction.
@@ -171,7 +171,7 @@ Type
   `array`
   ```
 
-### .status.generations\[\] {#_statusgenerations}
+### .status.generations\[\] {#_status_generations_2}
 
 Description
 : GenerationStatus keeps track of the generation for a given resource so that decisions about forced updates can be made.
@@ -214,7 +214,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified Provisioning
   - `PUT`: replace status of the specified Provisioning
 
-### /apis/metal3.io/v1alpha1/provisionings {#_apismetal3iov1alpha1provisionings}
+### /apis/metal3.io/v1alpha1/provisionings {#_apismetal3_iov1alpha1provisionings}
 
 HTTP method
 : ```
@@ -282,7 +282,7 @@ Description
 | 202 - Accepted | [`Provisioning`](/docs/rest_api/provisioning_apis/provisioning-metal3-io-v1alpha1#provisioning-metal3-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/provisionings/&#123;name&#125; {#_apismetal3iov1alpha1provisionings_name}
+### /apis/metal3.io/v1alpha1/provisionings/&#123;name&#125; {#_apismetal3_iov1alpha1provisioningsname}
 
 **Global path parameters**
 
@@ -386,7 +386,7 @@ Description
 | 201 - Created | [`Provisioning`](/docs/rest_api/provisioning_apis/provisioning-metal3-io-v1alpha1#provisioning-metal3-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/provisionings/&#123;name&#125;/status {#_apismetal3iov1alpha1provisionings_name_status}
+### /apis/metal3.io/v1alpha1/provisionings/&#123;name&#125;/status {#_apismetal3_iov1alpha1provisioningsnamestatus}
 
 **Global path parameters**
 

@@ -7,15 +7,15 @@ sidebar_position: 6
 
 <a id="installing-ibm-power-vs-private-cluster"></a>
 
-To install a private OpenShift Container Platform cluster on IBM Power(R) Virtual Server, deploy into an existing Virtual Private Cloud (VPC) and workspace. The installation program provisions the remaining infrastructure, which you can then customize.
+To install a private OpenShift Container Platform cluster on IBM Power® Virtual Server, deploy into an existing Virtual Private Cloud (VPC) and workspace. The installation program provisions the remaining infrastructure, which you can then customize.
 
 ## Prerequisites {#prereqs-ibm-power-vs_installing-ibm-power-vs-private-cluster}
 
-Before you install a OpenShift Container Platform cluster on IBM Power(R) Virtual Server, complete the prerequisite tasks to configure your IBM Cloud(R) account, firewall, and credential utility.
+Before you install a OpenShift Container Platform cluster on IBM Power® Virtual Server, complete the prerequisite tasks to configure your IBM Cloud® account, firewall, and credential utility.
 
 - You reviewed details about the OpenShift Container Platform installation and update processes.
 - You read the documentation on selecting a cluster installation method and preparing it for users.
-- You configured an IBM Cloud(R) account to host the cluster.
+- You configured an IBM Cloud® account to host the cluster.
 - If you use a firewall, you configured it to allow the sites that your cluster requires access to.
 - You configured the `ccoctl` utility before you installed the cluster.
 
@@ -23,7 +23,7 @@ Before you install a OpenShift Container Platform cluster on IBM Power(R) Virtua
 
 - [OpenShift Container Platform installation and update](/docs/architecture/architecture-installation#architecture-installation)
 - [Selecting a cluster installation method and preparing it for users](/docs/installing/overview/installing-preparing#installing-preparing)
-- [Configuring an IBM Cloud(R) account](/docs/installing/installing_ibm_powervs/installing-ibm-cloud-account-power-vs#installing-ibm-cloud-account-power-vs)
+- [Configuring an IBM Cloud® account](/docs/installing/installing_ibm_powervs/installing-ibm-cloud-account-power-vs#installing-ibm-cloud-account-power-vs)
 - [Configuring your firewall](/docs/installing/install_config/configuring-firewall#configuring-firewall-module_configuring-firewall)
 - [Configuring the Cloud Credential Operator utility](/docs/installing/installing_ibm_powervs/preparing-to-install-on-ibm-power-vs#cco-ccoctl-configuring_preparing-to-install-on-ibm-power-vs)
 
@@ -42,14 +42,14 @@ If the cluster has any public subnets, load balancer services created by adminis
 To deploy a private cluster, you must:
 
 - Use existing networking that meets your requirements.
-- Create a DNS zone using IBM Cloud(R) DNS Services and specify it as the base domain of the cluster. For more information, see "Using IBM Cloud(R) DNS Services to configure DNS resolution".
+- Create a DNS zone using IBM Cloud® DNS Services and specify it as the base domain of the cluster. For more information, see "Using IBM Cloud® DNS Services to configure DNS resolution".
 - Deploy from a machine that has access to: \*\* The API services for the cloud to which you provision. \*\* The hosts on the network that you provision. \*\* The internet to obtain installation media.
 
 ## Private clusters in IBM Power Virtual Server {#private-clusters-about-ibm-power-virtual-server_installing-ibm-power-vs-private-cluster}
 
-To create a private cluster on IBM Power(R) Virtual Server, you must provide an existing private Virtual Private Cloud (VPC) and subnets to host the cluster. The installation program configures the Ingress Operator and API server for only internal traffic.
+To create a private cluster on IBM Power® Virtual Server, you must provide an existing private Virtual Private Cloud (VPC) and subnets to host the cluster. The installation program configures the Ingress Operator and API server for only internal traffic.
 
-The cluster still requires access to internet to access the IBM Cloud(R) APIs.
+The cluster still requires access to internet to access the IBM Cloud® APIs.
 
 The following items are not required or created when you install a private cluster:
 
@@ -57,11 +57,11 @@ The following items are not required or created when you install a private clust
 - Public network load balancers, which support public Ingress
 - A public DNS zone that matches the `baseDomain` for the cluster
 
-You will also need to create an IBM(R) DNS service containing a DNS zone that matches your `baseDomain`. Unlike standard deployments on Power VS which use IBM(R) CIS for DNS, you must use IBM(R) DNS for your DNS service.
+You will also need to create an IBM® DNS service containing a DNS zone that matches your `baseDomain`. Unlike standard deployments on Power VS which use IBM® CIS for DNS, you must use IBM® DNS for your DNS service.
 
 ### Limitations {#private-clusters-limitations-ibm-power-virtual-server_installing-ibm-power-vs-private-cluster}
 
-Private clusters on IBM Power(R) Virtual Server are subject only to the limitations associated with the existing VPC that was used for cluster deployment.
+Private clusters on IBM Power® Virtual Server are subject only to the limitations associated with the existing VPC that was used for cluster deployment.
 
 ## Requirements for using your Virtual Private Cloud (VPC) {#installation-custom-ibm-power-vs-requirements_installing-ibm-power-vs-private-cluster}
 
@@ -234,7 +234,7 @@ You must set the API key you created as a global variable; the installation prog
 
 **Prerequisites**
 
-- You have created either a user API key or service ID API key for your IBM Cloud(R) account.
+- You have created either a user API key or service ID API key for your IBM Cloud® account.
 
 **Procedure**
 
@@ -285,7 +285,7 @@ Installing the cluster requires that you manually create the installation config
 
 **Additional resources**
 
-- [Installation configuration parameters for IBM Power(R) Virtual Server](/docs/installing/installing_ibm_powervs/installation-config-parameters-ibm-power-vs#installation-config-parameters-ibm-power-vs)
+- [Installation configuration parameters for IBM Power® Virtual Server](/docs/installing/installing_ibm_powervs/installation-config-parameters-ibm-power-vs#installation-config-parameters-ibm-power-vs)
 
 ### Minimum resource requirements for cluster installation {#installation-minimum-resource-requirements_installing-ibm-power-vs-private-cluster}
 
@@ -341,8 +341,8 @@ In OpenShift Container Platform version 4.22, RHCOS uses RHEL version 9.8, which
 
 - x86-64 architecture requires x86-64-v2 ISA
 - ARM64 architecture requires ARMv8.0-A ISA
-- ppc64le architecture requires IBM(R) Power9 ISA
-- s390x architecture requires IBM(R) z14 ISA
+- ppc64le architecture requires IBM® Power9 ISA
+- s390x architecture requires IBM® z14 ISA
 
 For more information, see [Architectures](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html-single/9.8_release_notes/index#architectures) in the RHEL documentation.
 
@@ -542,7 +542,7 @@ Production environments can deny direct access to the internet and instead have 
 
 To install OpenShift Container Platform, the Cloud Credential Operator (CCO) must operate in manual mode. While the installation program configures the CCO for manual mode, you must specify the identity and access management secrets for your cloud provider.
 
-You can use the Cloud Credential Operator (CCO) utility (`ccoctl`) to create the required IBM Cloud(R) resources.
+You can use the Cloud Credential Operator (CCO) utility (`ccoctl`) to create the required IBM Cloud® resources.
 
 **Prerequisites**
 

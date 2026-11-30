@@ -47,14 +47,14 @@ Type
 | `seLinuxMount` | `boolean` | seLinuxMount specifies if the CSI driver supports "-o context" mount option.<br>When "true", the CSI driver must ensure that all volumes provided by this CSI driver can be mounted separately with different `-o context` options. This is typical for storage backends that provide volumes as filesystems on block devices or as independent shared volumes. Kubernetes will call NodeStage / NodePublish with "-o context=xyz" mount option when mounting a ReadWriteOncePod volume used in Pod that has explicitly set SELinux context. In the future, it may be expanded to other volume AccessModes. In any case, Kubernetes will ensure that the volume is mounted only with a single SELinux context.<br>When "false", Kubernetes won’t pass any special SELinux mount options to the driver. This is typical for volumes that represent subdirectories of a bigger shared filesystem.<br>Default is "false". |
 | `serviceAccountTokenInSecrets` | `boolean` | serviceAccountTokenInSecrets is an opt-in for CSI drivers to indicate that service account tokens should be passed via the Secrets field in NodePublishVolumeRequest instead of the VolumeContext field. The CSI specification provides a dedicated Secrets field for sensitive information like tokens, which is the appropriate mechanism for handling credentials. This addresses security concerns where sensitive tokens were being logged as part of volume context.<br>When "true", kubelet will pass the tokens only in the Secrets field with the key "csi.storage.k8s.io/serviceAccount.tokens". The CSI driver must be updated to read tokens from the Secrets field instead of VolumeContext.<br>When "false" or not set, kubelet will pass the tokens in VolumeContext with the key "csi.storage.k8s.io/serviceAccount.tokens" (existing behavior). This maintains backward compatibility with existing CSI drivers.<br>This field can only be set when TokenRequests is configured. The API server will reject CSIDriver specs that set this field without TokenRequests.<br>Default behavior if unset is to pass tokens in the VolumeContext field. |
 | `storageCapacity` | `boolean` | storageCapacity indicates that the CSI volume driver wants pod scheduling to consider the storage capacity that the driver deployment will report by creating CSIStorageCapacity objects with capacity information, if set to true.<br>The check can be enabled immediately when deploying a driver. In that case, provisioning new volumes with late binding will pause until the driver deployment has published some suitable CSIStorageCapacity object.<br>Alternatively, the driver can be deployed with the field unset or false and it can be flipped later when storage capacity information has been published.<br>This field was immutable in Kubernetes &lt;= 1.22 and now is mutable. |
-| `tokenRequests` | `array` | tokenRequests indicates the CSI driver needs pods' service account tokens it is mounting volume for to do necessary authentication. Kubelet will pass the tokens in VolumeContext in the CSI NodePublishVolume calls. The CSI driver should parse and validate the following VolumeContext: "csi.storage.k8s.io/serviceAccount.tokens": &#123;   "&lt;audience>": &#123;     "token": &lt;token>,     "expirationTimestamp": &lt;expiration timestamp in RFC3339>,   &#125;,   ... &#125;<br>Note: Audience in each TokenRequest should be different and at most one token is empty string. To receive a new token after expiry, RequiresRepublish can be used to trigger NodePublishVolume periodically. |
+| `tokenRequests` | `array` | tokenRequests indicates the CSI driver needs pods' service account tokens it is mounting volume for to do necessary authentication. Kubelet will pass the tokens in VolumeContext in the CSI NodePublishVolume calls. The CSI driver should parse and validate the following VolumeContext: "csi.storage.k8s.io/serviceAccount.tokens": &#123;   "&lt;audience>": &#123;     "token": &lt;token>,     "expirationTimestamp": &lt;expiration timestamp in RFC3339>,   &#125;,   …​ &#125;<br>Note: Audience in each TokenRequest should be different and at most one token is empty string. To receive a new token after expiry, RequiresRepublish can be used to trigger NodePublishVolume periodically. |
 | `tokenRequests[]` | `object` | TokenRequest contains parameters of a service account token. |
 | `volumeLifecycleModes` | `array (string)` | volumeLifecycleModes defines what kind of volumes this CSI volume driver supports. The default if the list is empty is "Persistent", which is the usage defined by the CSI specification and implemented in Kubernetes via the usual PV/PVC mechanism.<br>The other mode is "Ephemeral". In this mode, volumes are defined inline inside the pod spec with CSIVolumeSource and their lifecycle is tied to the lifecycle of that pod. A driver has to be aware of this because it is only going to get a NodePublishVolume call for such a volume.<br>For more information about implementing this mode, see https://kubernetes-csi.github.io/docs/ephemeral-local-volumes.html A driver can support one or more of these modes and more modes may be added in the future.<br>This field is beta. This field is immutable. |
 
-### .spec.tokenRequests {#_spectokenrequests}
+### .spec.tokenRequests {#_spec_tokenrequests}
 
 Description
-: tokenRequests indicates the CSI driver needs pods' service account tokens it is mounting volume for to do necessary authentication. Kubelet will pass the tokens in VolumeContext in the CSI NodePublishVolume calls. The CSI driver should parse and validate the following VolumeContext: "csi.storage.k8s.io/serviceAccount.tokens": &#123; "&lt;audience>": &#123; "token": &lt;token>, "expirationTimestamp": &lt;expiration timestamp in RFC3339>, &#125;, ... &#125;
+: tokenRequests indicates the CSI driver needs pods' service account tokens it is mounting volume for to do necessary authentication. Kubelet will pass the tokens in VolumeContext in the CSI NodePublishVolume calls. The CSI driver should parse and validate the following VolumeContext: "csi.storage.k8s.io/serviceAccount.tokens": &#123; "&lt;audience>": &#123; "token": &lt;token>, "expirationTimestamp": &lt;expiration timestamp in RFC3339>, &#125;, …​ &#125;
 
   Note: Audience in each TokenRequest should be different and at most one token is empty string. To receive a new token after expiry, RequiresRepublish can be used to trigger NodePublishVolume periodically.
 
@@ -63,7 +63,7 @@ Type
   `array`
   ```
 
-### .spec.tokenRequests\[\] {#_spectokenrequests}
+### .spec.tokenRequests\[\] {#_spec_tokenrequests_2}
 
 Description
 : TokenRequest contains parameters of a service account token.
@@ -99,7 +99,7 @@ The following API endpoints are available:
 - `/apis/storage.k8s.io/v1/watch/csidrivers/{name}`
   - `GET`: watch changes to an object of kind CSIDriver. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
 
-### /apis/storage.k8s.io/v1/csidrivers {#_apisstoragek8siov1csidrivers}
+### /apis/storage.k8s.io/v1/csidrivers {#_apisstorage_k8s_iov1csidrivers}
 
 HTTP method
 : ```
@@ -173,7 +173,7 @@ Description
 | 202 - Accepted | [`CSIDriver`](/docs/rest_api/storage_apis/csidriver-storage-k8s-io-v1#csidriver-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/watch/csidrivers {#_apisstoragek8siov1watchcsidrivers}
+### /apis/storage.k8s.io/v1/watch/csidrivers {#_apisstorage_k8s_iov1watchcsidrivers}
 
 HTTP method
 : ```
@@ -192,7 +192,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/csidrivers/&#123;name&#125; {#_apisstoragek8siov1csidrivers_name}
+### /apis/storage.k8s.io/v1/csidrivers/&#123;name&#125; {#_apisstorage_k8s_iov1csidriversname}
 
 **Global path parameters**
 
@@ -297,7 +297,7 @@ Description
 | 201 - Created | [`CSIDriver`](/docs/rest_api/storage_apis/csidriver-storage-k8s-io-v1#csidriver-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/watch/csidrivers/&#123;name&#125; {#_apisstoragek8siov1watchcsidrivers_name}
+### /apis/storage.k8s.io/v1/watch/csidrivers/&#123;name&#125; {#_apisstorage_k8s_iov1watchcsidriversname}
 
 **Global path parameters**
 

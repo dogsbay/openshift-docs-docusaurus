@@ -119,9 +119,9 @@ To create a cluster with multi-architecture compute machines with different inst
 - [Creating a cluster with multi-architecture compute machines on AWS](/docs/post_installation_configuration/configuring-multi-arch-compute-machines/creating-multi-arch-compute-nodes-aws#creating-multi-arch-compute-nodes-aws)
 - [Creating a cluster with multi-architecture compute machines on Google Cloud](/docs/post_installation_configuration/configuring-multi-arch-compute-machines/creating-multi-arch-compute-nodes-google-cloud#creating-multi-arch-compute-nodes-google-cloud)
 - [Creating a cluster with multi-architecture compute machines on bare metal, IBM Power, or IBM Z](/docs/post_installation_configuration/configuring-multi-arch-compute-machines/creating-multi-arch-compute-nodes-bare-metal#creating-multi-arch-compute-nodes-bare-metal)
-- [Creating a cluster with multi-architecture compute machines on IBM Z(R) and IBM(R) LinuxONE with z/VM](/docs/post_installation_configuration/configuring-multi-arch-compute-machines/creating-multi-arch-compute-nodes-ibm-z#creating-multi-arch-compute-nodes-ibm-z)
-- [Creating a cluster with multi-architecture compute machines on IBM Z(R) and IBM(R) LinuxONE with RHEL KVM](/docs/post_installation_configuration/configuring-multi-arch-compute-machines/creating-multi-arch-compute-nodes-ibm-z-kvm#creating-multi-arch-compute-nodes-ibm-z-kvm)
-- [Creating a cluster with multi-architecture compute machines on IBM Power(R)](/docs/post_installation_configuration/configuring-multi-arch-compute-machines/creating-multi-arch-compute-nodes-ibm-power#creating-multi-arch-compute-nodes-ibm-power)
+- [Creating a cluster with multi-architecture compute machines on IBM Z® and IBM® LinuxONE with z/VM](/docs/post_installation_configuration/configuring-multi-arch-compute-machines/creating-multi-arch-compute-nodes-ibm-z#creating-multi-arch-compute-nodes-ibm-z)
+- [Creating a cluster with multi-architecture compute machines on IBM Z® and IBM® LinuxONE with RHEL KVM](/docs/post_installation_configuration/configuring-multi-arch-compute-machines/creating-multi-arch-compute-nodes-ibm-z-kvm#creating-multi-arch-compute-nodes-ibm-z-kvm)
+- [Creating a cluster with multi-architecture compute machines on IBM Power®](/docs/post_installation_configuration/configuring-multi-arch-compute-machines/creating-multi-arch-compute-nodes-ibm-power#creating-multi-arch-compute-nodes-ibm-power)
 
 ## Verifying cluster compatibility {#multi-architecture-verifying-cluster-compatibility_multi-architecture-configuration}
 

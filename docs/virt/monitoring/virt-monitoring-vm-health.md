@@ -267,7 +267,7 @@ You can install the watchdog agent on the guest and start the `watchdog` service
 **Procedure**
 
 1. Log in to the virtual machine as root user.
-2. This step is only required when installing on IBM Z(R) (`s390x`). Enable `watchdog` by running the following command:
+2. This step is only required when installing on IBM Z® (`s390x`). Enable `watchdog` by running the following command:
    ```terminal
    # modprobe diag288_wdt
    ```

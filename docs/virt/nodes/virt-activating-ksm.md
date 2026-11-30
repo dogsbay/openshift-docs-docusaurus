@@ -67,7 +67,7 @@ You can allow OpenShift Virtualization to activate kernel samepage merging (KSM)
 
 ## Configure KSM activation with CLI {#virt-configure-ksm-cli_virt-activating-ksm}
 
-You can enable or disable OpenShift Virtualization's kernel samepage merging (KSM) activation feature by editing the `HyperConverged` custom resource (CR). Use this method if you want OpenShift Virtualization to activate KSM on only a subset of nodes.
+You can enable or disable OpenShift Virtualization’s kernel samepage merging (KSM) activation feature by editing the `HyperConverged` custom resource (CR). Use this method if you want OpenShift Virtualization to activate KSM on only a subset of nodes.
 
 **Prerequisites**
 

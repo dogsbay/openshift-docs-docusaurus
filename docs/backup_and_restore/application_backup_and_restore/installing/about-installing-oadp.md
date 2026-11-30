@@ -15,7 +15,7 @@ To back up Kubernetes resources and internal images, you must have object storag
 - Microsoft Azure
 - Google Cloud
 - Multicloud Object Gateway
-- IBM Cloud(R) Object Storage S3
+- IBM Cloud® Object Storage S3
 - AWS S3 compatible object storage, such as Multicloud Object Gateway or MinIO
 
 You can configure multiple backup storage locations within the same namespace for each individual OADP deployment.
@@ -66,7 +66,7 @@ The following AWS S3 compatible object storage providers are fully supported by 
 - MinIO
 - Multicloud Object Gateway (MCG)
 - Amazon Web Services (AWS) S3
-- IBM Cloud(R) Object Storage S3
+- IBM Cloud® Object Storage S3
 - Ceph RADOS Gateway (Ceph Object Gateway)
 - Red Hat Container Storage
 - Red Hat OpenShift Data Foundation

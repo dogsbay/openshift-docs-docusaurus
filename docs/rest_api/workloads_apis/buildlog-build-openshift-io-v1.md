@@ -31,7 +31,7 @@ The following API endpoints are available:
 - `/apis/build.openshift.io/v1/namespaces/{namespace}/builds/{name}/log`
   - `GET`: read log of the specified Build
 
-### /apis/build.openshift.io/v1/namespaces/&#123;namespace&#125;/builds/&#123;name&#125;/log {#_apisbuildopenshiftiov1namespaces_namespace_builds_name_log}
+### /apis/build.openshift.io/v1/namespaces/&#123;namespace&#125;/builds/&#123;name&#125;/log {#_apisbuild_openshift_iov1namespacesnamespacebuildsnamelog}
 
 **Global path parameters**
 

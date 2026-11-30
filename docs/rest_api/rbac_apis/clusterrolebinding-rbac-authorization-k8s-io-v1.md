@@ -60,7 +60,7 @@ Type
   `array`
   ```
 
-### .subjects\[\] {#_subjects}
+### .subjects\[\] {#_subjects_2}
 
 Description
 : Subject contains a reference to the object or user identities a role binding applies to.  This can either hold a direct API object reference, or a value for non-objects such as user and group names.
@@ -99,7 +99,7 @@ The following API endpoints are available:
 - `/apis/rbac.authorization.k8s.io/v1/watch/clusterrolebindings/{name}`
   - `GET`: watch changes to an object of kind ClusterRoleBinding. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
 
-### /apis/rbac.authorization.k8s.io/v1/clusterrolebindings {#_apisrbacauthorizationk8siov1clusterrolebindings}
+### /apis/rbac.authorization.k8s.io/v1/clusterrolebindings {#_apisrbac_authorization_k8s_iov1clusterrolebindings}
 
 HTTP method
 : ```
@@ -173,7 +173,7 @@ Description
 | 202 - Accepted | [`ClusterRoleBinding`](/docs/rest_api/rbac_apis/clusterrolebinding-rbac-authorization-k8s-io-v1#clusterrolebinding-rbac-authorization-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/rbac.authorization.k8s.io/v1/watch/clusterrolebindings {#_apisrbacauthorizationk8siov1watchclusterrolebindings}
+### /apis/rbac.authorization.k8s.io/v1/watch/clusterrolebindings {#_apisrbac_authorization_k8s_iov1watchclusterrolebindings}
 
 HTTP method
 : ```
@@ -192,7 +192,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/rbac.authorization.k8s.io/v1/clusterrolebindings/&#123;name&#125; {#_apisrbacauthorizationk8siov1clusterrolebindings_name}
+### /apis/rbac.authorization.k8s.io/v1/clusterrolebindings/&#123;name&#125; {#_apisrbac_authorization_k8s_iov1clusterrolebindingsname}
 
 **Global path parameters**
 
@@ -297,7 +297,7 @@ Description
 | 201 - Created | [`ClusterRoleBinding`](/docs/rest_api/rbac_apis/clusterrolebinding-rbac-authorization-k8s-io-v1#clusterrolebinding-rbac-authorization-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/rbac.authorization.k8s.io/v1/watch/clusterrolebindings/&#123;name&#125; {#_apisrbacauthorizationk8siov1watchclusterrolebindings_name}
+### /apis/rbac.authorization.k8s.io/v1/watch/clusterrolebindings/&#123;name&#125; {#_apisrbac_authorization_k8s_iov1watchclusterrolebindingsname}
 
 **Global path parameters**
 

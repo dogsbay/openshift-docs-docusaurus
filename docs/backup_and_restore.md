@@ -54,7 +54,7 @@ OADP has the following requirements:
   - Microsoft Azure
   - Google Cloud
   - S3-compatible object storage
-  - IBM Cloud(R) Object Storage S3
+  - IBM Cloud® Object Storage S3
 
   :::note
 

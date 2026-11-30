@@ -55,7 +55,7 @@ Required
 | `realTimeKernel` | `object` | RealTimeKernel defines a set of real time kernel related parameters. RT kernel won’t be installed when not set. |
 | `workloadHints` | `object` | WorkloadHints defines hints for different types of workloads. It will allow defining exact set of tuned and kernel arguments that should be applied on top of the node. |
 
-### .spec.cpu {#_speccpu}
+### .spec.cpu {#_spec_cpu}
 
 Description
 : CPU defines a set of CPU related parameters.
@@ -77,7 +77,7 @@ Required
 | `reserved` | `string` | Reserved defines a set of CPUs that will not be used for any container workloads initiated by kubelet. |
 | `shared` | `string` | Shared defines a set of CPUs that will be shared among guaranteed workloads that needs additional cpus which are not exclusive, alongside the isolated, exclusive resources that are being used already by those workloads. |
 
-### .spec.hardwareTuning {#_spechardwaretuning}
+### .spec.hardwareTuning {#_spec_hardwaretuning}
 
 Description
 : HardwareTuning defines a set of CPU frequencies for isolated and reserved cpus.
@@ -92,7 +92,7 @@ Type
 | `isolatedCpuFreq` | `integer` | IsolatedCpuFreq defines a minimum frequency to be set across isolated cpus |
 | `reservedCpuFreq` | `integer` | ReservedCpuFreq defines a maximum frequency to be set across reserved cpus |
 
-### .spec.hugepages {#_spechugepages}
+### .spec.hugepages {#_spec_hugepages}
 
 Description
 : HugePages defines a set of huge pages related parameters. It is possible to set huge pages with multiple size values at the same time. For example, hugepages can be set with 1G and 2M, both values will be set on the node by the Performance Profile Controller. It is important to notice that setting hugepages default size to 1G will remove all 2M related folders from the node and it will be impossible to configure 2M hugepages under the node.
@@ -108,7 +108,7 @@ Type
 | `pages` | `array` | Pages defines huge pages that we want to allocate at boot time. |
 | `pages[]` | `object` | HugePage defines the number of allocated huge pages of the specific size. |
 
-### .spec.hugepages.pages {#_spechugepagespages}
+### .spec.hugepages.pages {#_spec_hugepages_pages}
 
 Description
 : Pages defines huge pages that we want to allocate at boot time.
@@ -118,7 +118,7 @@ Type
   `array`
   ```
 
-### .spec.hugepages.pages\[\] {#_spechugepagespages}
+### .spec.hugepages.pages\[\] {#_spec_hugepages_pages_2}
 
 Description
 : HugePage defines the number of allocated huge pages of the specific size.
@@ -134,7 +134,7 @@ Type
 | `node` | `integer` | Node defines the NUMA node where hugepages will be allocated, if not specified, pages will be allocated equally between NUMA nodes |
 | `size` | `string` | Size defines huge page size, maps to the 'hugepagesz' kernel boot parameter. |
 
-### .spec.net {#_specnet}
+### .spec.net {#_spec_net}
 
 Description
 : Net defines a set of network related features
@@ -150,7 +150,7 @@ Type
 | `devices[]` | `object` | Device defines a way to represent a network device in several options: device name, vendor ID, model ID, PCI path and MAC address |
 | `userLevelNetworking` | `boolean` | UserLevelNetworking when enabled - sets either all or specified network devices queue size to the amount of reserved CPUs. Defaults to "false". |
 
-### .spec.net.devices {#_specnetdevices}
+### .spec.net.devices {#_spec_net_devices}
 
 Description
 : Devices contains a list of network device representations that will be set with a netqueue count equal to CPU.Reserved . If no devices are specified then the default is all devices.
@@ -160,7 +160,7 @@ Type
   `array`
   ```
 
-### .spec.net.devices\[\] {#_specnetdevices}
+### .spec.net.devices\[\] {#_spec_net_devices_2}
 
 Description
 : Device defines a way to represent a network device in several options: device name, vendor ID, model ID, PCI path and MAC address
@@ -176,7 +176,7 @@ Type
 | `interfaceName` | `string` | Network device name to be matched. It uses a syntax of shell-style wildcards which are either positive or negative. |
 | `vendorID` | `string` | Network device vendor ID represnted as a 16 bit Hexmadecimal number. |
 
-### .spec.numa {#_specnuma}
+### .spec.numa {#_spec_numa}
 
 Description
 : NUMA defines options related to topology aware affinities
@@ -190,7 +190,7 @@ Type
 | --- | --- | --- |
 | `topologyPolicy` | `string` | Name of the policy applied when TopologyManager is enabled Operator defaults to "best-effort" |
 
-### .spec.realTimeKernel {#_specrealtimekernel}
+### .spec.realTimeKernel {#_spec_realtimekernel}
 
 Description
 : RealTimeKernel defines a set of real time kernel related parameters. RT kernel won’t be installed when not set.
@@ -204,7 +204,7 @@ Type
 | --- | --- | --- |
 | `enabled` | `boolean` | Enabled defines if the real time kernel packages should be installed. Defaults to "false" |
 
-### .spec.workloadHints {#_specworkloadhints}
+### .spec.workloadHints {#_spec_workloadhints}
 
 Description
 : WorkloadHints defines hints for different types of workloads. It will allow defining exact set of tuned and kernel arguments that should be applied on top of the node.
@@ -238,7 +238,7 @@ Type
 | `runtimeClass` | `string` | RuntimeClass contains the name of the RuntimeClass resource created by the operator. |
 | `tuned` | `string` | Tuned points to the Tuned custom resource object that contains the tuning values generated by this operator. |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : Conditions represents the latest available observations of current state.
@@ -248,7 +248,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : Condition represents the state of the operator’s reconciliation functionality.
@@ -289,7 +289,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified PerformanceProfile
   - `PUT`: replace status of the specified PerformanceProfile
 
-### /apis/performance.openshift.io/v2/performanceprofiles {#_apisperformanceopenshiftiov2performanceprofiles}
+### /apis/performance.openshift.io/v2/performanceprofiles {#_apisperformance_openshift_iov2performanceprofiles}
 
 HTTP method
 : ```
@@ -357,7 +357,7 @@ Description
 | 202 - Accepted | [`PerformanceProfile`](/docs/rest_api/node_apis/performanceprofile-performance-openshift-io-v2#performanceprofile-performance-openshift-io-v2) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/performance.openshift.io/v2/performanceprofiles/&#123;name&#125; {#_apisperformanceopenshiftiov2performanceprofiles_name}
+### /apis/performance.openshift.io/v2/performanceprofiles/&#123;name&#125; {#_apisperformance_openshift_iov2performanceprofilesname}
 
 **Global path parameters**
 
@@ -461,7 +461,7 @@ Description
 | 201 - Created | [`PerformanceProfile`](/docs/rest_api/node_apis/performanceprofile-performance-openshift-io-v2#performanceprofile-performance-openshift-io-v2) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/performance.openshift.io/v2/performanceprofiles/&#123;name&#125;/status {#_apisperformanceopenshiftiov2performanceprofiles_name_status}
+### /apis/performance.openshift.io/v2/performanceprofiles/&#123;name&#125;/status {#_apisperformance_openshift_iov2performanceprofilesnamestatus}
 
 **Global path parameters**
 

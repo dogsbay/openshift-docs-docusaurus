@@ -388,7 +388,7 @@ The following are advantages to enabling the backend cache:
 - Backend caching is useful in cases when you are hosting the 3scale API manager in another geographical location from the service mesh running the 3scale Istio Adapter.
   - This is generally the case with the 3scale Hosted (SaaS) platform, but also if a user hosts their 3scale API manager in another cluster located in a different geographical location, in a different availability zone, or in any case where the network overhead to reach the 3scale API manager is noticeable.
 
-### Trade-offs for having lower latencies {#_trade-offs_for_having_lower_latencies}
+### Trade-offs for having lower latencies {#_trade_offs_for_having_lower_latencies}
 
 The following are trade-offs for having lower latencies:
 

@@ -54,7 +54,7 @@ Required
 | `renderedImagePushSecret` | `object` | renderedImagePushSecret is the secret used to connect to a user registry. The final image push and pull secrets should be separate and assume the principal of least privilege. The push secret with write privilege is only required to be present on the node hosting the MachineConfigController pod. The pull secret with read only privileges is required on all nodes. By separating the two secrets, the risk of write credentials becoming compromised is reduced. |
 | `renderedImagePushSpec` | `string` | renderedImagePushSpec describes the location of the final image. The MachineOSConfig object will use the in cluster image registry configuration. If you wish to use a mirror or any other settings specific to registries.conf, please specify those in the cluster wide registries.conf via the cluster image.config, ImageContentSourcePolicies, ImageDigestMirrorSet, or ImageTagMirrorSet objects. The format of the image push spec is: host\[:port\]\[/namespace\]/name:&lt;tag> or svc_name.namespace.svc\[:port\]/repository/name:&lt;tag>. The length of the push spec must be between 1 to 447 characters. |
 
-### .spec.baseImagePullSecret {#_specbaseimagepullsecret}
+### .spec.baseImagePullSecret {#_spec_baseimagepullsecret}
 
 Description
 : baseImagePullSecret is the secret used to pull the base image. Must live in the openshift-machine-config-operator namespace if provided. Defaults to using the cluster-wide pull secret if not specified. This is provided during install time of the cluster, and lives in the openshift-config namespace as a secret.
@@ -71,7 +71,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the name of the secret used to push or pull this MachineOSConfig object. Must consist of lower case alphanumeric characters, '-' or '.', and must start and end with an alphanumeric character. This secret must be in the openshift-machine-config-operator namespace. |
 
-### .spec.containerFile {#_speccontainerfile}
+### .spec.containerFile {#_spec_containerfile}
 
 Description
 : containerFile describes the custom data the user has specified to build into the image. This is also commonly called a Dockerfile and you can treat it as such. The content is the content of your Dockerfile. See https://github.com/containers/common/blob/main/docs/Containerfile.5.md for the spec reference. This is a list indexed by architecture name (e.g. AMD64), and allows specifying one containerFile per arch, up to 4.
@@ -81,7 +81,7 @@ Type
   `array`
   ```
 
-### .spec.containerFile\[\] {#_speccontainerfile}
+### .spec.containerFile\[\] {#_spec_containerfile_2}
 
 Description
 : MachineOSContainerfile contains all custom content the user wants built into the image
@@ -99,7 +99,7 @@ Required
 | `containerfileArch` | `string` | containerfileArch describes the architecture this containerfile is to be built for. This arch is optional. If the user does not specify an architecture, it is assumed that the content can be applied to all architectures, or in a single arch cluster: the only architecture. |
 | `content` | `string` | content is an embedded Containerfile/Dockerfile that defines the contents to be built into your image. See https://github.com/containers/common/blob/main/docs/Containerfile.5.md for the spec reference. for example, this would add the tree package to your hosts:   FROM configs AS final   RUN rpm-ostree install tree && \\     ostree container commit This is a required field and can have a maximum length of **4096** characters. |
 
-### .spec.imageBuilder {#_specimagebuilder}
+### .spec.imageBuilder {#_spec_imagebuilder}
 
 Description
 : imageBuilder describes which image builder will be used in each build triggered by this MachineOSConfig. Currently supported type(s): Job
@@ -116,7 +116,7 @@ Required
 | --- | --- | --- |
 | `imageBuilderType` | `string` | imageBuilderType specifies the backend to be used to build the image. Valid options are: Job |
 
-### .spec.machineConfigPool {#_specmachineconfigpool}
+### .spec.machineConfigPool {#_spec_machineconfigpool}
 
 Description
 : machineConfigPool is the pool which the build is for. The Machine Config Operator will perform the build and roll out the built image to the specified pool.
@@ -133,7 +133,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name of the MachineConfigPool object. This value should be at most 253 characters, and must contain only lowercase alphanumeric characters, hyphens and periods, and should start and end with an alphanumeric character. |
 
-### .spec.renderedImagePushSecret {#_specrenderedimagepushsecret}
+### .spec.renderedImagePushSecret {#_spec_renderedimagepushsecret}
 
 Description
 : renderedImagePushSecret is the secret used to connect to a user registry. The final image push and pull secrets should be separate and assume the principal of least privilege. The push secret with write privilege is only required to be present on the node hosting the MachineConfigController pod. The pull secret with read only privileges is required on all nodes. By separating the two secrets, the risk of write credentials becoming compromised is reduced.
@@ -168,7 +168,7 @@ Type
 | `machineOSBuild` | `object` | machineOSBuild is a reference to the MachineOSBuild object for this MachineOSConfig, which contains the status for the image build. |
 | `observedGeneration` | `integer` | observedGeneration represents the generation of the MachineOSConfig object observed by the Machine Config Operator’s build controller. |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions are state related conditions for the object.
@@ -178,7 +178,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : Condition contains details for one aspect of the current state of this API Resource.
@@ -204,7 +204,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.machineOSBuild {#_statusmachineosbuild}
+### .status.machineOSBuild {#_status_machineosbuild}
 
 Description
 : machineOSBuild is a reference to the MachineOSBuild object for this MachineOSConfig, which contains the status for the image build.
@@ -244,7 +244,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified MachineOSConfig
   - `PUT`: replace status of the specified MachineOSConfig
 
-### /apis/machineconfiguration.openshift.io/v1/machineosconfigs {#_apismachineconfigurationopenshiftiov1machineosconfigs}
+### /apis/machineconfiguration.openshift.io/v1/machineosconfigs {#_apismachineconfiguration_openshift_iov1machineosconfigs}
 
 HTTP method
 : ```
@@ -312,7 +312,7 @@ Description
 | 202 - Accepted | [`MachineOSConfig`](/docs/rest_api/machine_apis/machineosconfig-machineconfiguration-openshift-io-v1#machineosconfig-machineconfiguration-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machineconfiguration.openshift.io/v1/machineosconfigs/&#123;name&#125; {#_apismachineconfigurationopenshiftiov1machineosconfigs_name}
+### /apis/machineconfiguration.openshift.io/v1/machineosconfigs/&#123;name&#125; {#_apismachineconfiguration_openshift_iov1machineosconfigsname}
 
 **Global path parameters**
 
@@ -416,7 +416,7 @@ Description
 | 201 - Created | [`MachineOSConfig`](/docs/rest_api/machine_apis/machineosconfig-machineconfiguration-openshift-io-v1#machineosconfig-machineconfiguration-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machineconfiguration.openshift.io/v1/machineosconfigs/&#123;name&#125;/status {#_apismachineconfigurationopenshiftiov1machineosconfigs_name_status}
+### /apis/machineconfiguration.openshift.io/v1/machineosconfigs/&#123;name&#125;/status {#_apismachineconfiguration_openshift_iov1machineosconfigsnamestatus}
 
 **Global path parameters**
 

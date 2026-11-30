@@ -7,7 +7,7 @@ sidebar_position: 6
 
 <a id="creating-machineset-ibm-power-vs"></a>
 
-Create compute machine sets in your OpenShift Container Platform cluster on IBM Power(R) Virtual Server to perform specific tasks. For example, you might create infrastructure machine sets and related machines so that you can move supporting workloads to the new machines. Moving supporting workloads to dedicated machines helps ensure that your cluster resources are allocated efficiently.
+Create compute machine sets in your OpenShift Container Platform cluster on IBM Power® Virtual Server to perform specific tasks. For example, you might create infrastructure machine sets and related machines so that you can move supporting workloads to the new machines. Moving supporting workloads to dedicated machines helps ensure that your cluster resources are allocated efficiently.
 
 :::warning
 
@@ -27,7 +27,7 @@ $ oc get infrastructure cluster -o jsonpath='{.status.platform}'
 
 You can use the sample YAML file to help automate provisioning and to ensure scaling and scheduling work, as required.
 
-The sample YAML file defines a compute machine set that runs in a specified IBM Power(R) Virtual Server zone in a region and creates nodes that are labeled with `node-role.kubernetes.io/<role>: ""`.
+The sample YAML file defines a compute machine set that runs in a specified IBM Power® Virtual Server zone in a region and creates nodes that are labeled with `node-role.kubernetes.io/<role>: ""`.
 
 In the sample, `<infrastructure_id>` is the infrastructure ID label that is based on the cluster ID that you set when you provisioned the cluster, and `<role>` is the node label to add.
 

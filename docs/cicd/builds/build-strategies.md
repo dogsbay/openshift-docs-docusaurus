@@ -542,7 +542,7 @@ The environment variables defined there are passed to the pod that runs the cust
 
 ### Using custom builder images {#images-custom_build-strategies-s2i}
 
-OpenShift Container Platform's custom build strategy enables you to define a specific builder image responsible for the entire build process. When you need a build to produce individual artifacts such as packages, JARs, WARs, installable ZIPs, or base images, use a custom builder image using the custom build strategy.
+OpenShift Container Platform’s custom build strategy enables you to define a specific builder image responsible for the entire build process. When you need a build to produce individual artifacts such as packages, JARs, WARs, installable ZIPs, or base images, use a custom builder image using the custom build strategy.
 
 A custom builder image is a plain container image embedded with build process logic, which is used for building artifacts such as RPMs or base container images.
 

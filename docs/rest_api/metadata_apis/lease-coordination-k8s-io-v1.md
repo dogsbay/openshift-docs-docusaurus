@@ -66,7 +66,7 @@ The following API endpoints are available:
 - `/apis/coordination.k8s.io/v1/watch/namespaces/{namespace}/leases/{name}`
   - `GET`: watch changes to an object of kind Lease. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
 
-### /apis/coordination.k8s.io/v1/leases {#_apiscoordinationk8siov1leases}
+### /apis/coordination.k8s.io/v1/leases {#_apiscoordination_k8s_iov1leases}
 
 HTTP method
 : ```
@@ -85,7 +85,7 @@ Description
 | 200 - OK | [`LeaseList`](/docs/rest_api/objects#io-k8s-api-coordination-v1-LeaseList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/coordination.k8s.io/v1/watch/leases {#_apiscoordinationk8siov1watchleases}
+### /apis/coordination.k8s.io/v1/watch/leases {#_apiscoordination_k8s_iov1watchleases}
 
 HTTP method
 : ```
@@ -104,7 +104,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/coordination.k8s.io/v1/namespaces/&#123;namespace&#125;/leases {#_apiscoordinationk8siov1namespaces_namespace_leases}
+### /apis/coordination.k8s.io/v1/namespaces/&#123;namespace&#125;/leases {#_apiscoordination_k8s_iov1namespacesnamespaceleases}
 
 HTTP method
 : ```
@@ -178,7 +178,7 @@ Description
 | 202 - Accepted | [`Lease`](/docs/rest_api/metadata_apis/lease-coordination-k8s-io-v1#lease-coordination-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/coordination.k8s.io/v1/watch/namespaces/&#123;namespace&#125;/leases {#_apiscoordinationk8siov1watchnamespaces_namespace_leases}
+### /apis/coordination.k8s.io/v1/watch/namespaces/&#123;namespace&#125;/leases {#_apiscoordination_k8s_iov1watchnamespacesnamespaceleases}
 
 HTTP method
 : ```
@@ -197,7 +197,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/coordination.k8s.io/v1/namespaces/&#123;namespace&#125;/leases/&#123;name&#125; {#_apiscoordinationk8siov1namespaces_namespace_leases_name}
+### /apis/coordination.k8s.io/v1/namespaces/&#123;namespace&#125;/leases/&#123;name&#125; {#_apiscoordination_k8s_iov1namespacesnamespaceleasesname}
 
 **Global path parameters**
 
@@ -302,7 +302,7 @@ Description
 | 201 - Created | [`Lease`](/docs/rest_api/metadata_apis/lease-coordination-k8s-io-v1#lease-coordination-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/coordination.k8s.io/v1/watch/namespaces/&#123;namespace&#125;/leases/&#123;name&#125; {#_apiscoordinationk8siov1watchnamespaces_namespace_leases_name}
+### /apis/coordination.k8s.io/v1/watch/namespaces/&#123;namespace&#125;/leases/&#123;name&#125; {#_apiscoordination_k8s_iov1watchnamespacesnamespaceleasesname}
 
 **Global path parameters**
 

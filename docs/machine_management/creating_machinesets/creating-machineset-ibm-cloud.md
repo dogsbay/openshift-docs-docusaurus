@@ -7,7 +7,7 @@ sidebar_position: 5
 
 <a id="creating-machineset-ibm-cloud"></a>
 
-You can create compute machine sets in your OpenShift Container Platform cluster on IBM Cloud(R) to perform specific tasks. For example, you might create infrastructure machine sets and related machines so that you can move supporting workloads to the new machines. Moving supporting workloads to dedicated machines helps ensure that your cluster resources are allocated efficiently.
+You can create compute machine sets in your OpenShift Container Platform cluster on IBM Cloud® to perform specific tasks. For example, you might create infrastructure machine sets and related machines so that you can move supporting workloads to the new machines. Moving supporting workloads to dedicated machines helps ensure that your cluster resources are allocated efficiently.
 
 :::warning
 
@@ -27,7 +27,7 @@ $ oc get infrastructure cluster -o jsonpath='{.status.platform}'
 
 You can use the sample YAML file to automate the provisioning of compute or infrastructure nodes within a specific Virtual Private Cloud (VPC).
 
-The sample YAML defines a compute machine set that runs in a specified IBM Cloud(R) zone in a region and creates nodes that are labeled with `node-role.kubernetes.io/<role>: ""`.
+The sample YAML defines a compute machine set that runs in a specified IBM Cloud® zone in a region and creates nodes that are labeled with `node-role.kubernetes.io/<role>: ""`.
 
 In the sample, `<infrastructure_id>` is the infrastructure ID label that is based on the cluster ID that you set when you provisioned the cluster, and `<role>` is the node label to add.
 
@@ -101,7 +101,7 @@ where:
 : Specifies the infrastructure ID and zone within your region to place machines on. Be sure that your region supports the zone that you specify.
 
 `<instance_profile>`
-: Specifies the [IBM Cloud(R) instance profile](https://cloud.ibm.com/docs/vpc?topic=vpc-profiles&interface=ui).
+: Specifies the [IBM Cloud® instance profile](https://cloud.ibm.com/docs/vpc?topic=vpc-profiles&interface=ui).
 
 `<region>`
 : Specifies the region to place machines on.

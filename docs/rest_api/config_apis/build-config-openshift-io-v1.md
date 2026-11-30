@@ -47,7 +47,7 @@ Type
 | `buildDefaults` | `object` | buildDefaults controls the default information for Builds |
 | `buildOverrides` | `object` | buildOverrides controls override settings for builds |
 
-### .spec.additionalTrustedCA {#_specadditionaltrustedca}
+### .spec.additionalTrustedCA {#_spec_additionaltrustedca}
 
 Description
 : additionalTrustedCA is a reference to a ConfigMap containing additional CAs that should be trusted for image pushes and pulls during builds. The namespace for this config map is openshift-config.
@@ -66,7 +66,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced config map |
 
-### .spec.buildDefaults {#_specbuilddefaults}
+### .spec.buildDefaults {#_spec_builddefaults}
 
 Description
 : buildDefaults controls the default information for Builds
@@ -86,7 +86,7 @@ Type
 | `imageLabels[]` | `object` |  |
 | `resources` | `object` | resources defines resource requirements to execute the build. |
 
-### .spec.buildDefaults.defaultProxy {#_specbuilddefaultsdefaultproxy}
+### .spec.buildDefaults.defaultProxy {#_spec_builddefaults_defaultproxy}
 
 Description
 : defaultProxy contains the default proxy settings for all build operations, including image pull/push and source download.
@@ -106,7 +106,7 @@ Type
 | `readinessEndpoints` | `array (string)` | readinessEndpoints is a list of endpoints used to verify readiness of the proxy. |
 | `trustedCA` | `object` | trustedCA is a reference to a ConfigMap containing a CA certificate bundle. The trustedCA field should only be consumed by a proxy validator. The validator is responsible for reading the certificate bundle from the required key "ca-bundle.crt", merging it with the system default trust bundle, and writing the merged trust bundle to a ConfigMap named "trusted-ca-bundle" in the "openshift-config-managed" namespace. Clients that expect to make proxy connections must use the trusted-ca-bundle for all HTTPS requests to the proxy, and may use the trusted-ca-bundle for non-proxy HTTPS requests as well.<br>The namespace for the ConfigMap referenced by trustedCA is "openshift-config". Here is an example ConfigMap (in yaml):<br>apiVersion: v1 kind: ConfigMap metadata:  name: user-ca-bundle  namespace: openshift-config  data:    ca-bundle.crt: \|      -----BEGIN CERTIFICATE-----      Custom CA certificate bundle.      -----END CERTIFICATE----- |
 
-### .spec.buildDefaults.defaultProxy.trustedCA {#_specbuilddefaultsdefaultproxytrustedca}
+### .spec.buildDefaults.defaultProxy.trustedCA {#_spec_builddefaults_defaultproxy_trustedca}
 
 Description
 : trustedCA is a reference to a ConfigMap containing a CA certificate bundle. The trustedCA field should only be consumed by a proxy validator. The validator is responsible for reading the certificate bundle from the required key "ca-bundle.crt", merging it with the system default trust bundle, and writing the merged trust bundle to a ConfigMap named "trusted-ca-bundle" in the "openshift-config-managed" namespace. Clients that expect to make proxy connections must use the trusted-ca-bundle for all HTTPS requests to the proxy, and may use the trusted-ca-bundle for non-proxy HTTPS requests as well.
@@ -127,7 +127,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced config map |
 
-### .spec.buildDefaults.env {#_specbuilddefaultsenv}
+### .spec.buildDefaults.env {#_spec_builddefaults_env}
 
 Description
 : env is a set of default environment variables that will be applied to the build if the specified variables do not exist on the build
@@ -137,7 +137,7 @@ Type
   `array`
   ```
 
-### .spec.buildDefaults.env\[\] {#_specbuilddefaultsenv}
+### .spec.buildDefaults.env\[\] {#_spec_builddefaults_env_2}
 
 Description
 : EnvVar represents an environment variable present in a Container.
@@ -156,7 +156,7 @@ Required
 | `value` | `string` | Variable references &#36;(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double &#36;&#36; are reduced to a single &#36;, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to "". |
 | `valueFrom` | `object` | Source for the environment variable’s value. Cannot be used if value is not empty. |
 
-### .spec.buildDefaults.env\[\].valueFrom {#_specbuilddefaultsenvvaluefrom}
+### .spec.buildDefaults.env\[\].valueFrom {#_spec_builddefaults_env_valuefrom}
 
 Description
 : Source for the environment variable’s value. Cannot be used if value is not empty.
@@ -174,7 +174,7 @@ Type
 | `resourceFieldRef` | `object` | Selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, limits.ephemeral-storage, requests.cpu, requests.memory and requests.ephemeral-storage) are currently supported. |
 | `secretKeyRef` | `object` | Selects a key of a secret in the pod’s namespace |
 
-### .spec.buildDefaults.env\[\].valueFrom.configMapKeyRef {#_specbuilddefaultsenvvaluefromconfigmapkeyref}
+### .spec.buildDefaults.env\[\].valueFrom.configMapKeyRef {#_spec_builddefaults_env_valuefrom_configmapkeyref}
 
 Description
 : Selects a key of a ConfigMap.
@@ -193,7 +193,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the ConfigMap or its key must be defined |
 
-### .spec.buildDefaults.env\[\].valueFrom.fieldRef {#_specbuilddefaultsenvvaluefromfieldref}
+### .spec.buildDefaults.env\[\].valueFrom.fieldRef {#_spec_builddefaults_env_valuefrom_fieldref}
 
 Description
 : Selects a field of the pod: supports metadata.name, metadata.namespace, `metadata.labels['<KEY>']`, `metadata.annotations['<KEY>']`, spec.nodeName, spec.serviceAccountName, status.hostIP, status.podIP, status.podIPs.
@@ -211,7 +211,7 @@ Required
 | `apiVersion` | `string` | Version of the schema the FieldPath is written in terms of, defaults to "v1". |
 | `fieldPath` | `string` | Path of the field to select in the specified API version. |
 
-### .spec.buildDefaults.env\[\].valueFrom.fileKeyRef {#_specbuilddefaultsenvvaluefromfilekeyref}
+### .spec.buildDefaults.env\[\].valueFrom.fileKeyRef {#_spec_builddefaults_env_valuefrom_filekeyref}
 
 Description
 : FileKeyRef selects a key of the env file. Requires the EnvFiles feature gate to be enabled.
@@ -233,7 +233,7 @@ Required
 | `path` | `string` | The path within the volume from which to select the file. Must be relative and may not contain the '..' path or start with '..'. |
 | `volumeName` | `string` | The name of the volume mount containing the env file. |
 
-### .spec.buildDefaults.env\[\].valueFrom.resourceFieldRef {#_specbuilddefaultsenvvaluefromresourcefieldref}
+### .spec.buildDefaults.env\[\].valueFrom.resourceFieldRef {#_spec_builddefaults_env_valuefrom_resourcefieldref}
 
 Description
 : Selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, limits.ephemeral-storage, requests.cpu, requests.memory and requests.ephemeral-storage) are currently supported.
@@ -252,7 +252,7 @@ Required
 | `divisor` | `integer-or-string` | Specifies the output format of the exposed resources, defaults to "1" |
 | `resource` | `string` | Required: resource to select |
 
-### .spec.buildDefaults.env\[\].valueFrom.secretKeyRef {#_specbuilddefaultsenvvaluefromsecretkeyref}
+### .spec.buildDefaults.env\[\].valueFrom.secretKeyRef {#_spec_builddefaults_env_valuefrom_secretkeyref}
 
 Description
 : Selects a key of a secret in the pod’s namespace
@@ -271,7 +271,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.buildDefaults.gitProxy {#_specbuilddefaultsgitproxy}
+### .spec.buildDefaults.gitProxy {#_spec_builddefaults_gitproxy}
 
 Description
 : gitProxy contains the proxy settings for git operations only. If set, this will override any Proxy settings for all git commands, such as git clone.
@@ -291,7 +291,7 @@ Type
 | `readinessEndpoints` | `array (string)` | readinessEndpoints is a list of endpoints used to verify readiness of the proxy. |
 | `trustedCA` | `object` | trustedCA is a reference to a ConfigMap containing a CA certificate bundle. The trustedCA field should only be consumed by a proxy validator. The validator is responsible for reading the certificate bundle from the required key "ca-bundle.crt", merging it with the system default trust bundle, and writing the merged trust bundle to a ConfigMap named "trusted-ca-bundle" in the "openshift-config-managed" namespace. Clients that expect to make proxy connections must use the trusted-ca-bundle for all HTTPS requests to the proxy, and may use the trusted-ca-bundle for non-proxy HTTPS requests as well.<br>The namespace for the ConfigMap referenced by trustedCA is "openshift-config". Here is an example ConfigMap (in yaml):<br>apiVersion: v1 kind: ConfigMap metadata:  name: user-ca-bundle  namespace: openshift-config  data:    ca-bundle.crt: \|      -----BEGIN CERTIFICATE-----      Custom CA certificate bundle.      -----END CERTIFICATE----- |
 
-### .spec.buildDefaults.gitProxy.trustedCA {#_specbuilddefaultsgitproxytrustedca}
+### .spec.buildDefaults.gitProxy.trustedCA {#_spec_builddefaults_gitproxy_trustedca}
 
 Description
 : trustedCA is a reference to a ConfigMap containing a CA certificate bundle. The trustedCA field should only be consumed by a proxy validator. The validator is responsible for reading the certificate bundle from the required key "ca-bundle.crt", merging it with the system default trust bundle, and writing the merged trust bundle to a ConfigMap named "trusted-ca-bundle" in the "openshift-config-managed" namespace. Clients that expect to make proxy connections must use the trusted-ca-bundle for all HTTPS requests to the proxy, and may use the trusted-ca-bundle for non-proxy HTTPS requests as well.
@@ -312,7 +312,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced config map |
 
-### .spec.buildDefaults.imageLabels {#_specbuilddefaultsimagelabels}
+### .spec.buildDefaults.imageLabels {#_spec_builddefaults_imagelabels}
 
 Description
 : imageLabels is a list of docker labels that are applied to the resulting image. User can override a default label by providing a label with the same name in their Build/BuildConfig.
@@ -322,7 +322,7 @@ Type
   `array`
   ```
 
-### .spec.buildDefaults.imageLabels\[\] {#_specbuilddefaultsimagelabels}
+### .spec.buildDefaults.imageLabels\[\] {#_spec_builddefaults_imagelabels_2}
 
 Description
 
@@ -336,7 +336,7 @@ Type
 | `name` | `string` | name defines the name of the label. It must have non-zero length. |
 | `value` | `string` | value defines the literal value of the label. |
 
-### .spec.buildDefaults.resources {#_specbuilddefaultsresources}
+### .spec.buildDefaults.resources {#_spec_builddefaults_resources}
 
 Description
 : resources defines resource requirements to execute the build.
@@ -353,7 +353,7 @@ Type
 | `limits` | `integer-or-string` | Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/ |
 | `requests` | `integer-or-string` | Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/ |
 
-### .spec.buildDefaults.resources.claims {#_specbuilddefaultsresourcesclaims}
+### .spec.buildDefaults.resources.claims {#_spec_builddefaults_resources_claims}
 
 Description
 : Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.
@@ -367,7 +367,7 @@ Type
   `array`
   ```
 
-### .spec.buildDefaults.resources.claims\[\] {#_specbuilddefaultsresourcesclaims}
+### .spec.buildDefaults.resources.claims\[\] {#_spec_builddefaults_resources_claims_2}
 
 Description
 : ResourceClaim references one entry in PodSpec.ResourceClaims.
@@ -385,7 +385,7 @@ Required
 | `name` | `string` | Name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container. |
 | `request` | `string` | Request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request. |
 
-### .spec.buildOverrides {#_specbuildoverrides}
+### .spec.buildOverrides {#_spec_buildoverrides}
 
 Description
 : buildOverrides controls override settings for builds
@@ -404,7 +404,7 @@ Type
 | `tolerations` | `array` | tolerations is a list of Tolerations that will override any existing tolerations set on a build pod. |
 | `tolerations[]` | `object` | The pod this Toleration is attached to tolerates any taint that matches the triple &lt;key,value,effect> using the matching operator &lt;operator>. |
 
-### .spec.buildOverrides.imageLabels {#_specbuildoverridesimagelabels}
+### .spec.buildOverrides.imageLabels {#_spec_buildoverrides_imagelabels}
 
 Description
 : imageLabels is a list of docker labels that are applied to the resulting image. If user provided a label in their Build/BuildConfig with the same name as one in this list, the user’s label will be overwritten.
@@ -414,7 +414,7 @@ Type
   `array`
   ```
 
-### .spec.buildOverrides.imageLabels\[\] {#_specbuildoverridesimagelabels}
+### .spec.buildOverrides.imageLabels\[\] {#_spec_buildoverrides_imagelabels_2}
 
 Description
 
@@ -428,7 +428,7 @@ Type
 | `name` | `string` | name defines the name of the label. It must have non-zero length. |
 | `value` | `string` | value defines the literal value of the label. |
 
-### .spec.buildOverrides.tolerations {#_specbuildoverridestolerations}
+### .spec.buildOverrides.tolerations {#_spec_buildoverrides_tolerations}
 
 Description
 : tolerations is a list of Tolerations that will override any existing tolerations set on a build pod.
@@ -438,7 +438,7 @@ Type
   `array`
   ```
 
-### .spec.buildOverrides.tolerations\[\] {#_specbuildoverridestolerations}
+### .spec.buildOverrides.tolerations\[\] {#_spec_buildoverrides_tolerations_2}
 
 Description
 : The pod this Toleration is attached to tolerates any taint that matches the triple &lt;key,value,effect> using the matching operator &lt;operator>.
@@ -474,7 +474,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified Build
   - `PUT`: replace status of the specified Build
 
-### /apis/config.openshift.io/v1/builds {#_apisconfigopenshiftiov1builds}
+### /apis/config.openshift.io/v1/builds {#_apisconfig_openshift_iov1builds}
 
 HTTP method
 : ```
@@ -542,7 +542,7 @@ Description
 | 202 - Accepted | [`Build`](/docs/rest_api/config_apis/build-config-openshift-io-v1#build-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/builds/&#123;name&#125; {#_apisconfigopenshiftiov1builds_name}
+### /apis/config.openshift.io/v1/builds/&#123;name&#125; {#_apisconfig_openshift_iov1buildsname}
 
 **Global path parameters**
 
@@ -646,7 +646,7 @@ Description
 | 201 - Created | [`Build`](/docs/rest_api/config_apis/build-config-openshift-io-v1#build-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/builds/&#123;name&#125;/status {#_apisconfigopenshiftiov1builds_name_status}
+### /apis/config.openshift.io/v1/builds/&#123;name&#125;/status {#_apisconfig_openshift_iov1buildsnamestatus}
 
 **Global path parameters**
 

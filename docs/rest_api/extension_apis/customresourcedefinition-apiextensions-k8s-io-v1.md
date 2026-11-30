@@ -54,7 +54,7 @@ Required
 | `versions` | `array` | versions is the list of all API versions of the defined custom resource. Version names are used to compute the order in which served versions are listed in API discovery. If the version string is "kube-like", it will sort above non "kube-like" version strings, which are ordered lexicographically. "Kube-like" versions start with a "v", then are followed by a number (the major version), then optionally the string "alpha" or "beta" and another number (the minor version). These are sorted first by GA > beta > alpha (where GA is a version with no suffix such as beta or alpha), and then by comparing major version, then minor version. An example sorted list of versions: v10, v2, v1, v11beta2, v10beta3, v3beta1, v12alpha1, v11alpha2, foo1, foo10. |
 | `versions[]` | `object` | CustomResourceDefinitionVersion describes a version for CRD. |
 
-### .spec.conversion {#_specconversion}
+### .spec.conversion {#_spec_conversion}
 
 Description
 : CustomResourceConversion describes how to convert different versions of a CR.
@@ -72,7 +72,7 @@ Required
 | `strategy` | `string` | strategy specifies how custom resources are converted between versions. Allowed values are: - `"None"`: The converter only change the apiVersion and would not touch any other field in the custom resource. - `"Webhook"`: API Server will call to an external webhook to do the conversion. Additional information   is needed for this option. This requires spec.preserveUnknownFields to be false, and spec.conversion.webhook to be set. |
 | `webhook` | `object` | WebhookConversion describes how to call a conversion webhook |
 
-### .spec.conversion.webhook {#_specconversionwebhook}
+### .spec.conversion.webhook {#_spec_conversion_webhook}
 
 Description
 : WebhookConversion describes how to call a conversion webhook
@@ -90,7 +90,7 @@ Required
 | `clientConfig` | `object` | WebhookClientConfig contains the information to make a TLS connection with the webhook. |
 | `conversionReviewVersions` | `array (string)` | conversionReviewVersions is an ordered list of preferred `ConversionReview` versions the Webhook expects. The API server will use the first version in the list which it supports. If none of the versions specified in this list are supported by API server, conversion will fail for the custom resource. If a persisted Webhook configuration specifies allowed versions and does not include any versions known to the API Server, calls to the webhook will fail. |
 
-### .spec.conversion.webhook.clientConfig {#_specconversionwebhookclientconfig}
+### .spec.conversion.webhook.clientConfig {#_spec_conversion_webhook_clientconfig}
 
 Description
 : WebhookClientConfig contains the information to make a TLS connection with the webhook.
@@ -104,9 +104,9 @@ Type
 | --- | --- | --- |
 | `caBundle` | `string` | caBundle is a PEM encoded CA bundle which will be used to validate the webhook’s server certificate. If unspecified, system trust roots on the apiserver are used. |
 | `service` | `object` | ServiceReference holds a reference to Service.legacy.k8s.io |
-| `url` | `string` | url gives the location of the webhook, in standard URL form (`scheme://host:port/path`). Exactly one of `url` or `service` must be specified.<br>The `host` should not refer to a service running in the cluster; use the `service` field instead. The host might be resolved via external DNS in some apiservers (e.g., `kube-apiserver` cannot resolve in-cluster DNS as that would be a layering violation). `host` may also be an IP address.<br>Please note that using `localhost` or `127.0.0.1` as a `host` is risky unless you take great care to run this webhook on all hosts which run an apiserver which might need to make calls to this webhook. Such installs are likely to be non-portable, i.e., not easy to turn up in a new cluster.<br>The scheme must be "https"; the URL must begin with "https://".<br>A path is optional, and if present may be any string permissible in a URL. You may use the path to pass an arbitrary string to the webhook, for example, a cluster identifier.<br>Attempting to use a user or basic auth e.g. "user:password@" is not allowed. Fragments ("#...") and query parameters ("?...") are not allowed, either. |
+| `url` | `string` | url gives the location of the webhook, in standard URL form (`scheme://host:port/path`). Exactly one of `url` or `service` must be specified.<br>The `host` should not refer to a service running in the cluster; use the `service` field instead. The host might be resolved via external DNS in some apiservers (e.g., `kube-apiserver` cannot resolve in-cluster DNS as that would be a layering violation). `host` may also be an IP address.<br>Please note that using `localhost` or `127.0.0.1` as a `host` is risky unless you take great care to run this webhook on all hosts which run an apiserver which might need to make calls to this webhook. Such installs are likely to be non-portable, i.e., not easy to turn up in a new cluster.<br>The scheme must be "https"; the URL must begin with "https://".<br>A path is optional, and if present may be any string permissible in a URL. You may use the path to pass an arbitrary string to the webhook, for example, a cluster identifier.<br>Attempting to use a user or basic auth e.g. "user:password@" is not allowed. Fragments ("#…​") and query parameters ("?…​") are not allowed, either. |
 
-### .spec.conversion.webhook.clientConfig.service {#_specconversionwebhookclientconfigservice}
+### .spec.conversion.webhook.clientConfig.service {#_spec_conversion_webhook_clientconfig_service}
 
 Description
 : ServiceReference holds a reference to Service.legacy.k8s.io
@@ -127,7 +127,7 @@ Required
 | `path` | `string` | path is an optional URL path at which the webhook will be contacted. |
 | `port` | `integer` | port is an optional service port at which the webhook will be contacted. `port` should be a valid port number (1-65535, inclusive). Defaults to 443 for backward compatibility. |
 
-### .spec.names {#_specnames}
+### .spec.names {#_spec_names}
 
 Description
 : CustomResourceDefinitionNames indicates the names to serve this CustomResourceDefinition
@@ -150,7 +150,7 @@ Required
 | `shortNames` | `array (string)` | shortNames are short names for the resource, exposed in API discovery documents, and used by clients to support invocations like `kubectl get <shortname>`. It must be all lowercase. |
 | `singular` | `string` | singular is the singular name of the resource. It must be all lowercase. Defaults to lowercased `kind`. |
 
-### .spec.versions {#_specversions}
+### .spec.versions {#_spec_versions}
 
 Description
 : versions is the list of all API versions of the defined custom resource. Version names are used to compute the order in which served versions are listed in API discovery. If the version string is "kube-like", it will sort above non "kube-like" version strings, which are ordered lexicographically. "Kube-like" versions start with a "v", then are followed by a number (the major version), then optionally the string "alpha" or "beta" and another number (the minor version). These are sorted first by GA > beta > alpha (where GA is a version with no suffix such as beta or alpha), and then by comparing major version, then minor version. An example sorted list of versions: v10, v2, v1, v11beta2, v10beta3, v3beta1, v12alpha1, v11alpha2, foo1, foo10.
@@ -160,7 +160,7 @@ Type
   `array`
   ```
 
-### .spec.versions\[\] {#_specversions}
+### .spec.versions\[\] {#_spec_versions_2}
 
 Description
 : CustomResourceDefinitionVersion describes a version for CRD.
@@ -189,7 +189,7 @@ Required
 | `storage` | `boolean` | storage indicates this version should be used when persisting custom resources to storage. There must be exactly one version with storage=true. |
 | `subresources` | `object` | CustomResourceSubresources defines the status and scale subresources for CustomResources. |
 
-### .spec.versions\[\].additionalPrinterColumns {#_specversionsadditionalprintercolumns}
+### .spec.versions\[\].additionalPrinterColumns {#_spec_versions_additionalprintercolumns}
 
 Description
 : additionalPrinterColumns specifies additional columns returned in Table output. See https://kubernetes.io/docs/reference/using-api/api-concepts/#receiving-resources-as-tables for details. If no columns are specified, a single column displaying the age of the custom resource is used.
@@ -199,7 +199,7 @@ Type
   `array`
   ```
 
-### .spec.versions\[\].additionalPrinterColumns\[\] {#_specversionsadditionalprintercolumns}
+### .spec.versions\[\].additionalPrinterColumns\[\] {#_spec_versions_additionalprintercolumns_2}
 
 Description
 : CustomResourceColumnDefinition specifies a column for server side printing.
@@ -223,7 +223,7 @@ Required
 | `priority` | `integer` | priority is an integer defining the relative importance of this column compared to others. Lower numbers are considered higher priority. Columns that may be omitted in limited space scenarios should be given a priority greater than 0. |
 | `type` | `string` | type is an OpenAPI type definition for this column. See https://github.com/OAI/OpenAPI-Specification/blob/master/versions/2.0.md#data-types for details. |
 
-### .spec.versions\[\].schema {#_specversionsschema}
+### .spec.versions\[\].schema {#_spec_versions_schema}
 
 Description
 : CustomResourceValidation is a list of validation methods for CustomResources.
@@ -237,7 +237,7 @@ Type
 | --- | --- | --- |
 | `openAPIV3Schema` | [&#96;&#96;](/docs/rest_api/objects#io-k8s-apiextensions-apiserver-pkg-apis-apiextensions-v1-JSONSchemaProps) | openAPIV3Schema is the OpenAPI v3 schema to use for validation and pruning. |
 
-### .spec.versions\[\].selectableFields {#_specversionsselectablefields}
+### .spec.versions\[\].selectableFields {#_spec_versions_selectablefields}
 
 Description
 : selectableFields specifies paths to fields that may be used as field selectors. A maximum of 8 selectable fields are allowed. See https://kubernetes.io/docs/concepts/overview/working-with-objects/field-selectors
@@ -247,7 +247,7 @@ Type
   `array`
   ```
 
-### .spec.versions\[\].selectableFields\[\] {#_specversionsselectablefields}
+### .spec.versions\[\].selectableFields\[\] {#_spec_versions_selectablefields_2}
 
 Description
 : SelectableField specifies the JSON path of a field that may be used with field selectors.
@@ -264,7 +264,7 @@ Required
 | --- | --- | --- |
 | `jsonPath` | `string` | jsonPath is a simple JSON path which is evaluated against each custom resource to produce a field selector value. Only JSON paths without the array notation are allowed. Must point to a field of type string, boolean or integer. Types with enum values and strings with formats are allowed. If jsonPath refers to absent field in a resource, the jsonPath evaluates to an empty string. Must not point to metdata fields. Required. |
 
-### .spec.versions\[\].subresources {#_specversionssubresources}
+### .spec.versions\[\].subresources {#_spec_versions_subresources}
 
 Description
 : CustomResourceSubresources defines the status and scale subresources for CustomResources.
@@ -279,7 +279,7 @@ Type
 | `scale` | `object` | CustomResourceSubresourceScale defines how to serve the scale subresource for CustomResources. |
 | `status` | `object` | CustomResourceSubresourceStatus defines how to serve the status subresource for CustomResources. Status is represented by the `.status` JSON path inside of a CustomResource. When set, \* exposes a /status subresource for the custom resource \* PUT requests to the /status subresource take a custom resource object, and ignore changes to anything except the status stanza \* PUT/POST/PATCH requests to the custom resource ignore changes to the status stanza |
 
-### .spec.versions\[\].subresources.scale {#_specversionssubresourcesscale}
+### .spec.versions\[\].subresources.scale {#_spec_versions_subresources_scale}
 
 Description
 : CustomResourceSubresourceScale defines how to serve the scale subresource for CustomResources.
@@ -299,7 +299,7 @@ Required
 | `specReplicasPath` | `string` | specReplicasPath defines the JSON path inside of a custom resource that corresponds to Scale `spec.replicas`. Only JSON paths without the array notation are allowed. Must be a JSON Path under `.spec`. If there is no value under the given path in the custom resource, the `/scale` subresource will return an error on GET. |
 | `statusReplicasPath` | `string` | statusReplicasPath defines the JSON path inside of a custom resource that corresponds to Scale `status.replicas`. Only JSON paths without the array notation are allowed. Must be a JSON Path under `.status`. If there is no value under the given path in the custom resource, the `status.replicas` value in the `/scale` subresource will default to 0. |
 
-### .spec.versions\[\].subresources.status {#_specversionssubresourcesstatus}
+### .spec.versions\[\].subresources.status {#_spec_versions_subresources_status}
 
 Description
 : CustomResourceSubresourceStatus defines how to serve the status subresource for CustomResources. Status is represented by the `.status` JSON path inside of a CustomResource. When set, \* exposes a /status subresource for the custom resource \* PUT requests to the /status subresource take a custom resource object, and ignore changes to anything except the status stanza \* PUT/POST/PATCH requests to the custom resource ignore changes to the status stanza
@@ -327,7 +327,7 @@ Type
 | `observedGeneration` | `integer` | The generation observed by the CRD controller. |
 | `storedVersions` | `array (string)` | storedVersions lists all versions of CustomResources that were ever persisted. Tracking these versions allows a migration path for stored versions in etcd. The field is mutable so a migration controller can finish a migration to another version (ensuring no old objects are left in storage), and then remove the rest of the versions from this list. Versions may not be removed from `spec.versions` while they exist in this list. |
 
-### .status.acceptedNames {#_statusacceptednames}
+### .status.acceptedNames {#_status_acceptednames}
 
 Description
 : CustomResourceDefinitionNames indicates the names to serve this CustomResourceDefinition
@@ -350,7 +350,7 @@ Required
 | `shortNames` | `array (string)` | shortNames are short names for the resource, exposed in API discovery documents, and used by clients to support invocations like `kubectl get <shortname>`. It must be all lowercase. |
 | `singular` | `string` | singular is the singular name of the resource. It must be all lowercase. Defaults to lowercased `kind`. |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions indicate state for particular aspects of a CustomResourceDefinition
@@ -360,7 +360,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : CustomResourceDefinitionCondition contains details for the current condition of this pod.
@@ -405,7 +405,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified CustomResourceDefinition
   - `PUT`: replace status of the specified CustomResourceDefinition
 
-### /apis/apiextensions.k8s.io/v1/customresourcedefinitions {#_apisapiextensionsk8siov1customresourcedefinitions}
+### /apis/apiextensions.k8s.io/v1/customresourcedefinitions {#_apisapiextensions_k8s_iov1customresourcedefinitions}
 
 HTTP method
 : ```
@@ -479,7 +479,7 @@ Description
 | 202 - Accepted | [`CustomResourceDefinition`](/docs/rest_api/extension_apis/customresourcedefinition-apiextensions-k8s-io-v1#customresourcedefinition-apiextensions-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apiextensions.k8s.io/v1/watch/customresourcedefinitions {#_apisapiextensionsk8siov1watchcustomresourcedefinitions}
+### /apis/apiextensions.k8s.io/v1/watch/customresourcedefinitions {#_apisapiextensions_k8s_iov1watchcustomresourcedefinitions}
 
 HTTP method
 : ```
@@ -498,7 +498,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apiextensions.k8s.io/v1/customresourcedefinitions/&#123;name&#125; {#_apisapiextensionsk8siov1customresourcedefinitions_name}
+### /apis/apiextensions.k8s.io/v1/customresourcedefinitions/&#123;name&#125; {#_apisapiextensions_k8s_iov1customresourcedefinitionsname}
 
 **Global path parameters**
 
@@ -603,7 +603,7 @@ Description
 | 201 - Created | [`CustomResourceDefinition`](/docs/rest_api/extension_apis/customresourcedefinition-apiextensions-k8s-io-v1#customresourcedefinition-apiextensions-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apiextensions.k8s.io/v1/watch/customresourcedefinitions/&#123;name&#125; {#_apisapiextensionsk8siov1watchcustomresourcedefinitions_name}
+### /apis/apiextensions.k8s.io/v1/watch/customresourcedefinitions/&#123;name&#125; {#_apisapiextensions_k8s_iov1watchcustomresourcedefinitionsname}
 
 **Global path parameters**
 
@@ -628,7 +628,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apiextensions.k8s.io/v1/customresourcedefinitions/&#123;name&#125;/status {#_apisapiextensionsk8siov1customresourcedefinitions_name_status}
+### /apis/apiextensions.k8s.io/v1/customresourcedefinitions/&#123;name&#125;/status {#_apisapiextensions_k8s_iov1customresourcedefinitionsnamestatus}
 
 **Global path parameters**
 

@@ -75,7 +75,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified ServiceCIDR
   - `PUT`: replace status of the specified ServiceCIDR
 
-### /apis/networking.k8s.io/v1/servicecidrs {#_apisnetworkingk8siov1servicecidrs}
+### /apis/networking.k8s.io/v1/servicecidrs {#_apisnetworking_k8s_iov1servicecidrs}
 
 HTTP method
 : ```
@@ -149,7 +149,7 @@ Description
 | 202 - Accepted | [`ServiceCIDR`](/docs/rest_api/network_apis/servicecidr-networking-k8s-io-v1#servicecidr-networking-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/networking.k8s.io/v1/watch/servicecidrs {#_apisnetworkingk8siov1watchservicecidrs}
+### /apis/networking.k8s.io/v1/watch/servicecidrs {#_apisnetworking_k8s_iov1watchservicecidrs}
 
 HTTP method
 : ```
@@ -168,7 +168,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/networking.k8s.io/v1/servicecidrs/&#123;name&#125; {#_apisnetworkingk8siov1servicecidrs_name}
+### /apis/networking.k8s.io/v1/servicecidrs/&#123;name&#125; {#_apisnetworking_k8s_iov1servicecidrsname}
 
 **Global path parameters**
 
@@ -273,7 +273,7 @@ Description
 | 201 - Created | [`ServiceCIDR`](/docs/rest_api/network_apis/servicecidr-networking-k8s-io-v1#servicecidr-networking-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/networking.k8s.io/v1/watch/servicecidrs/&#123;name&#125; {#_apisnetworkingk8siov1watchservicecidrs_name}
+### /apis/networking.k8s.io/v1/watch/servicecidrs/&#123;name&#125; {#_apisnetworking_k8s_iov1watchservicecidrsname}
 
 **Global path parameters**
 
@@ -298,7 +298,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/networking.k8s.io/v1/servicecidrs/&#123;name&#125;/status {#_apisnetworkingk8siov1servicecidrs_name_status}
+### /apis/networking.k8s.io/v1/servicecidrs/&#123;name&#125;/status {#_apisnetworking_k8s_iov1servicecidrsnamestatus}
 
 **Global path parameters**
 

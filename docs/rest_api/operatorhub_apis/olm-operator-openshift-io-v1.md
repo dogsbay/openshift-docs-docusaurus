@@ -69,7 +69,7 @@ Type
 | `readyReplicas` | `integer` | readyReplicas indicates how many replicas are ready and at the desired state |
 | `version` | `string` | version is the level this availability applies to |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions is a list of conditions and their status
@@ -79,7 +79,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : OperatorCondition is just the standard condition fields.
@@ -102,7 +102,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.generations {#_statusgenerations}
+### .status.generations {#_status_generations}
 
 Description
 : generations are used to determine when an item needs to be reconciled or has changed in a way that needs a reaction.
@@ -112,7 +112,7 @@ Type
   `array`
   ```
 
-### .status.generations\[\] {#_statusgenerations}
+### .status.generations\[\] {#_status_generations_2}
 
 Description
 : GenerationStatus keeps track of the generation for a given resource so that decisions about forced updates can be made.
@@ -155,7 +155,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified OLM
   - `PUT`: replace status of the specified OLM
 
-### /apis/operator.openshift.io/v1/olms {#_apisoperatoropenshiftiov1olms}
+### /apis/operator.openshift.io/v1/olms {#_apisoperator_openshift_iov1olms}
 
 HTTP method
 : ```
@@ -223,7 +223,7 @@ Description
 | 202 - Accepted | [`OLM`](/docs/rest_api/operatorhub_apis/olm-operator-openshift-io-v1#olm-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1/olms/&#123;name&#125; {#_apisoperatoropenshiftiov1olms_name}
+### /apis/operator.openshift.io/v1/olms/&#123;name&#125; {#_apisoperator_openshift_iov1olmsname}
 
 **Global path parameters**
 
@@ -327,7 +327,7 @@ Description
 | 201 - Created | [`OLM`](/docs/rest_api/operatorhub_apis/olm-operator-openshift-io-v1#olm-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1/olms/&#123;name&#125;/status {#_apisoperatoropenshiftiov1olms_name_status}
+### /apis/operator.openshift.io/v1/olms/&#123;name&#125;/status {#_apisoperator_openshift_iov1olmsnamestatus}
 
 **Global path parameters**
 

@@ -28,7 +28,7 @@ The following prerequisites are required:
 - If you use a firewall, you [configured it to allow the sites](/docs/installing/install_config/configuring-firewall#configuring-firewall-module_configuring-firewall) that your cluster requires access to.
 - You verified that you have approximately 16 GB of local disk space. Installing the cluster requires that you download the RHCOS virtual hard drive (VHD) cluster image and upload it to your Azure Stack Hub environment so that it is accessible during deployment. Decompressing the VHD files requires this amount of local disk space.
 
-## Uploading the RHCOS cluster image {#_uploading_the_op_system_cluster_image}
+## Uploading the RHCOS cluster image {#_uploading_the_rhcos_cluster_image}
 
 To make the RHCOS cluster image accessible during deployment, you can download and upload the image to your Azure Stack Hub environment.
 

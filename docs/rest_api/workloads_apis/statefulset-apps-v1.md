@@ -58,7 +58,7 @@ Required
 | `updateStrategy` | `object` | StatefulSetUpdateStrategy indicates the strategy that the StatefulSet controller will use to perform updates. It includes any additional parameters necessary to perform the update for the indicated strategy. |
 | `volumeClaimTemplates` | [`array (PersistentVolumeClaim)`](/docs/rest_api/storage_apis/persistentvolumeclaim-v1#persistentvolumeclaim-v1) | volumeClaimTemplates is a list of claims that pods are allowed to reference. The StatefulSet controller is responsible for mapping network identities to claims in a way that maintains the identity of a pod. Every claim in this list must have at least one matching (by name) volumeMount in one container in the template. A claim in this list takes precedence over any volumes in the template, with the same name. |
 
-### .spec.ordinals {#_specordinals}
+### .spec.ordinals {#_spec_ordinals}
 
 Description
 : StatefulSetOrdinals describes the policy used for replica ordinal assignment in this StatefulSet.
@@ -72,7 +72,7 @@ Type
 | --- | --- | --- |
 | `start` | `integer` | start is the number representing the first replica’s index. It may be used to number replicas from an alternate index (eg: 1-indexed) over the default 0-indexed names, or to orchestrate progressive movement of replicas from one StatefulSet to another. If set, replica indices will be in the range:   \[.spec.ordinals.start, .spec.ordinals.start + .spec.replicas). If unset, defaults to 0. Replica indices will be in the range:   \[0, .spec.replicas). |
 
-### .spec.persistentVolumeClaimRetentionPolicy {#_specpersistentvolumeclaimretentionpolicy}
+### .spec.persistentVolumeClaimRetentionPolicy {#_spec_persistentvolumeclaimretentionpolicy}
 
 Description
 : StatefulSetPersistentVolumeClaimRetentionPolicy describes the policy used for PVCs created from the StatefulSet VolumeClaimTemplates.
@@ -87,7 +87,7 @@ Type
 | `whenDeleted` | `string` | WhenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted. |
 | `whenScaled` | `string` | WhenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted. |
 
-### .spec.updateStrategy {#_specupdatestrategy}
+### .spec.updateStrategy {#_spec_updatestrategy}
 
 Description
 : StatefulSetUpdateStrategy indicates the strategy that the StatefulSet controller will use to perform updates. It includes any additional parameters necessary to perform the update for the indicated strategy.
@@ -102,7 +102,7 @@ Type
 | `rollingUpdate` | `object` | RollingUpdateStatefulSetStrategy is used to communicate parameter for RollingUpdateStatefulSetStrategyType. |
 | `type` | `string` | Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.<br>Possible enum values:  - `"OnDelete"` triggers the legacy behavior. Version tracking and ordered rolling restarts are disabled. Pods are recreated from the StatefulSetSpec when they are manually deleted. When a scale operation is performed with this strategy,specification version indicated by the StatefulSet’s currentRevision.  - `"RollingUpdate"` indicates that update will be applied to all Pods in the StatefulSet with respect to the StatefulSet ordering constraints. When a scale operation is performed with this strategy, new Pods will be created from the specification version indicated by the StatefulSet’s updateRevision. |
 
-### .spec.updateStrategy.rollingUpdate {#_specupdatestrategyrollingupdate}
+### .spec.updateStrategy.rollingUpdate {#_spec_updatestrategy_rollingupdate}
 
 Description
 : RollingUpdateStatefulSetStrategy is used to communicate parameter for RollingUpdateStatefulSetStrategyType.
@@ -144,7 +144,7 @@ Required
 | `updateRevision` | `string` | updateRevision, if not empty, indicates the version of the StatefulSet used to generate Pods in the sequence \[replicas-updatedReplicas,replicas) |
 | `updatedReplicas` | `integer` | updatedReplicas is the number of Pods created by the StatefulSet controller from the StatefulSet version indicated by updateRevision. |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : Represents the latest available observations of a statefulset’s current state.
@@ -154,7 +154,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : StatefulSetCondition describes the state of a statefulset at a certain point.
@@ -240,7 +240,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/namespaces/&#123;namespace&#125;/statefulsets {#_apisappsv1namespaces_namespace_statefulsets}
+### /apis/apps/v1/namespaces/&#123;namespace&#125;/statefulsets {#_apisappsv1namespacesnamespacestatefulsets}
 
 HTTP method
 : ```
@@ -314,7 +314,7 @@ Description
 | 202 - Accepted | [`StatefulSet`](/docs/rest_api/workloads_apis/statefulset-apps-v1#statefulset-apps-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/watch/namespaces/&#123;namespace&#125;/statefulsets {#_apisappsv1watchnamespaces_namespace_statefulsets}
+### /apis/apps/v1/watch/namespaces/&#123;namespace&#125;/statefulsets {#_apisappsv1watchnamespacesnamespacestatefulsets}
 
 HTTP method
 : ```
@@ -333,7 +333,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/namespaces/&#123;namespace&#125;/statefulsets/&#123;name&#125; {#_apisappsv1namespaces_namespace_statefulsets_name}
+### /apis/apps/v1/namespaces/&#123;namespace&#125;/statefulsets/&#123;name&#125; {#_apisappsv1namespacesnamespacestatefulsetsname}
 
 **Global path parameters**
 
@@ -438,7 +438,7 @@ Description
 | 201 - Created | [`StatefulSet`](/docs/rest_api/workloads_apis/statefulset-apps-v1#statefulset-apps-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/watch/namespaces/&#123;namespace&#125;/statefulsets/&#123;name&#125; {#_apisappsv1watchnamespaces_namespace_statefulsets_name}
+### /apis/apps/v1/watch/namespaces/&#123;namespace&#125;/statefulsets/&#123;name&#125; {#_apisappsv1watchnamespacesnamespacestatefulsetsname}
 
 **Global path parameters**
 
@@ -463,7 +463,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/namespaces/&#123;namespace&#125;/statefulsets/&#123;name&#125;/status {#_apisappsv1namespaces_namespace_statefulsets_name_status}
+### /apis/apps/v1/namespaces/&#123;namespace&#125;/statefulsets/&#123;name&#125;/status {#_apisappsv1namespacesnamespacestatefulsetsnamestatus}
 
 **Global path parameters**
 

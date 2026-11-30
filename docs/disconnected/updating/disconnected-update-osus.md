@@ -190,7 +190,7 @@ You can use the web console to install the OpenShift Update Service Operator.
 1. In the web console, click **Ecosystem** → **Software Catalog**.
    :::note
 
-   Enter `Update Service` into the **Filter by keyword...** field to find the Operator faster.
+   Enter `Update Service` into the **Filter by keyword…​** field to find the Operator faster.
 
    :::
 2. Choose **OpenShift Update Service** from the list of available Operators, and click **Install**.

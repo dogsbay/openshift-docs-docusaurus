@@ -50,7 +50,7 @@ Type
 | `storageClassState` | `string` | storageClassState determines if CSI operator should create and manage storage classes. If this field value is empty or Managed - CSI operator will continuously reconcile storage class and create if necessary. If this field value is Unmanaged - CSI operator will not reconcile any previously created storage class. If this field value is Removed - CSI operator will delete the storage class it created previously. When omitted, this means the user has no opinion and the platform chooses a reasonable default, which is subject to change over time. The current default behaviour is Managed. |
 | `unsupportedConfigOverrides` | &#96;&#96; | unsupportedConfigOverrides overrides the final configuration that was computed by the operator. Red Hat does not support the use of this field. Misuse of this field could lead to unexpected behavior or conflict with other configuration options. Seek guidance from the Red Hat support before using this field. Use of this property blocks cluster upgrades, it must be removed before upgrading your cluster. |
 
-### .spec.driverConfig {#_specdriverconfig}
+### .spec.driverConfig {#_spec_driverconfig}
 
 Description
 : driverConfig can be used to specify platform specific driver configuration. When omitted, this means no opinion and the platform is left to choose reasonable defaults. These defaults are subject to change over time.
@@ -72,7 +72,7 @@ Required
 | `ibmcloud` | `object` | ibmcloud is used to configure the IBM Cloud CSI driver. |
 | `vSphere` | `object` | vSphere is used to configure the vsphere CSI driver. |
 
-### .spec.driverConfig.aws {#_specdriverconfigaws}
+### .spec.driverConfig.aws {#_spec_driverconfig_aws}
 
 Description
 : aws is used to configure the AWS CSI driver.
@@ -87,7 +87,7 @@ Type
 | `efsVolumeMetrics` | `object` | efsVolumeMetrics sets the configuration for collecting metrics from EFS volumes used by the EFS CSI Driver. |
 | `kmsKeyARN` | `string` | kmsKeyARN sets the cluster default storage class to encrypt volumes with a user-defined KMS key, rather than the default KMS key used by AWS. The value may be either the ARN or Alias ARN of a KMS key.<br>The ARN must follow the format: arn:&lt;partition>:kms:&lt;region>:&lt;account-id>:(key\|alias)/&lt;key-id-or-alias>, where: &lt;partition> is the AWS partition (aws, aws-cn, aws-us-gov, aws-iso, aws-iso-b, aws-iso-e, aws-iso-f, or aws-eusc), &lt;region> is the AWS region, &lt;account-id> is a 12-digit numeric identifier for the AWS account, &lt;key-id-or-alias> is the KMS key ID or alias name. |
 
-### .spec.driverConfig.aws.efsVolumeMetrics {#_specdriverconfigawsefsvolumemetrics}
+### .spec.driverConfig.aws.efsVolumeMetrics {#_spec_driverconfig_aws_efsvolumemetrics}
 
 Description
 : efsVolumeMetrics sets the configuration for collecting metrics from EFS volumes used by the EFS CSI Driver.
@@ -105,7 +105,7 @@ Required
 | `recursiveWalk` | `object` | recursiveWalk provides additional configuration for collecting volume metrics in the AWS EFS CSI Driver when the state is set to RecursiveWalk. |
 | `state` | `string` | state defines the state of metric collection in the AWS EFS CSI Driver. This field is required and must be set to one of the following values: Disabled or RecursiveWalk. Disabled means no metrics collection will be performed. This is the default value. RecursiveWalk means the AWS EFS CSI Driver will recursively scan volumes to collect metrics. This process may result in high CPU and memory usage, depending on the volume size. |
 
-### .spec.driverConfig.aws.efsVolumeMetrics.recursiveWalk {#_specdriverconfigawsefsvolumemetricsrecursivewalk}
+### .spec.driverConfig.aws.efsVolumeMetrics.recursiveWalk {#_spec_driverconfig_aws_efsvolumemetrics_recursivewalk}
 
 Description
 : recursiveWalk provides additional configuration for collecting volume metrics in the AWS EFS CSI Driver when the state is set to RecursiveWalk.
@@ -120,7 +120,7 @@ Type
 | `fsRateLimit` | `integer` | fsRateLimit defines the rate limit, in goroutines per file system, for processing volume metrics. When omitted, this means no opinion and the platform is left to choose a reasonable default, which is subject to change over time. The current default is 5. The valid range is from 1 to 100 goroutines. |
 | `refreshPeriodMinutes` | `integer` | refreshPeriodMinutes specifies the frequency, in minutes, at which volume metrics are refreshed. When omitted, this means no opinion and the platform is left to choose a reasonable default, which is subject to change over time. The current default is 240. The valid range is from 1 to 43200 minutes (30 days). |
 
-### .spec.driverConfig.azure {#_specdriverconfigazure}
+### .spec.driverConfig.azure {#_spec_driverconfig_azure}
 
 Description
 : azure is used to configure the Azure CSI driver.
@@ -134,7 +134,7 @@ Type
 | --- | --- | --- |
 | `diskEncryptionSet` | `object` | diskEncryptionSet sets the cluster default storage class to encrypt volumes with a customer-managed encryption set, rather than the default platform-managed keys. |
 
-### .spec.driverConfig.azure.diskEncryptionSet {#_specdriverconfigazurediskencryptionset}
+### .spec.driverConfig.azure.diskEncryptionSet {#_spec_driverconfig_azure_diskencryptionset}
 
 Description
 : diskEncryptionSet sets the cluster default storage class to encrypt volumes with a customer-managed encryption set, rather than the default platform-managed keys.
@@ -155,7 +155,7 @@ Required
 | `resourceGroup` | `string` | resourceGroup defines the Azure resource group that contains the disk encryption set. The value should consist of only alphanumberic characters, underscores (\_), parentheses, hyphens and periods. The value should not end in a period and be at most 90 characters in length. |
 | `subscriptionID` | `string` | subscriptionID defines the Azure subscription that contains the disk encryption set. The value should meet the following conditions: 1. It should be a 128-bit number. 2. It should be 36 characters (32 hexadecimal characters and 4 hyphens) long. 3. It should be displayed in five groups separated by hyphens (-). 4. The first group should be 8 characters long. 5. The second, third, and fourth groups should be 4 characters long. 6. The fifth group should be 12 characters long. An Example SubscrionID: f2007bbf-f802-4a47-9336-cf7c6b89b378 |
 
-### .spec.driverConfig.gcp {#_specdriverconfiggcp}
+### .spec.driverConfig.gcp {#_spec_driverconfig_gcp}
 
 Description
 : gcp is used to configure the GCP CSI driver.
@@ -169,7 +169,7 @@ Type
 | --- | --- | --- |
 | `kmsKey` | `object` | kmsKey sets the cluster default storage class to encrypt volumes with customer-supplied encryption keys, rather than the default keys managed by GCP. |
 
-### .spec.driverConfig.gcp.kmsKey {#_specdriverconfiggcpkmskey}
+### .spec.driverConfig.gcp.kmsKey {#_spec_driverconfig_gcp_kmskey}
 
 Description
 : kmsKey sets the cluster default storage class to encrypt volumes with customer-supplied encryption keys, rather than the default keys managed by GCP.
@@ -191,7 +191,7 @@ Required
 | `name` | `string` | name is the name of the customer-managed encryption key to be used for disk encryption. The value should correspond to an existing KMS key and should consist of only alphanumeric characters, hyphens (-) and underscores (\_), and be at most 63 characters in length. |
 | `projectID` | `string` | projectID is the ID of the Project in which the KMS Key Ring exists. It must be 6 to 30 lowercase letters, digits, or hyphens. It must start with a letter. Trailing hyphens are prohibited. |
 
-### .spec.driverConfig.ibmcloud {#_specdriverconfigibmcloud}
+### .spec.driverConfig.ibmcloud {#_spec_driverconfig_ibmcloud}
 
 Description
 : ibmcloud is used to configure the IBM Cloud CSI driver.
@@ -208,7 +208,7 @@ Required
 | --- | --- | --- |
 | `encryptionKeyCRN` | `string` | encryptionKeyCRN is the IBM Cloud CRN of the customer-managed root key to use for disk encryption of volumes for the default storage classes. |
 
-### .spec.driverConfig.vSphere {#_specdriverconfigvsphere}
+### .spec.driverConfig.vSphere {#_spec_driverconfig_vsphere}
 
 Description
 : vSphere is used to configure the vsphere CSI driver.
@@ -246,7 +246,7 @@ Type
 | `readyReplicas` | `integer` | readyReplicas indicates how many replicas are ready and at the desired state |
 | `version` | `string` | version is the level this availability applies to |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions is a list of conditions and their status
@@ -256,7 +256,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : OperatorCondition is just the standard condition fields.
@@ -279,7 +279,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.generations {#_statusgenerations}
+### .status.generations {#_status_generations}
 
 Description
 : generations are used to determine when an item needs to be reconciled or has changed in a way that needs a reaction.
@@ -289,7 +289,7 @@ Type
   `array`
   ```
 
-### .status.generations\[\] {#_statusgenerations}
+### .status.generations\[\] {#_status_generations_2}
 
 Description
 : GenerationStatus keeps track of the generation for a given resource so that decisions about forced updates can be made.
@@ -332,7 +332,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified ClusterCSIDriver
   - `PUT`: replace status of the specified ClusterCSIDriver
 
-### /apis/operator.openshift.io/v1/clustercsidrivers {#_apisoperatoropenshiftiov1clustercsidrivers}
+### /apis/operator.openshift.io/v1/clustercsidrivers {#_apisoperator_openshift_iov1clustercsidrivers}
 
 HTTP method
 : ```
@@ -400,7 +400,7 @@ Description
 | 202 - Accepted | [`ClusterCSIDriver`](/docs/rest_api/operator_apis/clustercsidriver-operator-openshift-io-v1#clustercsidriver-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1/clustercsidrivers/&#123;name&#125; {#_apisoperatoropenshiftiov1clustercsidrivers_name}
+### /apis/operator.openshift.io/v1/clustercsidrivers/&#123;name&#125; {#_apisoperator_openshift_iov1clustercsidriversname}
 
 **Global path parameters**
 
@@ -504,7 +504,7 @@ Description
 | 201 - Created | [`ClusterCSIDriver`](/docs/rest_api/operator_apis/clustercsidriver-operator-openshift-io-v1#clustercsidriver-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1/clustercsidrivers/&#123;name&#125;/status {#_apisoperatoropenshiftiov1clustercsidrivers_name_status}
+### /apis/operator.openshift.io/v1/clustercsidrivers/&#123;name&#125;/status {#_apisoperator_openshift_iov1clustercsidriversnamestatus}
 
 **Global path parameters**
 

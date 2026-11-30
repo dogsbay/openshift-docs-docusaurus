@@ -206,9 +206,9 @@ The following infrastructure platforms support MetalLB:
 
 - Bare metal
 - VMware vSphere
-- IBM Z(R) and IBM(R) LinuxONE
-- IBM Z(R) and IBM(R) LinuxONE for Red Hat Enterprise Linux (RHEL) KVM
-- IBM Power(R)
+- IBM Z® and IBM® LinuxONE
+- IBM Z® and IBM® LinuxONE for Red Hat Enterprise Linux (RHEL) KVM
+- IBM Power®
 
 #### Network prerequisites {#_network_prerequisites}
 

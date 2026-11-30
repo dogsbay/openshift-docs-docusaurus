@@ -47,7 +47,7 @@ Type
 | `selectors` | `array` | Each selector must be satisfied by a device which is claimed via this class. |
 | `selectors[]` | `object` | DeviceSelector must have exactly one field set. |
 
-### .spec.config {#_specconfig}
+### .spec.config {#_spec_config}
 
 Description
 : Config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
@@ -59,7 +59,7 @@ Type
   `array`
   ```
 
-### .spec.config\[\] {#_specconfig}
+### .spec.config\[\] {#_spec_config_2}
 
 Description
 : DeviceClassConfiguration is used in DeviceClass.
@@ -73,7 +73,7 @@ Type
 | --- | --- | --- |
 | `opaque` | `object` | OpaqueDeviceConfiguration contains configuration parameters for a driver in a format defined by the driver vendor. |
 
-### .spec.config\[\].opaque {#_specconfigopaque}
+### .spec.config\[\].opaque {#_spec_config_opaque}
 
 Description
 : OpaqueDeviceConfiguration contains configuration parameters for a driver in a format defined by the driver vendor.
@@ -92,7 +92,7 @@ Required
 | `driver` | `string` | Driver is used to determine which kubelet plugin needs to be passed these configuration parameters.<br>An admission policy provided by the driver developer could use this to decide whether it needs to validate them.<br>Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. |
 | `parameters` | [`RawExtension`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-runtime-RawExtension) | Parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.<br>The length of the raw data must be smaller or equal to 10 Ki. |
 
-### .spec.selectors {#_specselectors}
+### .spec.selectors {#_spec_selectors}
 
 Description
 : Each selector must be satisfied by a device which is claimed via this class.
@@ -102,7 +102,7 @@ Type
   `array`
   ```
 
-### .spec.selectors\[\] {#_specselectors}
+### .spec.selectors\[\] {#_spec_selectors_2}
 
 Description
 : DeviceSelector must have exactly one field set.
@@ -116,7 +116,7 @@ Type
 | --- | --- | --- |
 | `cel` | `object` | CELDeviceSelector contains a CEL expression for selecting a device. |
 
-### .spec.selectors\[\].cel {#_specselectorscel}
+### .spec.selectors\[\].cel {#_spec_selectors_cel}
 
 Description
 : CELDeviceSelector contains a CEL expression for selecting a device.
@@ -151,7 +151,7 @@ The following API endpoints are available:
 - `/apis/resource.k8s.io/v1/watch/deviceclasses/{name}`
   - `GET`: watch changes to an object of kind DeviceClass. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
 
-### /apis/resource.k8s.io/v1/deviceclasses {#_apisresourcek8siov1deviceclasses}
+### /apis/resource.k8s.io/v1/deviceclasses {#_apisresource_k8s_iov1deviceclasses}
 
 HTTP method
 : ```
@@ -225,7 +225,7 @@ Description
 | 202 - Accepted | [`DeviceClass`](/docs/rest_api/schedule_and_quota_apis/deviceclass-resource-k8s-io-v1#deviceclass-resource-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/resource.k8s.io/v1/watch/deviceclasses {#_apisresourcek8siov1watchdeviceclasses}
+### /apis/resource.k8s.io/v1/watch/deviceclasses {#_apisresource_k8s_iov1watchdeviceclasses}
 
 HTTP method
 : ```
@@ -244,7 +244,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/resource.k8s.io/v1/deviceclasses/&#123;name&#125; {#_apisresourcek8siov1deviceclasses_name}
+### /apis/resource.k8s.io/v1/deviceclasses/&#123;name&#125; {#_apisresource_k8s_iov1deviceclassesname}
 
 **Global path parameters**
 
@@ -349,7 +349,7 @@ Description
 | 201 - Created | [`DeviceClass`](/docs/rest_api/schedule_and_quota_apis/deviceclass-resource-k8s-io-v1#deviceclass-resource-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/resource.k8s.io/v1/watch/deviceclasses/&#123;name&#125; {#_apisresourcek8siov1watchdeviceclasses_name}
+### /apis/resource.k8s.io/v1/watch/deviceclasses/&#123;name&#125; {#_apisresource_k8s_iov1watchdeviceclassesname}
 
 **Global path parameters**
 

@@ -47,7 +47,7 @@ Required
 | `namespaceSelector` | `object` | NamespaceSelector Label selector for which namespace network should be available for. |
 | `network` | `object` | Network is the user-defined-network spec |
 
-### .spec.namespaceSelector {#_specnamespaceselector}
+### .spec.namespaceSelector {#_spec_namespaceselector}
 
 Description
 : NamespaceSelector Label selector for which namespace network should be available for.
@@ -63,7 +63,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of &#123;key,value&#125; pairs. A single &#123;key,value&#125; in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.namespaceSelector.matchExpressions {#_specnamespaceselectormatchexpressions}
+### .spec.namespaceSelector.matchExpressions {#_spec_namespaceselector_matchexpressions}
 
 Description
 : matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -73,7 +73,7 @@ Type
   `array`
   ```
 
-### .spec.namespaceSelector.matchExpressions\[\] {#_specnamespaceselectormatchexpressions}
+### .spec.namespaceSelector.matchExpressions\[\] {#_spec_namespaceselector_matchexpressions_2}
 
 Description
 : A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values.
@@ -93,7 +93,7 @@ Required
 | `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.network {#_specnetwork}
+### .spec.network {#_spec_network}
 
 Description
 : Network is the user-defined-network spec
@@ -115,7 +115,7 @@ Required
 | `topology` | `string` | Topology describes network configuration.<br>Allowed values are "Layer3", "Layer2" and "Localnet". Layer3 topology creates a layer 2 segment per node, each with a different subnet. Layer 3 routing is used to interconnect node subnets. Layer2 topology creates one logical switch shared by all nodes. Localnet topology is based on layer 2 topology, but also allows connecting to an existent (configured) physical network to provide north-south traffic to the workloads. |
 | `transport` | `string` | Transport describes the transport technology for pod-to-pod traffic. Allowed values are "NoOverlay" and "EVPN". - "NoOverlay": The network operates in no-overlay mode. - "EVPN": The network uses EVPN transport. When omitted, the network uses the default OVN overlay transport (e.g. Geneve, VXLAN) as configured by ovn-encap-type. |
 
-### .spec.network.evpn {#_specnetworkevpn}
+### .spec.network.evpn {#_spec_network_evpn}
 
 Description
 : EVPN contains configuration for EVPN mode. This is only allowed when Transport is "EVPN".
@@ -134,7 +134,7 @@ Required
 | `macVRF` | `object` | MACVRF contains the MAC-VRF configuration for Layer 2 EVPN. This field is required for Layer2 topology and forbidden for Layer3 topology. |
 | `vtep` | `string` | VTEP is the name of the VTEP CR that defines VTEP IPs for EVPN. |
 
-### .spec.network.evpn.ipVRF {#_specnetworkevpnipvrf}
+### .spec.network.evpn.ipVRF {#_spec_network_evpn_ipvrf}
 
 Description
 : IPVRF contains the IP-VRF configuration for Layer 3 EVPN. This field is required for Layer3 topology and optional for Layer2 topology.
@@ -152,7 +152,7 @@ Required
 | `routeTarget` | `string` | RouteTarget is the import/export route target for this VRF. If not specified, it will be auto-generated as "&lt;AS (Autonomous System)>:&lt;VNI (Virtual Network Identifier)>". Auto-generation will use 2-byte AS if VNI > 65535, since 4-byte AS/IPv4 only allows 2-byte local admin.<br>Follows FRR EVPN L3 Route-Target format (A.B.C.D:MN\|EF:OPQR\|GHJK:MN\|**:OPQR\|**:MN):   - EF:OPQR   = 2-byte AS (1-65535) : local admin (4 bytes, 1-4294967295)   - GHJK:MN   = 4-byte AS (65536-4294967295) : local admin (2 bytes, 1-65535)   - A.B.C.D:MN = IPv4 address : local admin (2 bytes, 1-65535)   - \*:OPQR    = wildcard AS : local admin (4 bytes, 1-4294967295) - for import matching   - \*:MN      = wildcard AS : local admin (2 bytes, 1-65535) - for import matching<br>The 6-byte value constraint (RFC 4360) means AS size + local admin size = 6 bytes. |
 | `vni` | `integer` | VNI is the Virtual Network Identifier for this VRF. VNI is a 24-bit field in the VXLAN header (RFC 7348), allowing values from 1 to 16777215. but in the future this could be having different limit for other dataplane implementations. Must be unique across all EVPN configurations in the cluster. |
 
-### .spec.network.evpn.macVRF {#_specnetworkevpnmacvrf}
+### .spec.network.evpn.macVRF {#_spec_network_evpn_macvrf}
 
 Description
 : MACVRF contains the MAC-VRF configuration for Layer 2 EVPN. This field is required for Layer2 topology and forbidden for Layer3 topology.
@@ -170,7 +170,7 @@ Required
 | `routeTarget` | `string` | RouteTarget is the import/export route target for this VRF. If not specified, it will be auto-generated as "&lt;AS (Autonomous System)>:&lt;VNI (Virtual Network Identifier)>". Auto-generation will use 2-byte AS if VNI > 65535, since 4-byte AS/IPv4 only allows 2-byte local admin.<br>Follows FRR EVPN L3 Route-Target format (A.B.C.D:MN\|EF:OPQR\|GHJK:MN\|**:OPQR\|**:MN):   - EF:OPQR   = 2-byte AS (1-65535) : local admin (4 bytes, 1-4294967295)   - GHJK:MN   = 4-byte AS (65536-4294967295) : local admin (2 bytes, 1-65535)   - A.B.C.D:MN = IPv4 address : local admin (2 bytes, 1-65535)   - \*:OPQR    = wildcard AS : local admin (4 bytes, 1-4294967295) - for import matching   - \*:MN      = wildcard AS : local admin (2 bytes, 1-65535) - for import matching<br>The 6-byte value constraint (RFC 4360) means AS size + local admin size = 6 bytes. |
 | `vni` | `integer` | VNI is the Virtual Network Identifier for this VRF. VNI is a 24-bit field in the VXLAN header (RFC 7348), allowing values from 1 to 16777215. but in the future this could be having different limit for other dataplane implementations. Must be unique across all EVPN configurations in the cluster. |
 
-### .spec.network.layer2 {#_specnetworklayer2}
+### .spec.network.layer2 {#_spec_network_layer2}
 
 Description
 : Layer2 is the Layer2 topology configuration.
@@ -194,7 +194,7 @@ Required
 | `role` | `string` | Role describes the network role in the pod.<br>Allowed value is "Secondary". Secondary network is only assigned to pods that use `k8s.v1.cni.cncf.io/networks` annotation to select given network. |
 | `subnets` | `array (string)` | Subnets are used for the pod network across the cluster. Dual-stack clusters may set 2 subnets (one for each IP family), otherwise only 1 subnet is allowed.<br>The format should match standard CIDR notation (for example, "10.128.0.0/16"). This field must be omitted if `ipam.mode` is `Disabled`. |
 
-### .spec.network.layer2.ipam {#_specnetworklayer2ipam}
+### .spec.network.layer2.ipam {#_spec_network_layer2_ipam}
 
 Description
 : IPAM section contains IPAM-related configuration for the network.
@@ -209,7 +209,7 @@ Type
 | `lifecycle` | `string` | Lifecycle controls IP addresses management lifecycle.<br>The only allowed value is Persistent. When set, the IP addresses assigned by OVN Kubernetes will be persisted in an `ipamclaims.k8s.cni.cncf.io` object. These IP addresses will be reused by other pods if requested. Only supported when mode is `Enabled`. |
 | `mode` | `string` | Mode controls how much of the IP configuration will be managed by OVN. `Enabled` means OVN-Kubernetes will apply IP configuration to the SDN infrastructure and it will also assign IPs from the selected subnet to the individual pods. `Disabled` means OVN-Kubernetes will only assign MAC addresses and provide layer 2 communication, letting users configure IP addresses for the pods. `Disabled` is only available for Secondary networks. By disabling IPAM, any Kubernetes features that rely on selecting pods by IP will no longer function (such as network policy, services, etc). Additionally, IP port security will also be disabled for interfaces attached to this network. Defaults to `Enabled`. |
 
-### .spec.network.layer3 {#_specnetworklayer3}
+### .spec.network.layer3 {#_spec_network_layer3}
 
 Description
 : Layer3 is the Layer3 topology configuration.
@@ -231,7 +231,7 @@ Required
 | `subnets` | `array` | Subnets are used for the pod network across the cluster.<br>Dual-stack clusters may set 2 subnets (one for each IP family), otherwise only 1 subnet is allowed. Given subnet is split into smaller subnets for every node. |
 | `subnets[]` | `object` |  |
 
-### .spec.network.layer3.subnets {#_specnetworklayer3subnets}
+### .spec.network.layer3.subnets {#_spec_network_layer3_subnets}
 
 Description
 : Subnets are used for the pod network across the cluster.
@@ -243,7 +243,7 @@ Type
   `array`
   ```
 
-### .spec.network.layer3.subnets\[\] {#_specnetworklayer3subnets}
+### .spec.network.layer3.subnets\[\] {#_spec_network_layer3_subnets_2}
 
 Description
 
@@ -260,7 +260,7 @@ Required
 | `cidr` | `string` | CIDR specifies L3Subnet, which is split into smaller subnets for every node. |
 | `hostSubnet` | `integer` | HostSubnet specifies the subnet size for every node.<br>When not set, it will be assigned automatically. |
 
-### .spec.network.localnet {#_specnetworklocalnet}
+### .spec.network.localnet {#_spec_network_localnet}
 
 Description
 : Localnet is the Localnet topology configuration.
@@ -284,7 +284,7 @@ Required
 | `subnets` | `array (string)` | subnets is a list of subnets used for pods in this localnet network across the cluster. The list may be either 1 IPv4 subnet, 1 IPv6 subnet, or 1 of each IP family. When set, OVN-Kubernetes assigns an IP address from the specified CIDRs to the connected pod, eliminating the need for manual IP assignment or reliance on an external IPAM service (e.g., a DHCP server). subnets is optional. When omitted OVN-Kubernetes won’t assign IP address automatically. Dual-stack clusters may set 2 subnets (one for each IP family), otherwise only 1 subnet is allowed. The format should match standard CIDR notation (for example, "10.128.0.0/16"). This field must be omitted if `ipam.mode` is `Disabled`. When physicalNetworkName points to the OVS bridge mapping of a network that provides IPAM services (e.g., a DHCP server), ipam.mode should be set to Disabled. This turns off OVN-Kubernetes IPAM and avoids conflicts with the existing IPAM services on this localnet network. |
 | `vlan` | `object` | vlan configuration for the network. vlan.mode is the VLAN mode.   When "Access" is set, OVN-Kubernetes configures the network logical switch port in access mode. vlan.access is the access VLAN configuration. vlan.access.id is the VLAN ID (VID) to be set on the network logical switch port. vlan is optional, when omitted the underlying network default VLAN will be used (usually `1`). When set, OVN-Kubernetes will apply VLAN configuration to the SDN infra and to the connected pods. |
 
-### .spec.network.localnet.ipam {#_specnetworklocalnetipam}
+### .spec.network.localnet.ipam {#_spec_network_localnet_ipam}
 
 Description
 : ipam configurations for the network. ipam is optional. When omitted, `subnets` must be specified. When `ipam.mode` is `Disabled`, `subnets` must be omitted. `ipam.mode` controls how much of the IP configuration will be managed by OVN. When `Enabled`, OVN-Kubernetes will apply IP configuration to the SDN infra and assign IPs from the selected subnet to the pods. When `Disabled`, OVN-Kubernetes only assigns MAC addresses, and provides layer2 communication, and enables users to configure IP addresses on the pods. `ipam.lifecycle` controls IP addresses management lifecycle. When set to 'Persistent', the assigned IP addresses will be persisted in `ipamclaims.k8s.cni.cncf.io` object. Useful for VMs, IP address will be persistent after restarts and migrations. Supported when `ipam.mode` is `Enabled`.
@@ -299,7 +299,7 @@ Type
 | `lifecycle` | `string` | Lifecycle controls IP addresses management lifecycle.<br>The only allowed value is Persistent. When set, the IP addresses assigned by OVN Kubernetes will be persisted in an `ipamclaims.k8s.cni.cncf.io` object. These IP addresses will be reused by other pods if requested. Only supported when mode is `Enabled`. |
 | `mode` | `string` | Mode controls how much of the IP configuration will be managed by OVN. `Enabled` means OVN-Kubernetes will apply IP configuration to the SDN infrastructure and it will also assign IPs from the selected subnet to the individual pods. `Disabled` means OVN-Kubernetes will only assign MAC addresses and provide layer 2 communication, letting users configure IP addresses for the pods. `Disabled` is only available for Secondary networks. By disabling IPAM, any Kubernetes features that rely on selecting pods by IP will no longer function (such as network policy, services, etc). Additionally, IP port security will also be disabled for interfaces attached to this network. Defaults to `Enabled`. |
 
-### .spec.network.localnet.vlan {#_specnetworklocalnetvlan}
+### .spec.network.localnet.vlan {#_spec_network_localnet_vlan}
 
 Description
 : vlan configuration for the network. vlan.mode is the VLAN mode. When "Access" is set, OVN-Kubernetes configures the network logical switch port in access mode. vlan.access is the access VLAN configuration. vlan.access.id is the VLAN ID (VID) to be set on the network logical switch port. vlan is optional, when omitted the underlying network default VLAN will be used (usually `1`). When set, OVN-Kubernetes will apply VLAN configuration to the SDN infra and to the connected pods.
@@ -317,7 +317,7 @@ Required
 | `access` | `object` | Access is the access VLAN configuration |
 | `mode` | `string` | mode describe the network VLAN mode. Allowed value is "Access". Access sets the network logical switch port in access mode, according to the config. |
 
-### .spec.network.localnet.vlan.access {#_specnetworklocalnetvlanaccess}
+### .spec.network.localnet.vlan.access {#_spec_network_localnet_vlan_access}
 
 Description
 : Access is the access VLAN configuration
@@ -349,7 +349,7 @@ Type
 | `conditions` | `array` | Conditions slice of condition objects indicating details about ClusterUserDefineNetwork status. |
 | `conditions[]` | `object` | Condition contains details for one aspect of the current state of this API Resource. |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : Conditions slice of condition objects indicating details about ClusterUserDefineNetwork status.
@@ -359,7 +359,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : Condition contains details for one aspect of the current state of this API Resource.
@@ -403,7 +403,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified ClusterUserDefinedNetwork
   - `PUT`: replace status of the specified ClusterUserDefinedNetwork
 
-### /apis/k8s.ovn.org/v1/clusteruserdefinednetworks {#_apisk8sovnorgv1clusteruserdefinednetworks}
+### /apis/k8s.ovn.org/v1/clusteruserdefinednetworks {#_apisk8s_ovn_orgv1clusteruserdefinednetworks}
 
 HTTP method
 : ```
@@ -471,7 +471,7 @@ Description
 | 202 - Accepted | [`ClusterUserDefinedNetwork`](/docs/rest_api/network_apis/clusteruserdefinednetwork-k8s-ovn-org-v1#clusteruserdefinednetwork-k8s-ovn-org-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.ovn.org/v1/clusteruserdefinednetworks/&#123;name&#125; {#_apisk8sovnorgv1clusteruserdefinednetworks_name}
+### /apis/k8s.ovn.org/v1/clusteruserdefinednetworks/&#123;name&#125; {#_apisk8s_ovn_orgv1clusteruserdefinednetworksname}
 
 **Global path parameters**
 
@@ -575,7 +575,7 @@ Description
 | 201 - Created | [`ClusterUserDefinedNetwork`](/docs/rest_api/network_apis/clusteruserdefinednetwork-k8s-ovn-org-v1#clusteruserdefinednetwork-k8s-ovn-org-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.ovn.org/v1/clusteruserdefinednetworks/&#123;name&#125;/status {#_apisk8sovnorgv1clusteruserdefinednetworks_name_status}
+### /apis/k8s.ovn.org/v1/clusteruserdefinednetworks/&#123;name&#125;/status {#_apisk8s_ovn_orgv1clusteruserdefinednetworksnamestatus}
 
 **Global path parameters**
 

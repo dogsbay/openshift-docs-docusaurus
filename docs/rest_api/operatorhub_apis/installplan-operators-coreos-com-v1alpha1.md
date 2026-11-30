@@ -83,7 +83,7 @@ Required
 | `plan[]` | `object` | Step represents the status of an individual step in an InstallPlan. |
 | `startTime` | `string` | StartTime is the time when the controller began applying the resources listed in the plan to the cluster. |
 
-### .status.attenuatedServiceAccountRef {#_statusattenuatedserviceaccountref}
+### .status.attenuatedServiceAccountRef {#_status_attenuatedserviceaccountref}
 
 Description
 : AttenuatedServiceAccountRef references the service account that is used to do scoped operator install.
@@ -103,7 +103,7 @@ Type
 | `resourceVersion` | `string` | Specific resourceVersion to which this reference is made, if any. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency |
 | `uid` | `string` | UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids |
 
-### .status.bundleLookups {#_statusbundlelookups}
+### .status.bundleLookups {#_status_bundlelookups}
 
 Description
 : BundleLookups is the set of in-progress requests to pull and unpackage bundle content to the cluster.
@@ -113,7 +113,7 @@ Type
   `array`
   ```
 
-### .status.bundleLookups\[\] {#_statusbundlelookups}
+### .status.bundleLookups\[\] {#_status_bundlelookups_2}
 
 Description
 : BundleLookup is a request to pull and unpackage the content of a bundle to the cluster.
@@ -139,7 +139,7 @@ Required
 | `properties` | `string` | The effective properties of the unpacked bundle. |
 | `replaces` | `string` | Replaces is the name of the bundle to replace with the one found at Path. |
 
-### .status.bundleLookups\[\].catalogSourceRef {#_statusbundlelookupscatalogsourceref}
+### .status.bundleLookups\[\].catalogSourceRef {#_status_bundlelookups_catalogsourceref}
 
 Description
 : CatalogSourceRef is a reference to the CatalogSource the bundle path was resolved from.
@@ -159,7 +159,7 @@ Type
 | `resourceVersion` | `string` | Specific resourceVersion to which this reference is made, if any. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency |
 | `uid` | `string` | UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids |
 
-### .status.bundleLookups\[\].conditions {#_statusbundlelookupsconditions}
+### .status.bundleLookups\[\].conditions {#_status_bundlelookups_conditions}
 
 Description
 : Conditions represents the overall state of a BundleLookup.
@@ -169,7 +169,7 @@ Type
   `array`
   ```
 
-### .status.bundleLookups\[\].conditions\[\] {#_statusbundlelookupsconditions}
+### .status.bundleLookups\[\].conditions\[\] {#_status_bundlelookups_conditions_2}
 
 Description
 
@@ -191,7 +191,7 @@ Required
 | `status` | `string` | Status of the condition, one of True, False, Unknown. |
 | `type` | `string` | Type of condition. |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 
@@ -200,7 +200,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : InstallPlanCondition represents the overall status of the execution of an InstallPlan.
@@ -219,7 +219,7 @@ Type
 | `status` | `string` |  |
 | `type` | `string` | InstallPlanConditionType describes the state of an InstallPlan at a certain point as a whole. |
 
-### .status.plan {#_statusplan}
+### .status.plan {#_status_plan}
 
 Description
 
@@ -228,7 +228,7 @@ Type
   `array`
   ```
 
-### .status.plan\[\] {#_statusplan}
+### .status.plan\[\] {#_status_plan_2}
 
 Description
 : Step represents the status of an individual step in an InstallPlan.
@@ -250,7 +250,7 @@ Required
 | `resource` | `object` | StepResource represents the status of a resource to be tracked by an InstallPlan. |
 | `status` | `string` | StepStatus is the current status of a particular resource an in InstallPlan |
 
-### .status.plan\[\].resource {#_statusplanresource}
+### .status.plan\[\].resource {#_status_plan_resource}
 
 Description
 : StepResource represents the status of a resource to be tracked by an InstallPlan.
@@ -298,7 +298,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified InstallPlan
   - `PUT`: replace status of the specified InstallPlan
 
-### /apis/operators.coreos.com/v1alpha1/installplans {#_apisoperatorscoreoscomv1alpha1installplans}
+### /apis/operators.coreos.com/v1alpha1/installplans {#_apisoperators_coreos_comv1alpha1installplans}
 
 HTTP method
 : ```
@@ -317,7 +317,7 @@ Description
 | 200 - OK | [`InstallPlanList`](/docs/rest_api/objects#com-coreos-operators-v1alpha1-InstallPlanList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operators.coreos.com/v1alpha1/namespaces/&#123;namespace&#125;/installplans {#_apisoperatorscoreoscomv1alpha1namespaces_namespace_installplans}
+### /apis/operators.coreos.com/v1alpha1/namespaces/&#123;namespace&#125;/installplans {#_apisoperators_coreos_comv1alpha1namespacesnamespaceinstallplans}
 
 HTTP method
 : ```
@@ -385,7 +385,7 @@ Description
 | 202 - Accepted | [`InstallPlan`](/docs/rest_api/operatorhub_apis/installplan-operators-coreos-com-v1alpha1#installplan-operators-coreos-com-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operators.coreos.com/v1alpha1/namespaces/&#123;namespace&#125;/installplans/&#123;name&#125; {#_apisoperatorscoreoscomv1alpha1namespaces_namespace_installplans_name}
+### /apis/operators.coreos.com/v1alpha1/namespaces/&#123;namespace&#125;/installplans/&#123;name&#125; {#_apisoperators_coreos_comv1alpha1namespacesnamespaceinstallplansname}
 
 **Global path parameters**
 
@@ -489,7 +489,7 @@ Description
 | 201 - Created | [`InstallPlan`](/docs/rest_api/operatorhub_apis/installplan-operators-coreos-com-v1alpha1#installplan-operators-coreos-com-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operators.coreos.com/v1alpha1/namespaces/&#123;namespace&#125;/installplans/&#123;name&#125;/status {#_apisoperatorscoreoscomv1alpha1namespaces_namespace_installplans_name_status}
+### /apis/operators.coreos.com/v1alpha1/namespaces/&#123;namespace&#125;/installplans/&#123;name&#125;/status {#_apisoperators_coreos_comv1alpha1namespacesnamespaceinstallplansnamestatus}
 
 **Global path parameters**
 

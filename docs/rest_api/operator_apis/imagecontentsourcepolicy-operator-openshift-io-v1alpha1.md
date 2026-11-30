@@ -44,7 +44,7 @@ Type
 | `repositoryDigestMirrors` | `array` | repositoryDigestMirrors allows images referenced by image digests in pods to be pulled from alternative mirrored repository locations. The image pull specification provided to the pod will be compared to the source locations described in RepositoryDigestMirrors and the image may be pulled down from any of the mirrors in the list instead of the specified repository allowing administrators to choose a potentially faster mirror. Only image pull specifications that have an image digest will have this behavior applied to them - tags will continue to be pulled from the specified repository in the pull spec.<br>Each “source” repository is treated independently; configurations for different “source” repositories don’t interact.<br>When multiple policies are defined for the same “source” repository, the sets of defined mirrors will be merged together, preserving the relative order of the mirrors, if possible. For example, if policy A has mirrors `a, b, c` and policy B has mirrors `c, d, e`, the mirrors will be used in the order `a, b, c, d, e`.  If the orders of mirror entries conflict (e.g. `a, b` vs. `b, a`) the configuration is not rejected but the resulting order is unspecified. |
 | `repositoryDigestMirrors[]` | `object` | RepositoryDigestMirrors holds cluster-wide information about how to handle mirros in the registries config. Note: the mirrors only work when pulling the images that are referenced by their digests. |
 
-### .spec.repositoryDigestMirrors {#_specrepositorydigestmirrors}
+### .spec.repositoryDigestMirrors {#_spec_repositorydigestmirrors}
 
 Description
 : repositoryDigestMirrors allows images referenced by image digests in pods to be pulled from alternative mirrored repository locations. The image pull specification provided to the pod will be compared to the source locations described in RepositoryDigestMirrors and the image may be pulled down from any of the mirrors in the list instead of the specified repository allowing administrators to choose a potentially faster mirror. Only image pull specifications that have an image digest will have this behavior applied to them - tags will continue to be pulled from the specified repository in the pull spec.
@@ -58,7 +58,7 @@ Type
   `array`
   ```
 
-### .spec.repositoryDigestMirrors\[\] {#_specrepositorydigestmirrors}
+### .spec.repositoryDigestMirrors\[\] {#_spec_repositorydigestmirrors_2}
 
 Description
 : RepositoryDigestMirrors holds cluster-wide information about how to handle mirros in the registries config. Note: the mirrors only work when pulling the images that are referenced by their digests.
@@ -94,7 +94,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified ImageContentSourcePolicy
   - `PUT`: replace status of the specified ImageContentSourcePolicy
 
-### /apis/operator.openshift.io/v1alpha1/imagecontentsourcepolicies {#_apisoperatoropenshiftiov1alpha1imagecontentsourcepolicies}
+### /apis/operator.openshift.io/v1alpha1/imagecontentsourcepolicies {#_apisoperator_openshift_iov1alpha1imagecontentsourcepolicies}
 
 HTTP method
 : ```
@@ -162,7 +162,7 @@ Description
 | 202 - Accepted | [`ImageContentSourcePolicy`](/docs/rest_api/operator_apis/imagecontentsourcepolicy-operator-openshift-io-v1alpha1#imagecontentsourcepolicy-operator-openshift-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1alpha1/imagecontentsourcepolicies/&#123;name&#125; {#_apisoperatoropenshiftiov1alpha1imagecontentsourcepolicies_name}
+### /apis/operator.openshift.io/v1alpha1/imagecontentsourcepolicies/&#123;name&#125; {#_apisoperator_openshift_iov1alpha1imagecontentsourcepoliciesname}
 
 **Global path parameters**
 
@@ -266,7 +266,7 @@ Description
 | 201 - Created | [`ImageContentSourcePolicy`](/docs/rest_api/operator_apis/imagecontentsourcepolicy-operator-openshift-io-v1alpha1#imagecontentsourcepolicy-operator-openshift-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1alpha1/imagecontentsourcepolicies/&#123;name&#125;/status {#_apisoperatoropenshiftiov1alpha1imagecontentsourcepolicies_name_status}
+### /apis/operator.openshift.io/v1alpha1/imagecontentsourcepolicies/&#123;name&#125;/status {#_apisoperator_openshift_iov1alpha1imagecontentsourcepoliciesnamestatus}
 
 **Global path parameters**
 

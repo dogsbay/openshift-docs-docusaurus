@@ -11,7 +11,7 @@ Before you deploy an OpenShift Container Platform cluster using the Agent-based 
 
 When you create the `install-config.yaml` and `agent-config.yaml` files, you must provide values for the required parameters, and you can use the optional parameters to customize your cluster further.
 
-## Available installation configuration parameters {#_available_installation_configuration_parameters}
+## Available installation configuration parameters {#_available_installation_configuration_parameters_2}
 
 To customize your cluster installation, you can use configuration parameters in the `install-config.yaml` file.
 

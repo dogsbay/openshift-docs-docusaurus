@@ -7,15 +7,15 @@ sidebar_position: 2
 
 <a id="installing-ibm-cloud-account"></a>
 
-Before you can install OpenShift Container Platform on IBM Cloud(R), you must configure your account by setting up DNS, IAM policies, and an API key.
+Before you can install OpenShift Container Platform on IBM Cloud®, you must configure your account by setting up DNS, IAM policies, and an API key.
 
 You must have a subscription account; free or trial accounts are not supported.
 
 ## Quotas and limits on IBM Cloud {#quotas-and-limits-ibm-cloud_installing-ibm-cloud-account}
 
-Default IBM Cloud(R) quotas and limits affect OpenShift Container Platform cluster installations. You might need to request additional IBM Cloud(R) resources if you use certain cluster configurations, deploy your cluster in certain regions, or run multiple clusters.
+Default IBM Cloud® quotas and limits affect OpenShift Container Platform cluster installations. You might need to request additional IBM Cloud® resources if you use certain cluster configurations, deploy your cluster in certain regions, or run multiple clusters.
 
-For a comprehensive list of the default IBM Cloud(R) quotas and service limits, see the IBM Cloud(R) documentation for "Quotas and service limits".
+For a comprehensive list of the default IBM Cloud® quotas and service limits, see the IBM Cloud® documentation for "Quotas and service limits".
 
 ### Virtual Private Cloud {#_virtual_private_cloud}
 
@@ -31,7 +31,7 @@ By default, each cluster creates three application load balancers (ALBs):
 
 You can create additional `LoadBalancer` service objects to create additional ALBs. The default quota of VPC ALBs is 50 per region. To have more than 50 ALBs, you must increase this quota.
 
-VPC ALBs are supported. Classic ALBs are not supported for IBM Cloud(R).
+VPC ALBs are supported. Classic ALBs are not supported for IBM Cloud®.
 
 ### Floating IP addresses {#_floating_ip_addresses}
 
@@ -43,7 +43,7 @@ The default quota for a floating IP address is 20 addresses per availability zon
 - One floating IP address in the `us-east-2` secondary zone.
 - One floating IP address in the `us-east-3` secondary zone.
 
-IBM Cloud(R) can support up to 19 clusters per region in an account. If you plan to have more than 19 default clusters, you must increase this quota.
+IBM Cloud® can support up to 19 clusters per region in an account. If you plan to have more than 19 default clusters, you must increase this quota.
 
 ### Virtual Server Instances (VSIs) {#_virtual_server_instances_vsis}
 
@@ -58,39 +58,39 @@ The following nodes are created:
 - Three `bx2-4x16` control plane nodes
 - Three `bx2-4x16` compute nodes
 
-For more information, see the IBM Cloud(R) documentation on "supported profiles".
+For more information, see the IBM Cloud® documentation on "supported profiles".
 
 **VSI component quotas and limits**
 
-| VSI component | Default IBM Cloud(R) quota | Default cluster configuration | Maximum number of clusters |
+| VSI component | Default IBM Cloud® quota | Default cluster configuration | Maximum number of clusters |
 | --- | --- | --- | --- |
 | vCPU | 200 vCPUs per region | 28 vCPUs, or 24 vCPUs after bootstrap removal | 8 per region |
 | RAM | 1600 GB per region | 112 GB, or 96 GB after bootstrap removal | 16 per region |
 | Storage | 18 TB per region | 1050 GB, or 900 GB after bootstrap removal | 19 per region |
 
-If you plan to exceed the resources stated in the table, you must increase your IBM Cloud(R) account quota.
+If you plan to exceed the resources stated in the table, you must increase your IBM Cloud® account quota.
 
 ### Block storage volumes {#_block_storage_volumes}
 
-For each VPC machine, a block storage device is attached for its boot volume. The default cluster configuration creates seven VPC machines, resulting in seven block storage volumes. Additional Kubernetes persistent volume claims (PVCs) of the IBM Cloud(R) storage class create additional block storage volumes. The default quota of VPC block storage volumes is 300 per region. To have more than 300 volumes, you must increase this quota.
+For each VPC machine, a block storage device is attached for its boot volume. The default cluster configuration creates seven VPC machines, resulting in seven block storage volumes. Additional Kubernetes persistent volume claims (PVCs) of the IBM Cloud® storage class create additional block storage volumes. The default quota of VPC block storage volumes is 300 per region. To have more than 300 volumes, you must increase this quota.
 
 **Additional resources**
 
-- [Quotas and service limits (IBM Cloud(R) documentation)](https://cloud.ibm.com/docs/vpc?topic=vpc-quotas)
-- [Supported profiles (IBM Cloud(R) documentation)](https://cloud.ibm.com/docs/vpc?topic=vpc-profiles)
+- [Quotas and service limits (IBM Cloud® documentation)](https://cloud.ibm.com/docs/vpc?topic=vpc-quotas)
+- [Supported profiles (IBM Cloud® documentation)](https://cloud.ibm.com/docs/vpc?topic=vpc-profiles)
 
 ## DNS resolution configuration {#configuring-dns-resolution_installing-ibm-cloud-account}
 
-When installing a cluster on IBM Cloud(R), the method for configuring DNS resolution depends on whether you are deploying a public or private cluster.
+When installing a cluster on IBM Cloud®, the method for configuring DNS resolution depends on whether you are deploying a public or private cluster.
 
 How you configure DNS resolution depends on the type of OpenShift Container Platform cluster you are installing:
 
 - If you are installing a public cluster, you use IBM Cloud Internet Services (CIS).
-- If you are installing a private cluster, you use IBM Cloud(R) DNS Services (DNS Services).
+- If you are installing a private cluster, you use IBM Cloud® DNS Services (DNS Services).
 
 ### Using IBM Cloud Internet Services for DNS resolution {#installation-cis-ibm-cloud_installing-ibm-cloud-account}
 
-The installation program uses IBM Cloud(R) Internet Services (CIS) to configure cluster DNS resolution and provide name lookup for a public cluster.
+The installation program uses IBM Cloud® Internet Services (CIS) to configure cluster DNS resolution and provide name lookup for a public cluster.
 
 :::note
 
@@ -102,8 +102,8 @@ You must create a domain zone in CIS in the same account as your cluster. You mu
 
 **Prerequisites**
 
-- You have installed the IBM Cloud(R) CLI. For more information, see "IBM Cloud(R) CLI".
-- You have an existing domain and registrar. For more information, see the "IBM(R) DNS documentation".
+- You have installed the IBM Cloud® CLI. For more information, see "IBM Cloud® CLI".
+- You have an existing domain and registrar. For more information, see the "IBM® DNS documentation".
 
 **Procedure**
 
@@ -148,31 +148,31 @@ You must create a domain zone in CIS in the same account as your cluster. You mu
 
       :::
 3. Open the CIS web console, navigate to the **Overview** page, and note your CIS name servers. These name servers are used in the next step. For more information, see "CIS web console".
-4. Configure the name servers for your domains or subdomains at the domain’s registrar or DNS provider. For more information, see the IBM Cloud(R) documentation for "Configuring name servers".
+4. Configure the name servers for your domains or subdomains at the domain’s registrar or DNS provider. For more information, see the IBM Cloud® documentation for "Configuring name servers".
 
 **Additional resources**
 
-- [IBM Cloud(R) CLI (IBM Cloud(R) documentation)](https://www.ibm.com/cloud/cli)
-- [IBM(R) DNS documentation](https://cloud.ibm.com/docs/dns?topic=dns-getting-started)
-- [CIS web console (IBM Cloud(R) documentation)](https://cloud.ibm.com/catalog/services/internet-services)
-- [IBM Cloud(R) documentation for configuring name servers](https://cloud.ibm.com/docs/cis?topic=cis-getting-started#configure-your-name-servers-with-the-registrar-or-existing-dns-provider)
+- [IBM Cloud® CLI (IBM Cloud® documentation)](https://www.ibm.com/cloud/cli)
+- [IBM® DNS documentation](https://cloud.ibm.com/docs/dns?topic=dns-getting-started)
+- [CIS web console (IBM Cloud® documentation)](https://cloud.ibm.com/catalog/services/internet-services)
+- [IBM Cloud® documentation for configuring name servers](https://cloud.ibm.com/docs/cis?topic=cis-getting-started#configure-your-name-servers-with-the-registrar-or-existing-dns-provider)
 
 ### Using IBM Cloud DNS Services for DNS resolution {#installation-dns-ibm-cloud_installing-ibm-cloud-account}
 
-The installation program uses IBM Cloud(R) DNS Services to configure cluster DNS resolution and provide name lookup for a private cluster.
+The installation program uses IBM Cloud® DNS Services to configure cluster DNS resolution and provide name lookup for a private cluster.
 
 You configure DNS resolution by creating a DNS services instance for the cluster, and then adding a DNS zone to the DNS Services instance. Ensure that the zone is authoritative for the domain. You can do this using a root domain or subdomain.
 
 :::note
 
-IBM Cloud(R) does not support IPv6, so dual stack or IPv6 environments are not possible.
+IBM Cloud® does not support IPv6, so dual stack or IPv6 environments are not possible.
 
 :::
 
 **Prerequisites**
 
-- You have installed the IBM Cloud(R) CLI. For more information, see "IBM Cloud(R) CLI".
-- You have an existing domain and registrar. For more information, see the "IBM(R) DNS documentation".
+- You have installed the IBM Cloud® CLI. For more information, see "IBM Cloud® CLI".
+- You have an existing domain and registrar. For more information, see the "IBM® DNS documentation".
 
 **Procedure**
 
@@ -213,18 +213,18 @@ IBM Cloud(R) does not support IPv6, so dual stack or IPv6 environments are not p
 
 **Additional resources**
 
-- [IBM Cloud(R) CLI (IBM Cloud(R) documentation)](https://www.ibm.com/cloud/cli)
-- [IBM(R) DNS documentation](https://cloud.ibm.com/docs/dns?topic=dns-getting-started)
+- [IBM Cloud® CLI (IBM Cloud® documentation)](https://www.ibm.com/cloud/cli)
+- [IBM® DNS documentation](https://cloud.ibm.com/docs/dns?topic=dns-getting-started)
 
 ## IBM Cloud IAM policies and API key {#installation-ibm-cloud-iam-policies-api-key_installing-ibm-cloud-account}
 
-To install OpenShift Container Platform into your IBM Cloud(R) account, the installation program requires an IAM API key, which provides authentication and authorization to access IBM Cloud(R) service APIs. You can use an existing IAM API key that contains the required policies or create a new one.
+To install OpenShift Container Platform into your IBM Cloud® account, the installation program requires an IAM API key, which provides authentication and authorization to access IBM Cloud® service APIs. You can use an existing IAM API key that contains the required policies or create a new one.
 
-For an IBM Cloud(R) IAM overview, see the "IBM Cloud(R) IAM overview" documentation.
+For an IBM Cloud® IAM overview, see the "IBM Cloud® IAM overview" documentation.
 
 ### Required access policies {#required-access-policies-ibm-cloud_installing-ibm-cloud-account}
 
-You must assign the required access policies to your IBM Cloud(R) account.
+You must assign the required access policies to your IBM Cloud® account.
 
 **Required access policies**
 
@@ -244,11 +244,11 @@ where:
 : The policy access scope should be set based on how granular you want to assign access. The scope can be set to **All resources** or **Resources based on selected attributes**.
 
 `Identity and Access Management`
-: This access policy is optional. It is only required if you want the installation program to create a resource group. For more information about resource groups, see the "IBM(R) resource groups documentation".
+: This access policy is optional. It is only required if you want the installation program to create a resource group. For more information about resource groups, see the "IBM® resource groups documentation".
 
 ### Access policy assignment {#access-policy-assignment-ibm-cloud_installing-ibm-cloud-account}
 
-In IBM Cloud(R) IAM, access policies can be attached to different subjects:
+In IBM Cloud® IAM, access policies can be attached to different subjects:
 
 - Access group (Recommended)
 - Service ID
@@ -264,23 +264,23 @@ For more information, see "Access groups" and "Users and service IDs".
 
 ### Creating an API key {#installation-ibm-cloud-creating-api-key_installing-ibm-cloud-account}
 
-You must create a user API key or a service ID API key for your IBM Cloud(R) account.
+You must create a user API key or a service ID API key for your IBM Cloud® account.
 
 **Prerequisites**
 
-- You have assigned the required access policies to your IBM Cloud(R) account.
+- You have assigned the required access policies to your IBM Cloud® account.
 - You have attached your IAM access policies to an access group, or other appropriate resource.
 
 **Procedure**
 
 - Create an API key, depending on how you defined your IAM access policies.
-  For example, if you assigned your access policies to a user, you must create a user API key. If you assigned your access policies to a service ID, you must create a service ID API key. If your access policies are assigned to an access group, you can use either API key type. For more information on IBM Cloud(R) API keys, see "User API key", "Service ID API key", and "Understanding API keys".
+  For example, if you assigned your access policies to a user, you must create a user API key. If you assigned your access policies to a service ID, you must create a service ID API key. If your access policies are assigned to an access group, you can use either API key type. For more information on IBM Cloud® API keys, see "User API key", "Service ID API key", and "Understanding API keys".
 
 **Additional resources**
 
-- [User API key (IBM Cloud(R) documentation)](https://cloud.ibm.com/docs/account?topic=account-userapikey)
-- [Service ID API key (IBM Cloud(R) documentation)](https://cloud.ibm.com/docs/account?topic=account-serviceidapikeys)
-- [Understanding API keys (IBM Cloud(R) documentation)](https://cloud.ibm.com/docs/account?topic=account-manapikey&interface=ui)
+- [User API key (IBM Cloud® documentation)](https://cloud.ibm.com/docs/account?topic=account-userapikey)
+- [Service ID API key (IBM Cloud® documentation)](https://cloud.ibm.com/docs/account?topic=account-serviceidapikeys)
+- [Understanding API keys (IBM Cloud® documentation)](https://cloud.ibm.com/docs/account?topic=account-manapikey&interface=ui)
 
 ## Supported IBM Cloud regions {#installation-ibm-cloud-regions_installing-ibm-cloud-account}
 
@@ -307,4 +307,4 @@ Deploying your cluster in the `eu-es` (Madrid, Spain) region is not supported fo
 
 **Additional resources**
 
-- [Configuring IAM for IBM Cloud(R)](/docs/installing/installing_ibm_cloud/configuring-iam-ibm-cloud#configuring-iam-ibm-cloud)
+- [Configuring IAM for IBM Cloud®](/docs/installing/installing_ibm_cloud/configuring-iam-ibm-cloud#configuring-iam-ibm-cloud)

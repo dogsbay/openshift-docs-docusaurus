@@ -63,7 +63,7 @@ Required
 | `ips` | `array (string)` | The list of IP addresses (v4, v6) that were allocated for the pod interface |
 | `ownerPod` | `object` | The name of the pod holding the IPAMClaim |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : Conditions contains details for one aspect of the current state of this API Resource
@@ -73,7 +73,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : Condition contains details for one aspect of the current state of this API Resource.
@@ -99,7 +99,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.ownerPod {#_statusownerpod}
+### .status.ownerPod {#_status_ownerpod}
 
 Description
 : The name of the pod holding the IPAMClaim
@@ -133,7 +133,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified IPAMClaim
   - `PUT`: replace status of the specified IPAMClaim
 
-### /apis/k8s.cni.cncf.io/v1alpha1/ipamclaims {#_apisk8scnicncfiov1alpha1ipamclaims}
+### /apis/k8s.cni.cncf.io/v1alpha1/ipamclaims {#_apisk8s_cni_cncf_iov1alpha1ipamclaims}
 
 HTTP method
 : ```
@@ -152,7 +152,7 @@ Description
 | 200 - OK | [`IPAMClaimList`](/docs/rest_api/objects#io-cncf-cni-k8s-v1alpha1-IPAMClaimList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.cni.cncf.io/v1alpha1/namespaces/&#123;namespace&#125;/ipamclaims {#_apisk8scnicncfiov1alpha1namespaces_namespace_ipamclaims}
+### /apis/k8s.cni.cncf.io/v1alpha1/namespaces/&#123;namespace&#125;/ipamclaims {#_apisk8s_cni_cncf_iov1alpha1namespacesnamespaceipamclaims}
 
 HTTP method
 : ```
@@ -220,7 +220,7 @@ Description
 | 202 - Accepted | [`IPAMClaim`](/docs/rest_api/network_apis/ipamclaim-k8s-cni-cncf-io-v1alpha1#ipamclaim-k8s-cni-cncf-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.cni.cncf.io/v1alpha1/namespaces/&#123;namespace&#125;/ipamclaims/&#123;name&#125; {#_apisk8scnicncfiov1alpha1namespaces_namespace_ipamclaims_name}
+### /apis/k8s.cni.cncf.io/v1alpha1/namespaces/&#123;namespace&#125;/ipamclaims/&#123;name&#125; {#_apisk8s_cni_cncf_iov1alpha1namespacesnamespaceipamclaimsname}
 
 **Global path parameters**
 
@@ -324,7 +324,7 @@ Description
 | 201 - Created | [`IPAMClaim`](/docs/rest_api/network_apis/ipamclaim-k8s-cni-cncf-io-v1alpha1#ipamclaim-k8s-cni-cncf-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.cni.cncf.io/v1alpha1/namespaces/&#123;namespace&#125;/ipamclaims/&#123;name&#125;/status {#_apisk8scnicncfiov1alpha1namespaces_namespace_ipamclaims_name_status}
+### /apis/k8s.cni.cncf.io/v1alpha1/namespaces/&#123;namespace&#125;/ipamclaims/&#123;name&#125;/status {#_apisk8s_cni_cncf_iov1alpha1namespacesnamespaceipamclaimsnamestatus}
 
 **Global path parameters**
 

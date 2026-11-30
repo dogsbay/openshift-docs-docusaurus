@@ -49,7 +49,7 @@ Required
 | `secret` | `LocalObjectReference` | secret is a reference to a Secret object containing the necessary template parameters. |
 | `template` | `object` | Template contains the inputs needed to produce a Config.<br>Compatibility level 1: Stable within a major release for a minimum of 12 months or 3 minor releases (whichever is longer). |
 
-### .spec.requester {#_specrequester}
+### .spec.requester {#_spec_requester}
 
 Description
 : TemplateInstanceRequester holds the identity of an agent requesting a template instantiation.
@@ -67,7 +67,7 @@ Type
 | `uid` | `string` | uid is a unique value that identifies this user across time; if this user is deleted and another user by the same name is added, they will have different UIDs. |
 | `username` | `string` | username uniquely identifies this user among all active users. |
 
-### .spec.requester.extra {#_specrequesterextra}
+### .spec.requester.extra {#_spec_requester_extra}
 
 Description
 : extra holds additional information provided by the authenticator.
@@ -77,7 +77,7 @@ Type
   `object`
   ```
 
-### .spec.template {#_spectemplate}
+### .spec.template {#_spec_template}
 
 Description
 : Template contains the inputs needed to produce a Config.
@@ -103,7 +103,7 @@ Required
 | `parameters` | `array` | parameters is an optional array of Parameters used during the Template to Config transformation. |
 | `parameters[]` | `object` | Parameter defines a name/value variable that is to be processed during the Template to Config transformation. |
 
-### .spec.template.parameters {#_spectemplateparameters}
+### .spec.template.parameters {#_spec_template_parameters}
 
 Description
 : parameters is an optional array of Parameters used during the Template to Config transformation.
@@ -113,7 +113,7 @@ Type
   `array`
   ```
 
-### .spec.template.parameters\[\] {#_spectemplateparameters}
+### .spec.template.parameters\[\] {#_spec_template_parameters_2}
 
 Description
 : Parameter defines a name/value variable that is to be processed during the Template to Config transformation.
@@ -153,7 +153,7 @@ Type
 | `objects` | `array` | objects references the objects created by the TemplateInstance. |
 | `objects[]` | `object` | TemplateInstanceObject references an object created by a TemplateInstance. |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions represent the latest available observations of a TemplateInstance’s current state.
@@ -163,7 +163,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : TemplateInstanceCondition contains condition information for a TemplateInstance.
@@ -188,7 +188,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False or Unknown. |
 | `type` | `string` | type of the condition, currently Ready or InstantiateFailure. |
 
-### .status.objects {#_statusobjects}
+### .status.objects {#_status_objects}
 
 Description
 : objects references the objects created by the TemplateInstance.
@@ -198,7 +198,7 @@ Type
   `array`
   ```
 
-### .status.objects\[\] {#_statusobjects}
+### .status.objects\[\] {#_status_objects_2}
 
 Description
 : TemplateInstanceObject references an object created by a TemplateInstance.
@@ -238,7 +238,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified TemplateInstance
   - `PUT`: replace status of the specified TemplateInstance
 
-### /apis/template.openshift.io/v1/templateinstances {#_apistemplateopenshiftiov1templateinstances}
+### /apis/template.openshift.io/v1/templateinstances {#_apistemplate_openshift_iov1templateinstances}
 
 HTTP method
 : ```
@@ -257,7 +257,7 @@ Description
 | 200 - OK | [`TemplateInstanceList`](/docs/rest_api/objects#com-github-openshift-api-template-v1-TemplateInstanceList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/template.openshift.io/v1/watch/templateinstances {#_apistemplateopenshiftiov1watchtemplateinstances}
+### /apis/template.openshift.io/v1/watch/templateinstances {#_apistemplate_openshift_iov1watchtemplateinstances}
 
 HTTP method
 : ```
@@ -276,7 +276,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/template.openshift.io/v1/namespaces/&#123;namespace&#125;/templateinstances {#_apistemplateopenshiftiov1namespaces_namespace_templateinstances}
+### /apis/template.openshift.io/v1/namespaces/&#123;namespace&#125;/templateinstances {#_apistemplate_openshift_iov1namespacesnamespacetemplateinstances}
 
 HTTP method
 : ```
@@ -350,7 +350,7 @@ Description
 | 202 - Accepted | [`TemplateInstance`](/docs/rest_api/template_apis/templateinstance-template-openshift-io-v1#templateinstance-template-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/template.openshift.io/v1/watch/namespaces/&#123;namespace&#125;/templateinstances {#_apistemplateopenshiftiov1watchnamespaces_namespace_templateinstances}
+### /apis/template.openshift.io/v1/watch/namespaces/&#123;namespace&#125;/templateinstances {#_apistemplate_openshift_iov1watchnamespacesnamespacetemplateinstances}
 
 HTTP method
 : ```
@@ -369,7 +369,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/template.openshift.io/v1/namespaces/&#123;namespace&#125;/templateinstances/&#123;name&#125; {#_apistemplateopenshiftiov1namespaces_namespace_templateinstances_name}
+### /apis/template.openshift.io/v1/namespaces/&#123;namespace&#125;/templateinstances/&#123;name&#125; {#_apistemplate_openshift_iov1namespacesnamespacetemplateinstancesname}
 
 **Global path parameters**
 
@@ -474,7 +474,7 @@ Description
 | 201 - Created | [`TemplateInstance`](/docs/rest_api/template_apis/templateinstance-template-openshift-io-v1#templateinstance-template-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/template.openshift.io/v1/watch/namespaces/&#123;namespace&#125;/templateinstances/&#123;name&#125; {#_apistemplateopenshiftiov1watchnamespaces_namespace_templateinstances_name}
+### /apis/template.openshift.io/v1/watch/namespaces/&#123;namespace&#125;/templateinstances/&#123;name&#125; {#_apistemplate_openshift_iov1watchnamespacesnamespacetemplateinstancesname}
 
 **Global path parameters**
 
@@ -499,7 +499,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/template.openshift.io/v1/namespaces/&#123;namespace&#125;/templateinstances/&#123;name&#125;/status {#_apistemplateopenshiftiov1namespaces_namespace_templateinstances_name_status}
+### /apis/template.openshift.io/v1/namespaces/&#123;namespace&#125;/templateinstances/&#123;name&#125;/status {#_apistemplate_openshift_iov1namespacesnamespacetemplateinstancesnamestatus}
 
 **Global path parameters**
 

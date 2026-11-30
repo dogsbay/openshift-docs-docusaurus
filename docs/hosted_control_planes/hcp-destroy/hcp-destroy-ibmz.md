@@ -11,7 +11,7 @@ You might want to remove a hosted cluster if you are no longer using it, you are
 
 ## Destroying a hosted cluster on x86 bare metal with IBM Z compute nodes {#destroy-hc-ibmz-cli_hcp-destroy-ibmz}
 
-To destroy a hosted cluster and its managed cluster on `x86` bare metal with IBM Z(R) compute nodes, you can use the command-line interface (CLI).
+To destroy a hosted cluster and its managed cluster on `x86` bare metal with IBM Z® compute nodes, you can use the command-line interface (CLI).
 
 **Procedure**
 

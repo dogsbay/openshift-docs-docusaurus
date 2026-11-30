@@ -52,7 +52,7 @@ The following API endpoints are available:
 - `/apis/user.openshift.io/v1/watch/identities/{name}`
   - `GET`: watch changes to an object of kind Identity. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
 
-### /apis/user.openshift.io/v1/identities {#_apisuseropenshiftiov1identities}
+### /apis/user.openshift.io/v1/identities {#_apisuser_openshift_iov1identities}
 
 HTTP method
 : ```
@@ -126,7 +126,7 @@ Description
 | 202 - Accepted | [`Identity`](/docs/rest_api/user_and_group_apis/identity-user-openshift-io-v1#identity-user-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/user.openshift.io/v1/watch/identities {#_apisuseropenshiftiov1watchidentities}
+### /apis/user.openshift.io/v1/watch/identities {#_apisuser_openshift_iov1watchidentities}
 
 HTTP method
 : ```
@@ -145,7 +145,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/user.openshift.io/v1/identities/&#123;name&#125; {#_apisuseropenshiftiov1identities_name}
+### /apis/user.openshift.io/v1/identities/&#123;name&#125; {#_apisuser_openshift_iov1identitiesname}
 
 **Global path parameters**
 
@@ -250,7 +250,7 @@ Description
 | 201 - Created | [`Identity`](/docs/rest_api/user_and_group_apis/identity-user-openshift-io-v1#identity-user-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/user.openshift.io/v1/watch/identities/&#123;name&#125; {#_apisuseropenshiftiov1watchidentities_name}
+### /apis/user.openshift.io/v1/watch/identities/&#123;name&#125; {#_apisuser_openshift_iov1watchidentitiesname}
 
 **Global path parameters**
 

@@ -7,13 +7,13 @@ sidebar_position: 8
 
 <a id="creating-multi-arch-compute-nodes-ibm-z-kvm"></a>
 
-To create a cluster with multi-architecture compute machines on IBM Z(R) and IBM(R) LinuxONE (`s390x`) with RHEL KVM, you must have an existing single-architecture `x86_64` cluster. You can then add `s390x` compute machines to your OpenShift Container Platform cluster.
+To create a cluster with multi-architecture compute machines on IBM Z® and IBM® LinuxONE (`s390x`) with RHEL KVM, you must have an existing single-architecture `x86_64` cluster. You can then add `s390x` compute machines to your OpenShift Container Platform cluster.
 
 Before you can add `s390x` nodes to your cluster, you must upgrade your cluster to one that uses the multi-architecture payload. For more information on migrating to the multi-architecture payload, see "Migrating to a cluster with multi-architecture compute machines".
 
 The following procedures explain how to create a RHCOS compute machine using a RHEL KVM instance. This will allow you to add `s390x` nodes to your cluster and deploy a cluster with multi-architecture compute machines.
 
-To create an IBM Z(R) or IBM(R) LinuxONE (`s390x`) cluster with multi-architecture compute machines on `x86_64`, follow the instructions for "Installing a cluster on IBM Z(R) and IBM(R) LinuxONE". You can then add `x86_64` compute machines as described in "Creating a cluster with multi-architecture compute machines on bare metal, IBM Power, or IBM Z".
+To create an IBM Z® or IBM® LinuxONE (`s390x`) cluster with multi-architecture compute machines on `x86_64`, follow the instructions for "Installing a cluster on IBM Z® and IBM® LinuxONE". You can then add `x86_64` compute machines as described in "Creating a cluster with multi-architecture compute machines on bare metal, IBM Power, or IBM Z".
 
 :::note
 
@@ -244,6 +244,6 @@ To allow newly added machines to join your OpenShift Container Platform cluster,
 **Additional resources**
 
 - [Migrating to a cluster with multi-architecture compute machines](/docs/updating/updating_a_cluster/migrating-to-multi-payload#migrating-to-multi-payload)
-- [Installing a cluster on IBM Z(R) and IBM(R) LinuxONE](/docs/installing/installing_ibm_z/preparing-to-install-on-ibm-z#preparing-to-install-on-ibm-z)
+- [Installing a cluster on IBM Z® and IBM® LinuxONE](/docs/installing/installing_ibm_z/preparing-to-install-on-ibm-z#preparing-to-install-on-ibm-z)
 - [Creating a cluster with multi-architecture compute machines on bare metal, IBM Power, or IBM Z](/docs/post_installation_configuration/configuring-multi-arch-compute-machines/creating-multi-arch-compute-nodes-bare-metal#creating-multi-arch-compute-nodes-bare-metal)
 - [Managing workloads on multi-architecture clusters by using the Multiarch Tuning Operator](/docs/post_installation_configuration/configuring-multi-arch-compute-machines/multiarch-tuning-operator#multiarch-tuning-operator)

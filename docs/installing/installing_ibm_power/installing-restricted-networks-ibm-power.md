@@ -7,7 +7,7 @@ sidebar_position: 3
 
 <a id="installing-restricted-networks-ibm-power"></a>
 
-You can install OpenShift Container Platform on IBM Power(R) infrastructure that you provision in a disconnected environment by mirroring the required release images to an internal registry and then running the installation program.
+You can install OpenShift Container Platform on IBM Power® infrastructure that you provision in a disconnected environment by mirroring the required release images to an internal registry and then running the installation program.
 
 :::warning
 
@@ -17,7 +17,7 @@ Additional considerations exist for non-bare metal platforms. Review the guideli
 
 ## Prerequisites for installing a cluster on IBM Power in a disconnected environment {#prereqs-ibm-power-upi-disconnected_installing-restricted-networks-ibm-power}
 
-Before you install a OpenShift Container Platform cluster on IBM Power(R) in a restricted network, complete the prerequisite tasks to mirror images and prepare your environment.
+Before you install a OpenShift Container Platform cluster on IBM Power® in a restricted network, complete the prerequisite tasks to mirror images and prepare your environment.
 
 - You reviewed details about the OpenShift Container Platform installation and update processes.
 - You read the documentation on selecting a cluster installation method and preparing it for users.
@@ -75,7 +75,7 @@ You must have internet access to perform the following actions:
 
 ## Requirements for a cluster with user-provisioned infrastructure {#ibm-power-upi-requirements-intro_installing-restricted-networks-ibm-power}
 
-For a OpenShift Container Platform cluster with user-provisioned infrastructure on IBM Power(R), you must deploy all required machines meeting the hardware, network, DNS, and load balancing requirements.
+For a OpenShift Container Platform cluster with user-provisioned infrastructure on IBM Power®, you must deploy all required machines meeting the hardware, network, DNS, and load balancing requirements.
 
 ### Required machines for cluster installation {#installation-machine-requirements_installing-restricted-networks-ibm-power}
 
@@ -161,8 +161,8 @@ In OpenShift Container Platform version 4.22, RHCOS uses RHEL version 9.8, which
 
 - x86-64 architecture requires x86-64-v2 ISA
 - ARM64 architecture requires ARMv8.0-A ISA
-- ppc64le architecture requires IBM(R) Power9 ISA
-- s390x architecture requires IBM(R) z14 ISA
+- ppc64le architecture requires IBM® Power9 ISA
+- s390x architecture requires IBM® z14 ISA
 
 For more information, see [Architectures](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html-single/9.8_release_notes/index#architectures) in the RHEL documentation.
 
@@ -176,9 +176,9 @@ If an instance type for your platform meets the minimum requirements for cluster
 
 ### Minimum IBM Power requirements {#minimum-ibm-power-system-requirements_installing-restricted-networks-ibm-power}
 
-Before you install OpenShift Container Platform on IBM Power(R), verify that your hardware meets the minimum system requirements for processor, disk storage, network, and memory.
+Before you install OpenShift Container Platform on IBM Power®, verify that your hardware meets the minimum system requirements for processor, disk storage, network, and memory.
 
-- IBM Power(R)9, IBM Power(R)10 or IBM Power(R)11 processor-based systems
+- IBM Power®9, IBM Power®10 or IBM Power®11 processor-based systems
 
 #### Hardware requirements {#_hardware_requirements}
 
@@ -186,15 +186,15 @@ Before you install OpenShift Container Platform on IBM Power(R), verify that you
 
 #### Operating system requirements {#_operating_system_requirements}
 
-- One instance of an IBM Power(R)9, Power10 or Power11 processor-based system
+- One instance of an IBM Power®9, Power10 or Power11 processor-based system
 
-On your IBM Power(R) instance, set up:
+On your IBM Power® instance, set up:
 
 - Three LPARs for OpenShift Container Platform control plane machines
 - Two LPARs for OpenShift Container Platform compute machines
 - One LPAR for the temporary OpenShift Container Platform bootstrap machine
 
-#### Disk storage for the IBM Power guest virtual machines {#_disk_storage_for_the_ibm_power_title_guest_virtual_machines}
+#### Disk storage for the IBM Power guest virtual machines {#_disk_storage_for_the_ibm_power_guest_virtual_machines}
 
 - Local storage, or storage provisioned by the Virtual I/O Server using vSCSI, NPIV (N-Port ID Virtualization), Fibre Channel, multipath, or SSP (shared storage pools)
 
@@ -202,7 +202,7 @@ On your IBM Power(R) instance, set up:
 
 - Dedicated physical adapter, or SR-IOV virtual function
 - Available by the Virtual I/O Server using Shared Ethernet Adapter
-- Virtualized by the Virtual I/O Server using IBM(R) virtual NIC (vNIC)
+- Virtualized by the Virtual I/O Server using IBM® virtual NIC (vNIC)
 
 #### Storage / main memory {#_storage_main_memory}
 
@@ -212,7 +212,7 @@ On your IBM Power(R) instance, set up:
 
 ### Recommended IBM Power system requirements {#recommended-ibm-power-system-requirements_installing-restricted-networks-ibm-power}
 
-OpenShift Container Platform on IBM Power(R) requires a minimum of six LPARs across multiple PowerVM servers, with specific hardware, storage, and network configuration for each node type.
+OpenShift Container Platform on IBM Power® requires a minimum of six LPARs across multiple PowerVM servers, with specific hardware, storage, and network configuration for each node type.
 
 #### Hardware requirements {#_hardware_requirements}
 
@@ -220,15 +220,15 @@ OpenShift Container Platform on IBM Power(R) requires a minimum of six LPARs acr
 
 #### Operating system requirements {#_operating_system_requirements}
 
-- One instance of an IBM Power(R)9, IBM Power(R)10 or IBM Power(R)11 processor-based system
+- One instance of an IBM Power®9, IBM Power®10 or IBM Power®11 processor-based system
 
-On your IBM Power(R) instance, set up:
+On your IBM Power® instance, set up:
 
 - Three LPARs for OpenShift Container Platform control plane machines
 - Two LPARs for OpenShift Container Platform compute machines
 - One LPAR for the temporary OpenShift Container Platform bootstrap machine
 
-#### Disk storage for the IBM Power guest virtual machines {#_disk_storage_for_the_ibm_power_title_guest_virtual_machines}
+#### Disk storage for the IBM Power guest virtual machines {#_disk_storage_for_the_ibm_power_guest_virtual_machines_2}
 
 - Local storage, or storage provisioned by the Virtual I/O Server using vSCSI, NPIV (N-Port ID Virtualization) or SSP (shared storage pools)
 
@@ -236,7 +236,7 @@ On your IBM Power(R) instance, set up:
 
 - Dedicated physical adapter, or SR-IOV virtual function
 - Virtualized by the Virtual I/O Server using Shared Ethernet Adapter
-- Virtualized by the Virtual I/O Server using IBM(R) virtual NIC (vNIC)
+- Virtualized by the Virtual I/O Server using IBM® virtual NIC (vNIC)
 
 #### Storage / main memory {#_storage_main_memory}
 
@@ -382,7 +382,7 @@ This section provides details about the ports that are required.
 </tbody>
 </table>
 
-#### NTP configuration for user-provisioned infrastructure {#_ntp_configuration_for_user-provisioned_infrastructure}
+#### NTP configuration for user-provisioned infrastructure {#_ntp_configuration_for_user_provisioned_infrastructure}
 
 OpenShift Container Platform clusters are configured to use a public Network Time Protocol (NTP) server by default. If you want to use a local enterprise NTP server, or if your cluster is being deployed in a disconnected network, you can configure the cluster to use a specific time server. For more information, see the documentation for *Configuring chrony time service*.
 
@@ -1022,9 +1022,9 @@ Installing the cluster requires that you manually create the installation config
 
 **Additional resources**
 
-- [Installation configuration parameters for IBM Power(R)](/docs/installing/installing_ibm_power/installation-config-parameters-ibm-power#installation-config-parameters-ibm-power)
+- [Installation configuration parameters for IBM Power®](/docs/installing/installing_ibm_power/installation-config-parameters-ibm-power#installation-config-parameters-ibm-power)
 
-### Sample install-config.yaml file for IBM Power {#_sample_install-configyaml_file_for_ibm_power_title}
+### Sample install-config.yaml file for IBM Power {#_sample_install_config_yaml_file_for_ibm_power}
 
 You can customize the `install-config.yaml` file to specify more details about your OpenShift Container Platform cluster platform or modify the values of the required parameters.
 
@@ -1122,7 +1122,7 @@ Class E CIDR range is reserved for a future use. To use the Class E CIDR range, 
 : Specifies the IP address pool to use for service IP addresses. You can enter only one IP address pool. This block must not overlap with existing physical networks. If you need to access the services from an external network, configure load balancers and routers to manage the traffic.
 
 `platform`
-: Specifies the platform. You must set the platform to `none`. You cannot provide additional platform configuration variables for IBM Power(R) infrastructure.
+: Specifies the platform. You must set the platform to `none`. You cannot provide additional platform configuration variables for IBM Power® infrastructure.
 
 :::warning
 
@@ -1700,7 +1700,7 @@ The installation program that generates the manifest and Ignition files is archi
 
 ## Installing RHCOS and starting the OpenShift Container Platform bootstrap process {#ibm-power-upi-installing-rhcos-intro_installing-restricted-networks-ibm-power}
 
-To install OpenShift Container Platform on IBM Power(R) infrastructure that you provision, you must install Red Hat Enterprise Linux CoreOS (RHCOS) on the machines by using an ISO image or network PXE booting.
+To install OpenShift Container Platform on IBM Power® infrastructure that you provision, you must install Red Hat Enterprise Linux CoreOS (RHCOS) on the machines by using an ISO image or network PXE booting.
 
 To install RHCOS, you must give the Ignition config file generated by the OpenShift Container Platform installation program for the type of machine you are installing. If you have configured suitable networking, DNS, and load balancing infrastructure, the OpenShift Container Platform bootstrap process begins automatically after the RHCOS machines have rebooted.
 
@@ -2018,7 +2018,7 @@ You can bond multiple SR-IOV network interfaces to a dual port NIC interface by 
        ip=10.10.10.2::10.10.10.254:255.255.255.0:core0.example.com:bond0:none
        ```
 
-### Installing RHCOS by using PXE booting {#_installing_op_system_by_using_pxe_booting}
+### Installing RHCOS by using PXE booting {#_installing_rhcos_by_using_pxe_booting}
 
 You can use PXE booting to install RHCOS on the machines.
 
@@ -2145,7 +2145,7 @@ You can use PXE booting to install RHCOS on the machines.
 
 ### Enabling multipathing with kernel arguments on RHCOS {#rhcos-enabling-multipathday-1-power_installing-restricted-networks-ibm-power}
 
-During installation, you can enable multipathing for provisioned nodes on IBM Power(R). RHCOS supports multipathing on the primary disk, providing stronger resilience to hardware failure.
+During installation, you can enable multipathing for provisioned nodes on IBM Power®. RHCOS supports multipathing on the primary disk, providing stronger resilience to hardware failure.
 
 During the initial cluster creation, you might want to add kernel arguments to all control plane or worker nodes. To add kernel arguments to control plane or worker nodes, you can create a `MachineConfig` object and inject that object into the set of manifest files used by Ignition during cluster setup.
 
@@ -2502,14 +2502,14 @@ To start the image registry, you must change the Image Registry Operator configu
   $ oc patch configs.imageregistry.operator.openshift.io cluster --type merge --patch '{"spec":{"managementState":"Managed"}}'
   ```
 
-#### Configure registry storage for IBM Power {#_configure_registry_storage_for_ibm_power_title}
+#### Configure registry storage for IBM Power {#_configure_registry_storage_for_ibm_power}
 
 As a cluster administrator, following installation you must configure your registry to use storage.
 
 **Prerequisites**
 
 - You have access to the cluster as a user with the `cluster-admin` role.
-- You have a cluster on IBM Power(R).
+- You have a cluster on IBM Power®.
 - You have provisioned persistent storage for your cluster, such as Red Hat OpenShift Data Foundation.
   :::warning
 

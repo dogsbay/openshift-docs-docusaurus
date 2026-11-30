@@ -7,17 +7,17 @@ sidebar_position: 1
 
 <a id="installing-c3-assisted-installer"></a>
 
-You can use the Assisted Installer to install a cluster on Oracle(R) Edge Cloud, so that you can run cluster workloads on on-premise infrastructure while still using Oracle(R) Cloud Infrastructure (OCI) services.
+You can use the Assisted Installer to install a cluster on Oracle® Edge Cloud, so that you can run cluster workloads on on-premise infrastructure while still using Oracle® Cloud Infrastructure (OCI) services.
 
-With Oracle(R) Edge Cloud, you can run applications and middleware by using Oracle(R) Cloud Infrastructure (OCI) services on high performance cloud infrastructure in your data center.
+With Oracle® Edge Cloud, you can run applications and middleware by using Oracle® Cloud Infrastructure (OCI) services on high performance cloud infrastructure in your data center.
 
-The following procedures describe a cluster installation on Oracle(R) Compute Cloud@Customer as an example.
+The following procedures describe a cluster installation on Oracle® Compute Cloud@Customer as an example.
 
 ## Supported Oracle Edge Cloud infrastructures {#installing-oci-edge-infra-support_installing-c3-assisted-installer}
 
-There are several different Oracle(R) Edge Cloud infrastructure offerings you can choose for your installation.
+There are several different Oracle® Edge Cloud infrastructure offerings you can choose for your installation.
 
-The following table describes the support status of each Oracle(R) Edge Cloud infrastructure offering:
+The following table describes the support status of each Oracle® Edge Cloud infrastructure offering:
 
 **Oracle Edge Cloud infrastructure support statuses**
 
@@ -31,7 +31,7 @@ The following table describes the support status of each Oracle(R) Edge Cloud in
 
 You can install OpenShift Container Platform on Oracle Edge Cloud by using the Assisted Installer.
 
-For an alternative installation method, see "Installing a cluster on Oracle(R) Edge Cloud by using the Agent-based Installer".
+For an alternative installation method, see "Installing a cluster on Oracle® Edge Cloud by using the Agent-based Installer".
 
 Preinstallation considerations
 : - Ensure that your installation meets the prerequisites specified for Oracle. For details, see the "Access and Considerations" section in the Oracle documentation.
@@ -41,20 +41,20 @@ Preinstallation considerations
 Installation process
 : The installation process builds a bastion host within the designated compartment of the OpenShift Container Platform cluster. The bastion host is used to run two Terraform scripts:
 
-  - The first script builds IAM Resources in the OCI Home region of the Oracle(R) Edge Cloud system (two Dynamic Groups and one Policy).
-  - The second script builds the infrastructure resources on the Oracle(R) Edge Cloud system to support the OpenShift Container Platform cluster, including the OpenShift Container Platform VCN, public and private subnets, load balancers, Internet GW, NAT GW, and DNS server. The script includes all the resources needed to activate the control plane nodes and compute nodes that form a cluster.
+  - The first script builds IAM Resources in the OCI Home region of the Oracle® Edge Cloud system (two Dynamic Groups and one Policy).
+  - The second script builds the infrastructure resources on the Oracle® Edge Cloud system to support the OpenShift Container Platform cluster, including the OpenShift Container Platform VCN, public and private subnets, load balancers, Internet GW, NAT GW, and DNS server. The script includes all the resources needed to activate the control plane nodes and compute nodes that form a cluster.
 
-  The bastion host is installed in the designated OpenShift Container Platform Compartment and configured to communicate through a designated Oracle(R) Edge Cloud DRG Subnet or Internet GW Subnet within the Oracle(R) Edge Cloud parent tenancy.
+  The bastion host is installed in the designated OpenShift Container Platform Compartment and configured to communicate through a designated Oracle® Edge Cloud DRG Subnet or Internet GW Subnet within the Oracle® Edge Cloud parent tenancy.
 
   The installation process subsequently provisions three control plane (master) nodes and three compute (worker) nodes, together with the external and internal Load Balancers that form the cluster. This is the standard implementation for Oracle Edge Cloud.
 
 Main steps
 : The main steps of the procedure are as follows:
 
-1. Preparing the Oracle(R) Edge Cloud bastion server.
+1. Preparing the Oracle® Edge Cloud bastion server.
 2. Running the Terraform script via the Home region.
 3. Preparing the OpenShift Container Platform image for Oracle Edge Cloud.
-4. Running the Terraform script via the Oracle(R) Edge Cloud region.
+4. Running the Terraform script via the Oracle® Edge Cloud region.
 5. Installing the cluster by using the Assisted Installer web console.
 
 **Additional resources**
@@ -120,7 +120,7 @@ Create a cluster and download the discovery ISO image.
    | Field | Action required |
    | --- | --- |
    | **Cluster name** | Specify the name of your OpenShift Container Platform cluster. This name is the same name you used to create the resource via the Terraform scripts. The name must be between 1-54 characters. It can use lowercase alphanumeric characters or hyphen (-), but must start and end with a lowercase letter or a number. |
-   | **Base domain** | Specify the base domain of the cluster. This is the value used for the `zone_dns` variables in the Terraform scripts that run on Oracle(R) Edge Cloud. Make a note of the value. |
+   | **Base domain** | Specify the base domain of the cluster. This is the value used for the `zone_dns` variables in the Terraform scripts that run on Oracle® Edge Cloud. Make a note of the value. |
    | **OpenShift version** | Select **OpenShift 4.16.20**. If it is not immediately visible, scroll to the end of the dropdown menu, select **Show all available versions**, and type the version in the search box. |
    | **Integrate with external partner platforms** | Select **Oracle Cloud Infrastructure**.<br>After you specify this value, the **Include custom manifests** checkbox is selected by default and the **Custom manifests** page is added to the wizard. |
 7. Leave the default settings for the remaining fields, and click **Next**.
@@ -157,13 +157,13 @@ Convert the ISO image to an Oracle Cloud Infrastructure (OCI) image and upload i
 
 1. Convert the image from ISO to OCI.
 2. Upload the OCI image to an OCI bucket, and generate a Pre-Authenticated Request (PAR) URL.
-3. Import the OCI image to the Oracle(R) Edge Cloud portal.
+3. Import the OCI image to the Oracle® Edge Cloud portal.
 4. Copy the Oracle Cloud Identifier (OCID) of the image for use in the next procedure.
    For the full procedure, see step 6 - 8 in the "OpenShift Image Preparation" section of the [Oracle documentation](https://www.oracle.com/a/otn/docs/compute_cloud_at_customer_assisted_installer.pdf?source=:em:nl:mt::::PCATP).
 
 ## Running the Terraform script via the C3 region {#c3-ai-running-script-via-region_installing-c3-assisted-installer}
 
-Run the `terraform.tfvars` Terraform script to create all infrastructure resources on Oracle(R) Edge Cloud. These resources include the OpenShift Container Platform VCN, public and private subnets, load balancers, internet GW, NAT GW, and DNS server.
+Run the `terraform.tfvars` Terraform script to create all infrastructure resources on Oracle® Edge Cloud. These resources include the OpenShift Container Platform VCN, public and private subnets, load balancers, internet GW, NAT GW, and DNS server.
 
 This procedure deploys a cluster consisting of three control plane (master) and three compute (worker) nodes. After deployment, you must rename and reboot the nodes. This process temporarily duplicates nodes, requiring manual cleanup in the next procedure.
 
@@ -173,7 +173,7 @@ This procedure deploys a cluster consisting of three control plane (master) and 
 2. Set the C3 Certificate location and export the certificate.
 3. Run the `terraform.tfvars` script to create three control plane nodes and three compute nodes.
 4. Update the labels for the control plane and compute nodes.
-5. Stop and restart the instances one by one on the Oracle(R) Edge Cloud portal.
+5. Stop and restart the instances one by one on the Oracle® Edge Cloud portal.
    For the full procedure, see the "Terraform Script Execution - Part 2" section in the [Oracle documentation](https://www.oracle.com/a/otn/docs/compute_cloud_at_customer_assisted_installer.pdf?source=:em:nl:mt::::PCATP).
 
 ## Completing the installation by using the Assisted Installer web console {#c3-ai-completing-installation_installing-c3-assisted-installer}

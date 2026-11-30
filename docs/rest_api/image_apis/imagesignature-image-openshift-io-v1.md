@@ -48,7 +48,7 @@ Type
   `array`
   ```
 
-### .conditions\[\] {#_conditions}
+### .conditions\[\] {#_conditions_2}
 
 Description
 : SignatureCondition describes an image signature condition of particular kind at particular probe time.
@@ -114,7 +114,7 @@ The following API endpoints are available:
 - `/apis/image.openshift.io/v1/imagesignatures/{name}`
   - `DELETE`: delete an ImageSignature
 
-### /apis/image.openshift.io/v1/imagesignatures {#_apisimageopenshiftiov1imagesignatures}
+### /apis/image.openshift.io/v1/imagesignatures {#_apisimage_openshift_iov1imagesignatures}
 
 **Global query parameters**
 
@@ -148,7 +148,7 @@ Description
 | 202 - Accepted | [`ImageSignature`](/docs/rest_api/image_apis/imagesignature-image-openshift-io-v1#imagesignature-image-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/image.openshift.io/v1/imagesignatures/&#123;name&#125; {#_apisimageopenshiftiov1imagesignatures_name}
+### /apis/image.openshift.io/v1/imagesignatures/&#123;name&#125; {#_apisimage_openshift_iov1imagesignaturesname}
 
 **Global path parameters**
 

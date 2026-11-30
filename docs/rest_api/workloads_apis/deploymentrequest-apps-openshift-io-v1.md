@@ -40,7 +40,7 @@ The following API endpoints are available:
 - `/apis/apps.openshift.io/v1/namespaces/{namespace}/deploymentconfigs/{name}/instantiate`
   - `POST`: create instantiate of a DeploymentConfig
 
-### /apis/apps.openshift.io/v1/namespaces/&#123;namespace&#125;/deploymentconfigs/&#123;name&#125;/instantiate {#_apisappsopenshiftiov1namespaces_namespace_deploymentconfigs_name_instantiate}
+### /apis/apps.openshift.io/v1/namespaces/&#123;namespace&#125;/deploymentconfigs/&#123;name&#125;/instantiate {#_apisapps_openshift_iov1namespacesnamespacedeploymentconfigsnameinstantiate}
 
 **Global path parameters**
 

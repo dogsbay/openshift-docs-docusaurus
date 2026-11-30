@@ -44,7 +44,7 @@ The following API endpoints are available:
   - `PATCH`: partially update the specified VolumeSnapshotClass
   - `PUT`: replace the specified VolumeSnapshotClass
 
-### /apis/snapshot.storage.k8s.io/v1/volumesnapshotclasses {#_apissnapshotstoragek8siov1volumesnapshotclasses}
+### /apis/snapshot.storage.k8s.io/v1/volumesnapshotclasses {#_apissnapshot_storage_k8s_iov1volumesnapshotclasses}
 
 HTTP method
 : ```
@@ -112,7 +112,7 @@ Description
 | 202 - Accepted | [`VolumeSnapshotClass`](/docs/rest_api/storage_apis/volumesnapshotclass-snapshot-storage-k8s-io-v1#volumesnapshotclass-snapshot-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/snapshot.storage.k8s.io/v1/volumesnapshotclasses/&#123;name&#125; {#_apissnapshotstoragek8siov1volumesnapshotclasses_name}
+### /apis/snapshot.storage.k8s.io/v1/volumesnapshotclasses/&#123;name&#125; {#_apissnapshot_storage_k8s_iov1volumesnapshotclassesname}
 
 **Global path parameters**
 

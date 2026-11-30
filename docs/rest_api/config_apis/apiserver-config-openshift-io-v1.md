@@ -49,7 +49,7 @@ Type
 | `servingCerts` | `object` | servingCert is the TLS cert info for serving secure traffic. If not specified, operator managed certificates will be used for serving secure traffic. |
 | `tlsSecurityProfile` | `object` | tlsSecurityProfile specifies settings for TLS connections for externally exposed servers.<br>When omitted, this means no opinion and the platform is left to choose a reasonable default, which is subject to change over time. The current default is the Intermediate profile. |
 
-### .spec.audit {#_specaudit}
+### .spec.audit {#_spec_audit}
 
 Description
 : audit specifies the settings for audit configuration to be applied to all OpenShift-provided API servers in the cluster.
@@ -65,7 +65,7 @@ Type
 | `customRules[]` | `object` | AuditCustomRule describes a custom rule for an audit profile that takes precedence over the top-level profile. |
 | `profile` | `string` | profile specifies the name of the desired top-level audit profile to be applied to all requests sent to any of the OpenShift-provided API servers in the cluster (kube-apiserver, openshift-apiserver and oauth-apiserver), with the exception of those requests that match one or more of the customRules.<br>The following profiles are provided: - Default: default policy which means MetaData level logging with the exception of events   (not logged at all), oauthaccesstokens and oauthauthorizetokens (both logged at RequestBody   level). - WriteRequestBodies: like 'Default', but logs request and response HTTP payloads for write requests (create, update, patch). - AllRequestBodies: like 'WriteRequestBodies', but also logs request and response HTTP payloads for read requests (get, list). - None: no requests are logged at all, not even oauthaccesstokens and oauthauthorizetokens.<br>Warning: It is not recommended to disable audit logging by using the `None` profile unless you are fully aware of the risks of not logging data that can be beneficial when troubleshooting issues. If you disable audit logging and a support situation arises, you might need to enable audit logging and reproduce the issue in order to troubleshoot properly.<br>If unset, the 'Default' profile is used as the default. |
 
-### .spec.audit.customRules {#_specauditcustomrules}
+### .spec.audit.customRules {#_spec_audit_customrules}
 
 Description
 : customRules specify profiles per group. These profile take precedence over the top-level profile field if they apply. They are evaluation from top to bottom and the first one that matches, applies.
@@ -75,7 +75,7 @@ Type
   `array`
   ```
 
-### .spec.audit.customRules\[\] {#_specauditcustomrules}
+### .spec.audit.customRules\[\] {#_spec_audit_customrules_2}
 
 Description
 : AuditCustomRule describes a custom rule for an audit profile that takes precedence over the top-level profile.
@@ -94,7 +94,7 @@ Required
 | `group` | `string` | group is a name of group a request user must be member of in order to this profile to apply. |
 | `profile` | `string` | profile specifies the name of the desired audit policy configuration to be deployed to all OpenShift-provided API servers in the cluster.<br>The following profiles are provided: - Default: the existing default policy. - WriteRequestBodies: like 'Default', but logs request and response HTTP payloads for write requests (create, update, patch). - AllRequestBodies: like 'WriteRequestBodies', but also logs request and response HTTP payloads for read requests (get, list). - None: no requests are logged at all, not even oauthaccesstokens and oauthauthorizetokens.<br>If unset, the 'Default' profile is used as the default. |
 
-### .spec.clientCA {#_specclientca}
+### .spec.clientCA {#_spec_clientca}
 
 Description
 : clientCA references a ConfigMap containing a certificate bundle for the signers that will be recognized for incoming client certificates in addition to the operator managed signers. If this is empty, then only operator managed signers are valid. You usually only have to set this if you have your own PKI you wish to honor client certificates from. The ConfigMap must exist in the openshift-config namespace and contain the following required fields:
@@ -113,7 +113,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced config map |
 
-### .spec.encryption {#_specencryption}
+### .spec.encryption {#_spec_encryption}
 
 Description
 : encryption allows the configuration of encryption of resources at the datastore layer.
@@ -127,7 +127,7 @@ Type
 | --- | --- | --- |
 | `type` | `string` | type defines what encryption type should be used to encrypt resources at the datastore layer. When this field is unset (i.e. when it is set to the empty string), identity is implied. The behavior of unset can and will change over time.  Even if encryption is enabled by default, the meaning of unset may change to a different encryption type based on changes in best practices.<br>When encryption is enabled, all sensitive resources shipped with the platform are encrypted. This list of sensitive resources can and will change over time.  The current authoritative list is:<br>  1. secrets   2. configmaps   3. routes.route.openshift.io   4. oauthaccesstokens.oauth.openshift.io   5. oauthauthorizetokens.oauth.openshift.io |
 
-### .spec.servingCerts {#_specservingcerts}
+### .spec.servingCerts {#_spec_servingcerts}
 
 Description
 : servingCert is the TLS cert info for serving secure traffic. If not specified, operator managed certificates will be used for serving secure traffic.
@@ -142,7 +142,7 @@ Type
 | `namedCertificates` | `array` | namedCertificates references secrets containing the TLS cert info for serving secure traffic to specific hostnames. If no named certificates are provided, or no named certificates match the server name as understood by a client, the defaultServingCertificate will be used. |
 | `namedCertificates[]` | `object` | APIServerNamedServingCert maps a server DNS name, as understood by a client, to a certificate. |
 
-### .spec.servingCerts.namedCertificates {#_specservingcertsnamedcertificates}
+### .spec.servingCerts.namedCertificates {#_spec_servingcerts_namedcertificates}
 
 Description
 : namedCertificates references secrets containing the TLS cert info for serving secure traffic to specific hostnames. If no named certificates are provided, or no named certificates match the server name as understood by a client, the defaultServingCertificate will be used.
@@ -152,7 +152,7 @@ Type
   `array`
   ```
 
-### .spec.servingCerts.namedCertificates\[\] {#_specservingcertsnamedcertificates}
+### .spec.servingCerts.namedCertificates\[\] {#_spec_servingcerts_namedcertificates_2}
 
 Description
 : APIServerNamedServingCert maps a server DNS name, as understood by a client, to a certificate.
@@ -167,7 +167,7 @@ Type
 | `names` | `array (string)` | names is a optional list of explicit DNS names (leading wildcards allowed) that should use this certificate to serve secure traffic. If no names are provided, the implicit names will be extracted from the certificates. Exact names trump over wildcard names. Explicit names defined here trump over extracted implicit names. |
 | `servingCertificate` | `object` | servingCertificate references a kubernetes.io/tls type secret containing the TLS cert info for serving secure traffic. The secret must exist in the openshift-config namespace and contain the following required fields: - Secret.Data\["tls.key"\] - TLS private key. - Secret.Data\["tls.crt"\] - TLS certificate. |
 
-### .spec.servingCerts.namedCertificates\[\].servingCertificate {#_specservingcertsnamedcertificatesservingcertificate}
+### .spec.servingCerts.namedCertificates\[\].servingCertificate {#_spec_servingcerts_namedcertificates_servingcertificate}
 
 Description
 : servingCertificate references a kubernetes.io/tls type secret containing the TLS cert info for serving secure traffic. The secret must exist in the openshift-config namespace and contain the following required fields:
@@ -187,7 +187,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced secret |
 
-### .spec.tlsSecurityProfile {#_spectlssecurityprofile}
+### .spec.tlsSecurityProfile {#_spec_tlssecurityprofile}
 
 Description
 : tlsSecurityProfile specifies settings for TLS connections for externally exposed servers.
@@ -235,7 +235,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified APIServer
   - `PUT`: replace status of the specified APIServer
 
-### /apis/config.openshift.io/v1/apiservers {#_apisconfigopenshiftiov1apiservers}
+### /apis/config.openshift.io/v1/apiservers {#_apisconfig_openshift_iov1apiservers}
 
 HTTP method
 : ```
@@ -303,7 +303,7 @@ Description
 | 202 - Accepted | [`APIServer`](/docs/rest_api/config_apis/apiserver-config-openshift-io-v1#apiserver-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/apiservers/&#123;name&#125; {#_apisconfigopenshiftiov1apiservers_name}
+### /apis/config.openshift.io/v1/apiservers/&#123;name&#125; {#_apisconfig_openshift_iov1apiserversname}
 
 **Global path parameters**
 
@@ -407,7 +407,7 @@ Description
 | 201 - Created | [`APIServer`](/docs/rest_api/config_apis/apiserver-config-openshift-io-v1#apiserver-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/apiservers/&#123;name&#125;/status {#_apisconfigopenshiftiov1apiservers_name_status}
+### /apis/config.openshift.io/v1/apiservers/&#123;name&#125;/status {#_apisconfig_openshift_iov1apiserversnamestatus}
 
 **Global path parameters**
 

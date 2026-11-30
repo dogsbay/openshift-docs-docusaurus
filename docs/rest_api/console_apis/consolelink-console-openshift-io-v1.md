@@ -52,7 +52,7 @@ Required
 | `namespaceDashboard` | `object` | namespaceDashboard holds information about namespaces in which the dashboard link should appear, and it is applicable only when location is set to NamespaceDashboard. If not specified, the link will appear in all namespaces. |
 | `text` | `string` | text is the display text for the link |
 
-### .spec.applicationMenu {#_specapplicationmenu}
+### .spec.applicationMenu {#_spec_applicationmenu}
 
 Description
 : applicationMenu holds information about section and icon used for the link in the application menu, and it is applicable only when location is set to ApplicationMenu.
@@ -70,7 +70,7 @@ Required
 | `imageURL` | `string` | imageURL is the URL for the icon used in front of the link in the application menu. The URL must be an HTTPS URL or a Data URI. The image should be square and will be shown at 24x24 pixels. |
 | `section` | `string` | section is the section of the application menu in which the link should appear. This can be any text that will appear as a subheading in the application menu dropdown. A new section will be created if the text does not match text of an existing section. |
 
-### .spec.namespaceDashboard {#_specnamespacedashboard}
+### .spec.namespaceDashboard {#_spec_namespacedashboard}
 
 Description
 : namespaceDashboard holds information about namespaces in which the dashboard link should appear, and it is applicable only when location is set to NamespaceDashboard. If not specified, the link will appear in all namespaces.
@@ -85,7 +85,7 @@ Type
 | `namespaceSelector` | `object` | namespaceSelector is used to select the Namespaces that should contain dashboard link by label. If the namespace labels match, dashboard link will be shown for the namespaces. |
 | `namespaces` | `array (string)` | namespaces is an array of namespace names in which the dashboard link should appear. |
 
-### .spec.namespaceDashboard.namespaceSelector {#_specnamespacedashboardnamespaceselector}
+### .spec.namespaceDashboard.namespaceSelector {#_spec_namespacedashboard_namespaceselector}
 
 Description
 : namespaceSelector is used to select the Namespaces that should contain dashboard link by label. If the namespace labels match, dashboard link will be shown for the namespaces.
@@ -101,7 +101,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of &#123;key,value&#125; pairs. A single &#123;key,value&#125; in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.namespaceDashboard.namespaceSelector.matchExpressions {#_specnamespacedashboardnamespaceselectormatchexpressions}
+### .spec.namespaceDashboard.namespaceSelector.matchExpressions {#_spec_namespacedashboard_namespaceselector_matchexpressions}
 
 Description
 : matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -111,7 +111,7 @@ Type
   `array`
   ```
 
-### .spec.namespaceDashboard.namespaceSelector.matchExpressions\[\] {#_specnamespacedashboardnamespaceselectormatchexpressions}
+### .spec.namespaceDashboard.namespaceSelector.matchExpressions\[\] {#_spec_namespacedashboard_namespaceselector_matchexpressions_2}
 
 Description
 : A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values.
@@ -149,7 +149,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified ConsoleLink
   - `PUT`: replace status of the specified ConsoleLink
 
-### /apis/console.openshift.io/v1/consolelinks {#_apisconsoleopenshiftiov1consolelinks}
+### /apis/console.openshift.io/v1/consolelinks {#_apisconsole_openshift_iov1consolelinks}
 
 HTTP method
 : ```
@@ -217,7 +217,7 @@ Description
 | 202 - Accepted | [`ConsoleLink`](/docs/rest_api/console_apis/consolelink-console-openshift-io-v1#consolelink-console-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/console.openshift.io/v1/consolelinks/&#123;name&#125; {#_apisconsoleopenshiftiov1consolelinks_name}
+### /apis/console.openshift.io/v1/consolelinks/&#123;name&#125; {#_apisconsole_openshift_iov1consolelinksname}
 
 **Global path parameters**
 
@@ -321,7 +321,7 @@ Description
 | 201 - Created | [`ConsoleLink`](/docs/rest_api/console_apis/consolelink-console-openshift-io-v1#consolelink-console-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/console.openshift.io/v1/consolelinks/&#123;name&#125;/status {#_apisconsoleopenshiftiov1consolelinks_name_status}
+### /apis/console.openshift.io/v1/consolelinks/&#123;name&#125;/status {#_apisconsole_openshift_iov1consolelinksnamestatus}
 
 **Global path parameters**
 

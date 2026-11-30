@@ -69,7 +69,7 @@ Required
 | `replicas` | `integer` | Replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset |
 | `terminatingReplicas` | `integer` | The number of terminating pods for this replica set. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.<br>This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default). |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : Represents the latest available observations of a replica set’s current state.
@@ -79,7 +79,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : ReplicaSetCondition describes the state of a replica set at a certain point.
@@ -165,7 +165,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/namespaces/&#123;namespace&#125;/replicasets {#_apisappsv1namespaces_namespace_replicasets}
+### /apis/apps/v1/namespaces/&#123;namespace&#125;/replicasets {#_apisappsv1namespacesnamespacereplicasets}
 
 HTTP method
 : ```
@@ -239,7 +239,7 @@ Description
 | 202 - Accepted | [`ReplicaSet`](/docs/rest_api/workloads_apis/replicaset-apps-v1#replicaset-apps-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/watch/namespaces/&#123;namespace&#125;/replicasets {#_apisappsv1watchnamespaces_namespace_replicasets}
+### /apis/apps/v1/watch/namespaces/&#123;namespace&#125;/replicasets {#_apisappsv1watchnamespacesnamespacereplicasets}
 
 HTTP method
 : ```
@@ -258,7 +258,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/namespaces/&#123;namespace&#125;/replicasets/&#123;name&#125; {#_apisappsv1namespaces_namespace_replicasets_name}
+### /apis/apps/v1/namespaces/&#123;namespace&#125;/replicasets/&#123;name&#125; {#_apisappsv1namespacesnamespacereplicasetsname}
 
 **Global path parameters**
 
@@ -363,7 +363,7 @@ Description
 | 201 - Created | [`ReplicaSet`](/docs/rest_api/workloads_apis/replicaset-apps-v1#replicaset-apps-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/watch/namespaces/&#123;namespace&#125;/replicasets/&#123;name&#125; {#_apisappsv1watchnamespaces_namespace_replicasets_name}
+### /apis/apps/v1/watch/namespaces/&#123;namespace&#125;/replicasets/&#123;name&#125; {#_apisappsv1watchnamespacesnamespacereplicasetsname}
 
 **Global path parameters**
 
@@ -388,7 +388,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/namespaces/&#123;namespace&#125;/replicasets/&#123;name&#125;/status {#_apisappsv1namespaces_namespace_replicasets_name_status}
+### /apis/apps/v1/namespaces/&#123;namespace&#125;/replicasets/&#123;name&#125;/status {#_apisappsv1namespacesnamespacereplicasetsnamestatus}
 
 **Global path parameters**
 

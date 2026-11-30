@@ -302,7 +302,7 @@ $ oadp-vmdp bsl connect s3 \
   --secret-access-key <secret_access_key>
 ```
 
-### Prefix must not contain oadp-vmdp {#_prefix_must_not_contain_oadp-vmdp}
+### Prefix must not contain oadp-vmdp {#_prefix_must_not_contain_oadp_vmdp}
 
 The `oadp-vmdp/` prefix is added automatically. Do not include `oadp-vmdp` as a path segment in the `--prefix` option. Ensure that the `--prefix` value does not start or end with whitespace.
 

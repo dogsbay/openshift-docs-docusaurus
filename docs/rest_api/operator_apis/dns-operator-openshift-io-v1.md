@@ -52,7 +52,7 @@ Type
 | `servers[]` | `object` | Server defines the schema for a server that runs per instance of CoreDNS. |
 | `upstreamResolvers` | `object` | upstreamResolvers defines a schema for configuring CoreDNS to proxy DNS messages to upstream resolvers for the case of the default (".") server<br>If this field is not specified, the upstream used will default to /etc/resolv.conf, with policy "sequential" |
 
-### .spec.cache {#_speccache}
+### .spec.cache {#_spec_cache}
 
 Description
 : cache describes the caching configuration that applies to all server blocks listed in the Corefile. This field allows a cluster admin to optionally configure:
@@ -70,7 +70,7 @@ Type
 | `negativeTTL` | `string` | negativeTTL is optional and specifies the amount of time that a negative response should be cached.<br>If configured, it must be a value of 1s (1 second) or greater up to a theoretical maximum of several years. This field expects an unsigned duration string of decimal numbers, each with optional fraction and a unit suffix, e.g. "100s", "1m30s", "12h30m10s". Values that are fractions of a second are rounded down to the nearest second. If the configured value is less than 1s, the default value will be used. If not configured, the value will be 0s and OpenShift will use a default value of 30 seconds unless noted otherwise in the respective Corefile for your version of OpenShift. The default value of 30 seconds is subject to change. |
 | `positiveTTL` | `string` | positiveTTL is optional and specifies the amount of time that a positive response should be cached.<br>If configured, it must be a value of 1s (1 second) or greater up to a theoretical maximum of several years. This field expects an unsigned duration string of decimal numbers, each with optional fraction and a unit suffix, e.g. "100s", "1m30s", "12h30m10s". Values that are fractions of a second are rounded down to the nearest second. If the configured value is less than 1s, the default value will be used. If not configured, the value will be 0s and OpenShift will use a default value of 900 seconds unless noted otherwise in the respective Corefile for your version of OpenShift. The default value of 900 seconds is subject to change. |
 
-### .spec.nodePlacement {#_specnodeplacement}
+### .spec.nodePlacement {#_spec_nodeplacement}
 
 Description
 : nodePlacement provides explicit control over the scheduling of DNS pods.
@@ -90,7 +90,7 @@ Type
 | `tolerations` | `array` | tolerations is a list of tolerations applied to DNS pods.<br>If empty, the DNS operator sets a toleration for the "node-role.kubernetes.io/master" taint.  This default is subject to change.  Specifying tolerations without including a toleration for the "node-role.kubernetes.io/master" taint may be risky as it could lead to an outage if all worker nodes become unavailable.<br>Note that the daemon controller adds some tolerations as well.  See https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/ |
 | `tolerations[]` | `object` | The pod this Toleration is attached to tolerates any taint that matches the triple &lt;key,value,effect> using the matching operator &lt;operator>. |
 
-### .spec.nodePlacement.tolerations {#_specnodeplacementtolerations}
+### .spec.nodePlacement.tolerations {#_spec_nodeplacement_tolerations}
 
 Description
 : tolerations is a list of tolerations applied to DNS pods.
@@ -104,7 +104,7 @@ Type
   `array`
   ```
 
-### .spec.nodePlacement.tolerations\[\] {#_specnodeplacementtolerations}
+### .spec.nodePlacement.tolerations\[\] {#_spec_nodeplacement_tolerations_2}
 
 Description
 : The pod this Toleration is attached to tolerates any taint that matches the triple &lt;key,value,effect> using the matching operator &lt;operator>.
@@ -122,7 +122,7 @@ Type
 | `tolerationSeconds` | `integer` | TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. |
 | `value` | `string` | Value is the taint value the toleration matches to. If the operator is Exists, the value should be empty, otherwise just a regular string. |
 
-### .spec.servers {#_specservers}
+### .spec.servers {#_spec_servers}
 
 Description
 : servers is a list of DNS resolvers that provide name query delegation for one or more subdomains outside the scope of the cluster domain. If servers consists of more than one Server, longest suffix match will be used to determine the Server.
@@ -136,7 +136,7 @@ Type
   `array`
   ```
 
-### .spec.servers\[\] {#_specservers}
+### .spec.servers\[\] {#_spec_servers_2}
 
 Description
 : Server defines the schema for a server that runs per instance of CoreDNS.
@@ -152,7 +152,7 @@ Type
 | `name` | `string` | name is required and specifies a unique name for the server. Name must comply with the Service Name Syntax of rfc6335. |
 | `zones` | `array (string)` | zones is required and specifies the subdomains that Server is authoritative for. Zones must conform to the rfc1123 definition of a subdomain. Specifying the cluster domain (i.e., "cluster.local") is invalid. |
 
-### .spec.servers\[\].forwardPlugin {#_specserversforwardplugin}
+### .spec.servers\[\].forwardPlugin {#_spec_servers_forwardplugin}
 
 Description
 : forwardPlugin defines a schema for configuring CoreDNS to proxy DNS messages to upstream resolvers.
@@ -169,7 +169,7 @@ Type
 | `transportConfig` | `object` | transportConfig is used to configure the transport type, server name, and optional custom CA or CA bundle to use when forwarding DNS requests to an upstream resolver.<br>The default value is "" (empty) which results in a standard cleartext connection being used when forwarding DNS requests to an upstream resolver. |
 | `upstreams` | `array (string)` | upstreams is a list of resolvers to forward name queries for subdomains of Zones. Each instance of CoreDNS performs health checking of Upstreams. When a healthy upstream returns an error during the exchange, another resolver is tried from Upstreams. The Upstreams are selected in the order specified in Policy. Each upstream is represented by an IP address or IP:port if the upstream listens on a port other than 53.<br>A maximum of 15 upstreams is allowed per ForwardPlugin. |
 
-### .spec.servers\[\].forwardPlugin.transportConfig {#_specserversforwardplugintransportconfig}
+### .spec.servers\[\].forwardPlugin.transportConfig {#_spec_servers_forwardplugin_transportconfig}
 
 Description
 : transportConfig is used to configure the transport type, server name, and optional custom CA or CA bundle to use when forwarding DNS requests to an upstream resolver.
@@ -186,7 +186,7 @@ Type
 | `tls` | `object` | tls contains the additional configuration options to use when Transport is set to "TLS". |
 | `transport` | `string` | transport allows cluster administrators to opt-in to using a DNS-over-TLS connection between cluster DNS and an upstream resolver(s). Configuring TLS as the transport at this level without configuring a CABundle will result in the system certificates being used to verify the serving certificate of the upstream resolver(s).<br>Possible values: "" (empty) - This means no explicit choice has been made and the platform chooses the default which is subject to change over time. The current default is "Cleartext". "Cleartext" - Cluster admin specified cleartext option. This results in the same functionality as an empty value but may be useful when a cluster admin wants to be more explicit about the transport, or wants to switch from "TLS" to "Cleartext" explicitly. "TLS" - This indicates that DNS queries should be sent over a TLS connection. If Transport is set to TLS, you MUST also set ServerName. If a port is not included with the upstream IP, port 853 will be tried by default per RFC 7858 section 3.1; https://datatracker.ietf.org/doc/html/rfc7858#section-3.1. |
 
-### .spec.servers\[\].forwardPlugin.transportConfig.tls {#_specserversforwardplugintransportconfigtls}
+### .spec.servers\[\].forwardPlugin.transportConfig.tls {#_spec_servers_forwardplugin_transportconfig_tls}
 
 Description
 : tls contains the additional configuration options to use when Transport is set to "TLS".
@@ -204,7 +204,7 @@ Required
 | `caBundle` | `object` | caBundle references a ConfigMap that must contain either a single CA Certificate or a CA Bundle. This allows cluster administrators to provide their own CA or CA bundle for validating the certificate of upstream resolvers.<br>1. The configmap must contain a `ca-bundle.crt` key. 2. The value must be a PEM encoded CA certificate or CA bundle. 3. The administrator must create this configmap in the openshift-config namespace. 4. The upstream server certificate must contain a Subject Alternative Name (SAN) that matches ServerName. |
 | `serverName` | `string` | serverName is the upstream server to connect to when forwarding DNS queries. This is required when Transport is set to "TLS". ServerName will be validated against the DNS naming conventions in RFC 1123 and should match the TLS certificate installed in the upstream resolver(s). |
 
-### .spec.servers\[\].forwardPlugin.transportConfig.tls.caBundle {#_specserversforwardplugintransportconfigtlscabundle}
+### .spec.servers\[\].forwardPlugin.transportConfig.tls.caBundle {#_spec_servers_forwardplugin_transportconfig_tls_cabundle}
 
 Description
 : caBundle references a ConfigMap that must contain either a single CA Certificate or a CA Bundle. This allows cluster administrators to provide their own CA or CA bundle for validating the certificate of upstream resolvers.
@@ -226,7 +226,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced config map |
 
-### .spec.upstreamResolvers {#_specupstreamresolvers}
+### .spec.upstreamResolvers {#_spec_upstreamresolvers}
 
 Description
 : upstreamResolvers defines a schema for configuring CoreDNS to proxy DNS messages to upstream resolvers for the case of the default (".") server
@@ -246,7 +246,7 @@ Type
 | `upstreams` | `array` | upstreams is a list of resolvers to forward name queries for the "." domain. Each instance of CoreDNS performs health checking of Upstreams. When a healthy upstream returns an error during the exchange, another resolver is tried from Upstreams. The Upstreams are selected in the order specified in Policy.<br>A maximum of 15 upstreams is allowed per ForwardPlugin. If no Upstreams are specified, /etc/resolv.conf is used by default |
 | `upstreams[]` | `object` | Upstream can either be of type SystemResolvConf, or of type Network.<br>  - For an Upstream of type SystemResolvConf, no further fields are necessary:     The upstream will be configured to use /etc/resolv.conf.   - For an Upstream of type Network, a NetworkResolver field needs to be defined     with an IP address or IP:port if the upstream listens on a port other than 53. |
 
-### .spec.upstreamResolvers.transportConfig {#_specupstreamresolverstransportconfig}
+### .spec.upstreamResolvers.transportConfig {#_spec_upstreamresolvers_transportconfig}
 
 Description
 : transportConfig is used to configure the transport type, server name, and optional custom CA or CA bundle to use when forwarding DNS requests to an upstream resolver.
@@ -263,7 +263,7 @@ Type
 | `tls` | `object` | tls contains the additional configuration options to use when Transport is set to "TLS". |
 | `transport` | `string` | transport allows cluster administrators to opt-in to using a DNS-over-TLS connection between cluster DNS and an upstream resolver(s). Configuring TLS as the transport at this level without configuring a CABundle will result in the system certificates being used to verify the serving certificate of the upstream resolver(s).<br>Possible values: "" (empty) - This means no explicit choice has been made and the platform chooses the default which is subject to change over time. The current default is "Cleartext". "Cleartext" - Cluster admin specified cleartext option. This results in the same functionality as an empty value but may be useful when a cluster admin wants to be more explicit about the transport, or wants to switch from "TLS" to "Cleartext" explicitly. "TLS" - This indicates that DNS queries should be sent over a TLS connection. If Transport is set to TLS, you MUST also set ServerName. If a port is not included with the upstream IP, port 853 will be tried by default per RFC 7858 section 3.1; https://datatracker.ietf.org/doc/html/rfc7858#section-3.1. |
 
-### .spec.upstreamResolvers.transportConfig.tls {#_specupstreamresolverstransportconfigtls}
+### .spec.upstreamResolvers.transportConfig.tls {#_spec_upstreamresolvers_transportconfig_tls}
 
 Description
 : tls contains the additional configuration options to use when Transport is set to "TLS".
@@ -281,7 +281,7 @@ Required
 | `caBundle` | `object` | caBundle references a ConfigMap that must contain either a single CA Certificate or a CA Bundle. This allows cluster administrators to provide their own CA or CA bundle for validating the certificate of upstream resolvers.<br>1. The configmap must contain a `ca-bundle.crt` key. 2. The value must be a PEM encoded CA certificate or CA bundle. 3. The administrator must create this configmap in the openshift-config namespace. 4. The upstream server certificate must contain a Subject Alternative Name (SAN) that matches ServerName. |
 | `serverName` | `string` | serverName is the upstream server to connect to when forwarding DNS queries. This is required when Transport is set to "TLS". ServerName will be validated against the DNS naming conventions in RFC 1123 and should match the TLS certificate installed in the upstream resolver(s). |
 
-### .spec.upstreamResolvers.transportConfig.tls.caBundle {#_specupstreamresolverstransportconfigtlscabundle}
+### .spec.upstreamResolvers.transportConfig.tls.caBundle {#_spec_upstreamresolvers_transportconfig_tls_cabundle}
 
 Description
 : caBundle references a ConfigMap that must contain either a single CA Certificate or a CA Bundle. This allows cluster administrators to provide their own CA or CA bundle for validating the certificate of upstream resolvers.
@@ -303,7 +303,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced config map |
 
-### .spec.upstreamResolvers.upstreams {#_specupstreamresolversupstreams}
+### .spec.upstreamResolvers.upstreams {#_spec_upstreamresolvers_upstreams}
 
 Description
 : upstreams is a list of resolvers to forward name queries for the "." domain. Each instance of CoreDNS performs health checking of Upstreams. When a healthy upstream returns an error during the exchange, another resolver is tried from Upstreams. The Upstreams are selected in the order specified in Policy.
@@ -315,7 +315,7 @@ Type
   `array`
   ```
 
-### .spec.upstreamResolvers.upstreams\[\] {#_specupstreamresolversupstreams}
+### .spec.upstreamResolvers.upstreams\[\] {#_spec_upstreamresolvers_upstreams_2}
 
 Description
 : Upstream can either be of type SystemResolvConf, or of type Network.
@@ -358,7 +358,7 @@ Required
 | `conditions` | `array` | conditions provide information about the state of the DNS on the cluster.<br>These are the supported DNS conditions:<br>  \* Available   - True if the following conditions are met:     \* DNS controller daemonset is available.   - False if any of those conditions are unsatisfied. |
 | `conditions[]` | `object` | OperatorCondition is just the standard condition fields. |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions provide information about the state of the DNS on the cluster.
@@ -375,7 +375,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : OperatorCondition is just the standard condition fields.
@@ -416,7 +416,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified DNS
   - `PUT`: replace status of the specified DNS
 
-### /apis/operator.openshift.io/v1/dnses {#_apisoperatoropenshiftiov1dnses}
+### /apis/operator.openshift.io/v1/dnses {#_apisoperator_openshift_iov1dnses}
 
 HTTP method
 : ```
@@ -484,7 +484,7 @@ Description
 | 202 - Accepted | [`DNS`](/docs/rest_api/operator_apis/dns-operator-openshift-io-v1#dns-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1/dnses/&#123;name&#125; {#_apisoperatoropenshiftiov1dnses_name}
+### /apis/operator.openshift.io/v1/dnses/&#123;name&#125; {#_apisoperator_openshift_iov1dnsesname}
 
 **Global path parameters**
 
@@ -588,7 +588,7 @@ Description
 | 201 - Created | [`DNS`](/docs/rest_api/operator_apis/dns-operator-openshift-io-v1#dns-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1/dnses/&#123;name&#125;/status {#_apisoperatoropenshiftiov1dnses_name_status}
+### /apis/operator.openshift.io/v1/dnses/&#123;name&#125;/status {#_apisoperator_openshift_iov1dnsesnamestatus}
 
 **Global path parameters**
 

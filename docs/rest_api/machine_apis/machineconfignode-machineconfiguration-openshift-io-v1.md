@@ -49,7 +49,7 @@ Required
 | `node` | `object` | node contains a reference to the node for this machine config node. |
 | `pool` | `object` | pool contains a reference to the machine config pool that this machine config node’s referenced node belongs to. |
 
-### .spec.configVersion {#_specconfigversion}
+### .spec.configVersion {#_spec_configversion}
 
 Description
 : configVersion holds the desired config version for the node targeted by this machine config node resource. The desired version represents the machine config the node will attempt to update to and gets set before the machine config operator validates the new machine config against the current machine config.
@@ -66,7 +66,7 @@ Required
 | --- | --- | --- |
 | `desired` | `string` | desired is the name of the machine config that the the node should be upgraded to. This value is set when the machine config pool generates a new version of its rendered configuration. When this value is changed, the machine config daemon starts the node upgrade process. This value gets set in the machine config node spec once the machine config has been targeted for upgrade and before it is validated. Must be a lowercase RFC-1123 subdomain name (https://tools.ietf.org/html/rfc1123) consisting of only lowercase alphanumeric characters, hyphens (-), and periods (.), and must start and end with an alphanumeric character, and be at most 253 characters in length. |
 
-### .spec.node {#_specnode}
+### .spec.node {#_spec_node}
 
 Description
 : node contains a reference to the node for this machine config node.
@@ -83,7 +83,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the name of the object being referenced. For example, this can represent a machine config pool or node name. Must be a lowercase RFC-1123 subdomain name (https://tools.ietf.org/html/rfc1123) consisting of only lowercase alphanumeric characters, hyphens (-), and periods (.), and must start and end with an alphanumeric character, and be at most 253 characters in length. |
 
-### .spec.pool {#_specpool}
+### .spec.pool {#_spec_pool}
 
 Description
 : pool contains a reference to the machine config pool that this machine config node’s referenced node belongs to.
@@ -119,7 +119,7 @@ Type
 | `pinnedImageSets` | `array` | pinnedImageSets describes the current and desired pinned image sets for this node. |
 | `pinnedImageSets[]` | `object` | MachineConfigNodeStatusPinnedImageSet holds information about the current, desired, and failed pinned image sets for the observed machine config node. |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions represent the observations of a machine config node’s current state. Valid types are: UpdatePrepared, UpdateExecuted, UpdatePostActionComplete, UpdateComplete, Updated, Resumed, Drained, AppliedFilesAndOS, Cordoned, Uncordoned, RebootedNode, NodeDegraded, PinnedImageSetsProgressing, and PinnedImageSetsDegraded. The following types are only available when the ImageModeStatusReporting feature gate is enabled: ImagePulledFromRegistry, AppliedOSImage, AppliedFiles The following types are only available when the NoRegistryClusterInstall feature gate is enabled: InternalReleaseImageDegraded
@@ -129,7 +129,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : Condition contains details for one aspect of the current state of this API Resource.
@@ -155,7 +155,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.configVersion {#_statusconfigversion}
+### .status.configVersion {#_status_configversion}
 
 Description
 : configVersion describes the current and desired machine config version for this node.
@@ -173,7 +173,7 @@ Required
 | `current` | `string` | current is the name of the machine config currently in use on the node. This value is updated once the machine config daemon has completed the update of the configuration for the node. This value should match the desired version unless an upgrade is in progress. Must be a lowercase RFC-1123 subdomain name (https://tools.ietf.org/html/rfc1123) consisting of only lowercase alphanumeric characters, hyphens (-), and periods (.), and must start and end with an alphanumeric character, and be at most 253 characters in length. |
 | `desired` | `string` | desired is the MachineConfig the node wants to upgrade to. This value gets set in the machine config node status once the machine config has been validated against the current machine config. Must be a lowercase RFC-1123 subdomain name (https://tools.ietf.org/html/rfc1123) consisting of only lowercase alphanumeric characters, hyphens (-), and periods (.), and must start and end with an alphanumeric character, and be at most 253 characters in length. |
 
-### .status.pinnedImageSets {#_statuspinnedimagesets}
+### .status.pinnedImageSets {#_status_pinnedimagesets}
 
 Description
 : pinnedImageSets describes the current and desired pinned image sets for this node.
@@ -183,7 +183,7 @@ Type
   `array`
   ```
 
-### .status.pinnedImageSets\[\] {#_statuspinnedimagesets}
+### .status.pinnedImageSets\[\] {#_status_pinnedimagesets_2}
 
 Description
 : MachineConfigNodeStatusPinnedImageSet holds information about the current, desired, and failed pinned image sets for the observed machine config node.
@@ -222,7 +222,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified MachineConfigNode
   - `PUT`: replace status of the specified MachineConfigNode
 
-### /apis/machineconfiguration.openshift.io/v1/machineconfignodes {#_apismachineconfigurationopenshiftiov1machineconfignodes}
+### /apis/machineconfiguration.openshift.io/v1/machineconfignodes {#_apismachineconfiguration_openshift_iov1machineconfignodes}
 
 HTTP method
 : ```
@@ -290,7 +290,7 @@ Description
 | 202 - Accepted | [`MachineConfigNode`](/docs/rest_api/machine_apis/machineconfignode-machineconfiguration-openshift-io-v1#machineconfignode-machineconfiguration-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machineconfiguration.openshift.io/v1/machineconfignodes/&#123;name&#125; {#_apismachineconfigurationopenshiftiov1machineconfignodes_name}
+### /apis/machineconfiguration.openshift.io/v1/machineconfignodes/&#123;name&#125; {#_apismachineconfiguration_openshift_iov1machineconfignodesname}
 
 **Global path parameters**
 
@@ -394,7 +394,7 @@ Description
 | 201 - Created | [`MachineConfigNode`](/docs/rest_api/machine_apis/machineconfignode-machineconfiguration-openshift-io-v1#machineconfignode-machineconfiguration-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machineconfiguration.openshift.io/v1/machineconfignodes/&#123;name&#125;/status {#_apismachineconfigurationopenshiftiov1machineconfignodes_name_status}
+### /apis/machineconfiguration.openshift.io/v1/machineconfignodes/&#123;name&#125;/status {#_apismachineconfiguration_openshift_iov1machineconfignodesnamestatus}
 
 **Global path parameters**
 

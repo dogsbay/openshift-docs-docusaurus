@@ -32,7 +32,7 @@ Depending on the object, you can use one or more of the following rule types:
 
 If you are running an IBM Z or IBM LinuxONE (`s390x`) cluster with mixed hypervisors, refer to the following table for the supported nodes to run the virtual machines.
 
-**IBM Z(R) node options**
+**IBM Z® node options**
 
 | Node architecture | Hypervisor | VM deployment | Node selection | VM architecture |
 | --- | --- | --- | --- | --- |

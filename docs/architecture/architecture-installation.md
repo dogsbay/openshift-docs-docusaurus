@@ -70,10 +70,10 @@ Review the platform support matrix to choose the installation method that meets 
 | Bare metal | X | X | X | X |
 | External |  |  | X | X |
 | Google Cloud | X | X |  |  |
-| IBM Cloud(R) Classic | X |  |  |  |
-| IBM Cloud(R) Virtual Private Cloud (VPC) | X |  |  |  |
-| IBM Power(R) |  | X | X | X |
-| IBM Z(R) or IBM(R) LinuxONE |  | X | X | X |
+| IBM Cloud® Classic | X |  |  |  |
+| IBM Cloud® Virtual Private Cloud (VPC) | X |  |  |  |
+| IBM Power® |  | X | X | X |
+| IBM Z® or IBM® LinuxONE |  | X | X | X |
 | Microsoft Azure | X | X |  |  |
 | Microsoft Azure Stack Hub | X | X |  |  |
 | None |  |  | X | X |

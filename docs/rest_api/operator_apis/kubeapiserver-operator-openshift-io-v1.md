@@ -78,7 +78,7 @@ Type
 | `serviceAccountIssuers[]` | `object` |  |
 | `version` | `string` | version is the level this availability applies to |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions is a list of conditions and their status
@@ -88,7 +88,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : OperatorCondition is just the standard condition fields.
@@ -111,7 +111,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.generations {#_statusgenerations}
+### .status.generations {#_status_generations}
 
 Description
 : generations are used to determine when an item needs to be reconciled or has changed in a way that needs a reaction.
@@ -121,7 +121,7 @@ Type
   `array`
   ```
 
-### .status.generations\[\] {#_statusgenerations}
+### .status.generations\[\] {#_status_generations_2}
 
 Description
 : GenerationStatus keeps track of the generation for a given resource so that decisions about forced updates can be made.
@@ -146,7 +146,7 @@ Required
 | `namespace` | `string` | namespace is where the thing you’re tracking is |
 | `resource` | `string` | resource is the resource type of the thing you’re tracking |
 
-### .status.nodeStatuses {#_statusnodestatuses}
+### .status.nodeStatuses {#_status_nodestatuses}
 
 Description
 : nodeStatuses track the deployment values and errors across individual nodes
@@ -156,7 +156,7 @@ Type
   `array`
   ```
 
-### .status.nodeStatuses\[\] {#_statusnodestatuses}
+### .status.nodeStatuses\[\] {#_status_nodestatuses_2}
 
 Description
 : NodeStatus provides information about the current state of a particular node managed by this operator.
@@ -181,7 +181,7 @@ Required
 | `nodeName` | `string` | nodeName is the name of the node |
 | `targetRevision` | `integer` | targetRevision is the generation of the deployment we’re trying to apply. Can not be set on creation of a nodeStatus. |
 
-### .status.serviceAccountIssuers {#_statusserviceaccountissuers}
+### .status.serviceAccountIssuers {#_status_serviceaccountissuers}
 
 Description
 : serviceAccountIssuers tracks history of used service account issuers. The item without expiration time represents the currently used service account issuer. The other items represents service account issuers that were used previously and are still being trusted. The default expiration for the items is set by the platform and it defaults to 24h. see: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/#service-account-token-volume-projection
@@ -191,7 +191,7 @@ Type
   `array`
   ```
 
-### .status.serviceAccountIssuers\[\] {#_statusserviceaccountissuers}
+### .status.serviceAccountIssuers\[\] {#_status_serviceaccountissuers_2}
 
 Description
 
@@ -223,7 +223,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified KubeAPIServer
   - `PUT`: replace status of the specified KubeAPIServer
 
-### /apis/operator.openshift.io/v1/kubeapiservers {#_apisoperatoropenshiftiov1kubeapiservers}
+### /apis/operator.openshift.io/v1/kubeapiservers {#_apisoperator_openshift_iov1kubeapiservers}
 
 HTTP method
 : ```
@@ -291,7 +291,7 @@ Description
 | 202 - Accepted | [`KubeAPIServer`](/docs/rest_api/operator_apis/kubeapiserver-operator-openshift-io-v1#kubeapiserver-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1/kubeapiservers/&#123;name&#125; {#_apisoperatoropenshiftiov1kubeapiservers_name}
+### /apis/operator.openshift.io/v1/kubeapiservers/&#123;name&#125; {#_apisoperator_openshift_iov1kubeapiserversname}
 
 **Global path parameters**
 
@@ -395,7 +395,7 @@ Description
 | 201 - Created | [`KubeAPIServer`](/docs/rest_api/operator_apis/kubeapiserver-operator-openshift-io-v1#kubeapiserver-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1/kubeapiservers/&#123;name&#125;/status {#_apisoperatoropenshiftiov1kubeapiservers_name_status}
+### /apis/operator.openshift.io/v1/kubeapiservers/&#123;name&#125;/status {#_apisoperator_openshift_iov1kubeapiserversnamestatus}
 
 **Global path parameters**
 

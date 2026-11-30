@@ -10,7 +10,7 @@ sidebar_position: 5
 Description
 : AlertingRule represents a set of user-defined Prometheus rule groups containing alerting rules.  This resource is the supported method for cluster admins to create alerts based on metrics recorded by the platform monitoring stack in OpenShift, i.e. the Prometheus instance deployed to the openshift-monitoring namespace.  You might use this to create custom alerting rules not shipped with OpenShift based on metrics from components such as the node_exporter, which provides machine-level metrics such as CPU usage, or kube-state-metrics, which provides metrics on Kubernetes usage.
 
-  The API is mostly compatible with the upstream PrometheusRule type from the prometheus-operator.  The primary difference being that recording rules are not allowed here -- only alerting rules.  For each AlertingRule resource created, a corresponding PrometheusRule will be created in the openshift-monitoring namespace.  OpenShift requires admins to use the AlertingRule resource rather than the upstream type in order to allow better OpenShift specific defaulting and validation, while not modifying the upstream APIs directly.
+  The API is mostly compatible with the upstream PrometheusRule type from the prometheus-operator.  The primary difference being that recording rules are not allowed here — only alerting rules.  For each AlertingRule resource created, a corresponding PrometheusRule will be created in the openshift-monitoring namespace.  OpenShift requires admins to use the AlertingRule resource rather than the upstream type in order to allow better OpenShift specific defaulting and validation, while not modifying the upstream APIs directly.
 
   You can find upstream API documentation for PrometheusRule resources here:
 
@@ -54,7 +54,7 @@ Required
 | `groups` | `array` | groups is a list of grouped alerting rules.  Rule groups are the unit at which Prometheus parallelizes rule processing.  All rules in a single group share a configured evaluation interval.  All rules in the group will be processed together on this interval, sequentially, and all rules will be processed.<br>It’s common to group related alerting rules into a single AlertingRule resources, and within that resource, closely related alerts, or simply alerts with the same interval, into individual groups.  You are also free to create AlertingRule resources with only a single rule group, but be aware that this can have a performance impact on Prometheus if the group is extremely large or has very complex query expressions to evaluate. Spreading very complex rules across multiple groups to allow them to be processed in parallel is also a common use-case. |
 | `groups[]` | `object` | RuleGroup is a list of sequentially evaluated alerting rules. |
 
-### .spec.groups {#_specgroups}
+### .spec.groups {#_spec_groups}
 
 Description
 : groups is a list of grouped alerting rules.  Rule groups are the unit at which Prometheus parallelizes rule processing.  All rules in a single group share a configured evaluation interval.  All rules in the group will be processed together on this interval, sequentially, and all rules will be processed.
@@ -66,7 +66,7 @@ Type
   `array`
   ```
 
-### .spec.groups\[\] {#_specgroups}
+### .spec.groups\[\] {#_spec_groups_2}
 
 Description
 : RuleGroup is a list of sequentially evaluated alerting rules.
@@ -87,7 +87,7 @@ Required
 | `rules` | `array` | rules is a list of sequentially evaluated alerting rules.  Prometheus may process rule groups in parallel, but rules within a single group are always processed sequentially, and all rules are processed. |
 | `rules[]` | `object` | Rule describes an alerting rule. See Prometheus documentation: - https://www.prometheus.io/docs/prometheus/latest/configuration/alerting_rules |
 
-### .spec.groups\[\].rules {#_specgroupsrules}
+### .spec.groups\[\].rules {#_spec_groups_rules}
 
 Description
 : rules is a list of sequentially evaluated alerting rules.  Prometheus may process rule groups in parallel, but rules within a single group are always processed sequentially, and all rules are processed.
@@ -97,7 +97,7 @@ Type
   `array`
   ```
 
-### .spec.groups\[\].rules\[\] {#_specgroupsrules}
+### .spec.groups\[\].rules\[\] {#_spec_groups_rules_2}
 
 Description
 : Rule describes an alerting rule. See Prometheus documentation:
@@ -136,7 +136,7 @@ Type
 | `observedGeneration` | `integer` | observedGeneration is the last generation change you’ve dealt with. |
 | `prometheusRule` | `object` | prometheusRule is the generated PrometheusRule for this AlertingRule.  Each AlertingRule instance results in a generated PrometheusRule object in the same namespace, which is always the openshift-monitoring namespace. |
 
-### .status.prometheusRule {#_statusprometheusrule}
+### .status.prometheusRule {#_status_prometheusrule}
 
 Description
 : prometheusRule is the generated PrometheusRule for this AlertingRule.  Each AlertingRule instance results in a generated PrometheusRule object in the same namespace, which is always the openshift-monitoring namespace.
@@ -173,7 +173,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified AlertingRule
   - `PUT`: replace status of the specified AlertingRule
 
-### /apis/monitoring.openshift.io/v1/alertingrules {#_apismonitoringopenshiftiov1alertingrules}
+### /apis/monitoring.openshift.io/v1/alertingrules {#_apismonitoring_openshift_iov1alertingrules}
 
 HTTP method
 : ```
@@ -192,7 +192,7 @@ Description
 | 200 - OK | [`AlertingRuleList`](/docs/rest_api/objects#io-openshift-monitoring-v1-AlertingRuleList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/monitoring.openshift.io/v1/namespaces/&#123;namespace&#125;/alertingrules {#_apismonitoringopenshiftiov1namespaces_namespace_alertingrules}
+### /apis/monitoring.openshift.io/v1/namespaces/&#123;namespace&#125;/alertingrules {#_apismonitoring_openshift_iov1namespacesnamespacealertingrules}
 
 HTTP method
 : ```
@@ -260,7 +260,7 @@ Description
 | 202 - Accepted | [`AlertingRule`](/docs/rest_api/monitoring_apis/alertingrule-monitoring-openshift-io-v1#alertingrule-monitoring-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/monitoring.openshift.io/v1/namespaces/&#123;namespace&#125;/alertingrules/&#123;name&#125; {#_apismonitoringopenshiftiov1namespaces_namespace_alertingrules_name}
+### /apis/monitoring.openshift.io/v1/namespaces/&#123;namespace&#125;/alertingrules/&#123;name&#125; {#_apismonitoring_openshift_iov1namespacesnamespacealertingrulesname}
 
 **Global path parameters**
 
@@ -364,7 +364,7 @@ Description
 | 201 - Created | [`AlertingRule`](/docs/rest_api/monitoring_apis/alertingrule-monitoring-openshift-io-v1#alertingrule-monitoring-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/monitoring.openshift.io/v1/namespaces/&#123;namespace&#125;/alertingrules/&#123;name&#125;/status {#_apismonitoringopenshiftiov1namespaces_namespace_alertingrules_name_status}
+### /apis/monitoring.openshift.io/v1/namespaces/&#123;namespace&#125;/alertingrules/&#123;name&#125;/status {#_apismonitoring_openshift_iov1namespacesnamespacealertingrulesnamestatus}
 
 **Global path parameters**
 

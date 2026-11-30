@@ -54,7 +54,7 @@ Required
 | `title` | `string` | title of the YAML sample. |
 | `yaml` | `string` | yaml is the YAML sample to display. |
 
-### .spec.targetResource {#_spectargetresource}
+### .spec.targetResource {#_spec_targetresource}
 
 Description
 : targetResource contains apiVersion and kind of the resource YAML sample is representating.
@@ -83,7 +83,7 @@ The following API endpoints are available:
   - `PATCH`: partially update the specified ConsoleYAMLSample
   - `PUT`: replace the specified ConsoleYAMLSample
 
-### /apis/console.openshift.io/v1/consoleyamlsamples {#_apisconsoleopenshiftiov1consoleyamlsamples}
+### /apis/console.openshift.io/v1/consoleyamlsamples {#_apisconsole_openshift_iov1consoleyamlsamples}
 
 HTTP method
 : ```
@@ -151,7 +151,7 @@ Description
 | 202 - Accepted | [`ConsoleYAMLSample`](/docs/rest_api/console_apis/consoleyamlsample-console-openshift-io-v1#consoleyamlsample-console-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/console.openshift.io/v1/consoleyamlsamples/&#123;name&#125; {#_apisconsoleopenshiftiov1consoleyamlsamples_name}
+### /apis/console.openshift.io/v1/consoleyamlsamples/&#123;name&#125; {#_apisconsole_openshift_iov1consoleyamlsamplesname}
 
 **Global path parameters**
 

@@ -7,19 +7,19 @@ sidebar_position: 4
 
 <a id="installing-restricted-networks-ibm-z"></a>
 
-You can install OpenShift Container Platform on IBM Z(R) or IBM(R) LinuxONE by using z/VM on infrastructure that you provision in a disconnected environment, using an internal mirror of the installation release content.
+You can install OpenShift Container Platform on IBM Z® or IBM® LinuxONE by using z/VM on infrastructure that you provision in a disconnected environment, using an internal mirror of the installation release content.
 
 :::note
 
-While this document refers to only IBM Z(R), all information in it also applies to IBM(R) LinuxONE.
+While this document refers to only IBM Z®, all information in it also applies to IBM® LinuxONE.
 
 :::
 
 ## Prerequisites for installing a cluster on IBM Z in a disconnected environment {#prereqs-ibm-z-upi-disconnected_installing-restricted-networks-ibm-z}
 
-Before you install OpenShift Container Platform on IBM Z(R) using user-provisioned infrastructure in a disconnected environment, you must complete prerequisite tasks that prepare your mirrored registry, storage, and network environment.
+Before you install OpenShift Container Platform on IBM Z® using user-provisioned infrastructure in a disconnected environment, you must complete prerequisite tasks that prepare your mirrored registry, storage, and network environment.
 
-- You have completed the tasks in preparing to install a cluster on IBM Z(R) using user-provisioned infrastructure.
+- You have completed the tasks in preparing to install a cluster on IBM Z® using user-provisioned infrastructure.
 - You reviewed details about the OpenShift Container Platform installation and update processes.
 - You read the documentation on selecting a cluster installation method and preparing it for users.
 - You mirrored the images for a disconnected installation to your registry and obtained the `imageContentSources` data for your version of OpenShift Container Platform.
@@ -241,9 +241,9 @@ Installing the cluster requires that you manually create the installation config
 
 **Additional resources**
 
-- [Installation configuration parameters for IBM Z(R)](/docs/installing/installing_ibm_z/installation-config-parameters-ibm-z#installation-config-parameters-ibm-z)
+- [Installation configuration parameters for IBM Z®](/docs/installing/installing_ibm_z/installation-config-parameters-ibm-z#installation-config-parameters-ibm-z)
 
-### Sample install-config.yaml file for IBM Z {#_sample_install-configyaml_file_for_ibm_z_title}
+### Sample install-config.yaml file for IBM Z {#_sample_install_config_yaml_file_for_ibm_z}
 
 You can customize the `install-config.yaml` file to specify more details about your OpenShift Container Platform cluster platform or modify the values of the required parameters.
 
@@ -353,7 +353,7 @@ Class E CIDR range is reserved for a future use. To use the Class E CIDR range, 
 : Specifies the IP address pool to use for service IP addresses. You can enter only one IP address pool. This block must not overlap with existing physical networks. If you need to access the services from an external network, configure load balancers and routers to manage the traffic.
 
 `platform`
-: Specifies the platform. You must set the platform to `none`. You cannot provide additional platform configuration variables for IBM Z(R) infrastructure.
+: Specifies the platform. You must set the platform to `none`. You cannot provide additional platform configuration variables for IBM Z® infrastructure.
 
 :::warning
 
@@ -936,14 +936,14 @@ The installation program that generates the manifest and Ignition files is archi
 
 ## Configuring boot volume encryption in an IBM Z or IBM LinuxONE environment {#configuring-boot-volume-encryption-ibm-z-linuxone-environment_installing-restricted-networks-ibm-z}
 
-You can optionally encrypt the boot volumes of your OpenShift Container Platform control plane and compute nodes on IBM Z(R) or IBM(R) LinuxONE by using LUKS encryption via IBM(R) Crypto Express (CEX) or Network Bound Disk Encryption (NBDE).
+You can optionally encrypt the boot volumes of your OpenShift Container Platform control plane and compute nodes on IBM Z® or IBM® LinuxONE by using LUKS encryption via IBM® Crypto Express (CEX) or Network Bound Disk Encryption (NBDE).
 
-- Linux Unified Key Setup (LUKS) encryption via IBM(R) Crypto Express (CEX)
+- Linux Unified Key Setup (LUKS) encryption via IBM® Crypto Express (CEX)
 - Network Bound Disk Encryption (NBDE)
 
 ### LUKS encryption via CEX in an IBM Z or IBM LinuxONE environment {#configuring-luks-encryption-via-cex-ibm-z-linuxone-environment_installing-restricted-networks-ibm-z}
 
-Enabling hardware-based Linux Unified Key Setup (LUKS) encryption via IBM(R) Crypto Express (CEX) in an IBM Z(R) or IBM(R) LinuxONE environment requires additional steps.
+Enabling hardware-based Linux Unified Key Setup (LUKS) encryption via IBM® Crypto Express (CEX) in an IBM Z® or IBM® LinuxONE environment requires additional steps.
 
 **Prerequisites**
 
@@ -1056,7 +1056,7 @@ Enabling hardware-based Linux Unified Key Setup (LUKS) encryption via IBM(R) Cry
 
 ### Configuring NBDE with static IP in an IBM Z or IBM LinuxONE environment {#configuring-nbde-static-ip-ibm-z-linuxone-environment_installing-restricted-networks-ibm-z}
 
-Enabling NBDE disk encryption in an IBM Z(R) or IBM(R) LinuxONE environment requires additional steps.
+Enabling NBDE disk encryption in an IBM Z® or IBM® LinuxONE environment requires additional steps.
 
 **Prerequisites**
 
@@ -1160,7 +1160,7 @@ Enabling NBDE disk encryption in an IBM Z(R) or IBM(R) LinuxONE environment requ
 
 ## Installing RHCOS and starting the OpenShift Container Platform bootstrap process {#installation-user-infra-machines-iso-ibm-z_installing-restricted-networks-ibm-z}
 
-To install OpenShift Container Platform on IBM Z(R) infrastructure that you provision, you must install Red Hat Enterprise Linux CoreOS (RHCOS) on z/VM guest virtual machines.
+To install OpenShift Container Platform on IBM Z® infrastructure that you provision, you must install Red Hat Enterprise Linux CoreOS (RHCOS) on z/VM guest virtual machines.
 
 When you install RHCOS, you must provide the Ignition config file that was generated by the OpenShift Container Platform installation program for the type of machine you are installing.
 
@@ -1171,7 +1171,7 @@ Complete the following steps to create the machines.
 **Prerequisites**
 
 - An HTTP or HTTPS server running on your provisioning machine that is accessible to the machines you create.
-- If you want to enable secure boot, you have obtained the appropriate Red Hat Product Signing Key and read [Secure boot on IBM Z and IBM LinuxONE](https://www.ibm.com/docs/en/linux-on-systems?topic=security-secure-boot-linux-onibm-z-linuxone) in IBM(R) documentation.
+- If you want to enable secure boot, you have obtained the appropriate Red Hat Product Signing Key and read [Secure boot on IBM Z and IBM LinuxONE](https://www.ibm.com/docs/en/linux-on-systems?topic=security-secure-boot-linux-onibm-z-linuxone) in IBM® documentation.
 
 **Procedure**
 
@@ -1276,9 +1276,9 @@ Complete the following steps to create the machines.
    ```
 
    Write all options in the parameter file as a single line and make sure you have no newline characters.
-6. Transfer the initramfs, kernel, parameter files, and RHCOS images to z/VM, for example with FTP. For details about how to transfer the files with FTP and boot from the virtual reader, see [Booting the installation on IBM Z(R) to install RHEL in z/VM](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html-single/interactively_installing_rhel_over_the_network/index#installing-under-z-vm_booting-the-installation-media).
+6. Transfer the initramfs, kernel, parameter files, and RHCOS images to z/VM, for example with FTP. For details about how to transfer the files with FTP and boot from the virtual reader, see [Booting the installation on IBM Z® to install RHEL in z/VM](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html-single/interactively_installing_rhel_over_the_network/index#installing-under-z-vm_booting-the-installation-media).
 7. Punch the files to the virtual reader of the z/VM guest virtual machine that is to become your bootstrap node.
-   See [PUNCH](https://www.ibm.com/docs/en/zvm/latest?topic=commands-punch) (IBM(R) Documentation).
+   See [PUNCH](https://www.ibm.com/docs/en/zvm/latest?topic=commands-punch) (IBM® Documentation).
 
    :::tip
 
@@ -1291,7 +1291,7 @@ Complete the following steps to create the machines.
    $ ipl c
    ```
 
-   See [IPL](https://www.ibm.com/docs/en/zvm/latest?topic=commands-ipl) (IBM(R) Documentation).
+   See [IPL](https://www.ibm.com/docs/en/zvm/latest?topic=commands-ipl) (IBM® Documentation).
 10. Repeat this procedure for the other machines in the cluster.
 
 ### Networking and bonding options for ISO installations {#installation-user-infra-machines-routing-bonding_installing-restricted-networks-ibm-z}
@@ -1785,14 +1785,14 @@ Configure a persistent volume, which is required for production clusters. Where 
 
 You can also allow the image registry to use block storage types by using the `Recreate` rollout strategy during upgrades.
 
-#### Configure registry storage for IBM Z {#_configure_registry_storage_for_ibm_z_title}
+#### Configure registry storage for IBM Z {#_configure_registry_storage_for_ibm_z}
 
 As a cluster administrator, following installation you must configure your registry to use storage.
 
 **Prerequisites**
 
 - You have access to the cluster as a user with the `cluster-admin` role.
-- You have a cluster on IBM Z(R).
+- You have a cluster on IBM Z®.
 - You have provisioned persistent storage for your cluster, such as Red Hat OpenShift Data Foundation.
   :::warning
 

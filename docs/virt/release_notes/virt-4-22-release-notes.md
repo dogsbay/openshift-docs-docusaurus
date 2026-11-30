@@ -32,8 +32,8 @@ Configure PSRP, WINRM, or SSH to manage Windows-detected hosts in OpenShift Virt
 
   [CNV-73306](https://redhat.atlassian.net/browse/CNV-73306)
 
-Configuring PCI passthrough for the IBM(R) Spyre Accelerator for VMs on IBM Z(R) and IBM(R) LinuxONE is generally available
-: You can attach the IBM(R) Spyre Accelerator to VMs using PCI passthrough on IBM(R) z17 and IBM(R) LinuxONE Emperor 5 or later. The IBM(R) Spyre Accelerator enhances AI inferencing capabilities on IBM Z(R) and IBM(R) LinuxONE systems.
+Configuring PCI passthrough for the IBM® Spyre Accelerator for VMs on IBM Z® and IBM® LinuxONE is generally available
+: You can attach the IBM® Spyre Accelerator to VMs using PCI passthrough on IBM® z17 and IBM® LinuxONE Emperor 5 or later. The IBM® Spyre Accelerator enhances AI inferencing capabilities on IBM Z® and IBM® LinuxONE systems.
 
   For more information, see [Configuring PCI passthrough](/docs/virt/managing_vms/advanced_vm_management/virt-configuring-pci-passthrough#virt-configuring-pci-passthrough).
 

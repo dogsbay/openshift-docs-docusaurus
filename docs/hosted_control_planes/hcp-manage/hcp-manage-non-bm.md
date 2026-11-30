@@ -263,7 +263,7 @@ When you need more capacity in your hosted cluster and spare agents are availabl
 
    :::note
 
-   For IBM Z(R) agents, if you are using an OSA network device in Processor Resource/Systems Manager (PR/SM) mode, auto scaling is not supported. You must delete the old agent manually and scale up the node pool because the new agent joins during the scale down process.
+   For IBM Z® agents, if you are using an OSA network device in Processor Resource/Systems Manager (PR/SM) mode, auto scaling is not supported. You must delete the old agent manually and scale up the node pool because the new agent joins during the scale down process.
 
    :::
 
@@ -287,7 +287,7 @@ If needed, you can disable node auto-scaling for the hosted cluster.
 - [Scaling down the data plane to zero](/docs/hosted_control_planes/hcp-machine-config#scale-down-data-plane_hcp-machine-config)
 - [Scaling up and down workloads in a hosted cluster](/docs/hosted_control_planes/hcp-machine-config#scale-up-down-autoscaler-hcp_hcp-machine-config)
 
-## Handling ingress in a hosted cluster on non-bare-metal agent machines {#_handling_ingress_in_a_hosted_cluster_on_non-bare-metal_agent_machines}
+## Handling ingress in a hosted cluster on non-bare-metal agent machines {#_handling_ingress_in_a_hosted_cluster_on_non_bare_metal_agent_machines}
 
 Every OpenShift Container Platform cluster has a default application Ingress Controller that typically has an external DNS record associated with it.
 
@@ -440,7 +440,7 @@ To set up a load balancer and wildcard DNS record for the `*.apps` domain, perfo
 
 - [About MetalLB and the MetalLB Operator](/docs/networking/networking_operators/metallb-operator/about-metallb#about-metallb_about-metallb)
 
-## Enabling machine health checks on non-bare-metal agent machines {#_enabling_machine_health_checks_on_non-bare-metal_agent_machines}
+## Enabling machine health checks on non-bare-metal agent machines {#_enabling_machine_health_checks_on_non_bare_metal_agent_machines}
 
 You can enable machine health checks on bare metal to repair and replace unhealthy managed cluster nodes automatically. You must have additional agent machines that are ready to install in the managed cluster.
 
@@ -476,7 +476,7 @@ To enable machine health checks in your hosted cluster, modify the `NodePool` re
    $ oc get nodepool -n <hosted_cluster_namespace> <nodepool_name> -o yaml | grep autoRepair
    ```
 
-## Disabling machine health checks on non-bare-metal agent machines {#_disabling_machine_health_checks_on_non-bare-metal_agent_machines}
+## Disabling machine health checks on non-bare-metal agent machines {#_disabling_machine_health_checks_on_non_bare_metal_agent_machines}
 
 To disable machine health checks for the managed cluster nodes, modify the `NodePool` resource.
 

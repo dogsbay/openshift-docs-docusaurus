@@ -64,7 +64,7 @@ Required
 | `sharedCounters` | `array` | SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.<br>The names of the counter sets must be unique in the ResourcePool.<br>Only one of Devices and SharedCounters can be set in a ResourceSlice.<br>The maximum number of counter sets is 8. |
 | `sharedCounters[]` | `object` | CounterSet defines a named set of counters that are available to be used by devices defined in the ResourcePool.<br>The counters are not allocatable by themselves, but can be referenced by devices. When a device is allocated, the portion of counters it uses will no longer be available for use by other devices. |
 
-### .spec.devices {#_specdevices}
+### .spec.devices {#_spec_devices}
 
 Description
 : Devices lists some or all of the devices in this pool.
@@ -78,7 +78,7 @@ Type
   `array`
   ```
 
-### .spec.devices\[\] {#_specdevices}
+### .spec.devices\[\] {#_spec_devices_2}
 
 Description
 : Device represents one individual hardware instance that can be selected based on its attributes. Besides the name, exactly one field must be set.
@@ -110,7 +110,7 @@ Required
 | `taints` | `array` | If specified, these are the driver-defined taints.<br>The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.<br>This is an alpha field and requires enabling the DRADeviceTaints feature gate. |
 | `taints[]` | `object` | The device this taint is attached to has the "effect" on any claim which does not tolerate the taint and, through the claim, to pods using the claim. |
 
-### .spec.devices\[\].attributes {#_specdevicesattributes}
+### .spec.devices\[\].attributes {#_spec_devices_attributes}
 
 Description
 : Attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
@@ -122,7 +122,7 @@ Type
   `object`
   ```
 
-### .spec.devices\[\].attributes&#123;&#125; {#_specdevicesattributes}
+### .spec.devices\[\].attributes&#123;&#125; {#_spec_devices_attributes_2}
 
 Description
 : DeviceAttribute must have exactly one field set.
@@ -139,7 +139,7 @@ Type
 | `string` | `string` | StringValue is a string. Must not be longer than 64 characters. |
 | `version` | `string` | VersionValue is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters. |
 
-### .spec.devices\[\].capacity {#_specdevicescapacity}
+### .spec.devices\[\].capacity {#_spec_devices_capacity}
 
 Description
 : Capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
@@ -151,7 +151,7 @@ Type
   `object`
   ```
 
-### .spec.devices\[\].capacity&#123;&#125; {#_specdevicescapacity}
+### .spec.devices\[\].capacity&#123;&#125; {#_spec_devices_capacity_2}
 
 Description
 : DeviceCapacity describes a quantity associated with a device.
@@ -169,7 +169,7 @@ Required
 | `requestPolicy` | `object` | CapacityRequestPolicy defines how requests consume device capacity.<br>Must not set more than one ValidRequestValues. |
 | `value` | [`Quantity`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-api-resource-Quantity) | Value defines how much of a certain capacity that device has.<br>This field reflects the fixed total capacity and does not change. The consumed amount is tracked separately by scheduler and does not affect this value. |
 
-### .spec.devices\[\].capacity&#123;&#125;.requestPolicy {#_specdevicescapacityrequestpolicy}
+### .spec.devices\[\].capacity&#123;&#125;.requestPolicy {#_spec_devices_capacity_requestpolicy}
 
 Description
 : CapacityRequestPolicy defines how requests consume device capacity.
@@ -187,7 +187,7 @@ Type
 | `validRange` | `object` | CapacityRequestPolicyRange defines a valid range for consumable capacity values.<br>  - If the requested amount is less than Min, it is rounded up to the Min value.   - If Step is set and the requested amount is between Min and Max but not aligned with Step,     it will be rounded up to the next value equal to Min + (n \* Step).   - If Step is not set, the requested amount is used as-is if it falls within the range Min to Max (if set).   - If the requested or rounded amount exceeds Max (if set), the request does not satisfy the policy,     and the device cannot be allocated. |
 | `validValues` | [`array (Quantity)`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-api-resource-Quantity) | ValidValues defines a set of acceptable quantity values in consuming requests.<br>Must not contain more than 10 entries. Must be sorted in ascending order.<br>If this field is set, Default must be defined and it must be included in ValidValues list.<br>If the requested amount does not match any valid value but smaller than some valid values, the scheduler calculates the smallest valid value that is greater than or equal to the request. That is: min(ceil(requestedValue) ∈ validValues), where requestedValue ≤ max(validValues).<br>If the requested amount exceeds all valid values, the request violates the policy, and this device cannot be allocated. |
 
-### .spec.devices\[\].capacity&#123;&#125;.requestPolicy.validRange {#_specdevicescapacityrequestpolicyvalidrange}
+### .spec.devices\[\].capacity&#123;&#125;.requestPolicy.validRange {#_spec_devices_capacity_requestpolicy_validrange}
 
 Description
 : CapacityRequestPolicyRange defines a valid range for consumable capacity values.
@@ -211,7 +211,7 @@ Required
 | `min` | [`Quantity`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-api-resource-Quantity) | Min specifies the minimum capacity allowed for a consumption request.<br>Min must be greater than or equal to zero, and less than or equal to the capacity value. requestPolicy.default must be more than or equal to the minimum. |
 | `step` | [`Quantity`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-api-resource-Quantity) | Step defines the step size between valid capacity amounts within the range.<br>Max (if set) and requestPolicy.default must be a multiple of Step. Min + Step must be less than or equal to the capacity value. |
 
-### .spec.devices\[\].consumesCounters {#_specdevicesconsumescounters}
+### .spec.devices\[\].consumesCounters {#_spec_devices_consumescounters}
 
 Description
 : ConsumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
@@ -225,7 +225,7 @@ Type
   `array`
   ```
 
-### .spec.devices\[\].consumesCounters\[\] {#_specdevicesconsumescounters}
+### .spec.devices\[\].consumesCounters\[\] {#_spec_devices_consumescounters_2}
 
 Description
 : DeviceCounterConsumption defines a set of counters that a device will consume from a CounterSet.
@@ -245,7 +245,7 @@ Required
 | `counters` | `object` | Counters defines the counters that will be consumed by the device.<br>The maximum number of counters is 32. |
 | `counters{}` | `object` | Counter describes a quantity associated with a device. |
 
-### .spec.devices\[\].consumesCounters\[\].counters {#_specdevicesconsumescounterscounters}
+### .spec.devices\[\].consumesCounters\[\].counters {#_spec_devices_consumescounters_counters}
 
 Description
 : Counters defines the counters that will be consumed by the device.
@@ -257,7 +257,7 @@ Type
   `object`
   ```
 
-### .spec.devices\[\].consumesCounters\[\].counters&#123;&#125; {#_specdevicesconsumescounterscounters}
+### .spec.devices\[\].consumesCounters\[\].counters&#123;&#125; {#_spec_devices_consumescounters_counters_2}
 
 Description
 : Counter describes a quantity associated with a device.
@@ -274,7 +274,7 @@ Required
 | --- | --- | --- |
 | `value` | [`Quantity`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-api-resource-Quantity) | Value defines how much of a certain device counter is available. |
 
-### .spec.devices\[\].taints {#_specdevicestaints}
+### .spec.devices\[\].taints {#_spec_devices_taints}
 
 Description
 : If specified, these are the driver-defined taints.
@@ -288,7 +288,7 @@ Type
   `array`
   ```
 
-### .spec.devices\[\].taints\[\] {#_specdevicestaints}
+### .spec.devices\[\].taints\[\] {#_spec_devices_taints_2}
 
 Description
 : The device this taint is attached to has the "effect" on any claim which does not tolerate the taint and, through the claim, to pods using the claim.
@@ -309,7 +309,7 @@ Required
 | `timeAdded` | [`Time`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | TimeAdded represents the time at which the taint was added. Added automatically during create or update if not set. |
 | `value` | `string` | The taint value corresponding to the taint key. Must be a label value. |
 
-### .spec.pool {#_specpool}
+### .spec.pool {#_spec_pool}
 
 Description
 : ResourcePool describes the pool that ResourceSlices belong to.
@@ -330,7 +330,7 @@ Required
 | `name` | `string` | Name is used to identify the pool. For node-local devices, this is often the node name, but this is not required.<br>It must not be longer than 253 characters and must consist of one or more DNS sub-domains separated by slashes. This field is immutable. |
 | `resourceSliceCount` | `integer` | ResourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.<br>Consumers can use this to check whether they have seen all ResourceSlices belonging to the same pool. |
 
-### .spec.sharedCounters {#_specsharedcounters}
+### .spec.sharedCounters {#_spec_sharedcounters}
 
 Description
 : SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
@@ -346,7 +346,7 @@ Type
   `array`
   ```
 
-### .spec.sharedCounters\[\] {#_specsharedcounters}
+### .spec.sharedCounters\[\] {#_spec_sharedcounters_2}
 
 Description
 : CounterSet defines a named set of counters that are available to be used by devices defined in the ResourcePool.
@@ -368,7 +368,7 @@ Required
 | `counters{}` | `object` | Counter describes a quantity associated with a device. |
 | `name` | `string` | Name defines the name of the counter set. It must be a DNS label. |
 
-### .spec.sharedCounters\[\].counters {#_specsharedcounterscounters}
+### .spec.sharedCounters\[\].counters {#_spec_sharedcounters_counters}
 
 Description
 : Counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
@@ -380,7 +380,7 @@ Type
   `object`
   ```
 
-### .spec.sharedCounters\[\].counters&#123;&#125; {#_specsharedcounterscounters}
+### .spec.sharedCounters\[\].counters&#123;&#125; {#_spec_sharedcounters_counters_2}
 
 Description
 : Counter describes a quantity associated with a device.
@@ -415,7 +415,7 @@ The following API endpoints are available:
 - `/apis/resource.k8s.io/v1/watch/resourceslices/{name}`
   - `GET`: watch changes to an object of kind ResourceSlice. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
 
-### /apis/resource.k8s.io/v1/resourceslices {#_apisresourcek8siov1resourceslices}
+### /apis/resource.k8s.io/v1/resourceslices {#_apisresource_k8s_iov1resourceslices}
 
 HTTP method
 : ```
@@ -489,7 +489,7 @@ Description
 | 202 - Accepted | [`ResourceSlice`](/docs/rest_api/schedule_and_quota_apis/resourceslice-resource-k8s-io-v1#resourceslice-resource-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/resource.k8s.io/v1/watch/resourceslices {#_apisresourcek8siov1watchresourceslices}
+### /apis/resource.k8s.io/v1/watch/resourceslices {#_apisresource_k8s_iov1watchresourceslices}
 
 HTTP method
 : ```
@@ -508,7 +508,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/resource.k8s.io/v1/resourceslices/&#123;name&#125; {#_apisresourcek8siov1resourceslices_name}
+### /apis/resource.k8s.io/v1/resourceslices/&#123;name&#125; {#_apisresource_k8s_iov1resourceslicesname}
 
 **Global path parameters**
 
@@ -613,7 +613,7 @@ Description
 | 201 - Created | [`ResourceSlice`](/docs/rest_api/schedule_and_quota_apis/resourceslice-resource-k8s-io-v1#resourceslice-resource-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/resource.k8s.io/v1/watch/resourceslices/&#123;name&#125; {#_apisresourcek8siov1watchresourceslices_name}
+### /apis/resource.k8s.io/v1/watch/resourceslices/&#123;name&#125; {#_apisresource_k8s_iov1watchresourceslicesname}
 
 **Global path parameters**
 

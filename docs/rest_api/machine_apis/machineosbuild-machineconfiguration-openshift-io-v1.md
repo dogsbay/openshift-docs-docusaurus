@@ -49,7 +49,7 @@ Required
 | `machineOSConfig` | `object` | machineOSConfig references the MachineOSConfig resource that this image build extends. |
 | `renderedImagePushSpec` | `string` | renderedImagePushSpec is set by the Machine Config Operator from the MachineOSConfig object this build is attached to. This field describes the location of the final image, which will be pushed by the build once complete. The format of the image push spec is: host\[:port\]\[/namespace\]/name:&lt;tag> or svc_name.namespace.svc\[:port\]/repository/name:&lt;tag>. The length of the push spec must be between 1 to 447 characters. |
 
-### .spec.machineConfig {#_specmachineconfig}
+### .spec.machineConfig {#_spec_machineconfig}
 
 Description
 : machineConfig points to the rendered MachineConfig resource to be included in this image build.
@@ -66,7 +66,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the name of the rendered MachineConfig object. This value should be between 10 and 253 characters, and must contain only lowercase alphanumeric characters, hyphens and periods, and should start and end with an alphanumeric character. |
 
-### .spec.machineOSConfig {#_specmachineosconfig}
+### .spec.machineOSConfig {#_spec_machineosconfig}
 
 Description
 : machineOSConfig references the MachineOSConfig resource that this image build extends.
@@ -104,7 +104,7 @@ Type
 | `relatedObjects` | `array` | relatedObjects is a list of references to ephemeral objects such as ConfigMaps or Secrets that are meant to be consumed while the build process runs. After a successful build or when this MachineOSBuild is deleted, these ephemeral objects will be removed. In the event of a failed build, the objects will remain until the build is removed to allow for inspection. |
 | `relatedObjects[]` | `object` | ObjectReference contains enough information to let you inspect or modify the referred object. |
 
-### .status.builder {#_statusbuilder}
+### .status.builder {#_status_builder}
 
 Description
 : builder describes the image builder backend used for this build.
@@ -122,7 +122,7 @@ Required
 | `imageBuilderType` | `string` | imageBuilderType describes the type of image builder used to build this image. Valid values are Job only. When set to Job, a pod based builder, using buildah, is launched to build the specified image. |
 | `job` | `object` | job is a reference to the job object that is managing the image build. This is required if the imageBuilderType is Job, and forbidden otherwise. |
 
-### .status.builder.job {#_statusbuilderjob}
+### .status.builder.job {#_status_builder_job}
 
 Description
 : job is a reference to the job object that is managing the image build. This is required if the imageBuilderType is Job, and forbidden otherwise.
@@ -144,7 +144,7 @@ Required
 | `namespace` | `string` | namespace of the referent. This value should consist of at most 63 characters, and of only lowercase alphanumeric characters and hyphens, and should start and end with an alphanumeric character. |
 | `resource` | `string` | resource of the referent. This value should consist of at most 63 characters, and of only lowercase alphanumeric characters and hyphens, and should start with an alphabetic character and end with an alphanumeric character. Example: "deployments", "deploymentconfigs", "pods", etc. |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions are state related conditions for the build. Valid types are: Prepared, Building, Failed, Interrupted, and Succeeded. Once a Build is marked as Failed, Interrupted or Succeeded, no future conditions can be set.
@@ -154,7 +154,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : Condition contains details for one aspect of the current state of this API Resource.
@@ -180,7 +180,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.relatedObjects {#_statusrelatedobjects}
+### .status.relatedObjects {#_status_relatedobjects}
 
 Description
 : relatedObjects is a list of references to ephemeral objects such as ConfigMaps or Secrets that are meant to be consumed while the build process runs. After a successful build or when this MachineOSBuild is deleted, these ephemeral objects will be removed. In the event of a failed build, the objects will remain until the build is removed to allow for inspection.
@@ -190,7 +190,7 @@ Type
   `array`
   ```
 
-### .status.relatedObjects\[\] {#_statusrelatedobjects}
+### .status.relatedObjects\[\] {#_status_relatedobjects_2}
 
 Description
 : ObjectReference contains enough information to let you inspect or modify the referred object.
@@ -230,7 +230,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified MachineOSBuild
   - `PUT`: replace status of the specified MachineOSBuild
 
-### /apis/machineconfiguration.openshift.io/v1/machineosbuilds {#_apismachineconfigurationopenshiftiov1machineosbuilds}
+### /apis/machineconfiguration.openshift.io/v1/machineosbuilds {#_apismachineconfiguration_openshift_iov1machineosbuilds}
 
 HTTP method
 : ```
@@ -298,7 +298,7 @@ Description
 | 202 - Accepted | [`MachineOSBuild`](/docs/rest_api/machine_apis/machineosbuild-machineconfiguration-openshift-io-v1#machineosbuild-machineconfiguration-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machineconfiguration.openshift.io/v1/machineosbuilds/&#123;name&#125; {#_apismachineconfigurationopenshiftiov1machineosbuilds_name}
+### /apis/machineconfiguration.openshift.io/v1/machineosbuilds/&#123;name&#125; {#_apismachineconfiguration_openshift_iov1machineosbuildsname}
 
 **Global path parameters**
 
@@ -402,7 +402,7 @@ Description
 | 201 - Created | [`MachineOSBuild`](/docs/rest_api/machine_apis/machineosbuild-machineconfiguration-openshift-io-v1#machineosbuild-machineconfiguration-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machineconfiguration.openshift.io/v1/machineosbuilds/&#123;name&#125;/status {#_apismachineconfigurationopenshiftiov1machineosbuilds_name_status}
+### /apis/machineconfiguration.openshift.io/v1/machineosbuilds/&#123;name&#125;/status {#_apismachineconfiguration_openshift_iov1machineosbuildsnamestatus}
 
 **Global path parameters**
 

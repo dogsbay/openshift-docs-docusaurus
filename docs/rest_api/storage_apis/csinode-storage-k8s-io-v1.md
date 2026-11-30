@@ -45,7 +45,7 @@ Required
 | `drivers` | `array` | drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty. |
 | `drivers[]` | `object` | CSINodeDriver holds information about the specification of one CSI driver installed on a node |
 
-### .spec.drivers {#_specdrivers}
+### .spec.drivers {#_spec_drivers}
 
 Description
 : drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty.
@@ -55,7 +55,7 @@ Type
   `array`
   ```
 
-### .spec.drivers\[\] {#_specdrivers}
+### .spec.drivers\[\] {#_spec_drivers_2}
 
 Description
 : CSINodeDriver holds information about the specification of one CSI driver installed on a node
@@ -76,7 +76,7 @@ Required
 | `nodeID` | `string` | nodeID of the node from the driver point of view. This field enables Kubernetes to communicate with storage systems that do not share the same nomenclature for nodes. For example, Kubernetes may refer to a given node as "node1", but the storage system may refer to the same node as "nodeA". When Kubernetes issues a command to the storage system to attach a volume to a specific node, it can use this field to refer to the node name using the ID that the storage system will understand, e.g. "nodeA" instead of "node1". This field is required. |
 | `topologyKeys` | `array (string)` | topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology. |
 
-### .spec.drivers\[\].allocatable {#_specdriversallocatable}
+### .spec.drivers\[\].allocatable {#_spec_drivers_allocatable}
 
 Description
 : VolumeNodeResources is a set of resource limits for scheduling of volumes.
@@ -108,7 +108,7 @@ The following API endpoints are available:
 - `/apis/storage.k8s.io/v1/watch/csinodes/{name}`
   - `GET`: watch changes to an object of kind CSINode. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
 
-### /apis/storage.k8s.io/v1/csinodes {#_apisstoragek8siov1csinodes}
+### /apis/storage.k8s.io/v1/csinodes {#_apisstorage_k8s_iov1csinodes}
 
 HTTP method
 : ```
@@ -182,7 +182,7 @@ Description
 | 202 - Accepted | [`CSINode`](/docs/rest_api/storage_apis/csinode-storage-k8s-io-v1#csinode-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/watch/csinodes {#_apisstoragek8siov1watchcsinodes}
+### /apis/storage.k8s.io/v1/watch/csinodes {#_apisstorage_k8s_iov1watchcsinodes}
 
 HTTP method
 : ```
@@ -201,7 +201,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/csinodes/&#123;name&#125; {#_apisstoragek8siov1csinodes_name}
+### /apis/storage.k8s.io/v1/csinodes/&#123;name&#125; {#_apisstorage_k8s_iov1csinodesname}
 
 **Global path parameters**
 
@@ -306,7 +306,7 @@ Description
 | 201 - Created | [`CSINode`](/docs/rest_api/storage_apis/csinode-storage-k8s-io-v1#csinode-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/watch/csinodes/&#123;name&#125; {#_apisstoragek8siov1watchcsinodes_name}
+### /apis/storage.k8s.io/v1/watch/csinodes/&#123;name&#125; {#_apisstorage_k8s_iov1watchcsinodesname}
 
 **Global path parameters**
 

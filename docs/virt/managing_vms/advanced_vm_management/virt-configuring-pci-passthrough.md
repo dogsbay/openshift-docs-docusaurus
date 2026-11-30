@@ -219,7 +219,7 @@ The `MachineConfig` Operator generates the `/etc/modprobe.d/vfio.conf` on the no
 1. Run the `lspci` command with the name of the GPU accelerator to obtain the vendor ID and the device ID for the PCI device.
    :::note
 
-   NVIDIA GPU is supported on `x86` and `aarch64` architectures, Intel QAT is supported on `x86` architecture, and IBM(R) Spyre is supported on `s390x` architecture.
+   NVIDIA GPU is supported on `x86` and `aarch64` architectures, Intel QAT is supported on `x86` architecture, and IBM® Spyre is supported on `s390x` architecture.
 
    :::
 
@@ -360,7 +360,7 @@ To expose PCI host devices in the cluster, add details about the PCI devices to 
 
      :::
 
-     Example configuration file for an IBM(R) Spyre device on `s390x` architecture:
+     Example configuration file for an IBM® Spyre device on `s390x` architecture:
 
      ```yaml
      apiVersion: hco.kubevirt.io/v1beta1
@@ -417,7 +417,7 @@ To expose PCI host devices in the cluster, add details about the PCI devices to 
 
   :::note
 
-  When using an IBM(R) Spyre device on `s390x` architecture, the allocated device is shown as follows: `ibm.com/spyre:         1`.
+  When using an IBM® Spyre device on `s390x` architecture, the allocated device is shown as follows: `ibm.com/spyre:         1`.
 
   :::
 
@@ -513,7 +513,7 @@ When a PCI device is available in a cluster, you can assign it to a virtual mach
           name: hostdevices1
   ```
 
-  - `spec.template.spec.domain.devices.hostDevices.deviceName` specifies the name of the PCI device that is permitted on the cluster as a host device. The virtual machine can access this host device. When using an IBM(R) Spyre device on `s390x` architecture, specify `ibm.com/spyre:`.
+  - `spec.template.spec.domain.devices.hostDevices.deviceName` specifies the name of the PCI device that is permitted on the cluster as a host device. The virtual machine can access this host device. When using an IBM® Spyre device on `s390x` architecture, specify `ibm.com/spyre:`.
 
 **Verification**
 
@@ -532,16 +532,16 @@ When a PCI device is available in a cluster, you can assign it to a virtual mach
 
 ## PCI passthrough on IBM Z {#virt-configuring-pci-passthrough-ibm-z_virt-configuring-pci-passthrough}
 
-On IBM Z(R) and IBM(R) LinuxONE, you can configure PCI passthrough for Network Express RoCE adapters and IBM(R) Internal Shared Memory (ISM) virtual PCI devices. Both use `vfio-pci` to pass devices directly to virtual machines.
+On IBM Z® and IBM® LinuxONE, you can configure PCI passthrough for Network Express RoCE adapters and IBM® Internal Shared Memory (ISM) virtual PCI devices. Both use `vfio-pci` to pass devices directly to virtual machines.
 
 ### Configure RoCE adapter passthrough on IBM Z {#virt-configuring-pci-passthrough-roce-ibm-z_virt-configuring-pci-passthrough}
 
-On IBM Z(R) and IBM(R) LinuxONE, you can configure PCI passthrough for Network Express RoCE adapters by using `vfio-pci`. This procedure applies only when the adapter is configured in RoCE mode through the Hardware Management Console (HMC).
+On IBM Z® and IBM® LinuxONE, you can configure PCI passthrough for Network Express RoCE adapters by using `vfio-pci`. This procedure applies only when the adapter is configured in RoCE mode through the Hardware Management Console (HMC).
 
-On IBM Z(R) and IBM(R) LinuxONE systems, Network Express adapters can be configured in two modes through the HMC:
+On IBM Z® and IBM® LinuxONE systems, Network Express adapters can be configured in two modes through the HMC:
 
 - **Network Express RoCE**: The adapter is exposed as a PCI virtual function, managed by the `mlx5_core` kernel driver, and can be passed through to VMs by using `vfio-pci`.
-- **Network Express OSA**: The adapter uses IBM Z(R) channel-based I/O (OSH PCI functions). OSH functions are not supported on Linux and are not exposed as PCI devices. Do not configure `vfio-pci` passthrough for adapters in OSA mode.
+- **Network Express OSA**: The adapter uses IBM Z® channel-based I/O (OSH PCI functions). OSH functions are not supported on Linux and are not exposed as PCI devices. Do not configure `vfio-pci` passthrough for adapters in OSA mode.
 
 To use `vfio-pci` for PCI passthrough of RoCE virtual function devices, you must prevent the `mlx5_core` kernel driver from binding to the device. Because `mlx5_core` is included in the initramfs image and loads before the root filesystem is mounted, you must add the driver to a blocklist by using both a `modprobe.d` configuration file and a kernel boot argument. You then bind the device to `vfio-pci` by using a second `MachineConfig`.
 
@@ -709,7 +709,7 @@ To use `vfio-pci` for PCI passthrough of RoCE virtual function devices, you must
 
 ### Configure ISM device passthrough on IBM Z {#virt-configuring-pci-passthrough-ism-ibm-z_virt-configuring-pci-passthrough}
 
-On IBM Z(R) and IBM(R) LinuxONE, IBM(R) Internal Shared Memory (ISM) devices are exposed as virtual PCI devices. You can configure PCI passthrough for ISM devices by binding the device to the `vfio-pci` driver by using a single `MachineConfig`.
+On IBM Z® and IBM® LinuxONE, IBM® Internal Shared Memory (ISM) devices are exposed as virtual PCI devices. You can configure PCI passthrough for ISM devices by binding the device to the `vfio-pci` driver by using a single `MachineConfig`.
 
 Unlike RoCE passthrough, which requires two separate `MachineConfig` objects to blocklist `mlx5_core` and bind `vfio-pci`, ISM passthrough requires only a single `MachineConfig`. The `ism` kernel module does not load during initramfs, so a `softdep` directive combined with kernel boot arguments is enough to ensure `vfio-pci` claims the device before `ism`.
 
@@ -908,5 +908,5 @@ The `softdep` directive ensures `vfio-pci` loads before the `ism` module without
 - [Enabling Intel VT-X and AMD-V Virtualization Hardware Extensions in BIOS](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/virtualization_deployment_and_administration_guide/sect-troubleshooting-enabling_intel_vt_x_and_amd_v_virtualization_hardware_extensions_in_bios)
 - [Managing file permissions](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_basic_system_settings/assembly_managing-file-permissions_configuring-basic-system-settings)
 - [Machine Config Overview](/docs/machine_configuration#machine-config-overview)
-- [IBM(R) Spyre Accelerator User’s Guide](https://www.ibm.com/docs/en/systems-hardware/linuxone/9175-ML1?topic=library-spyre-accelerator-users-guide)
-- [Network adapters as of IBM(R) z17 and IBM(R) LinuxONE 5](https://www.ibm.com/docs/en/linux-on-systems?topic=networking-pci-network-adapters)
+- [IBM® Spyre Accelerator User’s Guide](https://www.ibm.com/docs/en/systems-hardware/linuxone/9175-ML1?topic=library-spyre-accelerator-users-guide)
+- [Network adapters as of IBM® z17 and IBM® LinuxONE 5](https://www.ibm.com/docs/en/linux-on-systems?topic=networking-pci-network-adapters)

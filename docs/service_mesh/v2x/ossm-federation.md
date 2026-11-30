@@ -105,9 +105,9 @@ If the cluster runs on bare metal and fully supports `LoadBalancer` services, th
 
 If the cluster does not support `LoadBalancer` services, using a `NodePort` service could be an option if the nodes are accessible from the cluster running the other mesh. In the `ServiceMeshPeer` object, specify the IP addresses of the nodes in the `.spec.remote.addresses` field and the service’s node ports in the `.spec.remote.discoveryPort` and `.spec.remote.servicePort` fields.
 
-### Exposing the federation ingress on clusters running on IBM Power and IBM Z {#_exposing_the_federation_ingress_on_clusters_running_on_ibm_power_title_and_ibm_z_title}
+### Exposing the federation ingress on clusters running on IBM Power and IBM Z {#_exposing_the_federation_ingress_on_clusters_running_on_ibm_power_and_ibm_z}
 
-If the cluster runs on IBM Power(R) or IBM Z(R) infrastructure and fully supports `LoadBalancer` services, the IP address found in the `.status.loadBalancer.ingress.ip` field of the ingress gateway `Service` object should be specified as one of the entries in the `.spec.remote.addresses` field of the `ServiceMeshPeer` object.
+If the cluster runs on IBM Power® or IBM Z® infrastructure and fully supports `LoadBalancer` services, the IP address found in the `.status.loadBalancer.ingress.ip` field of the ingress gateway `Service` object should be specified as one of the entries in the `.spec.remote.addresses` field of the `ServiceMeshPeer` object.
 
 If the cluster does not support `LoadBalancer` services, using a `NodePort` service could be an option if the nodes are accessible from the cluster running the other mesh. In the `ServiceMeshPeer` object, specify the IP addresses of the nodes in the `.spec.remote.addresses` field and the service’s node ports in the `.spec.remote.discoveryPort` and `.spec.remote.servicePort` fields.
 
@@ -125,7 +125,7 @@ On Microsoft Azure, merely setting the service type to `LoadBalancer` suffices f
 
 The IP address found in the `.status.loadBalancer.ingress.ip` field of the ingress gateway `Service` object should be specified as one of the entries in the `.spec.remote.addresses` field of the `ServiceMeshPeer` object.
 
-### Exposing the federation ingress on Google Cloud {#_exposing_the_federation_ingress_on_gcp_first}
+### Exposing the federation ingress on Google Cloud {#_exposing_the_federation_ingress_on_google_cloud}
 
 On Google Cloud, merely setting the service type to `LoadBalancer` suffices for mesh federation to operate correctly.
 
@@ -961,7 +961,7 @@ spec:
       name: ratings
 ```
 
-```yaml title="Import all services from the red-mesh’s west-data-center namespace into the green-mesh. These services will be accessible as &lt;name>.west-data-center.svc.red-mesh-imports.local"
+```yaml title="Import all services from the red-mesh's west-data-center namespace into the green-mesh. These services will be accessible as &lt;name>.west-data-center.svc.red-mesh-imports.local"
 kind: ImportedServiceSet
 apiVersion: federation.maistra.io/v1
 metadata:

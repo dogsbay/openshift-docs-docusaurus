@@ -31,7 +31,7 @@ The following API endpoints are available:
 - `/apis/apps.openshift.io/v1/namespaces/{namespace}/deploymentconfigs/{name}/log`
   - `GET`: read log of the specified DeploymentConfig
 
-### /apis/apps.openshift.io/v1/namespaces/&#123;namespace&#125;/deploymentconfigs/&#123;name&#125;/log {#_apisappsopenshiftiov1namespaces_namespace_deploymentconfigs_name_log}
+### /apis/apps.openshift.io/v1/namespaces/&#123;namespace&#125;/deploymentconfigs/&#123;name&#125;/log {#_apisapps_openshift_iov1namespacesnamespacedeploymentconfigsnamelog}
 
 **Global path parameters**
 

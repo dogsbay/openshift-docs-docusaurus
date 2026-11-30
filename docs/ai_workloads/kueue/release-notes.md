@@ -19,8 +19,8 @@ Red Hat build of Kueue version 1.1 and later is supported on the following arch
 
 - ARM64
 - 64-bit x86
-- ppc64le (IBM Power(R))
-- s390x (IBM Z(R))
+- ppc64le (IBM Power®)
+- s390x (IBM Z®)
 
 ### Supported platforms {#compatible-environments-platforms_release-notes}
 
@@ -270,7 +270,7 @@ Configure a default local queue
   ([RFE-7615](https://issues.redhat.com/browse/RFE-7615))
 
 Multi-architecture and Hosted control planes support
-: With this release, Red Hat build of Kueue is supported on multiple different architectures, including ARM64, 64-bit x86, ppc64le (IBM Power(R)), and s390x (IBM Z(R)), as well as on Hosted control planes for OpenShift Container Platform.
+: With this release, Red Hat build of Kueue is supported on multiple different architectures, including ARM64, 64-bit x86, ppc64le (IBM Power®), and s390x (IBM Z®), as well as on Hosted control planes for OpenShift Container Platform.
 
   ([OCPSTRAT-2103](https://issues.redhat.com/browse/OCPSTRAT-2103))
 

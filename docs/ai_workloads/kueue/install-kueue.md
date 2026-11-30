@@ -19,8 +19,8 @@ Red Hat build of Kueue version 1.1 and later is supported on the following arch
 
 - ARM64
 - 64-bit x86
-- ppc64le (IBM Power(R))
-- s390x (IBM Z(R))
+- ppc64le (IBM Power®)
+- s390x (IBM Z®)
 
 ### Supported platforms {#compatible-environments-platforms_install-kueue}
 

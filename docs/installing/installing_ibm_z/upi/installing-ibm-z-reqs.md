@@ -7,7 +7,7 @@ sidebar_position: 1
 
 <a id="installing-ibm-z-reqs"></a>
 
-Before you begin an installation on IBM Z(R) infrastructure, be sure that your IBM Z(R) environment meets the following installation requirements.
+Before you begin an installation on IBM Z® infrastructure, be sure that your IBM Z® environment meets the following installation requirements.
 
 For a cluster that contains user-provisioned infrastructure, you must deploy all of the required machines.
 
@@ -94,8 +94,8 @@ In OpenShift Container Platform version 4.22, RHCOS uses RHEL version 9.8, which
 
 - x86-64 architecture requires x86-64-v2 ISA
 - ARM64 architecture requires ARMv8.0-A ISA
-- ppc64le architecture requires IBM(R) Power9 ISA
-- s390x architecture requires IBM(R) z14 ISA
+- ppc64le architecture requires IBM® Power9 ISA
+- s390x architecture requires IBM® z14 ISA
 
 For more information, see [Architectures](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html-single/9.8_release_notes/index#architectures) in the RHEL documentation.
 
@@ -105,38 +105,38 @@ If an instance type for your platform meets the minimum requirements for cluster
 
 **Additional resources**
 
-- [Bridging a HiperSockets LAN with a z/VM Virtual Switch (IBM(R) Documentation)](https://www.ibm.com/docs/en/zvm/latest?topic=networks-bridging-hipersockets-lan-zvm-virtual-switch)
+- [Bridging a HiperSockets LAN with a z/VM Virtual Switch (IBM® Documentation)](https://www.ibm.com/docs/en/zvm/latest?topic=networks-bridging-hipersockets-lan-zvm-virtual-switch)
 - [Scaling HyperPAV alias devices on Linux guests on z/VM](https://public.dhe.ibm.com/software/dw/linux390/perf/zvm_hpav00.pdf)
-- [Processors Resource/Systems Manager Planning Guide (IBM(R) Documentation)](https://www.ibm.com/docs/en/systems-hardware/zsystems/3932-A02?topic=library-prsm-planning-guide)
-- [IBM Dynamic Partition Manager (DPM) Guide (IBM(R) Documentation)](https://www.ibm.com/docs/en/systems-hardware/zsystems/3932-A02?topic=library-dynamic-partition-manager-dpm-guide)
+- [Processors Resource/Systems Manager Planning Guide (IBM® Documentation)](https://www.ibm.com/docs/en/systems-hardware/zsystems/3932-A02?topic=library-prsm-planning-guide)
+- [IBM Dynamic Partition Manager (DPM) Guide (IBM® Documentation)](https://www.ibm.com/docs/en/systems-hardware/zsystems/3932-A02?topic=library-dynamic-partition-manager-dpm-guide)
 - [Topics in LPAR performance](https://www.vm.ibm.com/library/presentations/lparperf.pdf)
-- [Recommended host practices for IBM Z(R) & IBM(R) LinuxONE environments](/docs/scalability_and_performance/ibm-z-recommended-host-practices#ibm-z-recommended-host-practices)
+- [Recommended host practices for IBM Z® & IBM® LinuxONE environments](/docs/scalability_and_performance/ibm-z-recommended-host-practices#ibm-z-recommended-host-practices)
 
 ### Minimum IBM Z system environment {#minimum-ibm-z-system-requirements_installing-ibm-z-reqs}
 
-To install OpenShift Container Platform on IBM Z(R) or IBM(R) LinuxONE, your environment must meet minimum hardware, operating system, network, and storage requirements.
+To install OpenShift Container Platform on IBM Z® or IBM® LinuxONE, your environment must meet minimum hardware, operating system, network, and storage requirements.
 
-**Supported IBM(R) hardware**
+**Supported IBM® hardware**
 
 |  | z/VM | LPAR | RHEL KVM |
 | --- | --- | --- | --- |
-| IBM(R) z17 (all models) | supported | supported | supported |
-| IBM(R) z16 (all models) | supported | supported | supported |
-| IBM(R) z15 (all models) | supported | supported | supported |
-| IBM(R) z14 (all models) | supported | supported | supported |
-| IBM(R) LinuxONE 4 (all models) | supported | supported | supported |
-| IBM(R) LinuxONE 5 (all models) | supported | supported | supported |
-| IBM(R) LinuxONE III (all models) | supported | supported | supported |
-| IBM(R) LinuxONE Emperor II | supported | supported | supported |
-| IBM(R) LinuxONE Rockhopper II | supported | supported | supported |
+| IBM® z17 (all models) | supported | supported | supported |
+| IBM® z16 (all models) | supported | supported | supported |
+| IBM® z15 (all models) | supported | supported | supported |
+| IBM® z14 (all models) | supported | supported | supported |
+| IBM® LinuxONE 4 (all models) | supported | supported | supported |
+| IBM® LinuxONE 5 (all models) | supported | supported | supported |
+| IBM® LinuxONE III (all models) | supported | supported | supported |
+| IBM® LinuxONE Emperor II | supported | supported | supported |
+| IBM® LinuxONE Rockhopper II | supported | supported | supported |
 
-When running OpenShift Container Platform on IBM Z(R) in an LPAR without a hypervisor, use the Dynamic Partition Manager (DPM) to manage your machine.
+When running OpenShift Container Platform on IBM Z® in an LPAR without a hypervisor, use the Dynamic Partition Manager (DPM) to manage your machine.
 
-The RHEL KVM host in your environment must meet certain requirements to host the virtual machines that you plan for the OpenShift Container Platform environment. See [Enabling virtualization on IBM Z(R)](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_and_managing_virtualization/assembly_enabling-virtualization-in-rhel-9_configuring-and-managing-virtualization#enabling-virtualization-on-ibm-z_assembly_enabling-virtualization-in-rhel-9).
+The RHEL KVM host in your environment must meet certain requirements to host the virtual machines that you plan for the OpenShift Container Platform environment. See [Enabling virtualization on IBM Z®](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_and_managing_virtualization/assembly_enabling-virtualization-in-rhel-9_configuring-and-managing-virtualization#enabling-virtualization-on-ibm-z_assembly_enabling-virtualization-in-rhel-9).
 
 :::note
 
-For detailed system requirements, see [Linux on IBM Z(R)/IBM(R) LinuxONE tested platforms](https://www.ibm.com/support/pages/linux-ibm-zibm-linuxone-tested-platforms) (IBM Support).
+For detailed system requirements, see [Linux on IBM Z®/IBM® LinuxONE tested platforms](https://www.ibm.com/support/pages/linux-ibm-zibm-linuxone-tested-platforms) (IBM Support).
 
 :::
 
@@ -147,7 +147,7 @@ For detailed system requirements, see [Linux on IBM Z(R)/IBM(R) LinuxONE tested 
 
 :::warning
 
-- You can use dedicated or shared IFLs to assign sufficient compute resources. Resource sharing is one of the key strengths of IBM Z(R). However, you must adjust the capacity correctly on each hypervisor layer and ensure that there are sufficient resources for every OpenShift Container Platform cluster.
+- You can use dedicated or shared IFLs to assign sufficient compute resources. Resource sharing is one of the key strengths of IBM Z®. However, you must adjust the capacity correctly on each hypervisor layer and ensure that there are sufficient resources for every OpenShift Container Platform cluster.
 - Since the overall performance of the cluster can be impacted, the LPARs that are used to set up the OpenShift Container Platform clusters must provide sufficient compute capacity. In this context, LPAR weight management, entitlements, and CPU shares on the hypervisor level play an important role. For more information, see "Recommended host practices for IBM Z & IBM LinuxONE environments".
 
 :::
@@ -158,7 +158,7 @@ For detailed system requirements, see [Linux on IBM Z(R)/IBM(R) LinuxONE tested 
 
 |  | z/VM | LPAR | RHEL KVM |
 | --- | --- | --- | --- |
-| Hypervisor | One instance of z/VM 7.2 or later | IBM(R) z14 or later with DPM or PR/SM | One LPAR running on RHEL 8.6 or later with KVM, which is managed by libvirt |
+| Hypervisor | One instance of z/VM 7.2 or later | IBM® z14 or later with DPM or PR/SM | One LPAR running on RHEL 8.6 or later with KVM, which is managed by libvirt |
 | OpenShift Container Platform control plane machines | Three guest virtual machines | Three LPARs | Three guest virtual machines |
 | OpenShift Container Platform compute machines | Two guest virtual machines | Two LPARs | Two guest virtual machines |
 | Temporary OpenShift Container Platform bootstrap machine | One machine | One machine | One machine |
@@ -186,7 +186,7 @@ For detailed system requirements, see [Linux on IBM Z(R)/IBM(R) LinuxONE tested 
 
 ### Preferred IBM Z system environment {#preferred-ibm-z-system-requirements_installing-ibm-z-reqs}
 
-While OpenShift Container Platform runs on the minimum IBM Z(R) hardware requirements, using the preferred system environment improves performance and supports production workloads.
+While OpenShift Container Platform runs on the minimum IBM Z® hardware requirements, using the preferred system environment improves performance and supports production workloads.
 
 #### Hardware requirements {#preferred-ibm-z-hardware-requirements_installing-ibm-z-reqs}
 
@@ -205,14 +205,14 @@ While OpenShift Container Platform runs on the minimum IBM Z(R) hardware require
 
 |  | z/VM | LPAR | RHEL KVM |
 | --- | --- | --- | --- |
-| Hypervisor | One instance of z/VM 7.2 or later | IBM(R) z14 or later with DPM or PR/S | One LPAR running on RHEL 8.6 or later with KVM, which is managed by libvirt |
+| Hypervisor | One instance of z/VM 7.2 or later | IBM® z14 or later with DPM or PR/S | One LPAR running on RHEL 8.6 or later with KVM, which is managed by libvirt |
 | OpenShift Container Platform control plane machines | Three guest virtual machines | Three LPARs | Three guest virtual machines |
 | OpenShift Container Platform compute machines | Six guest virtual machines | Six LPARs | Six guest virtual machines |
 | Temporary OpenShift Container Platform bootstrap machine | One machine | One machine | One machine |
 
 :::note
 
-When working in a z/VM environment, to ensure the availability of integral components in an overcommitted environment, increase the priority of the control plane by using the CP command `SET SHARE`. Do the same for infrastructure nodes, if they exist. See [SET SHARE](https://www.ibm.com/docs/en/zvm/latest?topic=commands-set-share) (IBM(R) Documentation).
+When working in a z/VM environment, to ensure the availability of integral components in an overcommitted environment, increase the priority of the control plane by using the CP command `SET SHARE`. Do the same for infrastructure nodes, if they exist. See [SET SHARE](https://www.ibm.com/docs/en/zvm/latest?topic=commands-set-share) (IBM® Documentation).
 
 :::
 
@@ -364,7 +364,7 @@ In connected OpenShift Container Platform environments, all nodes are required t
 </tbody>
 </table>
 
-#### NTP configuration for user-provisioned infrastructure {#_ntp_configuration_for_user-provisioned_infrastructure}
+#### NTP configuration for user-provisioned infrastructure {#_ntp_configuration_for_user_provisioned_infrastructure}
 
 OpenShift Container Platform clusters are configured to use a public Network Time Protocol (NTP) server by default. If you want to use a local enterprise NTP server, or if your cluster is being deployed in a disconnected network, you can configure the cluster to use a specific time server. For more information, see the documentation for *Configuring chrony time service*.
 

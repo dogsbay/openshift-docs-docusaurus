@@ -7,15 +7,15 @@ sidebar_position: 1
 
 <a id="installing-oci-assisted-installer"></a>
 
-You can use the Assisted Installer to install a cluster on Oracle(R) Distributed Cloud. This method is recommended for most users, and requires an internet connection.
+You can use the Assisted Installer to install a cluster on Oracle® Distributed Cloud. This method is recommended for most users, and requires an internet connection.
 
 If you want to set up the cluster manually or using other automation tools, or if you are working in a disconnected environment, you can use the Red Hat Agent-based Installer for the installation. For details, see "Installing a cluster on Oracle Distributed Cloud by using the Agent-based Installer".
 
 ## Supported Oracle Distributed Cloud infrastructures {#installing-oci-distributed-infra-support_installing-oci-assisted-installer}
 
-There are several different Oracle(R) Distributed Cloud infrastructure offerings you can choose for your installation.
+There are several different Oracle® Distributed Cloud infrastructure offerings you can choose for your installation.
 
-The following table describes the support status of each Oracle(R) Distributed Cloud infrastructure offering:
+The following table describes the support status of each Oracle® Distributed Cloud infrastructure offering:
 
 **Oracle Distributed Cloud infrastructure support statuses**
 
@@ -31,7 +31,7 @@ The following table describes the support status of each Oracle(R) Distributed C
 
 ## About the Assisted Installer and Oracle Distributed Cloud integration {#installing-oci-about-assisted-installer_installing-oci-assisted-installer}
 
-You can run cluster workloads on Oracle(R) Distributed Cloud infrastructure that supports dedicated, hybrid, public, and multiple cloud environments. Both Red Hat and Oracle test, validate, and support running an OpenShift Container Platform cluster on Oracle Distributed Cloud.
+You can run cluster workloads on Oracle® Distributed Cloud infrastructure that supports dedicated, hybrid, public, and multiple cloud environments. Both Red Hat and Oracle test, validate, and support running an OpenShift Container Platform cluster on Oracle Distributed Cloud.
 
 This section explains how to use the Assisted Installer to install an OpenShift Container Platform cluster on the Oracle Cloud Infrastructure (OCI) platform. The installation deploys cloud-native components such as Oracle Cloud Controller Manager (CCM) and Oracle Container Storage Interface (CSI), and integrates your cluster with OCI API resources such as instance node, load balancer, and storage.
 
@@ -247,7 +247,7 @@ A stack is an Oracle Cloud Infrastructure (OCI) feature that automates the provi
 
 ## Completing the remaining Assisted Installer steps {#completing-assisted-installer-oci_installing-oci-assisted-installer}
 
-After provisioning Oracle(R) Distributed Cloud resources and uploading OpenShift Container Platform custom manifests to Oracle Distributed Cloud, complete the remaining cluster installation steps on the Assisted Installer before you can create an Oracle Distributed Cloud instance.
+After provisioning Oracle® Distributed Cloud resources and uploading OpenShift Container Platform custom manifests to Oracle Distributed Cloud, complete the remaining cluster installation steps on the Assisted Installer before you can create an Oracle Distributed Cloud instance.
 
 These steps include assigning node roles and adding custom manifests.
 
@@ -298,7 +298,7 @@ For details, see [Custom Manifests (Oracle documentation).](https://github.com/d
 
 ## Verifying a successful cluster installation on Oracle Distributed Cloud {#verifying-cluster-install-ai-oci_installing-oci-assisted-installer}
 
-Verify that your cluster was installed and is running effectively on Oracle(R) Distributed Cloud.
+Verify that your cluster was installed and is running effectively on Oracle® Distributed Cloud.
 
 **Procedure**
 
@@ -328,7 +328,7 @@ After creating a cluster with the Assisted Installer, you can use the Red Hat H
 
 ## Installation troubleshooting of a cluster on Oracle Distributed Cloud {#installing-troubleshooting-assisted-installer-oci_installing-oci-assisted-installer}
 
-If you experience issues with using the Assisted Installer to install an OpenShift Container Platform cluster on Oracle(R) Distributed Cloud, you can troubleshoot the installation.
+If you experience issues with using the Assisted Installer to install an OpenShift Container Platform cluster on Oracle® Distributed Cloud, you can troubleshoot the installation.
 
 Read the following sections to troubleshoot common problems.
 

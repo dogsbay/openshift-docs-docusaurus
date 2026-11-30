@@ -34,7 +34,7 @@ Leverage:
 
 ## Identification and authentication {#zero-trust-identification-and-authentication}
 
-After you have the ability to mint certificates using a CA, you can use it to establish trust relationships by verification of the identity of the other end of a connection -- either a user or a client machine. This also requires management of certificate lifecycles to limit use if compromised.
+After you have the ability to mint certificates using a CA, you can use it to establish trust relationships by verification of the identity of the other end of a connection — either a user or a client machine. This also requires management of certificate lifecycles to limit use if compromised.
 
 Leverage:
 

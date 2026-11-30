@@ -46,7 +46,7 @@ Required
 | `minReplicas` | `integer` | MinReplicas constrains the minimal number of replicas of a scalable resource |
 | `scaleTargetRef` | `object` | ScaleTargetRef holds reference to a scalable resource |
 
-### .spec.scaleTargetRef {#_specscaletargetref}
+### .spec.scaleTargetRef {#_spec_scaletargetref}
 
 Description
 : ScaleTargetRef holds reference to a scalable resource
@@ -80,7 +80,7 @@ Type
 | --- | --- | --- |
 | `lastTargetRef` | `object` | LastTargetRef holds reference to the recently observed scalable resource |
 
-### .status.lastTargetRef {#_statuslasttargetref}
+### .status.lastTargetRef {#_status_lasttargetref}
 
 Description
 : LastTargetRef holds reference to the recently observed scalable resource
@@ -120,7 +120,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified MachineAutoscaler
   - `PUT`: replace status of the specified MachineAutoscaler
 
-### /apis/autoscaling.openshift.io/v1beta1/machineautoscalers {#_apisautoscalingopenshiftiov1beta1machineautoscalers}
+### /apis/autoscaling.openshift.io/v1beta1/machineautoscalers {#_apisautoscaling_openshift_iov1beta1machineautoscalers}
 
 HTTP method
 : ```
@@ -139,7 +139,7 @@ Description
 | 200 - OK | [`MachineAutoscalerList`](/docs/rest_api/objects#io-openshift-autoscaling-v1beta1-MachineAutoscalerList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/autoscaling.openshift.io/v1beta1/namespaces/&#123;namespace&#125;/machineautoscalers {#_apisautoscalingopenshiftiov1beta1namespaces_namespace_machineautoscalers}
+### /apis/autoscaling.openshift.io/v1beta1/namespaces/&#123;namespace&#125;/machineautoscalers {#_apisautoscaling_openshift_iov1beta1namespacesnamespacemachineautoscalers}
 
 HTTP method
 : ```
@@ -207,7 +207,7 @@ Description
 | 202 - Accepted | [`MachineAutoscaler`](/docs/rest_api/autoscale_apis/machineautoscaler-autoscaling-openshift-io-v1beta1#machineautoscaler-autoscaling-openshift-io-v1beta1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/autoscaling.openshift.io/v1beta1/namespaces/&#123;namespace&#125;/machineautoscalers/&#123;name&#125; {#_apisautoscalingopenshiftiov1beta1namespaces_namespace_machineautoscalers_name}
+### /apis/autoscaling.openshift.io/v1beta1/namespaces/&#123;namespace&#125;/machineautoscalers/&#123;name&#125; {#_apisautoscaling_openshift_iov1beta1namespacesnamespacemachineautoscalersname}
 
 **Global path parameters**
 
@@ -311,7 +311,7 @@ Description
 | 201 - Created | [`MachineAutoscaler`](/docs/rest_api/autoscale_apis/machineautoscaler-autoscaling-openshift-io-v1beta1#machineautoscaler-autoscaling-openshift-io-v1beta1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/autoscaling.openshift.io/v1beta1/namespaces/&#123;namespace&#125;/machineautoscalers/&#123;name&#125;/status {#_apisautoscalingopenshiftiov1beta1namespaces_namespace_machineautoscalers_name_status}
+### /apis/autoscaling.openshift.io/v1beta1/namespaces/&#123;namespace&#125;/machineautoscalers/&#123;name&#125;/status {#_apisautoscaling_openshift_iov1beta1namespacesnamespacemachineautoscalersnamestatus}
 
 **Global path parameters**
 

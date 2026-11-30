@@ -87,7 +87,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/&#123;namespace&#125;/secrets {#_apiv1namespaces_namespace_secrets}
+### /api/v1/namespaces/&#123;namespace&#125;/secrets {#_apiv1namespacesnamespacesecrets}
 
 HTTP method
 : ```
@@ -161,7 +161,7 @@ Description
 | 202 - Accepted | [`Secret`](/docs/rest_api/security_apis/secret-v1#secret-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/namespaces/&#123;namespace&#125;/secrets {#_apiv1watchnamespaces_namespace_secrets}
+### /api/v1/watch/namespaces/&#123;namespace&#125;/secrets {#_apiv1watchnamespacesnamespacesecrets}
 
 HTTP method
 : ```
@@ -180,7 +180,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/&#123;namespace&#125;/secrets/&#123;name&#125; {#_apiv1namespaces_namespace_secrets_name}
+### /api/v1/namespaces/&#123;namespace&#125;/secrets/&#123;name&#125; {#_apiv1namespacesnamespacesecretsname}
 
 **Global path parameters**
 
@@ -285,7 +285,7 @@ Description
 | 201 - Created | [`Secret`](/docs/rest_api/security_apis/secret-v1#secret-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/namespaces/&#123;namespace&#125;/secrets/&#123;name&#125; {#_apiv1watchnamespaces_namespace_secrets_name}
+### /api/v1/watch/namespaces/&#123;namespace&#125;/secrets/&#123;name&#125; {#_apiv1watchnamespacesnamespacesecretsname}
 
 **Global path parameters**
 

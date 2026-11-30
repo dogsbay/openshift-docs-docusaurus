@@ -3,25 +3,25 @@ title: IBM Cloud(R) VPC Block CSI Driver Operator
 sidebar_position: 16
 ---
 
-# IBM Cloud(R) VPC Block CSI Driver Operator {#persistent-storage-csi-ibm-cloud-vpc-block_-context-}
+# IBM Cloud® VPC Block CSI Driver Operator {#persistent-storage-csi-ibm-cloud-vpc-block_-context-}
 
 <a id="persistent-storage-csi-ibm-cloud-vpc-block_-context-"></a>
 
-You can provision and manage IBM Cloud(R) Virtual Private Cloud (VPC) Block Storage in OpenShift Container Platform using the IBM Cloud(R) VPC Block Container Storage Interface (CSI) Driver Operator and driver, which provide dynamic volume provisioning.
+You can provision and manage IBM Cloud® Virtual Private Cloud (VPC) Block Storage in OpenShift Container Platform using the IBM Cloud® VPC Block Container Storage Interface (CSI) Driver Operator and driver, which provide dynamic volume provisioning.
 
-## Overview of IBM Cloud(R) VPC Block CSI Driver Operator {#persistent-storage-csi-ibm-vpc-block-overview_persistent-storage-csi-ibm-cloud-vpc-block}
+## Overview of IBM Cloud® VPC Block CSI Driver Operator {#persistent-storage-csi-ibm-vpc-block-overview_persistent-storage-csi-ibm-cloud-vpc-block}
 
-You can dynamically provision block storage volumes on IBM Cloud(R) Virtual Private Cloud (VPC) infrastructure by using the Container Storage Interface (CSI) driver, which supports multiple IOPS tiers to match your workload performance requirements.
+You can dynamically provision block storage volumes on IBM Cloud® Virtual Private Cloud (VPC) infrastructure by using the Container Storage Interface (CSI) driver, which supports multiple IOPS tiers to match your workload performance requirements.
 
 Familiarity with persistent storage and configuring CSI volumes is recommended when working with a CSI Operator and driver. For more information, see "Understanding persistent storage" and "Configuring CSI volumes".
 
-To create CSI-provisioned PVs that mount to IBM Cloud(R) VPC Block storage assets, OpenShift Container Platform installs the IBM Cloud(R) VPC Block CSI Driver Operator and the IBM Cloud(R) VPC Block CSI driver by default in the `openshift-cluster-csi-drivers` namespace.
+To create CSI-provisioned PVs that mount to IBM Cloud® VPC Block storage assets, OpenShift Container Platform installs the IBM Cloud® VPC Block CSI Driver Operator and the IBM Cloud® VPC Block CSI driver by default in the `openshift-cluster-csi-drivers` namespace.
 
-IBM Cloud(R) VPC Block CSI Driver Operator
-: The IBM Cloud(R) VPC Block CSI Driver Operator provides three storage classes named `ibmc-vpc-block-10iops-tier` (default), `ibmc-vpc-block-5iops-tier`, and `ibmc-vpc-block-custom` for different tiers that you can use to create persistent volume claims (PVCs). The IBM Cloud(R) VPC Block CSI Driver Operator supports dynamic volume provisioning by allowing storage volumes to be created on-demand, eliminating the need for cluster administrators to pre-provision storage. You can disable this default storage class if necessary (see "Managing the default storage class").
+IBM Cloud® VPC Block CSI Driver Operator
+: The IBM Cloud® VPC Block CSI Driver Operator provides three storage classes named `ibmc-vpc-block-10iops-tier` (default), `ibmc-vpc-block-5iops-tier`, and `ibmc-vpc-block-custom` for different tiers that you can use to create persistent volume claims (PVCs). The IBM Cloud® VPC Block CSI Driver Operator supports dynamic volume provisioning by allowing storage volumes to be created on-demand, eliminating the need for cluster administrators to pre-provision storage. You can disable this default storage class if necessary (see "Managing the default storage class").
 
-IBM Cloud(R) VPC Block CSI driver
-: The IBM Cloud(R) VPC Block CSI driver enables you to create and mount IBM Cloud(R) VPC Block PVs.
+IBM Cloud® VPC Block CSI driver
+: The IBM Cloud® VPC Block CSI driver enables you to create and mount IBM Cloud® VPC Block PVs.
 
 **Additional resources**
 
@@ -61,7 +61,7 @@ This features supports the following storage types:
   For information about installing Azure Disk with user-managed encryption, see "Preparing an Azure Disk Encryption Set".
 - Google Cloud Platform (GCP) persistent disk (PD) storage
   For information about installing GCP PD with user-managed encryption, see "Additional Google Cloud configuration parameters".
-- IBM Cloud(R) Virtual Private Cloud (VPC) Block storage
+- IBM Cloud® Virtual Private Cloud (VPC) Block storage
   For information about installing with IBM Cloud with user-managed encryption, see "User-managed encryption for IBM Cloud" and "Installing on IBM Cloud".
 
 **Additional resources**

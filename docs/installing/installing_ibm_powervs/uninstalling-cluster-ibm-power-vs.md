@@ -7,7 +7,7 @@ sidebar_position: 8
 
 <a id="uninstalling-cluster-ibm-power-vs"></a>
 
-To remove a OpenShift Container Platform cluster that you deployed on IBM Power(R) Virtual Server, run the delete cluster command to remove all associated cloud resources.
+To remove a OpenShift Container Platform cluster that you deployed on IBM Power® Virtual Server, run the delete cluster command to remove all associated cloud resources.
 
 ## Removing a cluster that uses installer-provisioned infrastructure {#installation-uninstall-clouds_uninstalling-cluster-ibm-power-vs}
 
@@ -24,7 +24,7 @@ After uninstallation, check your cloud provider for any resources that were not 
 - You have a copy of the installation program that you used to deploy the cluster.
 - You have the files that the installation program generated when you created your cluster.
 - You have configured the `ccoctl` binary.
-- You have installed the IBM Cloud(R) CLI and installed or updated the VPC infrastructure service plugin. For more information see "Prerequisites" in the [IBM Cloud(R) CLI documentation](https://cloud.ibm.com/docs/vpc?topic=vpc-infrastructure-cli-plugin-vpc-reference&interface=ui#cli-ref-prereqs).
+- You have installed the IBM Cloud® CLI and installed or updated the VPC infrastructure service plugin. For more information see "Prerequisites" in the [IBM Cloud® CLI documentation](https://cloud.ibm.com/docs/vpc?topic=vpc-infrastructure-cli-plugin-vpc-reference&interface=ui#cli-ref-prereqs).
 
 **Procedure**
 
@@ -33,19 +33,19 @@ After uninstallation, check your cloud provider for any resources that were not 
    - You or one of your applications created persistent volume claims (PVCs) after the cluster was deployed.
      In which case, the PVCs are not removed when uninstalling the cluster, which might prevent the resource group from being successfully removed. To prevent a failure:
 
-     1. Log in to the IBM Cloud(R) using the CLI.
+     1. Log in to the IBM Cloud® using the CLI.
      2. To list the PVCs, run the following command:
         ```terminal
         $ ibmcloud is volumes --resource-group-name <infrastructure_id>
         ```
 
-        For more information about listing volumes, see the [IBM Cloud(R) CLI documentation](https://cloud.ibm.com/docs/vpc?topic=vpc-infrastructure-cli-plugin-vpc-reference&interface=ui#volume-cli).
+        For more information about listing volumes, see the [IBM Cloud® CLI documentation](https://cloud.ibm.com/docs/vpc?topic=vpc-infrastructure-cli-plugin-vpc-reference&interface=ui#volume-cli).
      3. To delete the PVCs, run the following command:
         ```terminal
         $ ibmcloud is volume-delete --force <volume_id>
         ```
 
-        For more information about deleting volumes, see the [IBM Cloud(R) CLI documentation](https://cloud.ibm.com/docs/vpc?topic=vpc-infrastructure-cli-plugin-vpc-reference&interface=ui#volume-delete).
+        For more information about deleting volumes, see the [IBM Cloud® CLI documentation](https://cloud.ibm.com/docs/vpc?topic=vpc-infrastructure-cli-plugin-vpc-reference&interface=ui#volume-delete).
 2. Export the API key that was created as part of the installation process.
 
 ```terminal

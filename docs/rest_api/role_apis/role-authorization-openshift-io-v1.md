@@ -40,7 +40,7 @@ Type
   `array`
   ```
 
-### .rules\[\] {#_rules}
+### .rules\[\] {#_rules_2}
 
 Description
 : PolicyRule holds information that describes a policy rule, but does not contain information about who the rule applies to or which namespace the rule applies to.
@@ -78,7 +78,7 @@ The following API endpoints are available:
   - `PATCH`: partially update the specified Role
   - `PUT`: replace the specified Role
 
-### /apis/authorization.openshift.io/v1/roles {#_apisauthorizationopenshiftiov1roles}
+### /apis/authorization.openshift.io/v1/roles {#_apisauthorization_openshift_iov1roles}
 
 HTTP method
 : ```
@@ -97,7 +97,7 @@ Description
 | 200 - OK | [`RoleList`](/docs/rest_api/objects#com-github-openshift-api-authorization-v1-RoleList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/authorization.openshift.io/v1/namespaces/&#123;namespace&#125;/roles {#_apisauthorizationopenshiftiov1namespaces_namespace_roles}
+### /apis/authorization.openshift.io/v1/namespaces/&#123;namespace&#125;/roles {#_apisauthorization_openshift_iov1namespacesnamespaceroles}
 
 HTTP method
 : ```
@@ -148,7 +148,7 @@ Description
 | 202 - Accepted | [`Role`](/docs/rest_api/role_apis/role-authorization-openshift-io-v1#role-authorization-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/authorization.openshift.io/v1/namespaces/&#123;namespace&#125;/roles/&#123;name&#125; {#_apisauthorizationopenshiftiov1namespaces_namespace_roles_name}
+### /apis/authorization.openshift.io/v1/namespaces/&#123;namespace&#125;/roles/&#123;name&#125; {#_apisauthorization_openshift_iov1namespacesnamespacerolesname}
 
 **Global path parameters**
 

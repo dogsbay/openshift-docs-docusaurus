@@ -7,20 +7,20 @@ sidebar_position: 8
 
 <a id="installing-ibm-cloud-restricted"></a>
 
-In OpenShift Container Platform 4.22, you can install a cluster in a restricted network by creating an internal mirror of the installation release content that is accessible to an existing Virtual Private Cloud (VPC) on IBM Cloud(R).
+In OpenShift Container Platform 4.22, you can install a cluster in a restricted network by creating an internal mirror of the installation release content that is accessible to an existing Virtual Private Cloud (VPC) on IBM Cloud®.
 
-## Prerequisites for installing a cluster on IBM Cloud(R) in a disconnected environment {#prereqs-ibm-cloud-restricted_installing-ibm-cloud-restricted}
+## Prerequisites for installing a cluster on IBM Cloud® in a disconnected environment {#prereqs-ibm-cloud-restricted_installing-ibm-cloud-restricted}
 
-Before installing an OpenShift Container Platform cluster on IBM Cloud(R) in a disconnected environment, ensure that you have configured your IBM Cloud(R) account, a mirror registry, an existing VPC with access to the mirror registry, and the `ccoctl` utility.
+Before installing an OpenShift Container Platform cluster on IBM Cloud® in a disconnected environment, ensure that you have configured your IBM Cloud® account, a mirror registry, an existing VPC with access to the mirror registry, and the `ccoctl` utility.
 
 - You reviewed details about the OpenShift Container Platform installation and update processes.
-- You configured an IBM Cloud(R) account to host the cluster.
+- You configured an IBM Cloud® account to host the cluster.
 - You have a container image registry that is accessible to the internet and your restricted network. The container image registry should mirror the contents of the OpenShift image registry and contain the installation media.
-- You have an existing Virtual Private Cloud (VPC) on IBM Cloud(R) that meets the following requirements:
+- You have an existing Virtual Private Cloud (VPC) on IBM Cloud® that meets the following requirements:
   - The VPC contains the mirror registry or has firewall rules or a peering connection to access the mirror registry that is hosted elsewhere.
-  - The VPC can access IBM Cloud(R) service endpoints using a public endpoint. If network restrictions limit access to public service endpoints, evaluate those services for alternate endpoints that might be available.
+  - The VPC can access IBM Cloud® service endpoints using a public endpoint. If network restrictions limit access to public service endpoints, evaluate those services for alternate endpoints that might be available.
     You cannot use the VPC that the installation program provisions by default.
-- If you plan on configuring endpoint gateways to use IBM Cloud(R) Virtual Private Endpoints, consider the following requirements:
+- If you plan on configuring endpoint gateways to use IBM Cloud® Virtual Private Endpoints, consider the following requirements:
   - Endpoint gateway support is currently limited to the `us-east` and `us-south` regions.
   - The VPC must allow traffic to and from the endpoint gateways. You can use the VPC’s default security group, or a new security group, to allow traffic on port 443.
 - You configured the `ccoctl` utility before you installed the cluster.
@@ -28,12 +28,12 @@ Before installing an OpenShift Container Platform cluster on IBM Cloud(R) in a d
 **Additional resources**
 
 - [OpenShift Container Platform installation and update](/docs/architecture/architecture-installation#architecture-installation)
-- [Configuring an IBM Cloud(R) account](/docs/installing/installing_ibm_cloud/installing-ibm-cloud-account#installing-ibm-cloud-account)
+- [Configuring an IBM Cloud® account](/docs/installing/installing_ibm_cloud/installing-ibm-cloud-account#installing-ibm-cloud-account)
 - [Mirroring images for a disconnected installation by using the oc-mirror plugin v2](/docs/disconnected/about-installing-oc-mirror-v2#about-installing-oc-mirror-v2)
 - [Access to IBM service endpoints](/docs/installing/installing_ibm_cloud/installing-ibm-cloud-restricted#access-to-ibm-service-endpoints_installing-ibm-cloud-restricted)
 - [Allowing endpoint gateway traffic](/docs/installing/installing_ibm_cloud/installing-ibm-cloud-restricted#installation-ibm-cloud-configure-vpc-for-endpoint-gateways_installing-ibm-cloud-restricted)
 - [Configuring your firewall](/docs/installing/install_config/configuring-firewall#configuring-firewall-module_configuring-firewall)
-- [Configuring IAM for IBM Cloud(R)](/docs/installing/installing_ibm_cloud/configuring-iam-ibm-cloud#configuring-iam-ibm-cloud)
+- [Configuring IAM for IBM Cloud®](/docs/installing/installing_ibm_cloud/configuring-iam-ibm-cloud#configuring-iam-ibm-cloud)
 
 ## About installations in restricted networks {#installation-about-restricted-networks_installing-ibm-cloud-restricted}
 
@@ -46,7 +46,7 @@ You complete the installation using a bastion host or portable device that can a
 - Download the installation program, the OpenShift CLI (`oc`), and the CCO utility (`ccoctl`).
 - Use the installation program to locate the Red Hat Enterprise Linux CoreOS (RHCOS) image and create the installation configuration file.
 - Use `oc` to extract `ccoctl` from the CCO container image.
-- Use `oc` and `ccoctl` to configure IAM for IBM Cloud(R).
+- Use `oc` and `ccoctl` to configure IAM for IBM Cloud®.
 
 ### Access to a mirror registry {#access-to-a-mirror-registry_installing-ibm-cloud-restricted}
 
@@ -58,7 +58,7 @@ For more information on mirroring images for a disconnected installation, see "A
 
 ### Access to IBM service endpoints {#access-to-ibm-service-endpoints_installing-ibm-cloud-restricted}
 
-The installation program requires access to the following IBM Cloud(R) service endpoints:
+The installation program requires access to the following IBM Cloud® service endpoints:
 
 - Cloud Object Storage
 - DNS Services
@@ -71,7 +71,7 @@ The installation program requires access to the following IBM Cloud(R) service e
 
 :::note
 
-If you are specifying an IBM(R) Key Protect for IBM Cloud(R) root key as part of the installation process, the service endpoint for Key Protect is also required.
+If you are specifying an IBM® Key Protect for IBM Cloud® root key as part of the installation process, the service endpoint for Key Protect is also required.
 
 :::
 
@@ -93,7 +93,7 @@ Clusters in restricted networks have the following additional limitations and re
 
 ## About using a custom VPC {#installation-custom-ibm-cloud-vpc_installing-ibm-cloud-restricted}
 
-You can deploy OpenShift Container Platform into the subnets of an existing IBM(R) Virtual Private Cloud (VPC) to avoid account limit constraints or comply with your company’s infrastructure guidelines.
+You can deploy OpenShift Container Platform into the subnets of an existing IBM® Virtual Private Cloud (VPC) to avoid account limit constraints or comply with your company’s infrastructure guidelines.
 
 Because the installation program cannot know what other components are in your existing subnets, it cannot choose subnet CIDRs and so forth. You must configure networking for the subnets to which you will install the cluster.
 
@@ -160,7 +160,7 @@ If you deploy OpenShift Container Platform to an existing network, the isolation
 
 ### Allowing endpoint gateway traffic {#installation-ibm-cloud-configure-vpc-for-endpoint-gateways_installing-ibm-cloud-restricted}
 
-If you are using IBM Cloud(R) Virtual Private endpoints, your Virtual Private Cloud (VPC) must be configured to allow traffic to and from the endpoint gateways.
+If you are using IBM Cloud® Virtual Private endpoints, your Virtual Private Cloud (VPC) must be configured to allow traffic to and from the endpoint gateways.
 
 A VPC’s default security group is configured to allow all outbound traffic to endpoint gateways. Therefore, the simplest way to allow traffic between your VPC and endpoint gateways is to modify the default security group to allow inbound traffic on port 443.
 
@@ -172,7 +172,7 @@ If you choose to configure a new security group, the security group must be conf
 
 **Prerequisites**
 
-- You have installed the IBM Cloud(R) Command Line Interface utility (`ibmcloud`).
+- You have installed the IBM Cloud® Command Line Interface utility (`ibmcloud`).
 
 **Procedure**
 
@@ -277,7 +277,7 @@ You must set the API key you created as a global variable; the installation prog
 
 **Prerequisites**
 
-- You have created either a user API key or service ID API key for your IBM Cloud(R) account.
+- You have created either a user API key or service ID API key for your IBM Cloud® account.
 
 **Procedure**
 
@@ -306,7 +306,7 @@ The installation program requires the Red Hat Enterprise Linux CoreOS (RHCOS) i
    ```terminal
    $ ./openshift-install coreos print-stream-json
    ```
-2. Use the output of the command to find the location of the IBM Cloud(R) image.
+2. Use the output of the command to find the location of the IBM Cloud® image.
    ```terminal title="Example output"
      "release": "415.92.202311241643-0",
      "formats": {
@@ -384,7 +384,7 @@ Installing the cluster requires that you manually create the installation config
       ```
 
       For these values, use the `imageContentSourcePolicy.yaml` file that was created when you mirrored the registry.
-   5. If network restrictions limit the use of public endpoints to access the required IBM Cloud(R) services, add the `serviceEndpoints` stanza to `platform.ibmcloud` to specify an alternate service endpoint.
+   5. If network restrictions limit the use of public endpoints to access the required IBM Cloud® services, add the `serviceEndpoints` stanza to `platform.ibmcloud` to specify an alternate service endpoint.
       :::note
 
       You can specify only one alternate service endpoint for each service.
@@ -421,7 +421,7 @@ Installing the cluster requires that you manually create the installation config
 
       :::note
 
-      If you use the default value of `External`, your network must be able to access the public endpoint for IBM Cloud(R) Internet Services (CIS). CIS is not enabled for Virtual Private Endpoints.
+      If you use the default value of `External`, your network must be able to access the public endpoint for IBM Cloud® Internet Services (CIS). CIS is not enabled for Virtual Private Endpoints.
 
       :::
 3. Back up the `install-config.yaml` file so that you can use it to install many clusters.
@@ -506,7 +506,7 @@ Production environments can deny direct access to the internet and instead have 
 
 **Additional resources**
 
-- [Installation configuration parameters for IBM Cloud(R)](/docs/installing/installing_ibm_cloud/installation-config-parameters-ibm-cloud-vpc#installation-config-parameters-ibm-cloud-vpc)
+- [Installation configuration parameters for IBM Cloud®](/docs/installing/installing_ibm_cloud/installation-config-parameters-ibm-cloud-vpc#installation-config-parameters-ibm-cloud-vpc)
 
 ### Minimum resource requirements for cluster installation {#installation-minimum-resource-requirements_installing-ibm-cloud-restricted}
 
@@ -559,8 +559,8 @@ In OpenShift Container Platform version 4.22, RHCOS uses RHEL version 9.8, which
 
 - x86-64 architecture requires x86-64-v2 ISA
 - ARM64 architecture requires ARMv8.0-A ISA
-- ppc64le architecture requires IBM(R) Power9 ISA
-- s390x architecture requires IBM(R) z14 ISA
+- ppc64le architecture requires IBM® Power9 ISA
+- s390x architecture requires IBM® z14 ISA
 
 For more information, see [Architectures](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html-single/9.8_release_notes/index#architectures) in the RHEL documentation.
 
@@ -570,7 +570,7 @@ If an instance type for your platform meets the minimum requirements for cluster
 
 ### Tested instance types for IBM Cloud {#installation-ibm-cloud-tested-machine-types_installing-ibm-cloud-restricted}
 
-Use these tested IBM Cloud(R) instance types to ensure compatibility when selecting machine types for your OpenShift Container Platform cluster.
+Use these tested IBM Cloud® instance types to ensure compatibility when selecting machine types for your OpenShift Container Platform cluster.
 
 See the following machine series:
 
@@ -685,7 +685,7 @@ where:
 : Specifies the name of your cluster. This value is required.
 
 `platform.ibmcloud.region`
-: Specifies the IBM Cloud(R) region to deploy the cluster to. This value is required.
+: Specifies the IBM Cloud® region to deploy the cluster to. This value is required.
 
 `pullSecret`
 : Specifies the pull secret for your mirror registry. For `<local_registry>`, specify the registry domain name, and optionally the port, that your mirror registry uses to serve content. For example, `registry.example.com` or `registry.example.com:5000`. For `<credentials>`, specify the base64-encoded user name and password for your mirror registry.
@@ -869,7 +869,7 @@ Download and install the new version of `oc`.
 
 To install OpenShift Container Platform, the Cloud Credential Operator (CCO) must operate in manual mode. While the installation program configures the CCO for manual mode, you must specify the identity and access management secrets for your cloud provider.
 
-You can use the Cloud Credential Operator (CCO) utility (`ccoctl`) to create the required IBM Cloud(R) resources.
+You can use the Cloud Credential Operator (CCO) utility (`ccoctl`) to create the required IBM Cloud® resources.
 
 **Prerequisites**
 

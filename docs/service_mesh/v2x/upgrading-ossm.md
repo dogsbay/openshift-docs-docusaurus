@@ -133,7 +133,7 @@ For more information about migrating your extensions, refer to [Migrating from S
 
 ### Upgrade changes from version 2.5 to version 2.6 {#ossm-upgrade-25-26-changes_ossm-upgrade}
 
-#### Red Hat OpenShift Distributed Tracing Platform (Jaeger) default setting change {#_jaegername_default_setting_change}
+#### Red Hat OpenShift Distributed Tracing Platform (Jaeger) default setting change &#123;asciidoc-title="Red Hat OpenShift Distributed Tracing Platform (Jaeger) default setting change"&#125; {#redhat-openshift-distributed-tracing-platform-jaeger-default-setting-change-asciidoc-titleredhat-openshift-distributed-tracing-platform-jaeger-default-setting-change}
 
 This release disables Red Hat OpenShift Distributed Tracing Platform (Jaeger) by default for new instances of the `ServiceMeshControlPlane` resource.
 

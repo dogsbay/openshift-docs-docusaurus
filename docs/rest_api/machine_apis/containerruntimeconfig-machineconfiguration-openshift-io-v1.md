@@ -48,7 +48,7 @@ Required
 | `containerRuntimeConfig` | `object` | containerRuntimeConfig defines the tuneables of the container runtime. |
 | `machineConfigPoolSelector` | `object` | machineConfigPoolSelector selects which pools the ContainerRuntimeConfig shoud apply to. A nil selector will result in no pools being selected. |
 
-### .spec.containerRuntimeConfig {#_speccontainerruntimeconfig}
+### .spec.containerRuntimeConfig {#_spec_containerruntimeconfig}
 
 Description
 : containerRuntimeConfig defines the tuneables of the container runtime.
@@ -66,7 +66,7 @@ Type
 | `overlaySize` | `integer-or-string` | overlaySize specifies the maximum size of a container image. This flag can be used to set quota on the size of container images. (default: 10GB) |
 | `pidsLimit` | `integer` | pidsLimit specifies the maximum number of processes allowed in a container |
 
-### .spec.machineConfigPoolSelector {#_specmachineconfigpoolselector}
+### .spec.machineConfigPoolSelector {#_spec_machineconfigpoolselector}
 
 Description
 : machineConfigPoolSelector selects which pools the ContainerRuntimeConfig shoud apply to. A nil selector will result in no pools being selected.
@@ -82,7 +82,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of &#123;key,value&#125; pairs. A single &#123;key,value&#125; in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.machineConfigPoolSelector.matchExpressions {#_specmachineconfigpoolselectormatchexpressions}
+### .spec.machineConfigPoolSelector.matchExpressions {#_spec_machineconfigpoolselector_matchexpressions}
 
 Description
 : matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -92,7 +92,7 @@ Type
   `array`
   ```
 
-### .spec.machineConfigPoolSelector.matchExpressions\[\] {#_specmachineconfigpoolselectormatchexpressions}
+### .spec.machineConfigPoolSelector.matchExpressions\[\] {#_spec_machineconfigpoolselector_matchexpressions_2}
 
 Description
 : A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values.
@@ -128,7 +128,7 @@ Type
 | `conditions[]` | `object` | ContainerRuntimeConfigCondition defines the state of the ContainerRuntimeConfig |
 | `observedGeneration` | `integer` | observedGeneration represents the generation observed by the controller. |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions represents the latest available observations of current state.
@@ -138,7 +138,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : ContainerRuntimeConfigCondition defines the state of the ContainerRuntimeConfig
@@ -174,7 +174,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified ContainerRuntimeConfig
   - `PUT`: replace status of the specified ContainerRuntimeConfig
 
-### /apis/machineconfiguration.openshift.io/v1/containerruntimeconfigs {#_apismachineconfigurationopenshiftiov1containerruntimeconfigs}
+### /apis/machineconfiguration.openshift.io/v1/containerruntimeconfigs {#_apismachineconfiguration_openshift_iov1containerruntimeconfigs}
 
 HTTP method
 : ```
@@ -242,7 +242,7 @@ Description
 | 202 - Accepted | [`ContainerRuntimeConfig`](/docs/rest_api/machine_apis/containerruntimeconfig-machineconfiguration-openshift-io-v1#containerruntimeconfig-machineconfiguration-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machineconfiguration.openshift.io/v1/containerruntimeconfigs/&#123;name&#125; {#_apismachineconfigurationopenshiftiov1containerruntimeconfigs_name}
+### /apis/machineconfiguration.openshift.io/v1/containerruntimeconfigs/&#123;name&#125; {#_apismachineconfiguration_openshift_iov1containerruntimeconfigsname}
 
 **Global path parameters**
 
@@ -346,7 +346,7 @@ Description
 | 201 - Created | [`ContainerRuntimeConfig`](/docs/rest_api/machine_apis/containerruntimeconfig-machineconfiguration-openshift-io-v1#containerruntimeconfig-machineconfiguration-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machineconfiguration.openshift.io/v1/containerruntimeconfigs/&#123;name&#125;/status {#_apismachineconfigurationopenshiftiov1containerruntimeconfigs_name_status}
+### /apis/machineconfiguration.openshift.io/v1/containerruntimeconfigs/&#123;name&#125;/status {#_apismachineconfiguration_openshift_iov1containerruntimeconfigsnamestatus}
 
 **Global path parameters**
 

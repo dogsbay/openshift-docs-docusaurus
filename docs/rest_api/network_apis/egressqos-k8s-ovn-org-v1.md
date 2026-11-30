@@ -43,7 +43,7 @@ Required
 | `egress` | `array` | a collection of Egress QoS rule objects |
 | `egress[]` | `object` |  |
 
-### .spec.egress {#_specegress}
+### .spec.egress {#_spec_egress}
 
 Description
 : a collection of Egress QoS rule objects
@@ -53,7 +53,7 @@ Type
   `array`
   ```
 
-### .spec.egress\[\] {#_specegress}
+### .spec.egress\[\] {#_spec_egress_2}
 
 Description
 
@@ -71,7 +71,7 @@ Required
 | `dstCIDR` | `string` | DstCIDR specifies the destination’s CIDR. Only traffic heading to this CIDR will be marked with the DSCP value. This field is optional, and in case it is not set the rule is applied to all egress traffic regardless of the destination. |
 | `podSelector` | `object` | PodSelector applies the QoS rule only to the pods in the namespace whose label matches this definition. This field is optional, and in case it is not set results in the rule being applied to all pods in the namespace. |
 
-### .spec.egress\[\].podSelector {#_specegresspodselector}
+### .spec.egress\[\].podSelector {#_spec_egress_podselector}
 
 Description
 : PodSelector applies the QoS rule only to the pods in the namespace whose label matches this definition. This field is optional, and in case it is not set results in the rule being applied to all pods in the namespace.
@@ -87,7 +87,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of &#123;key,value&#125; pairs. A single &#123;key,value&#125; in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.egress\[\].podSelector.matchExpressions {#_specegresspodselectormatchexpressions}
+### .spec.egress\[\].podSelector.matchExpressions {#_spec_egress_podselector_matchexpressions}
 
 Description
 : matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -97,7 +97,7 @@ Type
   `array`
   ```
 
-### .spec.egress\[\].podSelector.matchExpressions\[\] {#_specegresspodselectormatchexpressions}
+### .spec.egress\[\].podSelector.matchExpressions\[\] {#_spec_egress_podselector_matchexpressions_2}
 
 Description
 : A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values.
@@ -133,7 +133,7 @@ Type
 | `conditions[]` | `object` | Condition contains details for one aspect of the current state of this API Resource. --- This struct is intended for direct use as an array at the field path .status.conditions.  For example,<br>	type FooStatus struct&#123; 	    // Represents the observations of a foo’s current state. 	    // Known .status.conditions.type are: "Available", "Progressing", and "Degraded" 	    // +patchMergeKey=type 	    // +patchStrategy=merge 	    // +listType=map 	    // +listMapKey=type 	    Conditions \[\]metav1.Condition `json:"conditions,omitempty" patchStrategy:"merge" patchMergeKey:"type" protobuf:"bytes,1,rep,name=conditions"`<br>	    // other fields 	&#125; |
 | `status` | `string` | A concise indication of whether the EgressQoS resource is applied with success. |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : An array of condition objects indicating details about status of EgressQoS object.
@@ -143,7 +143,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : ## Condition contains details for one aspect of the current state of this API Resource.
@@ -152,7 +152,7 @@ Description
 
   ```
     type FooStatus struct{
-        // Represents the observations of a foo’s current state.
+        // Represents the observations of a foo's current state.
         // Known .status.conditions.type are: "Available", "Progressing", and "Degraded"
         // +patchMergeKey=type
         // +patchStrategy=merge
@@ -205,7 +205,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified EgressQoS
   - `PUT`: replace status of the specified EgressQoS
 
-### /apis/k8s.ovn.org/v1/egressqoses {#_apisk8sovnorgv1egressqoses}
+### /apis/k8s.ovn.org/v1/egressqoses {#_apisk8s_ovn_orgv1egressqoses}
 
 HTTP method
 : ```
@@ -224,7 +224,7 @@ Description
 | 200 - OK | [`EgressQoSList`](/docs/rest_api/objects#org-ovn-k8s-v1-EgressQoSList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.ovn.org/v1/namespaces/&#123;namespace&#125;/egressqoses {#_apisk8sovnorgv1namespaces_namespace_egressqoses}
+### /apis/k8s.ovn.org/v1/namespaces/&#123;namespace&#125;/egressqoses {#_apisk8s_ovn_orgv1namespacesnamespaceegressqoses}
 
 HTTP method
 : ```
@@ -292,7 +292,7 @@ Description
 | 202 - Accepted | [`EgressQoS`](/docs/rest_api/network_apis/egressqos-k8s-ovn-org-v1#egressqos-k8s-ovn-org-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.ovn.org/v1/namespaces/&#123;namespace&#125;/egressqoses/&#123;name&#125; {#_apisk8sovnorgv1namespaces_namespace_egressqoses_name}
+### /apis/k8s.ovn.org/v1/namespaces/&#123;namespace&#125;/egressqoses/&#123;name&#125; {#_apisk8s_ovn_orgv1namespacesnamespaceegressqosesname}
 
 **Global path parameters**
 
@@ -396,7 +396,7 @@ Description
 | 201 - Created | [`EgressQoS`](/docs/rest_api/network_apis/egressqos-k8s-ovn-org-v1#egressqos-k8s-ovn-org-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.ovn.org/v1/namespaces/&#123;namespace&#125;/egressqoses/&#123;name&#125;/status {#_apisk8sovnorgv1namespaces_namespace_egressqoses_name_status}
+### /apis/k8s.ovn.org/v1/namespaces/&#123;namespace&#125;/egressqoses/&#123;name&#125;/status {#_apisk8s_ovn_orgv1namespacesnamespaceegressqosesnamestatus}
 
 **Global path parameters**
 

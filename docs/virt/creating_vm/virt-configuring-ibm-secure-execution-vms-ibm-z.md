@@ -7,25 +7,25 @@ sidebar_position: 3
 
 <a id="virt-configuring-ibm-secure-execution-vms-ibm-z"></a>
 
-You can configure IBM(R) Secure Execution virtual machines (VMs) on IBM Z(R) and IBM(R) LinuxONE.
+You can configure IBM® Secure Execution virtual machines (VMs) on IBM Z® and IBM® LinuxONE.
 
-IBM(R) Secure Execution for Linux is a s390x security technology that is introduced with IBM(R) z15 and IBM(R) LinuxONE III. It protects data of workloads that run in a KVM guest from being inspected or modified by the server environment.
+IBM® Secure Execution for Linux is a s390x security technology that is introduced with IBM® z15 and IBM® LinuxONE III. It protects data of workloads that run in a KVM guest from being inspected or modified by the server environment.
 
-Hardware administrators, KVM administrators, and KVM code cannot access data in an IBM(R) Secure Execution guest VM.
+Hardware administrators, KVM administrators, and KVM code cannot access data in an IBM® Secure Execution guest VM.
 
 ## Enable Secure Execution for VMs on IBM Z {#virt-enabling-vms-ibm-secure-execution-ibm-z_virt-configuring-ibm-secure-execution-vms-ibm-z}
 
-To enable IBM(R) Secure Execution virtual machines (VMs) on IBM Z(R) and IBM(R) LinuxONE on the compute nodes of your cluster, you must ensure that you meet the prerequisites and complete the following steps.
+To enable IBM® Secure Execution virtual machines (VMs) on IBM Z® and IBM® LinuxONE on the compute nodes of your cluster, you must ensure that you meet the prerequisites and complete the following steps.
 
 **Prerequisites**
 
-- Your cluster has logical partition (LPAR) nodes running on IBM(R) z15 or later, or IBM(R) LinuxONE III or later.
-- You have IBM(R) Secure Execution workloads available to run on the cluster.
+- Your cluster has logical partition (LPAR) nodes running on IBM® z15 or later, or IBM® LinuxONE III or later.
+- You have IBM® Secure Execution workloads available to run on the cluster.
 - You have installed the OpenShift CLI (`oc`).
 
 **Procedure**
 
-1. To run IBM(R) Secure Execution VMs, you must add the `prot_virt=1` kernel parameter for each compute node. To enable all compute nodes, create a file named `secure-execution.yaml` that contains the following machine config manifest:
+1. To run IBM® Secure Execution VMs, you must add the `prot_virt=1` kernel parameter for each compute node. To enable all compute nodes, create a file named `secure-execution.yaml` that contains the following machine config manifest:
    ```yaml
    apiVersion: machineconfiguration.openshift.io/v1
    kind: MachineConfig
@@ -53,13 +53,13 @@ To enable IBM(R) Secure Execution virtual machines (VMs) on IBM Z(R) and IBM(R) 
 
 ## IBM Secure Execution VM deployment {#virt-launching-ibm-secure-execution-vm-ibm-z_virt-configuring-ibm-secure-execution-vms-ibm-z}
 
-Before launching an IBM(R) Secure Execution VM on IBM Z(R) and IBM(R) LinuxONE, you must add the `launchSecurity` parameter to the VM manifest. Otherwise, the VM does not start correctly because it does not have access to the devices.
+Before launching an IBM® Secure Execution VM on IBM Z® and IBM® LinuxONE, you must add the `launchSecurity` parameter to the VM manifest. Otherwise, the VM does not start correctly because it does not have access to the devices.
 
 ### Launch a Secure Execution VM from the CLI {#virt-launching-ibm-secure-execution-vm-using-cli-ibm-z_virt-configuring-ibm-secure-execution-vms-ibm-z}
 
-You can launch an IBM(R) Secure Execution VM on IBM Z(R) and IBM(R) LinuxONE by using the command-line interface.
+You can launch an IBM® Secure Execution VM on IBM Z® and IBM® LinuxONE by using the command-line interface.
 
-To launch IBM(R) Secure Execution VMs, you must include the `launchSecurity` parameter to the `VirtualMachine` manifest. The rest of the VM manifest depends on your setup.
+To launch IBM® Secure Execution VMs, you must include the `launchSecurity` parameter to the `VirtualMachine` manifest. The rest of the VM manifest depends on your setup.
 
 **Procedure**
 
@@ -106,18 +106,18 @@ To launch IBM(R) Secure Execution VMs, you must include the `launchSecurity` par
 
   :::note
 
-  Because the memory of the VM is protected, you cannot live migrate IBM(R) Secure Execution VMs. The VMs can only be migrated offline.
+  Because the memory of the VM is protected, you cannot live migrate IBM® Secure Execution VMs. The VMs can only be migrated offline.
 
   :::
 
 ### Launch a Secure Execution VM from an instance type {#virt-launching-ibm-secure-execution-vm-using-common-instance-type-ibm-z_virt-configuring-ibm-secure-execution-vms-ibm-z}
 
-You can launch an IBM(R) Secure Execution VM on IBM Z(R) and IBM(R) LinuxONE by using a common instance type.
+You can launch an IBM® Secure Execution VM on IBM Z® and IBM® LinuxONE by using a common instance type.
 
 **Prerequisites**
 
 - You have followed the procedure described in "Creating a VM from an instance type by using the web console" and performed the required steps.
-- You are using an IBM(R) Secure Execution enabled VM image.
+- You are using an IBM® Secure Execution enabled VM image.
 
 **Procedure**
 
@@ -140,7 +140,7 @@ You can create a bootable and encrypted IBM Secure Execution VM image for Red H
 
 **Prerequisites**
 
-- You are using an IBM(R) Secure Execution enabled VM image.
+- You are using an IBM® Secure Execution enabled VM image.
 
 **Procedure**
 
@@ -373,7 +373,7 @@ You can create a bootable and encrypted IBM Secure Execution VM image for Red H
        <dt><code>&lt;/path/to/host-key-doc.crt&gt;</code></dt>
        <dd>Specifies the public host key document.</dd>
        <dt><code>&lt;ibm_signkey&gt;</code></dt>
-       <dd>Specifies the IBM Z(R) signing-key certificate and the DigiCert intermediate certificate for the verification of the host key documents.</dd>
+       <dd>Specifies the IBM Z® signing-key certificate and the DigiCert intermediate certificate for the verification of the host key documents.</dd>
        </dl>
     4. Update the boot configuration by running the following command:
        ```terminal

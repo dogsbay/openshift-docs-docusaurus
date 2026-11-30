@@ -514,7 +514,7 @@ The following procedure creates a `UserDefinedNetwork` CR that is namespace scop
 
 :::note
 
-When deploying a `UserDefinedNetwork` custom resource (CR) on IBM Power(R) Virtual Server with installer-provisioned infrastructure (IPI), you must set the MTU size to `1300` or `1250`.
+When deploying a `UserDefinedNetwork` custom resource (CR) on IBM Power® Virtual Server with installer-provisioned infrastructure (IPI), you must set the MTU size to `1300` or `1250`.
 
 :::
 

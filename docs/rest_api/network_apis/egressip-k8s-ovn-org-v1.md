@@ -48,7 +48,7 @@ Required
 | `namespaceSelector` | `object` | NamespaceSelector applies the egress IP only to the namespace(s) whose label matches this definition. This field is mandatory. |
 | `podSelector` | `object` | PodSelector applies the egress IP only to the pods whose label matches this definition. This field is optional, and in case it is not set: results in the egress IP being applied to all pods in the namespace(s) matched by the NamespaceSelector. In case it is set: is intersected with the NamespaceSelector, thus applying the egress IP to the pods (in the namespace(s) already matched by the NamespaceSelector) which match this pod selector. |
 
-### .spec.namespaceSelector {#_specnamespaceselector}
+### .spec.namespaceSelector {#_spec_namespaceselector}
 
 Description
 : NamespaceSelector applies the egress IP only to the namespace(s) whose label matches this definition. This field is mandatory.
@@ -64,7 +64,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of &#123;key,value&#125; pairs. A single &#123;key,value&#125; in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.namespaceSelector.matchExpressions {#_specnamespaceselectormatchexpressions}
+### .spec.namespaceSelector.matchExpressions {#_spec_namespaceselector_matchexpressions}
 
 Description
 : matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -74,7 +74,7 @@ Type
   `array`
   ```
 
-### .spec.namespaceSelector.matchExpressions\[\] {#_specnamespaceselectormatchexpressions}
+### .spec.namespaceSelector.matchExpressions\[\] {#_spec_namespaceselector_matchexpressions_2}
 
 Description
 : A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values.
@@ -94,7 +94,7 @@ Required
 | `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.podSelector {#_specpodselector}
+### .spec.podSelector {#_spec_podselector}
 
 Description
 : PodSelector applies the egress IP only to the pods whose label matches this definition. This field is optional, and in case it is not set: results in the egress IP being applied to all pods in the namespace(s) matched by the NamespaceSelector. In case it is set: is intersected with the NamespaceSelector, thus applying the egress IP to the pods (in the namespace(s) already matched by the NamespaceSelector) which match this pod selector.
@@ -110,7 +110,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of &#123;key,value&#125; pairs. A single &#123;key,value&#125; in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.podSelector.matchExpressions {#_specpodselectormatchexpressions}
+### .spec.podSelector.matchExpressions {#_spec_podselector_matchexpressions}
 
 Description
 : matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -120,7 +120,7 @@ Type
   `array`
   ```
 
-### .spec.podSelector.matchExpressions\[\] {#_specpodselectormatchexpressions}
+### .spec.podSelector.matchExpressions\[\] {#_spec_podselector_matchexpressions_2}
 
 Description
 : A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values.
@@ -158,7 +158,7 @@ Required
 | `items` | `array` | The list of assigned egress IPs and their corresponding node assignment. |
 | `items[]` | `object` | The per node status, for those egress IPs who have been assigned. |
 
-### .status.items {#_statusitems}
+### .status.items {#_status_items}
 
 Description
 : The list of assigned egress IPs and their corresponding node assignment.
@@ -168,7 +168,7 @@ Type
   `array`
   ```
 
-### .status.items\[\] {#_statusitems}
+### .status.items\[\] {#_status_items_2}
 
 Description
 : The per node status, for those egress IPs who have been assigned.
@@ -201,7 +201,7 @@ The following API endpoints are available:
   - `PATCH`: partially update the specified EgressIP
   - `PUT`: replace the specified EgressIP
 
-### /apis/k8s.ovn.org/v1/egressips {#_apisk8sovnorgv1egressips}
+### /apis/k8s.ovn.org/v1/egressips {#_apisk8s_ovn_orgv1egressips}
 
 HTTP method
 : ```
@@ -269,7 +269,7 @@ Description
 | 202 - Accepted | [`EgressIP`](/docs/rest_api/network_apis/egressip-k8s-ovn-org-v1#egressip-k8s-ovn-org-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.ovn.org/v1/egressips/&#123;name&#125; {#_apisk8sovnorgv1egressips_name}
+### /apis/k8s.ovn.org/v1/egressips/&#123;name&#125; {#_apisk8s_ovn_orgv1egressipsname}
 
 **Global path parameters**
 

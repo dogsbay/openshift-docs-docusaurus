@@ -62,7 +62,7 @@ Type
 | `kernelUrl` | `string` | kernelUrl is the URL from which the kernel of the image can be downloaded. Only makes sense for initrd images. |
 | `networkData` | `object` | networkData is a reference to the version of the Secret containing the network data used to build the image. |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions describe the state of the built image
@@ -72,7 +72,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : Condition contains details for one aspect of the current state of this API Resource.
@@ -98,7 +98,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.networkData {#_statusnetworkdata}
+### .status.networkData {#_status_networkdata}
 
 Description
 : networkData is a reference to the version of the Secret containing the network data used to build the image.
@@ -133,7 +133,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified PreprovisioningImage
   - `PUT`: replace status of the specified PreprovisioningImage
 
-### /apis/metal3.io/v1alpha1/preprovisioningimages {#_apismetal3iov1alpha1preprovisioningimages}
+### /apis/metal3.io/v1alpha1/preprovisioningimages {#_apismetal3_iov1alpha1preprovisioningimages}
 
 HTTP method
 : ```
@@ -152,7 +152,7 @@ Description
 | 200 - OK | [`PreprovisioningImageList`](/docs/rest_api/objects#io-metal3-v1alpha1-PreprovisioningImageList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/namespaces/&#123;namespace&#125;/preprovisioningimages {#_apismetal3iov1alpha1namespaces_namespace_preprovisioningimages}
+### /apis/metal3.io/v1alpha1/namespaces/&#123;namespace&#125;/preprovisioningimages {#_apismetal3_iov1alpha1namespacesnamespacepreprovisioningimages}
 
 HTTP method
 : ```
@@ -220,7 +220,7 @@ Description
 | 202 - Accepted | [`PreprovisioningImage`](/docs/rest_api/provisioning_apis/preprovisioningimage-metal3-io-v1alpha1#preprovisioningimage-metal3-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/namespaces/&#123;namespace&#125;/preprovisioningimages/&#123;name&#125; {#_apismetal3iov1alpha1namespaces_namespace_preprovisioningimages_name}
+### /apis/metal3.io/v1alpha1/namespaces/&#123;namespace&#125;/preprovisioningimages/&#123;name&#125; {#_apismetal3_iov1alpha1namespacesnamespacepreprovisioningimagesname}
 
 **Global path parameters**
 
@@ -324,7 +324,7 @@ Description
 | 201 - Created | [`PreprovisioningImage`](/docs/rest_api/provisioning_apis/preprovisioningimage-metal3-io-v1alpha1#preprovisioningimage-metal3-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/namespaces/&#123;namespace&#125;/preprovisioningimages/&#123;name&#125;/status {#_apismetal3iov1alpha1namespaces_namespace_preprovisioningimages_name_status}
+### /apis/metal3.io/v1alpha1/namespaces/&#123;namespace&#125;/preprovisioningimages/&#123;name&#125;/status {#_apismetal3_iov1alpha1namespacesnamespacepreprovisioningimagesnamestatus}
 
 **Global path parameters**
 

@@ -34,9 +34,9 @@ Networks names must be unique. For example, creating multiple `NetworkAttachment
 You can use an OVN-Kubernetes secondary network with the following supported platforms:
 
 - Bare metal
-- IBM Power(R)
-- IBM Z(R)
-- IBM(R) LinuxONE
+- IBM Power®
+- IBM Z®
+- IBM® LinuxONE
 - VMware vSphere
 - Red Hat OpenStack Platform (RHOSP)
 

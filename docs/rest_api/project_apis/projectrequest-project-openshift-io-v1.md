@@ -35,7 +35,7 @@ The following API endpoints are available:
   - `GET`: list objects of kind ProjectRequest
   - `POST`: create a ProjectRequest
 
-### /apis/project.openshift.io/v1/projectrequests {#_apisprojectopenshiftiov1projectrequests}
+### /apis/project.openshift.io/v1/projectrequests {#_apisproject_openshift_iov1projectrequests}
 
 HTTP method
 : ```

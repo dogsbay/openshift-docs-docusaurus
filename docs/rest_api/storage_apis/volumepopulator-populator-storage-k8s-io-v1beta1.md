@@ -60,7 +60,7 @@ The following API endpoints are available:
   - `PATCH`: partially update the specified VolumePopulator
   - `PUT`: replace the specified VolumePopulator
 
-### /apis/populator.storage.k8s.io/v1beta1/volumepopulators {#_apispopulatorstoragek8siov1beta1volumepopulators}
+### /apis/populator.storage.k8s.io/v1beta1/volumepopulators {#_apispopulator_storage_k8s_iov1beta1volumepopulators}
 
 HTTP method
 : ```
@@ -128,7 +128,7 @@ Description
 | 202 - Accepted | [`VolumePopulator`](/docs/rest_api/storage_apis/volumepopulator-populator-storage-k8s-io-v1beta1#volumepopulator-populator-storage-k8s-io-v1beta1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/populator.storage.k8s.io/v1beta1/volumepopulators/&#123;name&#125; {#_apispopulatorstoragek8siov1beta1volumepopulators_name}
+### /apis/populator.storage.k8s.io/v1beta1/volumepopulators/&#123;name&#125; {#_apispopulator_storage_k8s_iov1beta1volumepopulatorsname}
 
 **Global path parameters**
 

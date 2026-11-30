@@ -47,7 +47,7 @@ Required
 | `template` | [`PodTemplateSpec`](/docs/rest_api/objects#io-k8s-api-core-v1-PodTemplateSpec) | An object that describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template’s node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template |
 | `updateStrategy` | `object` | DaemonSetUpdateStrategy is a struct used to control the update strategy for a DaemonSet. |
 
-### .spec.updateStrategy {#_specupdatestrategy}
+### .spec.updateStrategy {#_spec_updatestrategy}
 
 Description
 : DaemonSetUpdateStrategy is a struct used to control the update strategy for a DaemonSet.
@@ -62,7 +62,7 @@ Type
 | `rollingUpdate` | `object` | Spec to control the desired behavior of daemon set rolling update. |
 | `type` | `string` | Type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.<br>Possible enum values:  - `"OnDelete"` Replace the old daemons only when it’s killed  - `"RollingUpdate"` Replace the old daemons by new ones using rolling update i.e replace them on each node one after the other. |
 
-### .spec.updateStrategy.rollingUpdate {#_specupdatestrategyrollingupdate}
+### .spec.updateStrategy.rollingUpdate {#_spec_updatestrategy_rollingupdate}
 
 Description
 : Spec to control the desired behavior of daemon set rolling update.
@@ -107,7 +107,7 @@ Required
 | `observedGeneration` | `integer` | The most recent generation observed by the daemon set controller. |
 | `updatedNumberScheduled` | `integer` | The total number of nodes that are running updated daemon pod |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : Represents the latest available observations of a DaemonSet’s current state.
@@ -117,7 +117,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : DaemonSetCondition describes the state of a DaemonSet at a certain point.
@@ -203,7 +203,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/namespaces/&#123;namespace&#125;/daemonsets {#_apisappsv1namespaces_namespace_daemonsets}
+### /apis/apps/v1/namespaces/&#123;namespace&#125;/daemonsets {#_apisappsv1namespacesnamespacedaemonsets}
 
 HTTP method
 : ```
@@ -277,7 +277,7 @@ Description
 | 202 - Accepted | [`DaemonSet`](/docs/rest_api/workloads_apis/daemonset-apps-v1#daemonset-apps-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/watch/namespaces/&#123;namespace&#125;/daemonsets {#_apisappsv1watchnamespaces_namespace_daemonsets}
+### /apis/apps/v1/watch/namespaces/&#123;namespace&#125;/daemonsets {#_apisappsv1watchnamespacesnamespacedaemonsets}
 
 HTTP method
 : ```
@@ -296,7 +296,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/namespaces/&#123;namespace&#125;/daemonsets/&#123;name&#125; {#_apisappsv1namespaces_namespace_daemonsets_name}
+### /apis/apps/v1/namespaces/&#123;namespace&#125;/daemonsets/&#123;name&#125; {#_apisappsv1namespacesnamespacedaemonsetsname}
 
 **Global path parameters**
 
@@ -401,7 +401,7 @@ Description
 | 201 - Created | [`DaemonSet`](/docs/rest_api/workloads_apis/daemonset-apps-v1#daemonset-apps-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/watch/namespaces/&#123;namespace&#125;/daemonsets/&#123;name&#125; {#_apisappsv1watchnamespaces_namespace_daemonsets_name}
+### /apis/apps/v1/watch/namespaces/&#123;namespace&#125;/daemonsets/&#123;name&#125; {#_apisappsv1watchnamespacesnamespacedaemonsetsname}
 
 **Global path parameters**
 
@@ -426,7 +426,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/namespaces/&#123;namespace&#125;/daemonsets/&#123;name&#125;/status {#_apisappsv1namespaces_namespace_daemonsets_name_status}
+### /apis/apps/v1/namespaces/&#123;namespace&#125;/daemonsets/&#123;name&#125;/status {#_apisappsv1namespacesnamespacedaemonsetsnamestatus}
 
 **Global path parameters**
 

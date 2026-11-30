@@ -50,7 +50,7 @@ Required
 | `location` | `string` | location is the location of the notification in the console. Valid values are: "BannerTop", "BannerBottom", "BannerTopBottom". |
 | `text` | `string` | text is the visible text of the notification. |
 
-### .spec.link {#_speclink}
+### .spec.link {#_spec_link}
 
 Description
 : link is an object that holds notification link details.
@@ -87,7 +87,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified ConsoleNotification
   - `PUT`: replace status of the specified ConsoleNotification
 
-### /apis/console.openshift.io/v1/consolenotifications {#_apisconsoleopenshiftiov1consolenotifications}
+### /apis/console.openshift.io/v1/consolenotifications {#_apisconsole_openshift_iov1consolenotifications}
 
 HTTP method
 : ```
@@ -155,7 +155,7 @@ Description
 | 202 - Accepted | [`ConsoleNotification`](/docs/rest_api/console_apis/consolenotification-console-openshift-io-v1#consolenotification-console-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/console.openshift.io/v1/consolenotifications/&#123;name&#125; {#_apisconsoleopenshiftiov1consolenotifications_name}
+### /apis/console.openshift.io/v1/consolenotifications/&#123;name&#125; {#_apisconsole_openshift_iov1consolenotificationsname}
 
 **Global path parameters**
 
@@ -259,7 +259,7 @@ Description
 | 201 - Created | [`ConsoleNotification`](/docs/rest_api/console_apis/consolenotification-console-openshift-io-v1#consolenotification-console-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/console.openshift.io/v1/consolenotifications/&#123;name&#125;/status {#_apisconsoleopenshiftiov1consolenotifications_name_status}
+### /apis/console.openshift.io/v1/consolenotifications/&#123;name&#125;/status {#_apisconsole_openshift_iov1consolenotificationsnamestatus}
 
 **Global path parameters**
 

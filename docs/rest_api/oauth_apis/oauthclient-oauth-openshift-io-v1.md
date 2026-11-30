@@ -44,7 +44,7 @@ Type
   `array`
   ```
 
-### .scopeRestrictions\[\] {#_scoperestrictions}
+### .scopeRestrictions\[\] {#_scoperestrictions_2}
 
 Description
 : ScopeRestriction describe one restriction on scopes.  Exactly one option must be non-nil.
@@ -59,7 +59,7 @@ Type
 | `clusterRole` | `object` | ClusterRoleScopeRestriction describes restrictions on cluster role scopes |
 | `literals` | `array (string)` | ExactValues means the scope has to match a particular set of strings exactly |
 
-### .scopeRestrictions\[\].clusterRole {#_scoperestrictionsclusterrole}
+### .scopeRestrictions\[\].clusterRole {#_scoperestrictions_clusterrole}
 
 Description
 : ClusterRoleScopeRestriction describes restrictions on cluster role scopes
@@ -98,7 +98,7 @@ The following API endpoints are available:
 - `/apis/oauth.openshift.io/v1/watch/oauthclients/{name}`
   - `GET`: watch changes to an object of kind OAuthClient. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
 
-### /apis/oauth.openshift.io/v1/oauthclients {#_apisoauthopenshiftiov1oauthclients}
+### /apis/oauth.openshift.io/v1/oauthclients {#_apisoauth_openshift_iov1oauthclients}
 
 HTTP method
 : ```
@@ -172,7 +172,7 @@ Description
 | 202 - Accepted | [`OAuthClient`](/docs/rest_api/oauth_apis/oauthclient-oauth-openshift-io-v1#oauthclient-oauth-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/oauth.openshift.io/v1/watch/oauthclients {#_apisoauthopenshiftiov1watchoauthclients}
+### /apis/oauth.openshift.io/v1/watch/oauthclients {#_apisoauth_openshift_iov1watchoauthclients}
 
 HTTP method
 : ```
@@ -191,7 +191,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/oauth.openshift.io/v1/oauthclients/&#123;name&#125; {#_apisoauthopenshiftiov1oauthclients_name}
+### /apis/oauth.openshift.io/v1/oauthclients/&#123;name&#125; {#_apisoauth_openshift_iov1oauthclientsname}
 
 **Global path parameters**
 
@@ -296,7 +296,7 @@ Description
 | 201 - Created | [`OAuthClient`](/docs/rest_api/oauth_apis/oauthclient-oauth-openshift-io-v1#oauthclient-oauth-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/oauth.openshift.io/v1/watch/oauthclients/&#123;name&#125; {#_apisoauthopenshiftiov1watchoauthclients_name}
+### /apis/oauth.openshift.io/v1/watch/oauthclients/&#123;name&#125; {#_apisoauth_openshift_iov1watchoauthclientsname}
 
 **Global path parameters**
 

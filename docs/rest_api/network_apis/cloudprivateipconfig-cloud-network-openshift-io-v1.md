@@ -63,7 +63,7 @@ Required
 | `conditions[]` | `object` | Condition contains details for one aspect of the current state of this API Resource. |
 | `node` | `string` | node is the node name, as specified by the Kubernetes field: node.metadata.name |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : condition is the assignment condition of the private IP and its status
@@ -73,7 +73,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : Condition contains details for one aspect of the current state of this API Resource.
@@ -117,7 +117,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified CloudPrivateIPConfig
   - `PUT`: replace status of the specified CloudPrivateIPConfig
 
-### /apis/cloud.network.openshift.io/v1/cloudprivateipconfigs {#_apiscloudnetworkopenshiftiov1cloudprivateipconfigs}
+### /apis/cloud.network.openshift.io/v1/cloudprivateipconfigs {#_apiscloud_network_openshift_iov1cloudprivateipconfigs}
 
 HTTP method
 : ```
@@ -185,7 +185,7 @@ Description
 | 202 - Accepted | [`CloudPrivateIPConfig`](/docs/rest_api/network_apis/cloudprivateipconfig-cloud-network-openshift-io-v1#cloudprivateipconfig-cloud-network-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/cloud.network.openshift.io/v1/cloudprivateipconfigs/&#123;name&#125; {#_apiscloudnetworkopenshiftiov1cloudprivateipconfigs_name}
+### /apis/cloud.network.openshift.io/v1/cloudprivateipconfigs/&#123;name&#125; {#_apiscloud_network_openshift_iov1cloudprivateipconfigsname}
 
 **Global path parameters**
 
@@ -289,7 +289,7 @@ Description
 | 201 - Created | [`CloudPrivateIPConfig`](/docs/rest_api/network_apis/cloudprivateipconfig-cloud-network-openshift-io-v1#cloudprivateipconfig-cloud-network-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/cloud.network.openshift.io/v1/cloudprivateipconfigs/&#123;name&#125;/status {#_apiscloudnetworkopenshiftiov1cloudprivateipconfigs_name_status}
+### /apis/cloud.network.openshift.io/v1/cloudprivateipconfigs/&#123;name&#125;/status {#_apiscloud_network_openshift_iov1cloudprivateipconfigsnamestatus}
 
 **Global path parameters**
 

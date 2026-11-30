@@ -46,7 +46,7 @@ Type
 | `targetNamespaces` | `array (string)` | TargetNamespaces is an explicit set of namespaces to target. If it is set, Selector is ignored. |
 | `upgradeStrategy` | `string` | UpgradeStrategy defines the upgrade strategy for operators in the namespace. There are currently two supported upgrade strategies:<br>Default: OLM will only allow clusterServiceVersions to move to the replacing phase from the succeeded phase. This effectively means that OLM will not allow operators to move to the next version if an installation or upgrade has failed.<br>TechPreviewUnsafeFailForward: OLM will allow clusterServiceVersions to move to the replacing phase from the succeeded phase or from the failed phase. Additionally, OLM will generate new installPlans when a subscription references a failed installPlan and the catalog has been updated with a new upgrade for the existing set of operators.<br>WARNING: The TechPreviewUnsafeFailForward upgrade strategy is unsafe and may result in unexpected behavior or unrecoverable data loss unless you have deep understanding of the set of operators being managed in the namespace. |
 
-### .spec.selector {#_specselector}
+### .spec.selector {#_spec_selector}
 
 Description
 : Selector selects the OperatorGroup’s target namespaces.
@@ -62,7 +62,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of &#123;key,value&#125; pairs. A single &#123;key,value&#125; in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.selector.matchExpressions {#_specselectormatchexpressions}
+### .spec.selector.matchExpressions {#_spec_selector_matchexpressions}
 
 Description
 : matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -72,7 +72,7 @@ Type
   `array`
   ```
 
-### .spec.selector.matchExpressions\[\] {#_specselectormatchexpressions}
+### .spec.selector.matchExpressions\[\] {#_spec_selector_matchexpressions_2}
 
 Description
 : A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values.
@@ -113,7 +113,7 @@ Required
 | `namespaces` | `array (string)` | Namespaces is the set of target namespaces for the OperatorGroup. |
 | `serviceAccountRef` | `object` | ServiceAccountRef references the service account object specified. |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : Conditions is an array of the OperatorGroup’s conditions.
@@ -123,7 +123,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : Condition contains details for one aspect of the current state of this API Resource.
@@ -149,7 +149,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.serviceAccountRef {#_statusserviceaccountref}
+### .status.serviceAccountRef {#_status_serviceaccountref}
 
 Description
 : ServiceAccountRef references the service account object specified.
@@ -189,7 +189,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified OperatorGroup
   - `PUT`: replace status of the specified OperatorGroup
 
-### /apis/operators.coreos.com/v1/operatorgroups {#_apisoperatorscoreoscomv1operatorgroups}
+### /apis/operators.coreos.com/v1/operatorgroups {#_apisoperators_coreos_comv1operatorgroups}
 
 HTTP method
 : ```
@@ -208,7 +208,7 @@ Description
 | 200 - OK | [`OperatorGroupList`](/docs/rest_api/objects#com-coreos-operators-v1-OperatorGroupList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operators.coreos.com/v1/namespaces/&#123;namespace&#125;/operatorgroups {#_apisoperatorscoreoscomv1namespaces_namespace_operatorgroups}
+### /apis/operators.coreos.com/v1/namespaces/&#123;namespace&#125;/operatorgroups {#_apisoperators_coreos_comv1namespacesnamespaceoperatorgroups}
 
 HTTP method
 : ```
@@ -276,7 +276,7 @@ Description
 | 202 - Accepted | [`OperatorGroup`](/docs/rest_api/operatorhub_apis/operatorgroup-operators-coreos-com-v1#operatorgroup-operators-coreos-com-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operators.coreos.com/v1/namespaces/&#123;namespace&#125;/operatorgroups/&#123;name&#125; {#_apisoperatorscoreoscomv1namespaces_namespace_operatorgroups_name}
+### /apis/operators.coreos.com/v1/namespaces/&#123;namespace&#125;/operatorgroups/&#123;name&#125; {#_apisoperators_coreos_comv1namespacesnamespaceoperatorgroupsname}
 
 **Global path parameters**
 
@@ -380,7 +380,7 @@ Description
 | 201 - Created | [`OperatorGroup`](/docs/rest_api/operatorhub_apis/operatorgroup-operators-coreos-com-v1#operatorgroup-operators-coreos-com-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operators.coreos.com/v1/namespaces/&#123;namespace&#125;/operatorgroups/&#123;name&#125;/status {#_apisoperatorscoreoscomv1namespaces_namespace_operatorgroups_name_status}
+### /apis/operators.coreos.com/v1/namespaces/&#123;namespace&#125;/operatorgroups/&#123;name&#125;/status {#_apisoperators_coreos_comv1namespacesnamespaceoperatorgroupsnamestatus}
 
 **Global path parameters**
 

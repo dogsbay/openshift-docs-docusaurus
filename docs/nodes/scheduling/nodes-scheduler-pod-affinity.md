@@ -506,7 +506,7 @@ The following example demonstrates pod affinity for pods without matching labels
   pod-s2    0/1       Pending   0          32s       <none>
   ```
 
-## Using pod affinity and anti-affinity to control where an Operator is installed {#_using_pod_affinity_and_anti-affinity_to_control_where_an_operator_is_installed}
+## Using pod affinity and anti-affinity to control where an Operator is installed {#_using_pod_affinity_and_anti_affinity_to_control_where_an_operator_is_installed}
 
 You can use affinities to schedule an Operator pod on a specific node or set of nodes.
 

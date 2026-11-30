@@ -44,7 +44,7 @@ Required
 | `schema` | `object` | Map of firmware name to schema |
 | `schema{}` | `object` | Additional data describing the firmware setting. |
 
-### .spec.schema {#_specschema}
+### .spec.schema {#_spec_schema}
 
 Description
 : Map of firmware name to schema
@@ -54,7 +54,7 @@ Type
   `object`
   ```
 
-### .spec.schema&#123;&#125; {#_specschema}
+### .spec.schema&#123;&#125; {#_spec_schema_2}
 
 Description
 : Additional data describing the firmware setting.
@@ -91,7 +91,7 @@ The following API endpoints are available:
   - `PATCH`: partially update the specified FirmwareSchema
   - `PUT`: replace the specified FirmwareSchema
 
-### /apis/metal3.io/v1alpha1/firmwareschemas {#_apismetal3iov1alpha1firmwareschemas}
+### /apis/metal3.io/v1alpha1/firmwareschemas {#_apismetal3_iov1alpha1firmwareschemas}
 
 HTTP method
 : ```
@@ -110,7 +110,7 @@ Description
 | 200 - OK | [`FirmwareSchemaList`](/docs/rest_api/objects#io-metal3-v1alpha1-FirmwareSchemaList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/namespaces/&#123;namespace&#125;/firmwareschemas {#_apismetal3iov1alpha1namespaces_namespace_firmwareschemas}
+### /apis/metal3.io/v1alpha1/namespaces/&#123;namespace&#125;/firmwareschemas {#_apismetal3_iov1alpha1namespacesnamespacefirmwareschemas}
 
 HTTP method
 : ```
@@ -178,7 +178,7 @@ Description
 | 202 - Accepted | [`FirmwareSchema`](/docs/rest_api/provisioning_apis/firmwareschema-metal3-io-v1alpha1#firmwareschema-metal3-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/namespaces/&#123;namespace&#125;/firmwareschemas/&#123;name&#125; {#_apismetal3iov1alpha1namespaces_namespace_firmwareschemas_name}
+### /apis/metal3.io/v1alpha1/namespaces/&#123;namespace&#125;/firmwareschemas/&#123;name&#125; {#_apismetal3_iov1alpha1namespacesnamespacefirmwareschemasname}
 
 **Global path parameters**
 

@@ -137,8 +137,8 @@ In OpenShift Container Platform version 4.22, RHCOS uses RHEL version 9.8, which
 
 - x86-64 architecture requires x86-64-v2 ISA
 - ARM64 architecture requires ARMv8.0-A ISA
-- ppc64le architecture requires IBM(R) Power9 ISA
-- s390x architecture requires IBM(R) z14 ISA
+- ppc64le architecture requires IBM® Power9 ISA
+- s390x architecture requires IBM® z14 ISA
 
 For more information, see [Architectures](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html-single/9.8_release_notes/index#architectures) in the RHEL documentation.
 
@@ -300,7 +300,7 @@ In connected OpenShift Container Platform environments, all nodes are required t
 </tbody>
 </table>
 
-#### NTP configuration for user-provisioned infrastructure {#_ntp_configuration_for_user-provisioned_infrastructure}
+#### NTP configuration for user-provisioned infrastructure {#_ntp_configuration_for_user_provisioned_infrastructure}
 
 OpenShift Container Platform clusters are configured to use a public Network Time Protocol (NTP) server by default. If you want to use a local enterprise NTP server, or if your cluster is being deployed in a disconnected network, you can configure the cluster to use a specific time server. For more information, see the documentation for *Configuring chrony time service*.
 
@@ -3689,7 +3689,7 @@ In setups where any I/O to non-optimized paths results in I/O system errors, you
 
 :::warning
 
-On IBM Z(R) and IBM(R) LinuxONE, you can enable multipathing only if you configured your cluster for it during installation. For more information, see "Installing RHCOS and starting the OpenShift Container Platform bootstrap process" in *Installing a cluster with z/VM on IBM Z(R) and IBM(R) LinuxONE*.
+On IBM Z® and IBM® LinuxONE, you can enable multipathing only if you configured your cluster for it during installation. For more information, see "Installing RHCOS and starting the OpenShift Container Platform bootstrap process" in *Installing a cluster with z/VM on IBM Z® and IBM® LinuxONE*.
 
 :::
 

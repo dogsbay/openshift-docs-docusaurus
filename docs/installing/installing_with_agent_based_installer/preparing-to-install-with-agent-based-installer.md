@@ -40,7 +40,7 @@ The Agent-based Installer uses a bootable ISO that contains the Assisted discove
 
 :::note
 
-Currently, ISO boot support on IBM Z(R) (`s390x`) is available only for Red Hat Enterprise Linux (RHEL) KVM, which provides the flexibility to choose either PXE or ISO-based installation. For installations with z/VM and Logical Partition (LPAR), only PXE boot is supported.
+Currently, ISO boot support on IBM Z® (`s390x`) is available only for Red Hat Enterprise Linux (RHEL) KVM, which provides the flexibility to choose either PXE or ISO-based installation. For installations with z/VM and Logical Partition (LPAR), only PXE boot is supported.
 
 :::
 
@@ -240,7 +240,7 @@ fips: true
 
 :::warning
 
-To enable FIPS mode on IBM Z(R) clusters, you must also enable FIPS in either the `.parm` file or using `virt-install` as outlined in the procedures for manually adding IBM Z(R) agents.
+To enable FIPS mode on IBM Z® clusters, you must also enable FIPS in either the `.parm` file or using `virt-install` as outlined in the procedures for manually adding IBM Z® agents.
 
 :::
 

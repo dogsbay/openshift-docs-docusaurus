@@ -7,15 +7,15 @@ sidebar_position: 5
 
 <a id="installing-ibm-powervs-vpc"></a>
 
-To install a OpenShift Container Platform cluster on IBM Power(R) Virtual Server into an existing Virtual Private Cloud (VPC), use installer-provisioned infrastructure. The installation program provisions the remaining required infrastructure, which you can then customize.
+To install a OpenShift Container Platform cluster on IBM Power® Virtual Server into an existing Virtual Private Cloud (VPC), use installer-provisioned infrastructure. The installation program provisions the remaining required infrastructure, which you can then customize.
 
 ## Prerequisites {#prereqs-ibm-power-vs_installing-ibm-powervs-vpc}
 
-Before you install a OpenShift Container Platform cluster on IBM Power(R) Virtual Server, complete the prerequisite tasks to configure your IBM Cloud(R) account, firewall, and credential utility.
+Before you install a OpenShift Container Platform cluster on IBM Power® Virtual Server, complete the prerequisite tasks to configure your IBM Cloud® account, firewall, and credential utility.
 
 - You reviewed details about the OpenShift Container Platform installation and update processes.
 - You read the documentation on selecting a cluster installation method and preparing it for users.
-- You configured an IBM Cloud(R) account to host the cluster.
+- You configured an IBM Cloud® account to host the cluster.
 - If you use a firewall, you configured it to allow the sites that your cluster requires access to.
 - You configured the `ccoctl` utility before you installed the cluster.
 
@@ -23,13 +23,13 @@ Before you install a OpenShift Container Platform cluster on IBM Power(R) Virtua
 
 - [OpenShift Container Platform installation and update](/docs/architecture/architecture-installation#architecture-installation)
 - [Selecting a cluster installation method and preparing it for users](/docs/installing/overview/installing-preparing#installing-preparing)
-- [Configuring an IBM Cloud(R) account](/docs/installing/installing_ibm_powervs/installing-ibm-cloud-account-power-vs#installing-ibm-cloud-account-power-vs)
+- [Configuring an IBM Cloud® account](/docs/installing/installing_ibm_powervs/installing-ibm-cloud-account-power-vs#installing-ibm-cloud-account-power-vs)
 - [Configuring your firewall](/docs/installing/install_config/configuring-firewall#configuring-firewall-module_configuring-firewall)
 - [Configuring the Cloud Credential Operator utility](/docs/installing/installing_ibm_powervs/preparing-to-install-on-ibm-power-vs#cco-ccoctl-configuring_preparing-to-install-on-ibm-power-vs)
 
 ## About using a custom Virtual Private Cloud (VPC) {#installation-custom-ibm-powervs-vpc_installing-ibm-powervs-vpc}
 
-In OpenShift Container Platform 4.22, you can deploy a cluster using an existing IBM(R) Virtual Private Cloud (VPC).
+In OpenShift Container Platform 4.22, you can deploy a cluster using an existing IBM® Virtual Private Cloud (VPC).
 
 Because the installation program cannot know what other components are in your existing subnets, it cannot choose subnet CIDRs and so forth. You must configure networking for the subnets to which you will install the cluster.
 
@@ -214,7 +214,7 @@ You must set the API key you created as a global variable; the installation prog
 
 **Prerequisites**
 
-- You have created either a user API key or service ID API key for your IBM Cloud(R) account.
+- You have created either a user API key or service ID API key for your IBM Cloud® account.
 
 **Procedure**
 
@@ -279,7 +279,7 @@ You can customize the OpenShift Container Platform cluster you install on
 
 **Additional resources**
 
-- [Installation configuration parameters for IBM Power(R) Virtual Server](/docs/installing/installing_ibm_powervs/installation-config-parameters-ibm-power-vs#installation-config-parameters-ibm-power-vs)
+- [Installation configuration parameters for IBM Power® Virtual Server](/docs/installing/installing_ibm_powervs/installation-config-parameters-ibm-power-vs#installation-config-parameters-ibm-power-vs)
 
 ### Minimum resource requirements for cluster installation {#installation-minimum-resource-requirements_installing-ibm-powervs-vpc}
 
@@ -336,8 +336,8 @@ In OpenShift Container Platform version 4.22, RHCOS uses RHEL version 9.8, which
 
 - x86-64 architecture requires x86-64-v2 ISA
 - ARM64 architecture requires ARMv8.0-A ISA
-- ppc64le architecture requires IBM(R) Power9 ISA
-- s390x architecture requires IBM(R) z14 ISA
+- ppc64le architecture requires IBM® Power9 ISA
+- s390x architecture requires IBM® z14 ISA
 
 For more information, see [Architectures](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html-single/9.8_release_notes/index#architectures) in the RHEL documentation.
 
@@ -539,7 +539,7 @@ Production environments can deny direct access to the internet and instead have 
 
 To install OpenShift Container Platform, the Cloud Credential Operator (CCO) must operate in manual mode. While the installation program configures the CCO for manual mode, you must specify the identity and access management secrets for your cloud provider.
 
-You can use the Cloud Credential Operator (CCO) utility (`ccoctl`) to create the required IBM Cloud(R) resources.
+You can use the Cloud Credential Operator (CCO) utility (`ccoctl`) to create the required IBM Cloud® resources.
 
 **Prerequisites**
 

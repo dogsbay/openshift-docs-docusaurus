@@ -29,7 +29,7 @@ A cluster has only one control plane machine set, and the Operator only manages 
 
 Before using the Control Plane Machine Set Operator, review platform support, cluster requirements, and unsupported configurations to ensure compatibility with your environment.
 
-- Only Amazon Web Services (AWS), Google Cloud, IBM Power(R) Virtual Server, Microsoft Azure, Nutanix, VMware vSphere, and Red Hat OpenStack Platform (RHOSP) clusters are supported.
+- Only Amazon Web Services (AWS), Google Cloud, IBM Power® Virtual Server, Microsoft Azure, Nutanix, VMware vSphere, and Red Hat OpenStack Platform (RHOSP) clusters are supported.
 - Clusters that do not have preexisting machines that represent the control plane nodes cannot use a control plane machine set or enable the use of a control plane machine set after installation. Generally, preexisting control plane machines are only present if the installation program provisioned the cluster infrastructure.
   To check if a cluster has the required preexisting control plane machines, run the following command as a user with administrator privileges:
 

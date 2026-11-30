@@ -79,7 +79,7 @@ The file restore phase makes the discovered backup files accessible. When you cr
 5. Triggers Velero restore objects for the PVCs for each backup. The restore objects use `includedResources` to restore only `PersistentVolumeClaims` (PVCs) and `VolumeSnapshots`, and use `orLabelSelectors` to target specific PVCs by their `velero.kubevirt.io/pvc-uid` label. A `namespaceMapping` redirects the restored PVCs to the temporary namespace.
 6. Creates a file-serving pod with an initialization container and access sidecars.
 
-### File-serving pod architecture {#_file-serving_pod_architecture}
+### File-serving pod architecture {#_file_serving_pod_architecture}
 
 The file-serving pod uses `libguestfs` and FUSE to mount VM disk images without requiring privileged access. The initialization container performs the following steps:
 
@@ -132,7 +132,7 @@ The web access method uses a `FileBrowser` container to serve an HTTPS interface
 - `ClusterIP` service exposure for internal cluster access
 - Optional external route exposure for access outside the cluster by setting `exposeExternally: true` in the VMFR CR
 
-### SSH-based access {#_ssh-based_access}
+### SSH-based access {#_ssh_based_access}
 
 The SSH access method provides command-line file transfer capabilities through key-based authentication. When you configure `fileAccess.ssh: {}` in the VMFR CR, the controller autogenerates an SSH key pair and stores it in a Kubernetes secret. SSH-based access supports the following tools:
 

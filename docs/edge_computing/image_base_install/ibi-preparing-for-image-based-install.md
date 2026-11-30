@@ -16,7 +16,7 @@ To prepare for an image-based installation for single-node OpenShift clusters, y
 
 - [Software prerequisites for an image-based installation and deployment](/docs/edge_computing/image_base_install/ibi-understanding-image-based-install#ztp-image-based-upgrade-prereqs_ibi-understanding-image-based-install)
 
-## Installing the Lifecycle Agent {#_installing_the_lcao}
+## Installing the Lifecycle Agent {#_installing_the_lifecycle_agent}
 
 Use the Lifecycle Agent to generate a seed image from a seed cluster. You can install the Lifecycle Agent using the OpenShift CLI (`oc`) or the web console.
 

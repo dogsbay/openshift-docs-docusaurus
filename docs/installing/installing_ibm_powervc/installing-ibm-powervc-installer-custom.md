@@ -9,7 +9,7 @@ sidebar_position: 2
 
 To install a customized OpenShift Container Platform cluster on IBM PowerVC, change the parameters in the `install-config.yaml` file before you run the installation program.
 
-## Prerequisites for installing a cluster on IBM(R) Power(R) Virtualization Center {#prereqs-ibm-powervc_installing-ibm-powervc-installer-custom}
+## Prerequisites for installing a cluster on IBM® Power® Virtualization Center {#prereqs-ibm-powervc_installing-ibm-powervc-installer-custom}
 
 Before you install a OpenShift Container Platform cluster on IBM PowerVC, verify that you have a load balancer and a DHCP server available on the target network.
 
@@ -43,7 +43,7 @@ After downloading the image from the resultant URL, you can import the image int
 
 ### Networking requirements {#installation-ibm-powervc-infra-requirements-networking_installing-ibm-powervc-installer-custom}
 
-### IBM PowerVC network {#_ibm_power_vc_name_network}
+### IBM PowerVC network {#_ibm_powervc_network}
 
 Installation requires at least one PowerVC network. Ideally the network should be dedicated to your OpenShift Container Platform cluster and not shared with other workloads.
 

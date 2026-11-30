@@ -587,9 +587,9 @@ You can customize the `ImageSetConfiguration` CR in the following ways:
      ```
 
      Where:
-   - `mirror.platform.channels.minVersion`, `mirror.platform.channels.maxVersion` -- Specifies the platform versions that match the versions passed to the tool.
-   - `mirror.operators.packages.name: advanced-cluster-management`, `mirror.operators.packages.name: multicluster-engine` -- Specifies the versions of RHACM and the multicluster engine Operator that match the versions passed to the tool.
-   - `mirror.operators.packages.name: local-storage-operator`, `mirror.operators.packages.name: ptp-operator`, `mirror.operators.packages.name: sriov-network-operator`, `mirror.operators.packages.name: cluster-logging`, `mirror.operators.packages.name: lvms-operator`, `mirror.operators.packages.name: amq7-interconnect-operator`, `mirror.operators.packages.name: bare-metal-event-relay`, `mirror.operators.packages.name: sriov-fec` -- Specifies the CR contains all the specified DU Operators.
+   - `mirror.platform.channels.minVersion`, `mirror.platform.channels.maxVersion` — Specifies the platform versions that match the versions passed to the tool.
+   - `mirror.operators.packages.name: advanced-cluster-management`, `mirror.operators.packages.name: multicluster-engine` — Specifies the versions of RHACM and the multicluster engine Operator that match the versions passed to the tool.
+   - `mirror.operators.packages.name: local-storage-operator`, `mirror.operators.packages.name: ptp-operator`, `mirror.operators.packages.name: sriov-network-operator`, `mirror.operators.packages.name: cluster-logging`, `mirror.operators.packages.name: lvms-operator`, `mirror.operators.packages.name: amq7-interconnect-operator`, `mirror.operators.packages.name: bare-metal-event-relay`, `mirror.operators.packages.name: sriov-fec` — Specifies the CR contains all the specified DU Operators.
 2. Customize the catalog resource in the CR:
    ```yaml
    apiVersion: mirror.openshift.io/v1alpha2

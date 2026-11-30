@@ -7,15 +7,15 @@ sidebar_position: 2
 
 <a id="installing-ibm-cloud-account-power-vs"></a>
 
-To install OpenShift Container Platform on IBM Power(R) Virtual Server, you must configure an IBM Cloud(R) account with the correct quotas, DNS resolution, and IAM policies.
+To install OpenShift Container Platform on IBM Power® Virtual Server, you must configure an IBM Cloud® account with the correct quotas, DNS resolution, and IAM policies.
 
 ## Prerequisites {#_prerequisites}
 
-- You have an IBM Cloud(R) account with a subscription. You cannot install OpenShift Container Platform on a free or on a trial IBM Cloud(R) account.
+- You have an IBM Cloud® account with a subscription. You cannot install OpenShift Container Platform on a free or on a trial IBM Cloud® account.
 
 ## Quotas and limits on IBM Power Virtual Server {#quotas-and-limits-ibm-power-vs_installing-ibm-cloud-account-power-vs}
 
-Default IBM Cloud(R) and IBM Power(R) Virtual Server quotas and limits affect your ability to install OpenShift Container Platform clusters. You might need to request additional resources depending on your configuration, region, or number of clusters.
+Default IBM Cloud® and IBM Power® Virtual Server quotas and limits affect your ability to install OpenShift Container Platform clusters. You might need to request additional resources depending on your configuration, region, or number of clusters.
 
 ### Virtual private cloud {#_virtual_private_cloud}
 
@@ -30,15 +30,15 @@ By default, each cluster creates two application load balancers (ALBs):
 
 You can create additional `LoadBalancer` service objects to create additional ALBs. The default quota of VPC ALBs are 50 per region. To have more than 50 ALBs, you must increase this quota.
 
-VPC ALBs are supported. Classic ALBs are not supported for IBM Power(R) Virtual Server.
+VPC ALBs are supported. Classic ALBs are not supported for IBM Power® Virtual Server.
 
 ### Transit gateways {#_transit_gateways}
 
-Each OpenShift Container Platform cluster creates its own transit gateway to enable communication with a VPC. The default quota of transit gateways per IBM Cloud(R) account is 10. If you have 10 transit gateways created, you must increase your quota before attempting an installation.
+Each OpenShift Container Platform cluster creates its own transit gateway to enable communication with a VPC. The default quota of transit gateways per IBM Cloud® account is 10. If you have 10 transit gateways created, you must increase your quota before attempting an installation.
 
 ### Dynamic host configuration protocol (DHCP) service {#_dynamic_host_configuration_protocol_dhcp_service}
 
-There is a limit of one Dynamic Host Configuration Protocol (DHCP) service per IBM Power(R) Virtual Server instance.
+There is a limit of one Dynamic Host Configuration Protocol (DHCP) service per IBM Power® Virtual Server instance.
 
 ### Virtual server instances {#_virtual_server_instances}
 
@@ -63,14 +63,14 @@ The installation program creates the following nodes:
 
 ## Configuring DNS resolution {#configuring-dns-resolution-powervs_installing-ibm-cloud-account-power-vs}
 
-DNS resolution configuration for OpenShift Container Platform on IBM Power(R) Virtual Server depends on whether you are installing a public or private cluster. Public clusters use IBM Cloud(R) Internet Services (CIS) and private clusters use IBM Cloud(R) DNS Services.
+DNS resolution configuration for OpenShift Container Platform on IBM Power® Virtual Server depends on whether you are installing a public or private cluster. Public clusters use IBM Cloud® Internet Services (CIS) and private clusters use IBM Cloud® DNS Services.
 
-- If you are installing a public cluster, you use IBM Cloud(R) Internet Services (CIS).
-- If you are installing a private cluster, you use IBM Cloud(R) DNS Services (DNS Services).
+- If you are installing a public cluster, you use IBM Cloud® Internet Services (CIS).
+- If you are installing a private cluster, you use IBM Cloud® DNS Services (DNS Services).
 
 ## Using IBM Cloud Internet Services for DNS resolution {#installation-cis-ibm-cloud_installing-ibm-cloud-account-power-vs}
 
-The installation program uses IBM Cloud(R) Internet Services (CIS) to configure cluster DNS resolution and provide name lookup for a public cluster.
+The installation program uses IBM Cloud® Internet Services (CIS) to configure cluster DNS resolution and provide name lookup for a public cluster.
 
 :::note
 
@@ -82,8 +82,8 @@ You must create a domain zone in CIS in the same account as your cluster. You mu
 
 **Prerequisites**
 
-- You have installed the IBM Cloud(R) CLI. For more information, see "IBM Cloud(R) CLI".
-- You have an existing domain and registrar. For more information, see the "IBM(R) DNS documentation".
+- You have installed the IBM Cloud® CLI. For more information, see "IBM Cloud® CLI".
+- You have an existing domain and registrar. For more information, see the "IBM® DNS documentation".
 
 **Procedure**
 
@@ -92,7 +92,7 @@ You must create a domain zone in CIS in the same account as your cluster. You mu
       ```terminal
       $ ibmcloud plugin install cis
       ```
-   2. Log in to IBM Cloud(R) by using the CLI:
+   2. Log in to IBM Cloud® by using the CLI:
       ```terminal
       $ ibmcloud login
       ```
@@ -128,13 +128,13 @@ You must create a domain zone in CIS in the same account as your cluster. You mu
 
       :::
 3. Open the CIS web console, navigate to the **Overview** page, and note your CIS name servers. These name servers are used in the next step. For more information, see "CIS web console".
-4. Configure the name servers for your domains or subdomains at the domain’s registrar or DNS provider. For more information, see the IBM Cloud(R) documentation for "Configuring name servers".
+4. Configure the name servers for your domains or subdomains at the domain’s registrar or DNS provider. For more information, see the IBM Cloud® documentation for "Configuring name servers".
 
 ## IBM Cloud IAM policies and API key {#installation-ibm-cloud-iam-policies-api-key_installing-ibm-cloud-account-power-vs}
 
-To install OpenShift Container Platform into your IBM Cloud(R) account, the installation program requires an IAM API key, which provides authentication and authorization to access IBM Cloud(R) service APIs. You can use an existing IAM API key that contains the required policies or create a new one.
+To install OpenShift Container Platform into your IBM Cloud® account, the installation program requires an IAM API key, which provides authentication and authorization to access IBM Cloud® service APIs. You can use an existing IAM API key that contains the required policies or create a new one.
 
-For an IBM Cloud(R) IAM overview, see the "IBM Cloud(R) IAM overview" documentation.
+For an IBM Cloud® IAM overview, see the "IBM Cloud® IAM overview" documentation.
 
 ### Prerequisite permissions {#pre-requisite-permissions-ibm-cloud_installing-ibm-cloud-account-power-vs}
 
@@ -158,14 +158,14 @@ For an IBM Cloud(R) IAM overview, see the "IBM Cloud(R) IAM overview" documentat
 | Viewer, Reader | Internet Services service |
 | Viewer, Operator, Reader, Writer, Manager, Content Reader, Object Reader, Object Writer, Editor | Cloud Object Storage service |
 | Viewer | Default resource group: The resource type should equal `Resource group`, with a value of `Default`. If your account administrator changed your account’s default resource group to something other than Default, use that value instead. |
-| Viewer, Operator, Editor, Reader, Manager | Workspace for IBM Power(R) Virtual Server service in &lt;resource_group> resource group |
+| Viewer, Operator, Editor, Reader, Manager | Workspace for IBM Power® Virtual Server service in &lt;resource_group> resource group |
 | Viewer, Operator, Editor, Reader, Writer, Manager, Administrator | Internet Services service in &lt;resource_group> resource group: CIS functional scope string equals reliability |
 | Viewer, Operator, Editor | Transit Gateway service |
 | Viewer, Operator, Editor, Administrator, Reader, Writer, Manager, Console Administrator | VPC Infrastructure Services service &lt;resource_group> resource group |
 
 ### Access policy assignment {#access-policy-assignment-ibm-cloud_installing-ibm-cloud-account-power-vs}
 
-In IBM Cloud(R) IAM, access policies can be attached to different subjects:
+In IBM Cloud® IAM, access policies can be attached to different subjects:
 
 - Access group (Recommended)
 - Service ID
@@ -181,29 +181,29 @@ For more information, see "Access groups" and "Users and service IDs".
 
 **Additional resources**
 
-- [IBM Cloud(R) IAM overview](https://cloud.ibm.com/docs/account?topic=account-iamoverview)
-- [Access groups (IBM Cloud(R) documentation)](https://cloud.ibm.com/docs/account?topic=account-groups)
-- [Users and service IDs (IBM Cloud(R) documentation)](https://cloud.ibm.com/docs/account?topic=account-assign-access-resources)
+- [IBM Cloud® IAM overview](https://cloud.ibm.com/docs/account?topic=account-iamoverview)
+- [Access groups (IBM Cloud® documentation)](https://cloud.ibm.com/docs/account?topic=account-groups)
+- [Users and service IDs (IBM Cloud® documentation)](https://cloud.ibm.com/docs/account?topic=account-assign-access-resources)
 
 ### Creating an API key {#installation-ibm-cloud-creating-api-key_installing-ibm-cloud-account-power-vs}
 
-You must create a user API key or a service ID API key for your IBM Cloud(R) account.
+You must create a user API key or a service ID API key for your IBM Cloud® account.
 
 **Prerequisites**
 
-- You have assigned the required access policies to your IBM Cloud(R) account.
+- You have assigned the required access policies to your IBM Cloud® account.
 - You have attached your IAM access policies to an access group, or other appropriate resource.
 
 **Procedure**
 
 - Create an API key, depending on how you defined your IAM access policies.
-  For example, if you assigned your access policies to a user, you must create a user API key. If you assigned your access policies to a service ID, you must create a service ID API key. If your access policies are assigned to an access group, you can use either API key type. For more information on IBM Cloud(R) API keys, see "User API key", "Service ID API key", and "Understanding API keys".
+  For example, if you assigned your access policies to a user, you must create a user API key. If you assigned your access policies to a service ID, you must create a service ID API key. If your access policies are assigned to an access group, you can use either API key type. For more information on IBM Cloud® API keys, see "User API key", "Service ID API key", and "Understanding API keys".
 
 **Additional resources**
 
-- [User API key (IBM Cloud(R) documentation)](https://cloud.ibm.com/docs/account?topic=account-userapikey)
-- [Service ID API key (IBM Cloud(R) documentation)](https://cloud.ibm.com/docs/account?topic=account-serviceidapikeys)
-- [Understanding API keys (IBM Cloud(R) documentation)](https://cloud.ibm.com/docs/account?topic=account-manapikey&interface=ui)
+- [User API key (IBM Cloud® documentation)](https://cloud.ibm.com/docs/account?topic=account-userapikey)
+- [Service ID API key (IBM Cloud® documentation)](https://cloud.ibm.com/docs/account?topic=account-serviceidapikeys)
+- [Understanding API keys (IBM Cloud® documentation)](https://cloud.ibm.com/docs/account?topic=account-manapikey&interface=ui)
 
 ## Supported IBM Power Virtual Server regions and zones {#installation-ibm-power-vs-regions_installing-ibm-cloud-account-power-vs}
 
@@ -241,7 +241,7 @@ You can deploy an OpenShift Container Platform cluster to the following regions:
 - `us-south` (Dallas, United States)
   - `us-south`
 
-You might optionally specify the IBM Cloud(R) region in which the installation program creates any VPC components.
+You might optionally specify the IBM Cloud® region in which the installation program creates any VPC components.
 
 :::note
 
@@ -249,7 +249,7 @@ If you do not specify the region, the installation program selects the region cl
 
 :::
 
-IBM Cloud(R) supports the following regions:
+IBM Cloud® supports the following regions:
 
 - `us-east`
 - `us-south`
@@ -264,4 +264,4 @@ IBM Cloud(R) supports the following regions:
 
 **Additional resources**
 
-- [Creating an IBM Power(R) Virtual Server workspace](/docs/installing/installing_ibm_powervs/creating-ibm-power-vs-workspace#creating-ibm-power-vs-workspace)
+- [Creating an IBM Power® Virtual Server workspace](/docs/installing/installing_ibm_powervs/creating-ibm-power-vs-workspace#creating-ibm-power-vs-workspace)

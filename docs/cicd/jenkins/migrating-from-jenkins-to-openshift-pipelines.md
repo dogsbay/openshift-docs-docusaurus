@@ -22,7 +22,7 @@ Jenkins offers declarative and scripted pipelines that are extensible using shar
 - **Stage**: A conceptually distinct subset of tasks performed in a pipeline. Plugins or user interfaces often use this block to display the status or progress of tasks.
 - **Step**: A single task that specifies the exact action to be taken, either by using a command or a script.
 
-### OpenShift Pipelines terminology {#_pipelines_shortname_terminology}
+### OpenShift Pipelines terminology {#_openshift_pipelines_terminology}
 
 OpenShift Pipelines uses [YAML](https://yaml.org/) syntax for declarative pipelines and consists of tasks. Some basic terms in OpenShift Pipelines are as follows:
 
@@ -89,7 +89,7 @@ pipeline {
 }
 ```
 
-### OpenShift Pipelines pipeline {#_pipelines_shortname_pipeline}
+### OpenShift Pipelines pipeline {#_openshift_pipelines_pipeline}
 
 To create a pipeline in OpenShift Pipelines that is equivalent to the preceding Jenkins pipeline, you create the following three tasks:
 
@@ -260,7 +260,7 @@ Both Jenkins and OpenShift Pipelines offer capabilities for common CI/CD use cas
 - Extending the core capabilities by using plugins
 - Reusing shareable libraries and custom scripts
 
-### Running a Maven pipeline in Jenkins and OpenShift Pipelines {#_running_a_maven_pipeline_in_jenkins_and_pipelines_shortname}
+### Running a Maven pipeline in Jenkins and OpenShift Pipelines {#_running_a_maven_pipeline_in_jenkins_and_openshift_pipelines}
 
 You can use Maven in both Jenkins and OpenShift Pipelines workflows for compiling, building, and deploying images. To map your existing Jenkins workflow to OpenShift Pipelines, consider the following examples:
 
@@ -393,7 +393,7 @@ spec:
             oc new-app jboss-eap70-deploy.json
 ```
 
-### Extending the core capabilities of Jenkins and OpenShift Pipelines by using plugins {#_extending_the_core_capabilities_of_jenkins_and_pipelines_shortname_by_using_plugins}
+### Extending the core capabilities of Jenkins and OpenShift Pipelines by using plugins {#_extending_the_core_capabilities_of_jenkins_and_openshift_pipelines_by_using_plugins}
 
 Jenkins has the advantage of a large ecosystem of numerous plugins developed over the years by its extensive user base. You can search and browse the plugins in the [Jenkins Plugin Index](https://plugins.jenkins.io/).
 
@@ -401,7 +401,7 @@ OpenShift Pipelines also has many tasks developed and contributed by the communi
 
 In addition, OpenShift Pipelines incorporates many of the plugins of the Jenkins ecosystem within its core capabilities. For example, authorization is a critical function in both Jenkins and OpenShift Pipelines. While Jenkins ensures authorization using the [Role-based Authorization Strategy](https://plugins.jenkins.io/role-strategy/) plugin, OpenShift Pipelines uses OpenShift’s built-in Role-based Access Control system.
 
-### Sharing reusable code in Jenkins and OpenShift Pipelines {#_sharing_reusable_code_in_jenkins_and_pipelines_shortname}
+### Sharing reusable code in Jenkins and OpenShift Pipelines {#_sharing_reusable_code_in_jenkins_and_openshift_pipelines}
 
 Jenkins [shared libraries](https://www.jenkins.io/doc/book/pipeline/shared-libraries/) provide reusable code for parts of Jenkins pipelines. The libraries are shared between [Jenkinsfiles](https://www.jenkins.io/doc/book/pipeline/jenkinsfile/) to create highly modular pipelines without code repetition.
 

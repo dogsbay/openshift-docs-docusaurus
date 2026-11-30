@@ -44,7 +44,7 @@ Type
 | `taints` | `array` | The list of the taints to be applied to the corresponding Node in additive manner. This list will not overwrite any other taints added to the Node on an ongoing basis by other entities. These taints should be actively reconciled e.g. if you ask the machine controller to apply a taint and then manually remove the taint the machine controller will put it back) but not have the machine controller remove any taints |
 | `taints[]` | `object` | The node this Taint is attached to has the "effect" on any pod that does not tolerate the Taint. |
 
-### .spec.lifecycleHooks {#_speclifecyclehooks}
+### .spec.lifecycleHooks {#_spec_lifecyclehooks}
 
 Description
 : lifecycleHooks allow users to pause operations on the machine at certain predefined points within the machine lifecycle.
@@ -61,7 +61,7 @@ Type
 | `preTerminate` | `array` | preTerminate hooks prevent the machine from being terminated. PreTerminate hooks be actioned after the Machine has been drained. |
 | `preTerminate[]` | `object` | LifecycleHook represents a single instance of a lifecycle hook |
 
-### .spec.lifecycleHooks.preDrain {#_speclifecyclehookspredrain}
+### .spec.lifecycleHooks.preDrain {#_spec_lifecyclehooks_predrain}
 
 Description
 : preDrain hooks prevent the machine from being drained. This also blocks further lifecycle events, such as termination.
@@ -71,7 +71,7 @@ Type
   `array`
   ```
 
-### .spec.lifecycleHooks.preDrain\[\] {#_speclifecyclehookspredrain}
+### .spec.lifecycleHooks.preDrain\[\] {#_spec_lifecyclehooks_predrain_2}
 
 Description
 : LifecycleHook represents a single instance of a lifecycle hook
@@ -90,7 +90,7 @@ Required
 | `name` | `string` | name defines a unique name for the lifcycle hook. The name should be unique and descriptive, ideally 1-3 words, in CamelCase or it may be namespaced, eg. foo.example.com/CamelCase. Names must be unique and should only be managed by a single entity. |
 | `owner` | `string` | owner defines the owner of the lifecycle hook. This should be descriptive enough so that users can identify who/what is responsible for blocking the lifecycle. This could be the name of a controller (e.g. clusteroperator/etcd) or an administrator managing the hook. |
 
-### .spec.lifecycleHooks.preTerminate {#_speclifecyclehookspreterminate}
+### .spec.lifecycleHooks.preTerminate {#_spec_lifecyclehooks_preterminate}
 
 Description
 : preTerminate hooks prevent the machine from being terminated. PreTerminate hooks be actioned after the Machine has been drained.
@@ -100,7 +100,7 @@ Type
   `array`
   ```
 
-### .spec.lifecycleHooks.preTerminate\[\] {#_speclifecyclehookspreterminate}
+### .spec.lifecycleHooks.preTerminate\[\] {#_spec_lifecyclehooks_preterminate_2}
 
 Description
 : LifecycleHook represents a single instance of a lifecycle hook
@@ -119,7 +119,7 @@ Required
 | `name` | `string` | name defines a unique name for the lifcycle hook. The name should be unique and descriptive, ideally 1-3 words, in CamelCase or it may be namespaced, eg. foo.example.com/CamelCase. Names must be unique and should only be managed by a single entity. |
 | `owner` | `string` | owner defines the owner of the lifecycle hook. This should be descriptive enough so that users can identify who/what is responsible for blocking the lifecycle. This could be the name of a controller (e.g. clusteroperator/etcd) or an administrator managing the hook. |
 
-### .spec.metadata {#_specmetadata}
+### .spec.metadata {#_spec_metadata}
 
 Description
 : ObjectMeta will autopopulate the Node created. Use this to indicate what labels, annotations, name prefix, etc., should be used when creating the Node.
@@ -139,7 +139,7 @@ Type
 | `ownerReferences` | `array` | List of objects depended by this object. If ALL objects in the list have been deleted, this object will be garbage collected. If this object is managed by a controller, then an entry in this list will point to this controller, with the controller field set to true. There cannot be more than one managing controller. |
 | `ownerReferences[]` | `object` | OwnerReference contains enough information to let you identify an owning object. An owning object must be in the same namespace as the dependent, or be cluster-scoped, so there is no namespace field. |
 
-### .spec.metadata.ownerReferences {#_specmetadataownerreferences}
+### .spec.metadata.ownerReferences {#_spec_metadata_ownerreferences}
 
 Description
 : List of objects depended by this object. If ALL objects in the list have been deleted, this object will be garbage collected. If this object is managed by a controller, then an entry in this list will point to this controller, with the controller field set to true. There cannot be more than one managing controller.
@@ -149,7 +149,7 @@ Type
   `array`
   ```
 
-### .spec.metadata.ownerReferences\[\] {#_specmetadataownerreferences}
+### .spec.metadata.ownerReferences\[\] {#_spec_metadata_ownerreferences_2}
 
 Description
 : OwnerReference contains enough information to let you identify an owning object. An owning object must be in the same namespace as the dependent, or be cluster-scoped, so there is no namespace field.
@@ -174,7 +174,7 @@ Required
 | `name` | `string` | Name of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#names |
 | `uid` | `string` | UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#uids |
 
-### .spec.providerSpec {#_specproviderspec}
+### .spec.providerSpec {#_spec_providerspec}
 
 Description
 : providerSpec details Provider-specific configuration to use during node creation.
@@ -188,7 +188,7 @@ Type
 | --- | --- | --- |
 | `value` | &#96;&#96; | value is an inlined, serialized representation of the resource configuration. It is recommended that providers maintain their own versioned API types that should be serialized/deserialized from this field, akin to component config. |
 
-### .spec.taints {#_spectaints}
+### .spec.taints {#_spec_taints}
 
 Description
 : The list of the taints to be applied to the corresponding Node in additive manner. This list will not overwrite any other taints added to the Node on an ongoing basis by other entities. These taints should be actively reconciled e.g. if you ask the machine controller to apply a taint and then manually remove the taint the machine controller will put it back) but not have the machine controller remove any taints
@@ -198,7 +198,7 @@ Type
   `array`
   ```
 
-### .spec.taints\[\] {#_spectaints}
+### .spec.taints\[\] {#_spec_taints_2}
 
 Description
 : The node this Taint is attached to has the "effect" on any pod that does not tolerate the Taint.
@@ -243,7 +243,7 @@ Type
 | `phase` | `string` | phase represents the current phase of machine actuation. One of: Failed, Provisioning, Provisioned, Running, Deleting |
 | `providerStatus` | &#96;&#96; | providerStatus details a Provider-specific status. It is recommended that providers maintain their own versioned API types that should be serialized/deserialized from this field. |
 
-### .status.addresses {#_statusaddresses}
+### .status.addresses {#_status_addresses}
 
 Description
 : addresses is a list of addresses assigned to the machine. Queried from cloud provider, if available.
@@ -253,7 +253,7 @@ Type
   `array`
   ```
 
-### .status.addresses\[\] {#_statusaddresses}
+### .status.addresses\[\] {#_status_addresses_2}
 
 Description
 : NodeAddress contains information for the node’s address.
@@ -272,7 +272,7 @@ Required
 | `address` | `string` | The node address. |
 | `type` | `string` | Node address type, one of Hostname, ExternalIP or InternalIP. |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions defines the current state of the Machine
@@ -282,7 +282,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : Condition defines an observation of a Machine API resource operational state.
@@ -306,7 +306,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. Many .condition.type values are consistent across resources like Available, but because arbitrary conditions can be useful (see .node.status.conditions), the ability to deconflict is important. |
 
-### .status.lastOperation {#_statuslastoperation}
+### .status.lastOperation {#_status_lastoperation}
 
 Description
 : lastOperation describes the last-operation performed by the machine-controller. This API should be useful as a history in terms of the latest operation performed on the specific machine. It should also convey the state of the latest-operation for example if it is still on-going, failed or completed successfully.
@@ -323,7 +323,7 @@ Type
 | `state` | `string` | state is the current status of the last performed operation. E.g. Processing, Failed, Successful etc |
 | `type` | `string` | type is the type of operation which was last performed. E.g. Create, Delete, Update etc |
 
-### .status.nodeRef {#_statusnoderef}
+### .status.nodeRef {#_status_noderef}
 
 Description
 : nodeRef will point to the corresponding Node if it exists.
@@ -363,7 +363,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified Machine
   - `PUT`: replace status of the specified Machine
 
-### /apis/machine.openshift.io/v1beta1/machines {#_apismachineopenshiftiov1beta1machines}
+### /apis/machine.openshift.io/v1beta1/machines {#_apismachine_openshift_iov1beta1machines}
 
 HTTP method
 : ```
@@ -382,7 +382,7 @@ Description
 | 200 - OK | [`MachineList`](/docs/rest_api/objects#io-openshift-machine-v1beta1-MachineList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machine.openshift.io/v1beta1/namespaces/&#123;namespace&#125;/machines {#_apismachineopenshiftiov1beta1namespaces_namespace_machines}
+### /apis/machine.openshift.io/v1beta1/namespaces/&#123;namespace&#125;/machines {#_apismachine_openshift_iov1beta1namespacesnamespacemachines}
 
 HTTP method
 : ```
@@ -450,7 +450,7 @@ Description
 | 202 - Accepted | [`Machine`](/docs/rest_api/machine_apis/machine-machine-openshift-io-v1beta1#machine-machine-openshift-io-v1beta1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machine.openshift.io/v1beta1/namespaces/&#123;namespace&#125;/machines/&#123;name&#125; {#_apismachineopenshiftiov1beta1namespaces_namespace_machines_name}
+### /apis/machine.openshift.io/v1beta1/namespaces/&#123;namespace&#125;/machines/&#123;name&#125; {#_apismachine_openshift_iov1beta1namespacesnamespacemachinesname}
 
 **Global path parameters**
 
@@ -554,7 +554,7 @@ Description
 | 201 - Created | [`Machine`](/docs/rest_api/machine_apis/machine-machine-openshift-io-v1beta1#machine-machine-openshift-io-v1beta1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machine.openshift.io/v1beta1/namespaces/&#123;namespace&#125;/machines/&#123;name&#125;/status {#_apismachineopenshiftiov1beta1namespaces_namespace_machines_name_status}
+### /apis/machine.openshift.io/v1beta1/namespaces/&#123;namespace&#125;/machines/&#123;name&#125;/status {#_apismachine_openshift_iov1beta1namespacesnamespacemachinesnamestatus}
 
 **Global path parameters**
 

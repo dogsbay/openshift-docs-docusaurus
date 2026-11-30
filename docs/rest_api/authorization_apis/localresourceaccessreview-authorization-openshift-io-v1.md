@@ -51,7 +51,7 @@ The following API endpoints are available:
 - `/apis/authorization.openshift.io/v1/namespaces/{namespace}/localresourceaccessreviews`
   - `POST`: create a LocalResourceAccessReview
 
-### /apis/authorization.openshift.io/v1/namespaces/&#123;namespace&#125;/localresourceaccessreviews {#_apisauthorizationopenshiftiov1namespaces_namespace_localresourceaccessreviews}
+### /apis/authorization.openshift.io/v1/namespaces/&#123;namespace&#125;/localresourceaccessreviews {#_apisauthorization_openshift_iov1namespacesnamespacelocalresourceaccessreviews}
 
 **Global query parameters**
 

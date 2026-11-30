@@ -60,7 +60,7 @@ Type
   `array`
   ```
 
-### .subjects\[\] {#_subjects}
+### .subjects\[\] {#_subjects_2}
 
 Description
 : Subject contains a reference to the object or user identities a role binding applies to.  This can either hold a direct API object reference, or a value for non-objects such as user and group names.
@@ -103,7 +103,7 @@ The following API endpoints are available:
 - `/apis/rbac.authorization.k8s.io/v1/watch/namespaces/{namespace}/rolebindings/{name}`
   - `GET`: watch changes to an object of kind RoleBinding. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
 
-### /apis/rbac.authorization.k8s.io/v1/rolebindings {#_apisrbacauthorizationk8siov1rolebindings}
+### /apis/rbac.authorization.k8s.io/v1/rolebindings {#_apisrbac_authorization_k8s_iov1rolebindings}
 
 HTTP method
 : ```
@@ -122,7 +122,7 @@ Description
 | 200 - OK | [`RoleBindingList`](/docs/rest_api/objects#io-k8s-api-rbac-v1-RoleBindingList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/rbac.authorization.k8s.io/v1/watch/rolebindings {#_apisrbacauthorizationk8siov1watchrolebindings}
+### /apis/rbac.authorization.k8s.io/v1/watch/rolebindings {#_apisrbac_authorization_k8s_iov1watchrolebindings}
 
 HTTP method
 : ```
@@ -141,7 +141,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/rbac.authorization.k8s.io/v1/namespaces/&#123;namespace&#125;/rolebindings {#_apisrbacauthorizationk8siov1namespaces_namespace_rolebindings}
+### /apis/rbac.authorization.k8s.io/v1/namespaces/&#123;namespace&#125;/rolebindings {#_apisrbac_authorization_k8s_iov1namespacesnamespacerolebindings}
 
 HTTP method
 : ```
@@ -215,7 +215,7 @@ Description
 | 202 - Accepted | [`RoleBinding`](/docs/rest_api/rbac_apis/rolebinding-rbac-authorization-k8s-io-v1#rolebinding-rbac-authorization-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/rbac.authorization.k8s.io/v1/watch/namespaces/&#123;namespace&#125;/rolebindings {#_apisrbacauthorizationk8siov1watchnamespaces_namespace_rolebindings}
+### /apis/rbac.authorization.k8s.io/v1/watch/namespaces/&#123;namespace&#125;/rolebindings {#_apisrbac_authorization_k8s_iov1watchnamespacesnamespacerolebindings}
 
 HTTP method
 : ```
@@ -234,7 +234,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/rbac.authorization.k8s.io/v1/namespaces/&#123;namespace&#125;/rolebindings/&#123;name&#125; {#_apisrbacauthorizationk8siov1namespaces_namespace_rolebindings_name}
+### /apis/rbac.authorization.k8s.io/v1/namespaces/&#123;namespace&#125;/rolebindings/&#123;name&#125; {#_apisrbac_authorization_k8s_iov1namespacesnamespacerolebindingsname}
 
 **Global path parameters**
 
@@ -339,7 +339,7 @@ Description
 | 201 - Created | [`RoleBinding`](/docs/rest_api/rbac_apis/rolebinding-rbac-authorization-k8s-io-v1#rolebinding-rbac-authorization-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/rbac.authorization.k8s.io/v1/watch/namespaces/&#123;namespace&#125;/rolebindings/&#123;name&#125; {#_apisrbacauthorizationk8siov1watchnamespaces_namespace_rolebindings_name}
+### /apis/rbac.authorization.k8s.io/v1/watch/namespaces/&#123;namespace&#125;/rolebindings/&#123;name&#125; {#_apisrbac_authorization_k8s_iov1watchnamespacesnamespacerolebindingsname}
 
 **Global path parameters**
 

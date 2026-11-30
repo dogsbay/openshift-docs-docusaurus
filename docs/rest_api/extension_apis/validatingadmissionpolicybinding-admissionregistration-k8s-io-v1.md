@@ -45,7 +45,7 @@ Type
 | `policyName` | `string` | PolicyName references a ValidatingAdmissionPolicy name which the ValidatingAdmissionPolicyBinding binds to. If the referenced resource does not exist, this binding is considered invalid and will be ignored Required. |
 | `validationActions` | `array (string)` | validationActions declares how Validations of the referenced ValidatingAdmissionPolicy are enforced. If a validation evaluates to false it is always enforced according to these actions.<br>Failures defined by the ValidatingAdmissionPolicy’s FailurePolicy are enforced according to these actions only if the FailurePolicy is set to Fail, otherwise the failures are ignored. This includes compilation errors, runtime errors and misconfigurations of the policy.<br>validationActions is declared as a set of action values. Order does not matter. validationActions may not contain duplicates of the same action.<br>The supported actions values are:<br>"Deny" specifies that a validation failure results in a denied request.<br>"Warn" specifies that a validation failure is reported to the request client in HTTP Warning headers, with a warning code of 299. Warnings can be sent both for allowed or denied admission responses.<br>"Audit" specifies that a validation failure is included in the published audit event for the request. The audit event will contain a `validation.policy.admission.k8s.io/validation_failure` audit annotation with a value containing the details of the validation failures, formatted as a JSON list of objects, each with the following fields: - message: The validation failure message string - policy: The resource name of the ValidatingAdmissionPolicy - binding: The resource name of the ValidatingAdmissionPolicyBinding - expressionIndex: The index of the failed validations in the ValidatingAdmissionPolicy - validationActions: The enforcement actions enacted for the validation failure Example audit annotation: `"validation.policy.admission.k8s.io/validation_failure": "[{\"message\": \"Invalid value\", {\"policy\": \"policy.example.com\", {\"binding\": \"policybinding.example.com\", {\"expressionIndex\": \"1\", {\"validationActions\": [\"Audit\"]}]"`<br>Clients should expect to handle additional values by ignoring any values not recognized.<br>"Deny" and "Warn" may not be used together since this combination needlessly duplicates the validation failure both in the API response body and the HTTP warning headers.<br>Required. |
 
-### .spec.matchResources {#_specmatchresources}
+### .spec.matchResources {#_spec_matchresources}
 
 Description
 : MatchResources decides whether to run the admission control policy on an object based on whether it meets the match criteria. The exclude rules take precedence over include rules (if a resource matches both, it is excluded)
@@ -65,7 +65,7 @@ Type
 | `resourceRules` | `array` | ResourceRules describes what operations on what resources/subresources the ValidatingAdmissionPolicy matches. The policy cares about an operation if it matches *any* Rule. |
 | `resourceRules[]` | `object` | NamedRuleWithOperations is a tuple of Operations and Resources with ResourceNames. |
 
-### .spec.matchResources.excludeResourceRules {#_specmatchresourcesexcluderesourcerules}
+### .spec.matchResources.excludeResourceRules {#_spec_matchresources_excluderesourcerules}
 
 Description
 : ExcludeResourceRules describes what operations on what resources/subresources the ValidatingAdmissionPolicy should not care about. The exclude rules take precedence over include rules (if a resource matches both, it is excluded)
@@ -75,7 +75,7 @@ Type
   `array`
   ```
 
-### .spec.matchResources.excludeResourceRules\[\] {#_specmatchresourcesexcluderesourcerules}
+### .spec.matchResources.excludeResourceRules\[\] {#_spec_matchresources_excluderesourcerules_2}
 
 Description
 : NamedRuleWithOperations is a tuple of Operations and Resources with ResourceNames.
@@ -94,7 +94,7 @@ Type
 | `resources` | `array (string)` | Resources is a list of resources this rule applies to.<br>For example: 'pods' means pods. 'pods/log' means the log subresource of pods. '**' means all resources, but not subresources. 'pods/**' means all subresources of pods. '**/scale' means all scale subresources. '**/\*' means all resources and their subresources.<br>If wildcard is present, the validation rule will ensure resources do not overlap with each other.<br>Depending on the enclosing object, subresources might not be allowed. Required. |
 | `scope` | `string` | scope specifies the scope of this rule. Valid values are "Cluster", "Namespaced", and "\*" "Cluster" means that only cluster-scoped resources will match this rule. Namespace API objects are cluster-scoped. "Namespaced" means that only namespaced resources will match this rule. "\*" means that there are no scope restrictions. Subresources match the scope of their parent resource. Default is "\*".<br>Possible enum values:  - `"*"` means that all scopes are included.  - `"Cluster"` means that scope is limited to cluster-scoped objects. Namespace objects are cluster-scoped.  - `"Namespaced"` means that scope is limited to namespaced objects. |
 
-### .spec.matchResources.resourceRules {#_specmatchresourcesresourcerules}
+### .spec.matchResources.resourceRules {#_spec_matchresources_resourcerules}
 
 Description
 : ResourceRules describes what operations on what resources/subresources the ValidatingAdmissionPolicy matches. The policy cares about an operation if it matches *any* Rule.
@@ -104,7 +104,7 @@ Type
   `array`
   ```
 
-### .spec.matchResources.resourceRules\[\] {#_specmatchresourcesresourcerules}
+### .spec.matchResources.resourceRules\[\] {#_spec_matchresources_resourcerules_2}
 
 Description
 : NamedRuleWithOperations is a tuple of Operations and Resources with ResourceNames.
@@ -123,7 +123,7 @@ Type
 | `resources` | `array (string)` | Resources is a list of resources this rule applies to.<br>For example: 'pods' means pods. 'pods/log' means the log subresource of pods. '**' means all resources, but not subresources. 'pods/**' means all subresources of pods. '**/scale' means all scale subresources. '**/\*' means all resources and their subresources.<br>If wildcard is present, the validation rule will ensure resources do not overlap with each other.<br>Depending on the enclosing object, subresources might not be allowed. Required. |
 | `scope` | `string` | scope specifies the scope of this rule. Valid values are "Cluster", "Namespaced", and "\*" "Cluster" means that only cluster-scoped resources will match this rule. Namespace API objects are cluster-scoped. "Namespaced" means that only namespaced resources will match this rule. "\*" means that there are no scope restrictions. Subresources match the scope of their parent resource. Default is "\*".<br>Possible enum values:  - `"*"` means that all scopes are included.  - `"Cluster"` means that scope is limited to cluster-scoped objects. Namespace objects are cluster-scoped.  - `"Namespaced"` means that scope is limited to namespaced objects. |
 
-### .spec.paramRef {#_specparamref}
+### .spec.paramRef {#_spec_paramref}
 
 Description
 : ParamRef describes how to locate the params to be used as input to expressions of rules applied by a policy binding.
@@ -158,7 +158,7 @@ The following API endpoints are available:
 - `/apis/admissionregistration.k8s.io/v1/watch/validatingadmissionpolicybindings/{name}`
   - `GET`: watch changes to an object of kind ValidatingAdmissionPolicyBinding. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
 
-### /apis/admissionregistration.k8s.io/v1/validatingadmissionpolicybindings {#_apisadmissionregistrationk8siov1validatingadmissionpolicybindings}
+### /apis/admissionregistration.k8s.io/v1/validatingadmissionpolicybindings {#_apisadmissionregistration_k8s_iov1validatingadmissionpolicybindings}
 
 HTTP method
 : ```
@@ -232,7 +232,7 @@ Description
 | 202 - Accepted | [`ValidatingAdmissionPolicyBinding`](/docs/rest_api/extension_apis/validatingadmissionpolicybinding-admissionregistration-k8s-io-v1#validatingadmissionpolicybinding-admissionregistration-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/admissionregistration.k8s.io/v1/watch/validatingadmissionpolicybindings {#_apisadmissionregistrationk8siov1watchvalidatingadmissionpolicybindings}
+### /apis/admissionregistration.k8s.io/v1/watch/validatingadmissionpolicybindings {#_apisadmissionregistration_k8s_iov1watchvalidatingadmissionpolicybindings}
 
 HTTP method
 : ```
@@ -251,7 +251,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/admissionregistration.k8s.io/v1/validatingadmissionpolicybindings/&#123;name&#125; {#_apisadmissionregistrationk8siov1validatingadmissionpolicybindings_name}
+### /apis/admissionregistration.k8s.io/v1/validatingadmissionpolicybindings/&#123;name&#125; {#_apisadmissionregistration_k8s_iov1validatingadmissionpolicybindingsname}
 
 **Global path parameters**
 
@@ -356,7 +356,7 @@ Description
 | 201 - Created | [`ValidatingAdmissionPolicyBinding`](/docs/rest_api/extension_apis/validatingadmissionpolicybinding-admissionregistration-k8s-io-v1#validatingadmissionpolicybinding-admissionregistration-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/admissionregistration.k8s.io/v1/watch/validatingadmissionpolicybindings/&#123;name&#125; {#_apisadmissionregistrationk8siov1watchvalidatingadmissionpolicybindings_name}
+### /apis/admissionregistration.k8s.io/v1/watch/validatingadmissionpolicybindings/&#123;name&#125; {#_apisadmissionregistration_k8s_iov1watchvalidatingadmissionpolicybindingsname}
 
 **Global path parameters**
 

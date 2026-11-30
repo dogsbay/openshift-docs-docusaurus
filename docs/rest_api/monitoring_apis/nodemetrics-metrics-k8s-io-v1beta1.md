@@ -40,7 +40,7 @@ The following API endpoints are available:
 - `/apis/metrics.k8s.io/v1beta1/nodes/{name}`
   - `GET`: read the specified NodeMetrics
 
-### /apis/metrics.k8s.io/v1beta1/nodes {#_apismetricsk8siov1beta1nodes}
+### /apis/metrics.k8s.io/v1beta1/nodes {#_apismetrics_k8s_iov1beta1nodes}
 
 HTTP method
 : ```
@@ -58,7 +58,7 @@ Description
 | --- | --- |
 | 200 - OK | [`NodeMetricsList`](/docs/rest_api/objects#io-k8s-metrics-pkg-apis-metrics-v1beta1-NodeMetricsList) schema |
 
-### /apis/metrics.k8s.io/v1beta1/nodes/&#123;name&#125; {#_apismetricsk8siov1beta1nodes_name}
+### /apis/metrics.k8s.io/v1beta1/nodes/&#123;name&#125; {#_apismetrics_k8s_iov1beta1nodesname}
 
 **Global path parameters**
 

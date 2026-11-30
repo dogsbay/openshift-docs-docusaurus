@@ -18,8 +18,8 @@ Before you can install Red Hat OpenShift Service Mesh, you must subscribe to Op
   - [Install OpenShift Container Platform 4.22 on AWS with user-provisioned infrastructure](/docs/installing/installing_aws/upi/installing-aws-user-infra#installing-aws-user-infra)
   - [Install OpenShift Container Platform 4.22 on bare metal](/docs/installing/installing_bare_metal/upi/installing-bare-metal#installing-bare-metal)
   - [Install OpenShift Container Platform 4.22 on vSphere](/docs/installing/installing_vsphere/upi/installing-vsphere#installing-vsphere)
-  - [Install OpenShift Container Platform 4.22 on IBM Z(R) and IBM(R) LinuxONE](/docs/installing/installing_ibm_z/upi/installing-ibm-z#installing-ibm-z)
-  - [Install OpenShift Container Platform 4.22 on IBM Power(R)](/docs/installing/installing_ibm_power/installing-ibm-power#installing-ibm-power)
+  - [Install OpenShift Container Platform 4.22 on IBM Z® and IBM® LinuxONE](/docs/installing/installing_ibm_z/upi/installing-ibm-z#installing-ibm-z)
+  - [Install OpenShift Container Platform 4.22 on IBM Power®](/docs/installing/installing_ibm_power/installing-ibm-power#installing-ibm-power)
 - Install the version of the OpenShift Container Platform command-line utility (the `oc` client tool) that matches your OpenShift Container Platform version and add it to your path.
   - If you are using OpenShift Container Platform 4.22, see [About the OpenShift CLI](/docs/cli_reference/openshift_cli/getting-started-cli#cli-about-cli_cli-developer-commands).
 
@@ -56,9 +56,9 @@ Red Hat OpenShift Service Mesh supports the following network configurations.
 
 ### Supported configurations for Service Mesh {#ossm-supported-configurations-sm_preparing-ossm-installation}
 
-- This release of Red Hat OpenShift Service Mesh is only available on OpenShift Container Platform x86_64, IBM Z(R), and IBM Power(R).
-  - IBM Z(R) is only supported on OpenShift Container Platform 4.10 and later.
-  - IBM Power(R) is only supported on OpenShift Container Platform 4.10 and later.
+- This release of Red Hat OpenShift Service Mesh is only available on OpenShift Container Platform x86_64, IBM Z®, and IBM Power®.
+  - IBM Z® is only supported on OpenShift Container Platform 4.10 and later.
+  - IBM Power® is only supported on OpenShift Container Platform 4.10 and later.
 - Configurations where all Service Mesh components are contained within a single OpenShift Container Platform cluster.
 - Configurations that do not integrate external services such as virtual machines.
 - Red Hat OpenShift Service Mesh does not support `EnvoyFilter` configuration except where explicitly documented.

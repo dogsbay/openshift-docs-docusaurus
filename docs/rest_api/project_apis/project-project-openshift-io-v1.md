@@ -77,7 +77,7 @@ The following API endpoints are available:
 - `/apis/project.openshift.io/v1/watch/projects/{name}`
   - `GET`: watch changes to an object of kind Project. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
 
-### /apis/project.openshift.io/v1/projects {#_apisprojectopenshiftiov1projects}
+### /apis/project.openshift.io/v1/projects {#_apisproject_openshift_iov1projects}
 
 HTTP method
 : ```
@@ -128,7 +128,7 @@ Description
 | 202 - Accepted | [`Project`](/docs/rest_api/project_apis/project-project-openshift-io-v1#project-project-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/project.openshift.io/v1/watch/projects {#_apisprojectopenshiftiov1watchprojects}
+### /apis/project.openshift.io/v1/watch/projects {#_apisproject_openshift_iov1watchprojects}
 
 HTTP method
 : ```
@@ -147,7 +147,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/project.openshift.io/v1/projects/&#123;name&#125; {#_apisprojectopenshiftiov1projects_name}
+### /apis/project.openshift.io/v1/projects/&#123;name&#125; {#_apisproject_openshift_iov1projectsname}
 
 **Global path parameters**
 
@@ -252,7 +252,7 @@ Description
 | 201 - Created | [`Project`](/docs/rest_api/project_apis/project-project-openshift-io-v1#project-project-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/project.openshift.io/v1/watch/projects/&#123;name&#125; {#_apisprojectopenshiftiov1watchprojects_name}
+### /apis/project.openshift.io/v1/watch/projects/&#123;name&#125; {#_apisproject_openshift_iov1watchprojectsname}
 
 **Global path parameters**
 

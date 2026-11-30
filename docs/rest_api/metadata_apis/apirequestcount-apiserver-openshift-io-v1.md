@@ -62,7 +62,7 @@ Type
 | `removedInRelease` | `string` | removedInRelease is when the API will be removed. |
 | `requestCount` | `integer` | requestCount is a sum of all requestCounts across all current hours, nodes, and users. |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions contains details of the current status of this API Resource.
@@ -72,7 +72,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : Condition contains details for one aspect of the current state of this API Resource. --- This struct is intended for direct use as an array at the field path .status.conditions.  For example, type FooStatus struct&#123; // Represents the observations of a foo’s current state. // Known .status.conditions.type are: "Available", "Progressing", and "Degraded" // +patchMergeKey=type // +patchStrategy=merge // +listType=map // +listMapKey=type Conditions \[\]metav1.Condition `json:"conditions,omitempty" patchStrategy:"merge" patchMergeKey:"type" protobuf:"bytes,1,rep,name=conditions"` // other fields &#125;
@@ -98,7 +98,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. --- Many .condition.type values are consistent across resources like Available, but because arbitrary conditions can be useful (see .node.status.conditions), the ability to deconflict is important. The regex it matches is (dns1123SubdomainFmt/)?(qualifiedNameFmt) |
 
-### .status.currentHour {#_statuscurrenthour}
+### .status.currentHour {#_status_currenthour}
 
 Description
 : currentHour contains request history for the current hour. This is porcelain to make the API easier to read by humans seeing if they addressed a problem. This field is reset on the hour.
@@ -114,7 +114,7 @@ Type
 | `byNode[]` | `object` | PerNodeAPIRequestLog contains logs of requests to a certain node. |
 | `requestCount` | `integer` | requestCount is a sum of all requestCounts across nodes. |
 
-### .status.currentHour.byNode {#_statuscurrenthourbynode}
+### .status.currentHour.byNode {#_status_currenthour_bynode}
 
 Description
 : byNode contains logs of requests per node.
@@ -124,7 +124,7 @@ Type
   `array`
   ```
 
-### .status.currentHour.byNode\[\] {#_statuscurrenthourbynode}
+### .status.currentHour.byNode\[\] {#_status_currenthour_bynode_2}
 
 Description
 : PerNodeAPIRequestLog contains logs of requests to a certain node.
@@ -141,7 +141,7 @@ Type
 | `nodeName` | `string` | nodeName where the request are being handled. |
 | `requestCount` | `integer` | requestCount is a sum of all requestCounts across all users, even those outside of the top 10 users. |
 
-### .status.currentHour.byNode\[\].byUser {#_statuscurrenthourbynodebyuser}
+### .status.currentHour.byNode\[\].byUser {#_status_currenthour_bynode_byuser}
 
 Description
 : byUser contains request details by top .spec.numberOfUsersToReport users. Note that because in the case of an apiserver, restart the list of top users is determined on a best-effort basis, the list might be imprecise. In addition, some system users may be explicitly included in the list.
@@ -151,7 +151,7 @@ Type
   `array`
   ```
 
-### .status.currentHour.byNode\[\].byUser\[\] {#_statuscurrenthourbynodebyuser}
+### .status.currentHour.byNode\[\].byUser\[\] {#_status_currenthour_bynode_byuser_2}
 
 Description
 : PerUserAPIRequestCount contains logs of a user’s requests.
@@ -169,7 +169,7 @@ Type
 | `userAgent` | `string` | userAgent that made the request. The same user often has multiple binaries which connect (pods with many containers).  The different binaries will have different userAgents, but the same user.  In addition, we have userAgents with version information embedded and the userName isn’t likely to change. |
 | `username` | `string` | userName that made the request. |
 
-### .status.currentHour.byNode\[\].byUser\[\].byVerb {#_statuscurrenthourbynodebyuserbyverb}
+### .status.currentHour.byNode\[\].byUser\[\].byVerb {#_status_currenthour_bynode_byuser_byverb}
 
 Description
 : byVerb details by verb.
@@ -179,7 +179,7 @@ Type
   `array`
   ```
 
-### .status.currentHour.byNode\[\].byUser\[\].byVerb\[\] {#_statuscurrenthourbynodebyuserbyverb}
+### .status.currentHour.byNode\[\].byUser\[\].byVerb\[\] {#_status_currenthour_bynode_byuser_byverb_2}
 
 Description
 : PerVerbAPIRequestCount requestCounts requests by API request verb.
@@ -192,9 +192,9 @@ Type
 | Property | Type | Description |
 | --- | --- | --- |
 | `requestCount` | `integer` | requestCount of requests for verb. |
-| `verb` | `string` | verb of API request (get, list, create, etc...) |
+| `verb` | `string` | verb of API request (get, list, create, etc…​) |
 
-### .status.last24h {#_statuslast24h}
+### .status.last24h {#_status_last24h}
 
 Description
 : last24h contains request history for the last 24 hours, indexed by the hour, so 12:00AM-12:59 is in index 0, 6am-6:59am is index 6, etc. The index of the current hour is updated live and then duplicated into the requestsLastHour field.
@@ -204,7 +204,7 @@ Type
   `array`
   ```
 
-### .status.last24h\[\] {#_statuslast24h}
+### .status.last24h\[\] {#_status_last24h_2}
 
 Description
 : PerResourceAPIRequestLog logs request for various nodes.
@@ -220,7 +220,7 @@ Type
 | `byNode[]` | `object` | PerNodeAPIRequestLog contains logs of requests to a certain node. |
 | `requestCount` | `integer` | requestCount is a sum of all requestCounts across nodes. |
 
-### .status.last24h\[\].byNode {#_statuslast24hbynode}
+### .status.last24h\[\].byNode {#_status_last24h_bynode}
 
 Description
 : byNode contains logs of requests per node.
@@ -230,7 +230,7 @@ Type
   `array`
   ```
 
-### .status.last24h\[\].byNode\[\] {#_statuslast24hbynode}
+### .status.last24h\[\].byNode\[\] {#_status_last24h_bynode_2}
 
 Description
 : PerNodeAPIRequestLog contains logs of requests to a certain node.
@@ -247,7 +247,7 @@ Type
 | `nodeName` | `string` | nodeName where the request are being handled. |
 | `requestCount` | `integer` | requestCount is a sum of all requestCounts across all users, even those outside of the top 10 users. |
 
-### .status.last24h\[\].byNode\[\].byUser {#_statuslast24hbynodebyuser}
+### .status.last24h\[\].byNode\[\].byUser {#_status_last24h_bynode_byuser}
 
 Description
 : byUser contains request details by top .spec.numberOfUsersToReport users. Note that because in the case of an apiserver, restart the list of top users is determined on a best-effort basis, the list might be imprecise. In addition, some system users may be explicitly included in the list.
@@ -257,7 +257,7 @@ Type
   `array`
   ```
 
-### .status.last24h\[\].byNode\[\].byUser\[\] {#_statuslast24hbynodebyuser}
+### .status.last24h\[\].byNode\[\].byUser\[\] {#_status_last24h_bynode_byuser_2}
 
 Description
 : PerUserAPIRequestCount contains logs of a user’s requests.
@@ -275,7 +275,7 @@ Type
 | `userAgent` | `string` | userAgent that made the request. The same user often has multiple binaries which connect (pods with many containers).  The different binaries will have different userAgents, but the same user.  In addition, we have userAgents with version information embedded and the userName isn’t likely to change. |
 | `username` | `string` | userName that made the request. |
 
-### .status.last24h\[\].byNode\[\].byUser\[\].byVerb {#_statuslast24hbynodebyuserbyverb}
+### .status.last24h\[\].byNode\[\].byUser\[\].byVerb {#_status_last24h_bynode_byuser_byverb}
 
 Description
 : byVerb details by verb.
@@ -285,7 +285,7 @@ Type
   `array`
   ```
 
-### .status.last24h\[\].byNode\[\].byUser\[\].byVerb\[\] {#_statuslast24hbynodebyuserbyverb}
+### .status.last24h\[\].byNode\[\].byUser\[\].byVerb\[\] {#_status_last24h_bynode_byuser_byverb_2}
 
 Description
 : PerVerbAPIRequestCount requestCounts requests by API request verb.
@@ -298,7 +298,7 @@ Type
 | Property | Type | Description |
 | --- | --- | --- |
 | `requestCount` | `integer` | requestCount of requests for verb. |
-| `verb` | `string` | verb of API request (get, list, create, etc...) |
+| `verb` | `string` | verb of API request (get, list, create, etc…​) |
 
 ## API endpoints {#_api_endpoints}
 
@@ -318,7 +318,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified APIRequestCount
   - `PUT`: replace status of the specified APIRequestCount
 
-### /apis/apiserver.openshift.io/v1/apirequestcounts {#_apisapiserveropenshiftiov1apirequestcounts}
+### /apis/apiserver.openshift.io/v1/apirequestcounts {#_apisapiserver_openshift_iov1apirequestcounts}
 
 HTTP method
 : ```
@@ -386,7 +386,7 @@ Description
 | 202 - Accepted | [`APIRequestCount`](/docs/rest_api/metadata_apis/apirequestcount-apiserver-openshift-io-v1#apirequestcount-apiserver-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apiserver.openshift.io/v1/apirequestcounts/&#123;name&#125; {#_apisapiserveropenshiftiov1apirequestcounts_name}
+### /apis/apiserver.openshift.io/v1/apirequestcounts/&#123;name&#125; {#_apisapiserver_openshift_iov1apirequestcountsname}
 
 **Global path parameters**
 
@@ -490,7 +490,7 @@ Description
 | 201 - Created | [`APIRequestCount`](/docs/rest_api/metadata_apis/apirequestcount-apiserver-openshift-io-v1#apirequestcount-apiserver-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apiserver.openshift.io/v1/apirequestcounts/&#123;name&#125;/status {#_apisapiserveropenshiftiov1apirequestcounts_name_status}
+### /apis/apiserver.openshift.io/v1/apirequestcounts/&#123;name&#125;/status {#_apisapiserver_openshift_iov1apirequestcountsnamestatus}
 
 **Global path parameters**
 

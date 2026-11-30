@@ -92,9 +92,9 @@ The following table shows supported platforms for egress IP on primary host netw
 | Amazon Web Services (AWS) | Yes |
 | Google Cloud | Yes |
 | Microsoft Azure | Yes |
-| IBM Z(R) and IBM(R) LinuxONE | Yes |
-| IBM Z(R) and IBM(R) LinuxONE for Red Hat Enterprise Linux (RHEL) KVM | Yes |
-| IBM Power(R) | Yes |
+| IBM Z® and IBM® LinuxONE | Yes |
+| IBM Z® and IBM® LinuxONE for Red Hat Enterprise Linux (RHEL) KVM | Yes |
+| IBM Power® | Yes |
 | Nutanix | Yes |
 
 :::warning

@@ -24,11 +24,11 @@ The following are the procedures to install the Helm CLI on Linux, Windows, and 
      ```terminal
      # curl -L https://mirror.openshift.com/pub/cgw/helm/<version>/helm-linux-amd64 -o /usr/local/bin/helm
      ```
-   - Linux on IBM Z(R) and IBM(R) LinuxONE (s390x)
+   - Linux on IBM Z® and IBM® LinuxONE (s390x)
      ```terminal
      # curl -L https://mirror.openshift.com/pub/cgw/helm/<version>/helm-linux-s390x -o /usr/local/bin/helm
      ```
-   - Linux on IBM Power(R) (ppc64le)
+   - Linux on IBM Power® (ppc64le)
      ```terminal
      # curl -L https://mirror.openshift.com/pub/cgw/helm/<version>/helm-linux-ppc64le -o /usr/local/bin/helm
      ```

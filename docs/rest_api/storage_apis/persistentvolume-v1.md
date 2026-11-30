@@ -69,7 +69,7 @@ Type
 | `volumeMode` | `string` | volumeMode defines if a volume is intended to be used with a formatted filesystem or to remain in raw block state. Value of Filesystem is implied when not included in spec.<br>Possible enum values:  - `"Block"` means the volume will not be formatted with a filesystem and will remain a raw block device.  - `"Filesystem"` means the volume will be or is formatted with a filesystem. |
 | `vsphereVolume` | `object` | Represents a vSphere volume resource. |
 
-### .spec.awsElasticBlockStore {#_specawselasticblockstore}
+### .spec.awsElasticBlockStore {#_spec_awselasticblockstore}
 
 Description
 : Represents a Persistent Disk resource in AWS.
@@ -91,7 +91,7 @@ Required
 | `readOnly` | `boolean` | readOnly value true will force the readOnly setting in VolumeMounts. More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore |
 | `volumeID` | `string` | volumeID is unique ID of the persistent disk resource in AWS (Amazon EBS volume). More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore |
 
-### .spec.azureDisk {#_specazuredisk}
+### .spec.azureDisk {#_spec_azuredisk}
 
 Description
 : AzureDisk represents an Azure Data Disk mount on the host and bind mount to the pod.
@@ -114,7 +114,7 @@ Required
 | `kind` | `string` | kind expected values are Shared: multiple blob disks per storage account  Dedicated: single blob disk per storage account  Managed: azure managed data disk (only in managed availability set). defaults to shared<br>Possible enum values:  - `"Dedicated"`  - `"Managed"`  - `"Shared"` |
 | `readOnly` | `boolean` | readOnly Defaults to false (read/write). ReadOnly here will force the ReadOnly setting in VolumeMounts. |
 
-### .spec.azureFile {#_specazurefile}
+### .spec.azureFile {#_spec_azurefile}
 
 Description
 : AzureFile represents an Azure File Service mount on the host and bind mount to the pod.
@@ -135,7 +135,7 @@ Required
 | `secretNamespace` | `string` | secretNamespace is the namespace of the secret that contains Azure Storage Account Name and Key default is the same as the Pod |
 | `shareName` | `string` | shareName is the azure Share Name |
 
-### .spec.cephfs {#_speccephfs}
+### .spec.cephfs {#_spec_cephfs}
 
 Description
 : Represents a Ceph Filesystem mount that lasts the lifetime of a pod Cephfs volumes do not support ownership management or SELinux relabeling.
@@ -157,7 +157,7 @@ Required
 | `secretRef` | `object` | SecretReference represents a Secret Reference. It has enough information to retrieve secret in any namespace |
 | `user` | `string` | user is Optional: User is the rados user name, default is admin More info: https://examples.k8s.io/volumes/cephfs/README.md#how-to-use-it |
 
-### .spec.cephfs.secretRef {#_speccephfssecretref}
+### .spec.cephfs.secretRef {#_spec_cephfs_secretref}
 
 Description
 : SecretReference represents a Secret Reference. It has enough information to retrieve secret in any namespace
@@ -172,7 +172,7 @@ Type
 | `name` | `string` | name is unique within a namespace to reference a secret resource. |
 | `namespace` | `string` | namespace defines the space within which the secret name must be unique. |
 
-### .spec.cinder {#_speccinder}
+### .spec.cinder {#_spec_cinder}
 
 Description
 : Represents a cinder volume resource in Openstack. A Cinder volume must exist before mounting to a container. The volume must also be in the same region as the kubelet. Cinder volumes support ownership management and SELinux relabeling.
@@ -192,7 +192,7 @@ Required
 | `secretRef` | `object` | SecretReference represents a Secret Reference. It has enough information to retrieve secret in any namespace |
 | `volumeID` | `string` | volumeID used to identify the volume in cinder. More info: https://examples.k8s.io/mysql-cinder-pd/README.md |
 
-### .spec.cinder.secretRef {#_speccindersecretref}
+### .spec.cinder.secretRef {#_spec_cinder_secretref}
 
 Description
 : SecretReference represents a Secret Reference. It has enough information to retrieve secret in any namespace
@@ -207,7 +207,7 @@ Type
 | `name` | `string` | name is unique within a namespace to reference a secret resource. |
 | `namespace` | `string` | namespace defines the space within which the secret name must be unique. |
 
-### .spec.claimRef {#_specclaimref}
+### .spec.claimRef {#_spec_claimref}
 
 Description
 : ObjectReference contains enough information to let you inspect or modify the referred object.
@@ -227,7 +227,7 @@ Type
 | `resourceVersion` | `string` | Specific resourceVersion to which this reference is made, if any. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency |
 | `uid` | `string` | UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids |
 
-### .spec.csi {#_speccsi}
+### .spec.csi {#_spec_csi}
 
 Description
 : Represents storage that is managed by an external CSI volume driver
@@ -254,7 +254,7 @@ Required
 | `volumeAttributes` | `object (string)` | volumeAttributes of the volume to publish. |
 | `volumeHandle` | `string` | volumeHandle is the unique volume name returned by the CSI volume plugin’s CreateVolume to refer to the volume on all subsequent calls. Required. |
 
-### .spec.csi.controllerExpandSecretRef {#_speccsicontrollerexpandsecretref}
+### .spec.csi.controllerExpandSecretRef {#_spec_csi_controllerexpandsecretref}
 
 Description
 : SecretReference represents a Secret Reference. It has enough information to retrieve secret in any namespace
@@ -269,7 +269,7 @@ Type
 | `name` | `string` | name is unique within a namespace to reference a secret resource. |
 | `namespace` | `string` | namespace defines the space within which the secret name must be unique. |
 
-### .spec.csi.controllerPublishSecretRef {#_speccsicontrollerpublishsecretref}
+### .spec.csi.controllerPublishSecretRef {#_spec_csi_controllerpublishsecretref}
 
 Description
 : SecretReference represents a Secret Reference. It has enough information to retrieve secret in any namespace
@@ -284,7 +284,7 @@ Type
 | `name` | `string` | name is unique within a namespace to reference a secret resource. |
 | `namespace` | `string` | namespace defines the space within which the secret name must be unique. |
 
-### .spec.csi.nodeExpandSecretRef {#_speccsinodeexpandsecretref}
+### .spec.csi.nodeExpandSecretRef {#_spec_csi_nodeexpandsecretref}
 
 Description
 : SecretReference represents a Secret Reference. It has enough information to retrieve secret in any namespace
@@ -299,7 +299,7 @@ Type
 | `name` | `string` | name is unique within a namespace to reference a secret resource. |
 | `namespace` | `string` | namespace defines the space within which the secret name must be unique. |
 
-### .spec.csi.nodePublishSecretRef {#_speccsinodepublishsecretref}
+### .spec.csi.nodePublishSecretRef {#_spec_csi_nodepublishsecretref}
 
 Description
 : SecretReference represents a Secret Reference. It has enough information to retrieve secret in any namespace
@@ -314,7 +314,7 @@ Type
 | `name` | `string` | name is unique within a namespace to reference a secret resource. |
 | `namespace` | `string` | namespace defines the space within which the secret name must be unique. |
 
-### .spec.csi.nodeStageSecretRef {#_speccsinodestagesecretref}
+### .spec.csi.nodeStageSecretRef {#_spec_csi_nodestagesecretref}
 
 Description
 : SecretReference represents a Secret Reference. It has enough information to retrieve secret in any namespace
@@ -329,7 +329,7 @@ Type
 | `name` | `string` | name is unique within a namespace to reference a secret resource. |
 | `namespace` | `string` | namespace defines the space within which the secret name must be unique. |
 
-### .spec.fc {#_specfc}
+### .spec.fc {#_spec_fc}
 
 Description
 : Represents a Fibre Channel volume. Fibre Channel volumes can only be mounted as read/write once. Fibre Channel volumes support ownership management and SELinux relabeling.
@@ -347,7 +347,7 @@ Type
 | `targetWWNs` | `array (string)` | targetWWNs is Optional: FC target worldwide names (WWNs) |
 | `wwids` | `array (string)` | wwids Optional: FC volume world wide identifiers (wwids) Either wwids or combination of targetWWNs and lun must be set, but not both simultaneously. |
 
-### .spec.flexVolume {#_specflexvolume}
+### .spec.flexVolume {#_spec_flexvolume}
 
 Description
 : FlexPersistentVolumeSource represents a generic persistent volume resource that is provisioned/attached using an exec based plugin.
@@ -368,7 +368,7 @@ Required
 | `readOnly` | `boolean` | readOnly is Optional: defaults to false (read/write). ReadOnly here will force the ReadOnly setting in VolumeMounts. |
 | `secretRef` | `object` | SecretReference represents a Secret Reference. It has enough information to retrieve secret in any namespace |
 
-### .spec.flexVolume.secretRef {#_specflexvolumesecretref}
+### .spec.flexVolume.secretRef {#_spec_flexvolume_secretref}
 
 Description
 : SecretReference represents a Secret Reference. It has enough information to retrieve secret in any namespace
@@ -383,7 +383,7 @@ Type
 | `name` | `string` | name is unique within a namespace to reference a secret resource. |
 | `namespace` | `string` | namespace defines the space within which the secret name must be unique. |
 
-### .spec.flocker {#_specflocker}
+### .spec.flocker {#_spec_flocker}
 
 Description
 : Represents a Flocker volume mounted by the Flocker agent. One and only one of datasetName and datasetUUID should be set. Flocker volumes do not support ownership management or SELinux relabeling.
@@ -398,7 +398,7 @@ Type
 | `datasetName` | `string` | datasetName is Name of the dataset stored as metadata → name on the dataset for Flocker should be considered as deprecated |
 | `datasetUUID` | `string` | datasetUUID is the UUID of the dataset. This is unique identifier of a Flocker dataset |
 
-### .spec.gcePersistentDisk {#_specgcepersistentdisk}
+### .spec.gcePersistentDisk {#_spec_gcepersistentdisk}
 
 Description
 : Represents a Persistent Disk resource in Google Compute Engine.
@@ -420,7 +420,7 @@ Required
 | `pdName` | `string` | pdName is unique name of the PD resource in GCE. Used to identify the disk in GCE. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk |
 | `readOnly` | `boolean` | readOnly here will force the ReadOnly setting in VolumeMounts. Defaults to false. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk |
 
-### .spec.glusterfs {#_specglusterfs}
+### .spec.glusterfs {#_spec_glusterfs}
 
 Description
 : Represents a Glusterfs mount that lasts the lifetime of a pod. Glusterfs volumes do not support ownership management or SELinux relabeling.
@@ -441,7 +441,7 @@ Required
 | `path` | `string` | path is the Glusterfs volume path. More info: https://examples.k8s.io/volumes/glusterfs/README.md#create-a-pod |
 | `readOnly` | `boolean` | readOnly here will force the Glusterfs volume to be mounted with read-only permissions. Defaults to false. More info: https://examples.k8s.io/volumes/glusterfs/README.md#create-a-pod |
 
-### .spec.hostPath {#_spechostpath}
+### .spec.hostPath {#_spec_hostpath}
 
 Description
 : Represents a host path mapped into a pod. Host path volumes do not support ownership management or SELinux relabeling.
@@ -459,7 +459,7 @@ Required
 | `path` | `string` | path of the directory on the host. If the path is a symlink, it will follow the link to the real path. More info: https://kubernetes.io/docs/concepts/storage/volumes#hostpath |
 | `type` | `string` | type for HostPath Volume Defaults to "" More info: https://kubernetes.io/docs/concepts/storage/volumes#hostpath<br>Possible enum values:  - `""` For backwards compatible, leave it empty if unset  - `"BlockDevice"` A block device must exist at the given path  - `"CharDevice"` A character device must exist at the given path  - `"Directory"` A directory must exist at the given path  - `"DirectoryOrCreate"` If nothing exists at the given path, an empty directory will be created there as needed with file mode 0755, having the same group and ownership with Kubelet.  - `"File"` A file must exist at the given path  - `"FileOrCreate"` If nothing exists at the given path, an empty file will be created there as needed with file mode 0644, having the same group and ownership with Kubelet.  - `"Socket"` A UNIX socket must exist at the given path |
 
-### .spec.iscsi {#_speciscsi}
+### .spec.iscsi {#_spec_iscsi}
 
 Description
 : ISCSIPersistentVolumeSource represents an ISCSI disk. ISCSI volumes can only be mounted as read/write once. ISCSI volumes support ownership management and SELinux relabeling.
@@ -488,7 +488,7 @@ Required
 | `secretRef` | `object` | SecretReference represents a Secret Reference. It has enough information to retrieve secret in any namespace |
 | `targetPortal` | `string` | targetPortal is iSCSI Target Portal. The Portal is either an IP or ip_addr:port if the port is other than default (typically TCP ports 860 and 3260). |
 
-### .spec.iscsi.secretRef {#_speciscsisecretref}
+### .spec.iscsi.secretRef {#_spec_iscsi_secretref}
 
 Description
 : SecretReference represents a Secret Reference. It has enough information to retrieve secret in any namespace
@@ -503,7 +503,7 @@ Type
 | `name` | `string` | name is unique within a namespace to reference a secret resource. |
 | `namespace` | `string` | namespace defines the space within which the secret name must be unique. |
 
-### .spec.local {#_speclocal}
+### .spec.local {#_spec_local}
 
 Description
 : Local represents directly-attached storage with node affinity
@@ -519,9 +519,9 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `fsType` | `string` | fsType is the filesystem type to mount. It applies only when the Path is a block device. Must be a filesystem type supported by the host operating system. Ex. "ext4", "xfs", "ntfs". The default value is to auto-select a filesystem if unspecified. |
-| `path` | `string` | path of the full path to the volume on the node. It can be either a directory or block device (disk, partition, ...). |
+| `path` | `string` | path of the full path to the volume on the node. It can be either a directory or block device (disk, partition, …​). |
 
-### .spec.nfs {#_specnfs}
+### .spec.nfs {#_spec_nfs}
 
 Description
 : Represents an NFS mount that lasts the lifetime of a pod. NFS volumes do not support ownership management or SELinux relabeling.
@@ -541,7 +541,7 @@ Required
 | `readOnly` | `boolean` | readOnly here will force the NFS export to be mounted with read-only permissions. Defaults to false. More info: https://kubernetes.io/docs/concepts/storage/volumes#nfs |
 | `server` | `string` | server is the hostname or IP address of the NFS server. More info: https://kubernetes.io/docs/concepts/storage/volumes#nfs |
 
-### .spec.nodeAffinity {#_specnodeaffinity}
+### .spec.nodeAffinity {#_spec_nodeaffinity}
 
 Description
 : VolumeNodeAffinity defines constraints that limit what nodes this volume can be accessed from.
@@ -555,7 +555,7 @@ Type
 | --- | --- | --- |
 | `required` | `object` | A node selector represents the union of the results of one or more label queries over a set of nodes; that is, it represents the OR of the selectors represented by the node selector terms. |
 
-### .spec.nodeAffinity.required {#_specnodeaffinityrequired}
+### .spec.nodeAffinity.required {#_spec_nodeaffinity_required}
 
 Description
 : A node selector represents the union of the results of one or more label queries over a set of nodes; that is, it represents the OR of the selectors represented by the node selector terms.
@@ -573,7 +573,7 @@ Required
 | `nodeSelectorTerms` | `array` | Required. A list of node selector terms. The terms are ORed. |
 | `nodeSelectorTerms[]` | `object` | A null or empty node selector term matches no objects. The requirements of them are ANDed. The TopologySelectorTerm type implements a subset of the NodeSelectorTerm. |
 
-### .spec.nodeAffinity.required.nodeSelectorTerms {#_specnodeaffinityrequirednodeselectorterms}
+### .spec.nodeAffinity.required.nodeSelectorTerms {#_spec_nodeaffinity_required_nodeselectorterms}
 
 Description
 : Required. A list of node selector terms. The terms are ORed.
@@ -583,7 +583,7 @@ Type
   `array`
   ```
 
-### .spec.nodeAffinity.required.nodeSelectorTerms\[\] {#_specnodeaffinityrequirednodeselectorterms}
+### .spec.nodeAffinity.required.nodeSelectorTerms\[\] {#_spec_nodeaffinity_required_nodeselectorterms_2}
 
 Description
 : A null or empty node selector term matches no objects. The requirements of them are ANDed. The TopologySelectorTerm type implements a subset of the NodeSelectorTerm.
@@ -600,7 +600,7 @@ Type
 | `matchFields` | `array` | A list of node selector requirements by node’s fields. |
 | `matchFields[]` | `object` | A node selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 
-### .spec.nodeAffinity.required.nodeSelectorTerms\[\].matchExpressions {#_specnodeaffinityrequirednodeselectortermsmatchexpressions}
+### .spec.nodeAffinity.required.nodeSelectorTerms\[\].matchExpressions {#_spec_nodeaffinity_required_nodeselectorterms_matchexpressions}
 
 Description
 : A list of node selector requirements by node’s labels.
@@ -610,7 +610,7 @@ Type
   `array`
   ```
 
-### .spec.nodeAffinity.required.nodeSelectorTerms\[\].matchExpressions\[\] {#_specnodeaffinityrequirednodeselectortermsmatchexpressions}
+### .spec.nodeAffinity.required.nodeSelectorTerms\[\].matchExpressions\[\] {#_spec_nodeaffinity_required_nodeselectorterms_matchexpressions_2}
 
 Description
 : A node selector requirement is a selector that contains values, a key, and an operator that relates the key and values.
@@ -630,7 +630,7 @@ Required
 | `operator` | `string` | Represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.<br>Possible enum values:  - `"DoesNotExist"`  - `"Exists"`  - `"Gt"`  - `"In"`  - `"Lt"`  - `"NotIn"` |
 | `values` | `array (string)` | An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch. |
 
-### .spec.nodeAffinity.required.nodeSelectorTerms\[\].matchFields {#_specnodeaffinityrequirednodeselectortermsmatchfields}
+### .spec.nodeAffinity.required.nodeSelectorTerms\[\].matchFields {#_spec_nodeaffinity_required_nodeselectorterms_matchfields}
 
 Description
 : A list of node selector requirements by node’s fields.
@@ -640,7 +640,7 @@ Type
   `array`
   ```
 
-### .spec.nodeAffinity.required.nodeSelectorTerms\[\].matchFields\[\] {#_specnodeaffinityrequirednodeselectortermsmatchfields}
+### .spec.nodeAffinity.required.nodeSelectorTerms\[\].matchFields\[\] {#_spec_nodeaffinity_required_nodeselectorterms_matchfields_2}
 
 Description
 : A node selector requirement is a selector that contains values, a key, and an operator that relates the key and values.
@@ -660,7 +660,7 @@ Required
 | `operator` | `string` | Represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.<br>Possible enum values:  - `"DoesNotExist"`  - `"Exists"`  - `"Gt"`  - `"In"`  - `"Lt"`  - `"NotIn"` |
 | `values` | `array (string)` | An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch. |
 
-### .spec.photonPersistentDisk {#_specphotonpersistentdisk}
+### .spec.photonPersistentDisk {#_spec_photonpersistentdisk}
 
 Description
 : Represents a Photon Controller persistent disk resource.
@@ -678,7 +678,7 @@ Required
 | `fsType` | `string` | fsType is the filesystem type to mount. Must be a filesystem type supported by the host operating system. Ex. "ext4", "xfs", "ntfs". Implicitly inferred to be "ext4" if unspecified. |
 | `pdID` | `string` | pdID is the ID that identifies Photon Controller persistent disk |
 
-### .spec.portworxVolume {#_specportworxvolume}
+### .spec.portworxVolume {#_spec_portworxvolume}
 
 Description
 : PortworxVolumeSource represents a Portworx volume resource.
@@ -697,7 +697,7 @@ Required
 | `readOnly` | `boolean` | readOnly defaults to false (read/write). ReadOnly here will force the ReadOnly setting in VolumeMounts. |
 | `volumeID` | `string` | volumeID uniquely identifies a Portworx volume |
 
-### .spec.quobyte {#_specquobyte}
+### .spec.quobyte {#_spec_quobyte}
 
 Description
 : Represents a Quobyte mount that lasts the lifetime of a pod. Quobyte volumes do not support ownership management or SELinux relabeling.
@@ -720,7 +720,7 @@ Required
 | `user` | `string` | user to map volume access to Defaults to serivceaccount user |
 | `volume` | `string` | volume is a string that references an already created Quobyte volume by name. |
 
-### .spec.rbd {#_specrbd}
+### .spec.rbd {#_spec_rbd}
 
 Description
 : Represents a Rados Block Device mount that lasts the lifetime of a pod. RBD volumes support ownership management and SELinux relabeling.
@@ -745,7 +745,7 @@ Required
 | `secretRef` | `object` | SecretReference represents a Secret Reference. It has enough information to retrieve secret in any namespace |
 | `user` | `string` | user is the rados user name. Default is admin. More info: https://examples.k8s.io/volumes/rbd/README.md#how-to-use-it |
 
-### .spec.rbd.secretRef {#_specrbdsecretref}
+### .spec.rbd.secretRef {#_spec_rbd_secretref}
 
 Description
 : SecretReference represents a Secret Reference. It has enough information to retrieve secret in any namespace
@@ -760,7 +760,7 @@ Type
 | `name` | `string` | name is unique within a namespace to reference a secret resource. |
 | `namespace` | `string` | namespace defines the space within which the secret name must be unique. |
 
-### .spec.scaleIO {#_specscaleio}
+### .spec.scaleIO {#_spec_scaleio}
 
 Description
 : ScaleIOPersistentVolumeSource represents a persistent ScaleIO volume
@@ -788,7 +788,7 @@ Required
 | `system` | `string` | system is the name of the storage system as configured in ScaleIO. |
 | `volumeName` | `string` | volumeName is the name of a volume already created in the ScaleIO system that is associated with this volume source. |
 
-### .spec.scaleIO.secretRef {#_specscaleiosecretref}
+### .spec.scaleIO.secretRef {#_spec_scaleio_secretref}
 
 Description
 : SecretReference represents a Secret Reference. It has enough information to retrieve secret in any namespace
@@ -803,7 +803,7 @@ Type
 | `name` | `string` | name is unique within a namespace to reference a secret resource. |
 | `namespace` | `string` | namespace defines the space within which the secret name must be unique. |
 
-### .spec.storageos {#_specstorageos}
+### .spec.storageos {#_spec_storageos}
 
 Description
 : Represents a StorageOS persistent volume resource.
@@ -821,7 +821,7 @@ Type
 | `volumeName` | `string` | volumeName is the human-readable name of the StorageOS volume.  Volume names are only unique within a namespace. |
 | `volumeNamespace` | `string` | volumeNamespace specifies the scope of the volume within StorageOS.  If no namespace is specified then the Pod’s namespace will be used.  This allows the Kubernetes name scoping to be mirrored within StorageOS for tighter integration. Set VolumeName to any name to override the default behaviour. Set to "default" if you are not using namespaces within StorageOS. Namespaces that do not pre-exist within StorageOS will be created. |
 
-### .spec.storageos.secretRef {#_specstorageossecretref}
+### .spec.storageos.secretRef {#_spec_storageos_secretref}
 
 Description
 : ObjectReference contains enough information to let you inspect or modify the referred object.
@@ -841,7 +841,7 @@ Type
 | `resourceVersion` | `string` | Specific resourceVersion to which this reference is made, if any. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency |
 | `uid` | `string` | UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids |
 
-### .spec.vsphereVolume {#_specvspherevolume}
+### .spec.vsphereVolume {#_spec_vspherevolume}
 
 Description
 : Represents a vSphere volume resource.
@@ -993,7 +993,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/persistentvolumes/&#123;name&#125; {#_apiv1persistentvolumes_name}
+### /api/v1/persistentvolumes/&#123;name&#125; {#_apiv1persistentvolumesname}
 
 **Global path parameters**
 
@@ -1098,7 +1098,7 @@ Description
 | 201 - Created | [`PersistentVolume`](/docs/rest_api/storage_apis/persistentvolume-v1#persistentvolume-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/persistentvolumes/&#123;name&#125; {#_apiv1watchpersistentvolumes_name}
+### /api/v1/watch/persistentvolumes/&#123;name&#125; {#_apiv1watchpersistentvolumesname}
 
 **Global path parameters**
 
@@ -1123,7 +1123,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/persistentvolumes/&#123;name&#125;/status {#_apiv1persistentvolumes_name_status}
+### /api/v1/persistentvolumes/&#123;name&#125;/status {#_apiv1persistentvolumesnamestatus}
 
 **Global path parameters**
 

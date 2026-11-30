@@ -49,7 +49,7 @@ Type
 | `imageStreamImportMode` | `string` | imageStreamImportMode controls the import mode behaviour of imagestreams. It can be set to `Legacy` or `PreserveOriginal` or the empty string. If this value is specified, this setting is applied to all newly created imagestreams which do not have the value set. `Legacy` indicates that the legacy behaviour should be used. For manifest lists, the legacy behaviour will discard the manifest list and import a single sub-manifest. In this case, the platform is chosen in the following order of priority: 1. tag annotations; 2. control plane arch/os; 3. linux/amd64; 4. the first manifest in the list. `PreserveOriginal` indicates that the original manifest will be preserved. For manifest lists, the manifest list and all its sub-manifests will be imported. When empty, the behaviour will be decided based on the payload type advertised by the ClusterVersion status, i.e single arch payload implies the import mode is Legacy and multi payload implies PreserveOriginal. |
 | `registrySources` | `object` | registrySources contains configuration that determines how the container runtime should treat individual registries when accessing images for builds+pods. (e.g. whether or not to allow insecure access).  It does not contain configuration for the internal cluster registry. |
 
-### .spec.additionalTrustedCA {#_specadditionaltrustedca}
+### .spec.additionalTrustedCA {#_spec_additionaltrustedca}
 
 Description
 : additionalTrustedCA is a reference to a ConfigMap containing additional CAs that should be trusted during imagestream import, pod image pull, build image pull, and imageregistry pullthrough. The namespace for this config map is openshift-config.
@@ -66,7 +66,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced config map |
 
-### .spec.allowedRegistriesForImport {#_specallowedregistriesforimport}
+### .spec.allowedRegistriesForImport {#_spec_allowedregistriesforimport}
 
 Description
 : allowedRegistriesForImport limits the container image registries that normal users may import images from. Set this list to the registries that you trust to contain valid Docker images and that you want applications to be able to import from. Users with permission to create Images or ImageStreamMappings via the API are not affected by this policy - typically only administrators or system integrations will have those permissions.
@@ -76,7 +76,7 @@ Type
   `array`
   ```
 
-### .spec.allowedRegistriesForImport\[\] {#_specallowedregistriesforimport}
+### .spec.allowedRegistriesForImport\[\] {#_spec_allowedregistriesforimport_2}
 
 Description
 : RegistryLocation contains a location of the registry specified by the registry domain name. The domain name might include wildcards, like '\*' or '??'.
@@ -91,7 +91,7 @@ Type
 | `domainName` | `string` | domainName specifies a domain name for the registry In case the registry use non-standard (80 or 443) port, the port should be included in the domain name as well. |
 | `insecure` | `boolean` | insecure indicates whether the registry is secure (https) or insecure (http) By default (if not specified) the registry is assumed as secure. |
 
-### .spec.registrySources {#_specregistrysources}
+### .spec.registrySources {#_spec_registrysources}
 
 Description
 : registrySources contains configuration that determines how the container runtime should treat individual registries when accessing images for builds+pods. (e.g. whether or not to allow insecure access).  It does not contain configuration for the internal cluster registry.
@@ -142,7 +142,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified Image
   - `PUT`: replace status of the specified Image
 
-### /apis/config.openshift.io/v1/images {#_apisconfigopenshiftiov1images}
+### /apis/config.openshift.io/v1/images {#_apisconfig_openshift_iov1images}
 
 HTTP method
 : ```
@@ -210,7 +210,7 @@ Description
 | 202 - Accepted | [`Image`](/docs/rest_api/config_apis/image-config-openshift-io-v1#image-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/images/&#123;name&#125; {#_apisconfigopenshiftiov1images_name}
+### /apis/config.openshift.io/v1/images/&#123;name&#125; {#_apisconfig_openshift_iov1imagesname}
 
 **Global path parameters**
 
@@ -314,7 +314,7 @@ Description
 | 201 - Created | [`Image`](/docs/rest_api/config_apis/image-config-openshift-io-v1#image-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/images/&#123;name&#125;/status {#_apisconfigopenshiftiov1images_name_status}
+### /apis/config.openshift.io/v1/images/&#123;name&#125;/status {#_apisconfig_openshift_iov1imagesnamestatus}
 
 **Global path parameters**
 

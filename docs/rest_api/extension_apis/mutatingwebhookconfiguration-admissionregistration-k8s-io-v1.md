@@ -35,7 +35,7 @@ Type
   `array`
   ```
 
-### .webhooks\[\] {#_webhooks}
+### .webhooks\[\] {#_webhooks_2}
 
 Description
 : MutatingWebhook describes an admission webhook and the resources and operations it applies to.
@@ -68,7 +68,7 @@ Required
 | `sideEffects` | `string` | SideEffects states whether this webhook has side effects. Acceptable values are: None, NoneOnDryRun (webhooks created via v1beta1 may also specify Some or Unknown). Webhooks with side effects MUST implement a reconciliation system, since a request may be rejected by a future step in the admission chain and the side effects therefore need to be undone. Requests with the dryRun attribute will be auto-rejected if they match a webhook with sideEffects == Unknown or Some.<br>Possible enum values:  - `"None"` means that calling the webhook will have no side effects.  - `"NoneOnDryRun"` means that calling the webhook will possibly have side effects, but if the request being reviewed has the dry-run attribute, the side effects will be suppressed.  - `"Some"` means that calling the webhook will possibly have side effects. If a request with the dry-run attribute would trigger a call to this webhook, the request will instead fail.  - `"Unknown"` means that no information is known about the side effects of calling the webhook. If a request with the dry-run attribute would trigger a call to this webhook, the request will instead fail. |
 | `timeoutSeconds` | `integer` | TimeoutSeconds specifies the timeout for this webhook. After the timeout passes, the webhook call will be ignored or the API call will fail based on the failure policy. The timeout value must be between 1 and 30 seconds. Default to 10 seconds. |
 
-### .webhooks\[\].clientConfig {#_webhooksclientconfig}
+### .webhooks\[\].clientConfig {#_webhooks_clientconfig}
 
 Description
 : WebhookClientConfig contains the information to make a TLS connection with the webhook
@@ -82,9 +82,9 @@ Type
 | --- | --- | --- |
 | `caBundle` | `string` | `caBundle` is a PEM encoded CA bundle which will be used to validate the webhook’s server certificate. If unspecified, system trust roots on the apiserver are used. |
 | `service` | `object` | ServiceReference holds a reference to Service.legacy.k8s.io |
-| `url` | `string` | `url` gives the location of the webhook, in standard URL form (`scheme://host:port/path`). Exactly one of `url` or `service` must be specified.<br>The `host` should not refer to a service running in the cluster; use the `service` field instead. The host might be resolved via external DNS in some apiservers (e.g., `kube-apiserver` cannot resolve in-cluster DNS as that would be a layering violation). `host` may also be an IP address.<br>Please note that using `localhost` or `127.0.0.1` as a `host` is risky unless you take great care to run this webhook on all hosts which run an apiserver which might need to make calls to this webhook. Such installs are likely to be non-portable, i.e., not easy to turn up in a new cluster.<br>The scheme must be "https"; the URL must begin with "https://".<br>A path is optional, and if present may be any string permissible in a URL. You may use the path to pass an arbitrary string to the webhook, for example, a cluster identifier.<br>Attempting to use a user or basic auth e.g. "user:password@" is not allowed. Fragments ("#...") and query parameters ("?...") are not allowed, either. |
+| `url` | `string` | `url` gives the location of the webhook, in standard URL form (`scheme://host:port/path`). Exactly one of `url` or `service` must be specified.<br>The `host` should not refer to a service running in the cluster; use the `service` field instead. The host might be resolved via external DNS in some apiservers (e.g., `kube-apiserver` cannot resolve in-cluster DNS as that would be a layering violation). `host` may also be an IP address.<br>Please note that using `localhost` or `127.0.0.1` as a `host` is risky unless you take great care to run this webhook on all hosts which run an apiserver which might need to make calls to this webhook. Such installs are likely to be non-portable, i.e., not easy to turn up in a new cluster.<br>The scheme must be "https"; the URL must begin with "https://".<br>A path is optional, and if present may be any string permissible in a URL. You may use the path to pass an arbitrary string to the webhook, for example, a cluster identifier.<br>Attempting to use a user or basic auth e.g. "user:password@" is not allowed. Fragments ("#…​") and query parameters ("?…​") are not allowed, either. |
 
-### .webhooks\[\].clientConfig.service {#_webhooksclientconfigservice}
+### .webhooks\[\].clientConfig.service {#_webhooks_clientconfig_service}
 
 Description
 : ServiceReference holds a reference to Service.legacy.k8s.io
@@ -105,7 +105,7 @@ Required
 | `path` | `string` | `path` is an optional URL path which will be sent in any request to this service. |
 | `port` | `integer` | If specified, the port on the service that hosting webhook. Default to 443 for backward compatibility. `port` should be a valid port number (1-65535, inclusive). |
 
-### .webhooks\[\].matchConditions {#_webhooksmatchconditions}
+### .webhooks\[\].matchConditions {#_webhooks_matchconditions}
 
 Description
 : MatchConditions is a list of conditions that must be met for a request to be sent to this webhook. Match conditions filter requests that have already been matched by the rules, namespaceSelector, and objectSelector. An empty list of matchConditions matches all requests. There are a maximum of 64 match conditions allowed.
@@ -123,7 +123,7 @@ Type
   `array`
   ```
 
-### .webhooks\[\].matchConditions\[\] {#_webhooksmatchconditions}
+### .webhooks\[\].matchConditions\[\] {#_webhooks_matchconditions_2}
 
 Description
 : MatchCondition represents a condition which must by fulfilled for a request to be sent to a webhook.
@@ -142,7 +142,7 @@ Required
 | `expression` | `string` | Expression represents the expression which will be evaluated by CEL. Must evaluate to bool. CEL expressions have access to the contents of the AdmissionRequest and Authorizer, organized into CEL variables:<br>'object' - The object from the incoming request. The value is null for DELETE requests. 'oldObject' - The existing object. The value is null for CREATE requests. 'request' - Attributes of the admission request(/pkg/apis/admission/types.go#AdmissionRequest). 'authorizer' - A CEL Authorizer. May be used to perform authorization checks for the principal (user or service account) of the request.   See https://pkg.go.dev/k8s.io/apiserver/pkg/cel/library#Authz 'authorizer.requestResource' - A CEL ResourceCheck constructed from the 'authorizer' and configured with the   request resource. Documentation on CEL: https://kubernetes.io/docs/reference/using-api/cel/<br>Required. |
 | `name` | `string` | Name is an identifier for this match condition, used for strategic merging of MatchConditions, as well as providing an identifier for logging purposes. A good name should be descriptive of the associated expression. Name must be a qualified name consisting of alphanumeric characters, '-', '*' or '.', and must start and end with an alphanumeric character (e.g. 'MyName',  or 'my.name',  or '123-abc', regex used for validation is '(\[A-Za-z0-9\]\[-A-Za-z0-9*.\]\*)?\[A-Za-z0-9\]') with an optional DNS subdomain prefix and '/' (e.g. 'example.com/MyName')<br>Required. |
 
-### .webhooks\[\].rules {#_webhooksrules}
+### .webhooks\[\].rules {#_webhooks_rules}
 
 Description
 : Rules describes what operations on what resources/subresources the webhook cares about. The webhook cares about an operation if it matches *any* Rule. However, in order to prevent ValidatingAdmissionWebhooks and MutatingAdmissionWebhooks from putting the cluster in a state which cannot be recovered from without completely disabling the plugin, ValidatingAdmissionWebhooks and MutatingAdmissionWebhooks are never called on admission requests for ValidatingWebhookConfiguration and MutatingWebhookConfiguration objects.
@@ -152,7 +152,7 @@ Type
   `array`
   ```
 
-### .webhooks\[\].rules\[\] {#_webhooksrules}
+### .webhooks\[\].rules\[\] {#_webhooks_rules_2}
 
 Description
 : RuleWithOperations is a tuple of Operations and Resources. It is recommended to make sure that all the tuple expansions are valid.
@@ -188,7 +188,7 @@ The following API endpoints are available:
 - `/apis/admissionregistration.k8s.io/v1/watch/mutatingwebhookconfigurations/{name}`
   - `GET`: watch changes to an object of kind MutatingWebhookConfiguration. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
 
-### /apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations {#_apisadmissionregistrationk8siov1mutatingwebhookconfigurations}
+### /apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations {#_apisadmissionregistration_k8s_iov1mutatingwebhookconfigurations}
 
 HTTP method
 : ```
@@ -262,7 +262,7 @@ Description
 | 202 - Accepted | [`MutatingWebhookConfiguration`](/docs/rest_api/extension_apis/mutatingwebhookconfiguration-admissionregistration-k8s-io-v1#mutatingwebhookconfiguration-admissionregistration-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/admissionregistration.k8s.io/v1/watch/mutatingwebhookconfigurations {#_apisadmissionregistrationk8siov1watchmutatingwebhookconfigurations}
+### /apis/admissionregistration.k8s.io/v1/watch/mutatingwebhookconfigurations {#_apisadmissionregistration_k8s_iov1watchmutatingwebhookconfigurations}
 
 HTTP method
 : ```
@@ -281,7 +281,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/&#123;name&#125; {#_apisadmissionregistrationk8siov1mutatingwebhookconfigurations_name}
+### /apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/&#123;name&#125; {#_apisadmissionregistration_k8s_iov1mutatingwebhookconfigurationsname}
 
 **Global path parameters**
 
@@ -386,7 +386,7 @@ Description
 | 201 - Created | [`MutatingWebhookConfiguration`](/docs/rest_api/extension_apis/mutatingwebhookconfiguration-admissionregistration-k8s-io-v1#mutatingwebhookconfiguration-admissionregistration-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/admissionregistration.k8s.io/v1/watch/mutatingwebhookconfigurations/&#123;name&#125; {#_apisadmissionregistrationk8siov1watchmutatingwebhookconfigurations_name}
+### /apis/admissionregistration.k8s.io/v1/watch/mutatingwebhookconfigurations/&#123;name&#125; {#_apisadmissionregistration_k8s_iov1watchmutatingwebhookconfigurationsname}
 
 **Global path parameters**
 

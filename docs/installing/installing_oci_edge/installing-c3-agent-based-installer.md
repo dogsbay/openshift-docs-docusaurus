@@ -7,15 +7,15 @@ sidebar_position: 2
 
 <a id="installing-c3-agent-based-installer"></a>
 
-You can use the Agent-based Installer to install a cluster on Oracle(R) Edge Cloud, so that you can run cluster workloads on on-premise infrastructure while still using Oracle(R) Cloud Infrastructure (OCI) services.
+You can use the Agent-based Installer to install a cluster on Oracle® Edge Cloud, so that you can run cluster workloads on on-premise infrastructure while still using Oracle® Cloud Infrastructure (OCI) services.
 
-The following procedures describe a cluster installation on Oracle(R) Compute Cloud@Customer as an example.
+The following procedures describe a cluster installation on Oracle® Compute Cloud@Customer as an example.
 
 ## Supported Oracle Edge Cloud infrastructures {#installing-oci-edge-infra-support_installing-c3-agent-based-installer}
 
-There are several different Oracle(R) Edge Cloud infrastructure offerings you can choose for your installation.
+There are several different Oracle® Edge Cloud infrastructure offerings you can choose for your installation.
 
-The following table describes the support status of each Oracle(R) Edge Cloud infrastructure offering:
+The following table describes the support status of each Oracle® Edge Cloud infrastructure offering:
 
 **Oracle Edge Cloud infrastructure support statuses**
 
@@ -176,7 +176,7 @@ You can also use the Agent-based Installer to generate or accept Zero Touch Prov
 4. Configure the Oracle custom manifest files.
    1. Go to "Prepare the OpenShift Master Images" in [OpenShift Cluster Setup with Agent Based Installer on Compute Cloud@Customer](https://www.oracle.com/a/otn/docs/compute_cloud_at_customer_agent_based_installation.pdf?source=:em:nl:mt::::PCATP) (Oracle documentation).
    2. Copy and paste the `oci-ccm.yml`, `oci-csi.yml`, and `machineconfig-ccm.yml` files into your `openshift` directory.
-   3. Edit the `oci-ccm.yml` and `oci-csi.yml` files to specify the compartment Oracle(R) Cloud Identifier (OCID), VCN OCID, subnet OCID from the load balancer, the security lists OCID, and the `c3-cert.pem` section.
+   3. Edit the `oci-ccm.yml` and `oci-csi.yml` files to specify the compartment Oracle® Cloud Identifier (OCID), VCN OCID, subnet OCID from the load balancer, the security lists OCID, and the `c3-cert.pem` section.
 5. Configure the `agent-config.yaml` configuration file to meet your organization’s requirements.
    ```yaml title="Sample agent-config.yaml file for an IPv4 network."
    apiVersion: v1beta1
@@ -457,7 +457,7 @@ If your environment has a dedicated load balancer in front of your OpenShift Con
 
 ## Running a cluster on Oracle Edge Cloud {#running-cluster-oci-c3-agent-based_installing-c3-agent-based-installer}
 
-To run a cluster on Oracle(R) Edge Cloud, you must first convert your generated Agent ISO image into an OCI image, upload it to an OCI Home Region Bucket, and then import the uploaded image to the Oracle Edge Cloud system.
+To run a cluster on Oracle® Edge Cloud, you must first convert your generated Agent ISO image into an OCI image, upload it to an OCI Home Region Bucket, and then import the uploaded image to the Oracle Edge Cloud system.
 
 :::note
 

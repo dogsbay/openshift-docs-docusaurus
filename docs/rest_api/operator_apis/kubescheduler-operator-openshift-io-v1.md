@@ -75,7 +75,7 @@ Type
 | `readyReplicas` | `integer` | readyReplicas indicates how many replicas are ready and at the desired state |
 | `version` | `string` | version is the level this availability applies to |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions is a list of conditions and their status
@@ -85,7 +85,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : OperatorCondition is just the standard condition fields.
@@ -108,7 +108,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.generations {#_statusgenerations}
+### .status.generations {#_status_generations}
 
 Description
 : generations are used to determine when an item needs to be reconciled or has changed in a way that needs a reaction.
@@ -118,7 +118,7 @@ Type
   `array`
   ```
 
-### .status.generations\[\] {#_statusgenerations}
+### .status.generations\[\] {#_status_generations_2}
 
 Description
 : GenerationStatus keeps track of the generation for a given resource so that decisions about forced updates can be made.
@@ -143,7 +143,7 @@ Required
 | `namespace` | `string` | namespace is where the thing you’re tracking is |
 | `resource` | `string` | resource is the resource type of the thing you’re tracking |
 
-### .status.nodeStatuses {#_statusnodestatuses}
+### .status.nodeStatuses {#_status_nodestatuses}
 
 Description
 : nodeStatuses track the deployment values and errors across individual nodes
@@ -153,7 +153,7 @@ Type
   `array`
   ```
 
-### .status.nodeStatuses\[\] {#_statusnodestatuses}
+### .status.nodeStatuses\[\] {#_status_nodestatuses_2}
 
 Description
 : NodeStatus provides information about the current state of a particular node managed by this operator.
@@ -196,7 +196,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified KubeScheduler
   - `PUT`: replace status of the specified KubeScheduler
 
-### /apis/operator.openshift.io/v1/kubeschedulers {#_apisoperatoropenshiftiov1kubeschedulers}
+### /apis/operator.openshift.io/v1/kubeschedulers {#_apisoperator_openshift_iov1kubeschedulers}
 
 HTTP method
 : ```
@@ -264,7 +264,7 @@ Description
 | 202 - Accepted | [`KubeScheduler`](/docs/rest_api/operator_apis/kubescheduler-operator-openshift-io-v1#kubescheduler-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1/kubeschedulers/&#123;name&#125; {#_apisoperatoropenshiftiov1kubeschedulers_name}
+### /apis/operator.openshift.io/v1/kubeschedulers/&#123;name&#125; {#_apisoperator_openshift_iov1kubeschedulersname}
 
 **Global path parameters**
 
@@ -368,7 +368,7 @@ Description
 | 201 - Created | [`KubeScheduler`](/docs/rest_api/operator_apis/kubescheduler-operator-openshift-io-v1#kubescheduler-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1/kubeschedulers/&#123;name&#125;/status {#_apisoperatoropenshiftiov1kubeschedulers_name_status}
+### /apis/operator.openshift.io/v1/kubeschedulers/&#123;name&#125;/status {#_apisoperator_openshift_iov1kubeschedulersnamestatus}
 
 **Global path parameters**
 

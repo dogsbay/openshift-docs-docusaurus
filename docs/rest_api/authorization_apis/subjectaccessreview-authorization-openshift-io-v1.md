@@ -57,7 +57,7 @@ The following API endpoints are available:
 - `/apis/authorization.openshift.io/v1/subjectaccessreviews`
   - `POST`: create a SubjectAccessReview
 
-### /apis/authorization.openshift.io/v1/subjectaccessreviews {#_apisauthorizationopenshiftiov1subjectaccessreviews}
+### /apis/authorization.openshift.io/v1/subjectaccessreviews {#_apisauthorization_openshift_iov1subjectaccessreviews}
 
 **Global query parameters**
 

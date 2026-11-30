@@ -39,7 +39,7 @@ The following API endpoints are available:
   - `PATCH`: partially update the specified UserIdentityMapping
   - `PUT`: replace the specified UserIdentityMapping
 
-### /apis/user.openshift.io/v1/useridentitymappings {#_apisuseropenshiftiov1useridentitymappings}
+### /apis/user.openshift.io/v1/useridentitymappings {#_apisuser_openshift_iov1useridentitymappings}
 
 **Global query parameters**
 
@@ -73,7 +73,7 @@ Description
 | 202 - Accepted | [`UserIdentityMapping`](/docs/rest_api/user_and_group_apis/useridentitymapping-user-openshift-io-v1#useridentitymapping-user-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/user.openshift.io/v1/useridentitymappings/&#123;name&#125; {#_apisuseropenshiftiov1useridentitymappings_name}
+### /apis/user.openshift.io/v1/useridentitymappings/&#123;name&#125; {#_apisuser_openshift_iov1useridentitymappingsname}
 
 **Global path parameters**
 

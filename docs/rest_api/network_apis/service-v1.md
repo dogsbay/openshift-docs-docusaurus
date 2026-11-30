@@ -59,7 +59,7 @@ Type
 | `trafficDistribution` | `string` | TrafficDistribution offers a way to express preferences for how traffic is distributed to Service endpoints. Implementations can use this field as a hint, but are not required to guarantee strict adherence. If the field is not set, the implementation will apply its default routing strategy. If set to "PreferClose", implementations should prioritize endpoints that are in the same zone. |
 | `type` | `string` | type determines how the Service is exposed. Defaults to ClusterIP. Valid options are ExternalName, ClusterIP, NodePort, and LoadBalancer. "ClusterIP" allocates a cluster-internal IP address for load-balancing to endpoints. Endpoints are determined by the selector or if that is not specified, by manual construction of an Endpoints object or EndpointSlice objects. If clusterIP is "None", no virtual IP is allocated and the endpoints are published as a set of endpoints rather than a virtual IP. "NodePort" builds on ClusterIP and allocates a port on every node which routes to the same endpoints as the clusterIP. "LoadBalancer" builds on NodePort and creates an external load-balancer (if supported in the current cloud) which routes to the same endpoints as the clusterIP. "ExternalName" aliases this service to the specified externalName. Several other fields do not apply to ExternalName services. More info: https://kubernetes.io/docs/concepts/services-networking/service/#publishing-services-service-types<br>Possible enum values:  - `"ClusterIP"` means a service will only be accessible inside the cluster, via the cluster IP.  - `"ExternalName"` means a service consists of only a reference to an external name that kubedns or equivalent will return as a CNAME record, with no exposing or proxying of any pods involved.  - `"LoadBalancer"` means a service will be exposed via an external load balancer (if the cloud provider supports it), in addition to 'NodePort' type.  - `"NodePort"` means a service will be exposed on one port of every node, in addition to 'ClusterIP' type. |
 
-### .spec.ports {#_specports}
+### .spec.ports {#_spec_ports}
 
 Description
 : The list of ports that are exposed by this service. More info: https://kubernetes.io/docs/concepts/services-networking/service/#virtual-ips-and-service-proxies
@@ -69,7 +69,7 @@ Type
   `array`
   ```
 
-### .spec.ports\[\] {#_specports}
+### .spec.ports\[\] {#_spec_ports_2}
 
 Description
 : ServicePort contains information on service’s port.
@@ -91,7 +91,7 @@ Required
 | `protocol` | `string` | The IP protocol for this port. Supports "TCP", "UDP", and "SCTP". Default is TCP.<br>Possible enum values:  - `"SCTP"` is the SCTP protocol.  - `"TCP"` is the TCP protocol.  - `"UDP"` is the UDP protocol. |
 | `targetPort` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Number or name of the port to access on the pods targeted by the service. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. If this is a string, it will be looked up as a named port in the target Pod’s container ports. If this is not specified, the value of the 'port' field is used (an identity map). This field is ignored for services with clusterIP=None, and should be omitted or set equal to the 'port' field. More info: https://kubernetes.io/docs/concepts/services-networking/service/#defining-a-service |
 
-### .spec.sessionAffinityConfig {#_specsessionaffinityconfig}
+### .spec.sessionAffinityConfig {#_spec_sessionaffinityconfig}
 
 Description
 : SessionAffinityConfig represents the configurations of session affinity.
@@ -105,7 +105,7 @@ Type
 | --- | --- | --- |
 | `clientIP` | `object` | ClientIPConfig represents the configurations of Client IP based session affinity. |
 
-### .spec.sessionAffinityConfig.clientIP {#_specsessionaffinityconfigclientip}
+### .spec.sessionAffinityConfig.clientIP {#_spec_sessionaffinityconfig_clientip}
 
 Description
 : ClientIPConfig represents the configurations of Client IP based session affinity.
@@ -134,7 +134,7 @@ Type
 | `conditions` | [`array (Condition)`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-Condition) | Current service state |
 | `loadBalancer` | `object` | LoadBalancerStatus represents the status of a load-balancer. |
 
-### .status.loadBalancer {#_statusloadbalancer}
+### .status.loadBalancer {#_status_loadbalancer}
 
 Description
 : LoadBalancerStatus represents the status of a load-balancer.
@@ -149,7 +149,7 @@ Type
 | `ingress` | `array` | Ingress is a list containing ingress points for the load-balancer. Traffic intended for the service should be sent to these ingress points. |
 | `ingress[]` | `object` | LoadBalancerIngress represents the status of a load-balancer ingress point: traffic intended for the service should be sent to an ingress point. |
 
-### .status.loadBalancer.ingress {#_statusloadbalanceringress}
+### .status.loadBalancer.ingress {#_status_loadbalancer_ingress}
 
 Description
 : Ingress is a list containing ingress points for the load-balancer. Traffic intended for the service should be sent to these ingress points.
@@ -159,7 +159,7 @@ Type
   `array`
   ```
 
-### .status.loadBalancer.ingress\[\] {#_statusloadbalanceringress}
+### .status.loadBalancer.ingress\[\] {#_status_loadbalancer_ingress_2}
 
 Description
 : LoadBalancerIngress represents the status of a load-balancer ingress point: traffic intended for the service should be sent to an ingress point.
@@ -177,7 +177,7 @@ Type
 | `ports` | `array` | Ports is a list of records of service ports If used, every port defined in the service should have an entry in it |
 | `ports[]` | `object` | PortStatus represents the error condition of a service port |
 
-### .status.loadBalancer.ingress\[\].ports {#_statusloadbalanceringressports}
+### .status.loadBalancer.ingress\[\].ports {#_status_loadbalancer_ingress_ports}
 
 Description
 : Ports is a list of records of service ports If used, every port defined in the service should have an entry in it
@@ -187,7 +187,7 @@ Type
   `array`
   ```
 
-### .status.loadBalancer.ingress\[\].ports\[\] {#_statusloadbalanceringressports}
+### .status.loadBalancer.ingress\[\].ports\[\] {#_status_loadbalancer_ingress_ports_2}
 
 Description
 : PortStatus represents the error condition of a service port
@@ -271,7 +271,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/&#123;namespace&#125;/services {#_apiv1namespaces_namespace_services}
+### /api/v1/namespaces/&#123;namespace&#125;/services {#_apiv1namespacesnamespaceservices}
 
 HTTP method
 : ```
@@ -345,7 +345,7 @@ Description
 | 202 - Accepted | [`Service`](/docs/rest_api/network_apis/service-v1#service-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/namespaces/&#123;namespace&#125;/services {#_apiv1watchnamespaces_namespace_services}
+### /api/v1/watch/namespaces/&#123;namespace&#125;/services {#_apiv1watchnamespacesnamespaceservices}
 
 HTTP method
 : ```
@@ -364,7 +364,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/&#123;namespace&#125;/services/&#123;name&#125; {#_apiv1namespaces_namespace_services_name}
+### /api/v1/namespaces/&#123;namespace&#125;/services/&#123;name&#125; {#_apiv1namespacesnamespaceservicesname}
 
 **Global path parameters**
 
@@ -469,7 +469,7 @@ Description
 | 201 - Created | [`Service`](/docs/rest_api/network_apis/service-v1#service-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/namespaces/&#123;namespace&#125;/services/&#123;name&#125; {#_apiv1watchnamespaces_namespace_services_name}
+### /api/v1/watch/namespaces/&#123;namespace&#125;/services/&#123;name&#125; {#_apiv1watchnamespacesnamespaceservicesname}
 
 **Global path parameters**
 
@@ -494,7 +494,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/&#123;namespace&#125;/services/&#123;name&#125;/status {#_apiv1namespaces_namespace_services_name_status}
+### /api/v1/namespaces/&#123;namespace&#125;/services/&#123;name&#125;/status {#_apiv1namespacesnamespaceservicesnamestatus}
 
 **Global path parameters**
 

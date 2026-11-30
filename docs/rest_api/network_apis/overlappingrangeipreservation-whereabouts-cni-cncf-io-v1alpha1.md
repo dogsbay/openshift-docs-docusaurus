@@ -62,7 +62,7 @@ The following API endpoints are available:
   - `PATCH`: partially update the specified OverlappingRangeIPReservation
   - `PUT`: replace the specified OverlappingRangeIPReservation
 
-### /apis/whereabouts.cni.cncf.io/v1alpha1/overlappingrangeipreservations {#_apiswhereaboutscnicncfiov1alpha1overlappingrangeipreservations}
+### /apis/whereabouts.cni.cncf.io/v1alpha1/overlappingrangeipreservations {#_apiswhereabouts_cni_cncf_iov1alpha1overlappingrangeipreservations}
 
 HTTP method
 : ```
@@ -81,7 +81,7 @@ Description
 | 200 - OK | [`OverlappingRangeIPReservationList`](/docs/rest_api/objects#io-cncf-cni-whereabouts-v1alpha1-OverlappingRangeIPReservationList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/whereabouts.cni.cncf.io/v1alpha1/namespaces/&#123;namespace&#125;/overlappingrangeipreservations {#_apiswhereaboutscnicncfiov1alpha1namespaces_namespace_overlappingrangeipreservations}
+### /apis/whereabouts.cni.cncf.io/v1alpha1/namespaces/&#123;namespace&#125;/overlappingrangeipreservations {#_apiswhereabouts_cni_cncf_iov1alpha1namespacesnamespaceoverlappingrangeipreservations}
 
 HTTP method
 : ```
@@ -149,7 +149,7 @@ Description
 | 202 - Accepted | [`OverlappingRangeIPReservation`](/docs/rest_api/network_apis/overlappingrangeipreservation-whereabouts-cni-cncf-io-v1alpha1#overlappingrangeipreservation-whereabouts-cni-cncf-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/whereabouts.cni.cncf.io/v1alpha1/namespaces/&#123;namespace&#125;/overlappingrangeipreservations/&#123;name&#125; {#_apiswhereaboutscnicncfiov1alpha1namespaces_namespace_overlappingrangeipreservations_name}
+### /apis/whereabouts.cni.cncf.io/v1alpha1/namespaces/&#123;namespace&#125;/overlappingrangeipreservations/&#123;name&#125; {#_apiswhereabouts_cni_cncf_iov1alpha1namespacesnamespaceoverlappingrangeipreservationsname}
 
 **Global path parameters**
 

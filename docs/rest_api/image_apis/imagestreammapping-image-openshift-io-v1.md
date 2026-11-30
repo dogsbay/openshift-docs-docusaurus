@@ -62,7 +62,7 @@ Type
 | `signatures` | `array` | signatures holds all signatures of the image. |
 | `signatures[]` | `object` | ImageSignature holds a signature of an image. It allows to verify image identity and possibly other claims as long as the signature is trusted. Based on this information it is possible to restrict runnable images to those matching cluster-wide policy. Mandatory fields should be parsed by clients doing image verification. The others are parsed from signature’s content by the server. They serve just an informative purpose.<br>Compatibility level 1: Stable within a major release for a minimum of 12 months or 3 minor releases (whichever is longer). |
 
-### .image.dockerImageLayers {#_imagedockerimagelayers}
+### .image.dockerImageLayers {#_image_dockerimagelayers}
 
 Description
 : dockerImageLayers represents the layers in the image. May not be set if the image does not define that data or if the image represents a manifest list.
@@ -72,7 +72,7 @@ Type
   `array`
   ```
 
-### .image.dockerImageLayers\[\] {#_imagedockerimagelayers}
+### .image.dockerImageLayers\[\] {#_image_dockerimagelayers_2}
 
 Description
 : ImageLayer represents a single layer of the image. Some images may have multiple layers. Some may have none.
@@ -93,7 +93,7 @@ Required
 | `name` | `string` | name of the layer as defined by the underlying store. |
 | `size` | `integer` | size of the layer in bytes as defined by the underlying store. |
 
-### .image.dockerImageManifests {#_imagedockerimagemanifests}
+### .image.dockerImageManifests {#_image_dockerimagemanifests}
 
 Description
 : dockerImageManifests holds information about sub-manifests when the image represents a manifest list. When this field is present, no DockerImageLayers should be specified.
@@ -103,7 +103,7 @@ Type
   `array`
   ```
 
-### .image.dockerImageManifests\[\] {#_imagedockerimagemanifests}
+### .image.dockerImageManifests\[\] {#_image_dockerimagemanifests_2}
 
 Description
 : ImageManifest represents sub-manifests of a manifest list. The Digest field points to a regular Image object.
@@ -129,7 +129,7 @@ Required
 | `os` | `string` | os specifies the operating system, for example `linux`. |
 | `variant` | `string` | variant is an optional field repreenting a variant of the CPU, for example v6 to specify a particular CPU variant of the ARM CPU. |
 
-### .image.signatures {#_imagesignatures}
+### .image.signatures {#_image_signatures}
 
 Description
 : signatures holds all signatures of the image.
@@ -139,7 +139,7 @@ Type
   `array`
   ```
 
-### .image.signatures\[\] {#_imagesignatures}
+### .image.signatures\[\] {#_image_signatures_2}
 
 Description
 : ImageSignature holds a signature of an image. It allows to verify image identity and possibly other claims as long as the signature is trusted. Based on this information it is possible to restrict runnable images to those matching cluster-wide policy. Mandatory fields should be parsed by clients doing image verification. The others are parsed from signature’s content by the server. They serve just an informative purpose.
@@ -170,7 +170,7 @@ Required
 | `signedClaims` | `object (string)` | Contains claims from the signature. |
 | `type` | `string` | Required: Describes a type of stored blob. |
 
-### .image.signatures\[\].conditions {#_imagesignaturesconditions}
+### .image.signatures\[\].conditions {#_image_signatures_conditions}
 
 Description
 : conditions represent the latest available observations of a signature’s current state.
@@ -180,7 +180,7 @@ Type
   `array`
   ```
 
-### .image.signatures\[\].conditions\[\] {#_imagesignaturesconditions}
+### .image.signatures\[\].conditions\[\] {#_image_signatures_conditions_2}
 
 Description
 : SignatureCondition describes an image signature condition of particular kind at particular probe time.
@@ -203,7 +203,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of signature condition, Complete or Failed. |
 
-### .image.signatures\[\].issuedBy {#_imagesignaturesissuedby}
+### .image.signatures\[\].issuedBy {#_image_signatures_issuedby}
 
 Description
 : SignatureIssuer holds information about an issuer of signing certificate or key.
@@ -218,7 +218,7 @@ Type
 | `commonName` | `string` | Common name (e.g. openshift-signing-service). |
 | `organization` | `string` | organization name. |
 
-### .image.signatures\[\].issuedTo {#_imagesignaturesissuedto}
+### .image.signatures\[\].issuedTo {#_image_signatures_issuedto}
 
 Description
 : SignatureSubject holds information about a person or entity who created the signature.
@@ -244,7 +244,7 @@ The following API endpoints are available:
 - `/apis/image.openshift.io/v1/namespaces/{namespace}/imagestreammappings`
   - `POST`: create an ImageStreamMapping
 
-### /apis/image.openshift.io/v1/namespaces/&#123;namespace&#125;/imagestreammappings {#_apisimageopenshiftiov1namespaces_namespace_imagestreammappings}
+### /apis/image.openshift.io/v1/namespaces/&#123;namespace&#125;/imagestreammappings {#_apisimage_openshift_iov1namespacesnamespaceimagestreammappings}
 
 **Global query parameters**
 

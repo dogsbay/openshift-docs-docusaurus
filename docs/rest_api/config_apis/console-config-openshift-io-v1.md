@@ -44,7 +44,7 @@ Type
 | --- | --- | --- |
 | `authentication` | `object` | ConsoleAuthentication defines a list of optional configuration for console authentication. |
 
-### .spec.authentication {#_specauthentication}
+### .spec.authentication {#_spec_authentication}
 
 Description
 : ConsoleAuthentication defines a list of optional configuration for console authentication.
@@ -90,7 +90,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified Console
   - `PUT`: replace status of the specified Console
 
-### /apis/config.openshift.io/v1/consoles {#_apisconfigopenshiftiov1consoles}
+### /apis/config.openshift.io/v1/consoles {#_apisconfig_openshift_iov1consoles}
 
 HTTP method
 : ```
@@ -158,7 +158,7 @@ Description
 | 202 - Accepted | [`Console`](/docs/rest_api/config_apis/console-config-openshift-io-v1#console-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/consoles/&#123;name&#125; {#_apisconfigopenshiftiov1consoles_name}
+### /apis/config.openshift.io/v1/consoles/&#123;name&#125; {#_apisconfig_openshift_iov1consolesname}
 
 **Global path parameters**
 
@@ -262,7 +262,7 @@ Description
 | 201 - Created | [`Console`](/docs/rest_api/config_apis/console-config-openshift-io-v1#console-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/consoles/&#123;name&#125;/status {#_apisconfigopenshiftiov1consoles_name_status}
+### /apis/config.openshift.io/v1/consoles/&#123;name&#125;/status {#_apisconfig_openshift_iov1consolesnamestatus}
 
 **Global path parameters**
 

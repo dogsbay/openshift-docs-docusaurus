@@ -69,7 +69,7 @@ Each binary is statically linked and includes a SHA256 checksum for integrity ve
 
 Review the backend storage options for OpenShift API for Data Protection virtual machine data protection (VMDP) backup storage locations. This helps you to configure S3-compatible or file system storage for your backup repository.
 
-### S3-compatible storage {#_s3-compatible_storage}
+### S3-compatible storage {#_s3_compatible_storage}
 
 **S3 storage options**
 

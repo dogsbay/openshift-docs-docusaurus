@@ -62,7 +62,7 @@ Required
 | `tasks` | `array` | tasks is the list of steps the user has to perform to complete the Quick Start. |
 | `tasks[]` | `object` | ConsoleQuickStartTask is a single step in a Quick Start. |
 
-### .spec.accessReviewResources {#_specaccessreviewresources}
+### .spec.accessReviewResources {#_spec_accessreviewresources}
 
 Description
 : accessReviewResources contains a list of resources that the user’s access will be reviewed against in order for the user to complete the Quick Start. The Quick Start will be hidden if any of the access reviews fail.
@@ -72,7 +72,7 @@ Type
   `array`
   ```
 
-### .spec.accessReviewResources\[\] {#_specaccessreviewresources}
+### .spec.accessReviewResources\[\] {#_spec_accessreviewresources_2}
 
 Description
 : ResourceAttributes includes the authorization attributes available for resource requests to the Authorizer interface
@@ -94,7 +94,7 @@ Type
 | `verb` | `string` | Verb is a kubernetes resource API verb, like: get, list, watch, create, update, delete, proxy.  "\*" means all. |
 | `version` | `string` | Version is the API Version of the Resource.  "\*" means all. |
 
-### .spec.accessReviewResources\[\].fieldSelector {#_specaccessreviewresourcesfieldselector}
+### .spec.accessReviewResources\[\].fieldSelector {#_spec_accessreviewresources_fieldselector}
 
 Description
 : fieldSelector describes the limitation on access based on field.  It can only limit access, not broaden it.
@@ -110,7 +110,7 @@ Type
 | `requirements` | `array` | requirements is the parsed interpretation of a field selector. All requirements must be met for a resource instance to match the selector. Webhook implementations should handle requirements, but how to handle them is up to the webhook. Since requirements can only limit the request, it is safe to authorize as unlimited request if the requirements are not understood. |
 | `requirements[]` | `object` | FieldSelectorRequirement is a selector that contains values, a key, and an operator that relates the key and values. |
 
-### .spec.accessReviewResources\[\].fieldSelector.requirements {#_specaccessreviewresourcesfieldselectorrequirements}
+### .spec.accessReviewResources\[\].fieldSelector.requirements {#_spec_accessreviewresources_fieldselector_requirements}
 
 Description
 : requirements is the parsed interpretation of a field selector. All requirements must be met for a resource instance to match the selector. Webhook implementations should handle requirements, but how to handle them is up to the webhook. Since requirements can only limit the request, it is safe to authorize as unlimited request if the requirements are not understood.
@@ -120,7 +120,7 @@ Type
   `array`
   ```
 
-### .spec.accessReviewResources\[\].fieldSelector.requirements\[\] {#_specaccessreviewresourcesfieldselectorrequirements}
+### .spec.accessReviewResources\[\].fieldSelector.requirements\[\] {#_spec_accessreviewresources_fieldselector_requirements_2}
 
 Description
 : FieldSelectorRequirement is a selector that contains values, a key, and an operator that relates the key and values.
@@ -140,7 +140,7 @@ Required
 | `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. The list of operators may grow in the future. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. |
 
-### .spec.accessReviewResources\[\].labelSelector {#_specaccessreviewresourceslabelselector}
+### .spec.accessReviewResources\[\].labelSelector {#_spec_accessreviewresources_labelselector}
 
 Description
 : labelSelector describes the limitation on access based on labels.  It can only limit access, not broaden it.
@@ -156,7 +156,7 @@ Type
 | `requirements` | `array` | requirements is the parsed interpretation of a label selector. All requirements must be met for a resource instance to match the selector. Webhook implementations should handle requirements, but how to handle them is up to the webhook. Since requirements can only limit the request, it is safe to authorize as unlimited request if the requirements are not understood. |
 | `requirements[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 
-### .spec.accessReviewResources\[\].labelSelector.requirements {#_specaccessreviewresourceslabelselectorrequirements}
+### .spec.accessReviewResources\[\].labelSelector.requirements {#_spec_accessreviewresources_labelselector_requirements}
 
 Description
 : requirements is the parsed interpretation of a label selector. All requirements must be met for a resource instance to match the selector. Webhook implementations should handle requirements, but how to handle them is up to the webhook. Since requirements can only limit the request, it is safe to authorize as unlimited request if the requirements are not understood.
@@ -166,7 +166,7 @@ Type
   `array`
   ```
 
-### .spec.accessReviewResources\[\].labelSelector.requirements\[\] {#_specaccessreviewresourceslabelselectorrequirements}
+### .spec.accessReviewResources\[\].labelSelector.requirements\[\] {#_spec_accessreviewresources_labelselector_requirements_2}
 
 Description
 : A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values.
@@ -186,7 +186,7 @@ Required
 | `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.tasks {#_spectasks}
+### .spec.tasks {#_spec_tasks}
 
 Description
 : tasks is the list of steps the user has to perform to complete the Quick Start.
@@ -196,7 +196,7 @@ Type
   `array`
   ```
 
-### .spec.tasks\[\] {#_spectasks}
+### .spec.tasks\[\] {#_spec_tasks_2}
 
 Description
 : ConsoleQuickStartTask is a single step in a Quick Start.
@@ -217,7 +217,7 @@ Required
 | `summary` | `object` | summary contains information about the passed step. |
 | `title` | `string` | title describes the task and is displayed as a step heading. |
 
-### .spec.tasks\[\].review {#_spectasksreview}
+### .spec.tasks\[\].review {#_spec_tasks_review}
 
 Description
 : review contains instructions to validate the task is complete. The user will select 'Yes' or 'No'. using a radio button, which indicates whether the step was completed successfully.
@@ -236,7 +236,7 @@ Required
 | `failedTaskHelp` | `string` | failedTaskHelp contains suggestions for a failed task review and is shown at the end of task. (includes markdown) |
 | `instructions` | `string` | instructions contains steps that user needs to take in order to validate his work after going through a task. (includes markdown) |
 
-### .spec.tasks\[\].summary {#_spectaskssummary}
+### .spec.tasks\[\].summary {#_spec_tasks_summary}
 
 Description
 : summary contains information about the passed step.
@@ -269,7 +269,7 @@ The following API endpoints are available:
   - `PATCH`: partially update the specified ConsoleQuickStart
   - `PUT`: replace the specified ConsoleQuickStart
 
-### /apis/console.openshift.io/v1/consolequickstarts {#_apisconsoleopenshiftiov1consolequickstarts}
+### /apis/console.openshift.io/v1/consolequickstarts {#_apisconsole_openshift_iov1consolequickstarts}
 
 HTTP method
 : ```
@@ -337,7 +337,7 @@ Description
 | 202 - Accepted | [`ConsoleQuickStart`](/docs/rest_api/console_apis/consolequickstart-console-openshift-io-v1#consolequickstart-console-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/console.openshift.io/v1/consolequickstarts/&#123;name&#125; {#_apisconsoleopenshiftiov1consolequickstarts_name}
+### /apis/console.openshift.io/v1/consolequickstarts/&#123;name&#125; {#_apisconsole_openshift_iov1consolequickstartsname}
 
 **Global path parameters**
 

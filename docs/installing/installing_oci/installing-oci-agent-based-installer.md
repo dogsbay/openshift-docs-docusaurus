@@ -7,15 +7,15 @@ sidebar_position: 2
 
 <a id="installing-oci-agent-based-installer"></a>
 
-You can use the Agent-based Installer to install a cluster on Oracle(R) Distributed Cloud, so that you can run cluster workloads on infrastructure that supports dedicated, hybrid, public, and multiple cloud environments.
+You can use the Agent-based Installer to install a cluster on Oracle® Distributed Cloud, so that you can run cluster workloads on infrastructure that supports dedicated, hybrid, public, and multiple cloud environments.
 
 Installing a cluster on Oracle Distributed Cloud is supported for virtual machines (VMs) and bare-metal machines.
 
 ## Supported Oracle Distributed Cloud infrastructures {#installing-oci-distributed-infra-support_installing-oci-agent-based-installer}
 
-There are several different Oracle(R) Distributed Cloud infrastructure offerings you can choose for your installation.
+There are several different Oracle® Distributed Cloud infrastructure offerings you can choose for your installation.
 
-The following table describes the support status of each Oracle(R) Distributed Cloud infrastructure offering:
+The following table describes the support status of each Oracle® Distributed Cloud infrastructure offering:
 
 **Oracle Distributed Cloud infrastructure support statuses**
 
@@ -31,7 +31,7 @@ The following table describes the support status of each Oracle(R) Distributed C
 
 ## The Agent-based Installer and Oracle Distributed Cloud overview {#installing-oci-about-agent-based-installer_installing-oci-agent-based-installer}
 
-You can install an OpenShift Container Platform cluster on Oracle(R) Distributed Cloud by using the Agent-based Installer. Red Hat and Oracle test, validate, and support running Oracle Distributed Cloud workloads in an OpenShift Container Platform cluster.
+You can install an OpenShift Container Platform cluster on Oracle® Distributed Cloud by using the Agent-based Installer. Red Hat and Oracle test, validate, and support running Oracle Distributed Cloud workloads in an OpenShift Container Platform cluster.
 
 The Agent-based Installer provides the ease of use of the Assisted Installation service, but with the capability to install a cluster in either a connected or disconnected environment.
 
@@ -235,7 +235,7 @@ You can also use the Agent-based Installer to generate or accept Zero Touch Prov
 5. If you did not use a stack to provision OCI infrastructure resources: Download and prepare custom manifests to create an Agent ISO image:
    1. Go to [Configuration Files](https://docs.oracle.com/iaas/Content/openshift-on-oci/install-prereq.htm#install-configuration-files) (Oracle documentation) and follow the link to the custom manifests directory on GitHub.
    2. Copy the contents of the `condensed-manifest.yml` file and save it locally to a file in the `openshift` directory.
-   3. In the `condensed-manifest.yml` file, update the sections marked with `TODO` to specify the compartment Oracle(R) Cloud Identifier (OCID), VCN OCID, subnet OCID from the load balancer, and the security lists OCID.
+   3. In the `condensed-manifest.yml` file, update the sections marked with `TODO` to specify the compartment Oracle® Cloud Identifier (OCID), VCN OCID, subnet OCID from the load balancer, and the security lists OCID.
 6. Configure the `agent-config.yaml` configuration file to meet your organization’s requirements.
    ```yaml title="Sample agent-config.yaml file for an IPv4 network."
    apiVersion: v1beta1
@@ -378,7 +378,7 @@ If your environment has a dedicated load balancer in front of your OpenShift Con
 
 ## Running a cluster on Oracle Distributed Cloud {#running-cluster-oci-agent-based_installing-oci-agent-based-installer}
 
-To run a cluster on Oracle(R) Distributed Cloud, you must upload the generated agent ISO image to the default Object Storage bucket on Oracle Distributed Cloud.
+To run a cluster on Oracle® Distributed Cloud, you must upload the generated agent ISO image to the default Object Storage bucket on Oracle Distributed Cloud.
 
 Additionally, you must create a compute instance from the supplied base image, so that OpenShift Container Platform and Oracle Distributed Cloud can communicate with each other for the purposes of running the cluster on Oracle Distributed Cloud.
 
@@ -413,7 +413,7 @@ Oracle Distributed Cloud supports the following OpenShift Container Platform clu
 
 ## Verifying that your Agent-based cluster installation runs on Oracle Distributed Cloud {#verifying-cluster-install-oci-agent-based_installing-oci-agent-based-installer}
 
-Verify that your cluster was installed and is running effectively on Oracle(R) Distributed Cloud.
+Verify that your cluster was installed and is running effectively on Oracle® Distributed Cloud.
 
 **Prerequisites**
 

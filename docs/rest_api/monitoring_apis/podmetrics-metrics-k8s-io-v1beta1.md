@@ -42,7 +42,7 @@ Type
   `array`
   ```
 
-### .containers\[\] {#_containers}
+### .containers\[\] {#_containers_2}
 
 Description
 : ContainerMetrics sets resource usage metrics of a container.
@@ -72,7 +72,7 @@ The following API endpoints are available:
 - `/apis/metrics.k8s.io/v1beta1/namespaces/{namespace}/pods/{name}`
   - `GET`: read the specified PodMetrics
 
-### /apis/metrics.k8s.io/v1beta1/pods {#_apismetricsk8siov1beta1pods}
+### /apis/metrics.k8s.io/v1beta1/pods {#_apismetrics_k8s_iov1beta1pods}
 
 HTTP method
 : ```
@@ -90,7 +90,7 @@ Description
 | --- | --- |
 | 200 - OK | [`PodMetricsList`](/docs/rest_api/objects#io-k8s-metrics-pkg-apis-metrics-v1beta1-PodMetricsList) schema |
 
-### /apis/metrics.k8s.io/v1beta1/namespaces/&#123;namespace&#125;/pods {#_apismetricsk8siov1beta1namespaces_namespace_pods}
+### /apis/metrics.k8s.io/v1beta1/namespaces/&#123;namespace&#125;/pods {#_apismetrics_k8s_iov1beta1namespacesnamespacepods}
 
 HTTP method
 : ```
@@ -108,7 +108,7 @@ Description
 | --- | --- |
 | 200 - OK | [`PodMetricsList`](/docs/rest_api/objects#io-k8s-metrics-pkg-apis-metrics-v1beta1-PodMetricsList) schema |
 
-### /apis/metrics.k8s.io/v1beta1/namespaces/&#123;namespace&#125;/pods/&#123;name&#125; {#_apismetricsk8siov1beta1namespaces_namespace_pods_name}
+### /apis/metrics.k8s.io/v1beta1/namespaces/&#123;namespace&#125;/pods/&#123;name&#125; {#_apismetrics_k8s_iov1beta1namespacesnamespacepodsname}
 
 **Global path parameters**
 

@@ -23,7 +23,7 @@ However, if the image stream tag used by the deployment or build is not updated,
 
 The source images can be stored in any of the following:
 
-- OpenShift Container Platform's integrated registry.
+- OpenShift Container Platform’s integrated registry.
 - An external registry, for example registry.redhat.io or quay.io.
 - Other image streams in the OpenShift Container Platform cluster.
 

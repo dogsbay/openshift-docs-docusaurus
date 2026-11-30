@@ -38,7 +38,7 @@ Type
   `array`
   ```
 
-### .imagePullSecrets\[\] {#_imagepullsecrets}
+### .imagePullSecrets\[\] {#_imagepullsecrets_2}
 
 Description
 : LocalObjectReference contains enough information to let you locate the referenced object inside the same namespace.
@@ -62,7 +62,7 @@ Type
   `array`
   ```
 
-### .secrets\[\] {#_secrets}
+### .secrets\[\] {#_secrets_2}
 
 Description
 : ObjectReference contains enough information to let you inspect or modify the referred object.
@@ -142,7 +142,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/&#123;namespace&#125;/serviceaccounts {#_apiv1namespaces_namespace_serviceaccounts}
+### /api/v1/namespaces/&#123;namespace&#125;/serviceaccounts {#_apiv1namespacesnamespaceserviceaccounts}
 
 HTTP method
 : ```
@@ -216,7 +216,7 @@ Description
 | 202 - Accepted | [`ServiceAccount`](/docs/rest_api/security_apis/serviceaccount-v1#serviceaccount-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/namespaces/&#123;namespace&#125;/serviceaccounts {#_apiv1watchnamespaces_namespace_serviceaccounts}
+### /api/v1/watch/namespaces/&#123;namespace&#125;/serviceaccounts {#_apiv1watchnamespacesnamespaceserviceaccounts}
 
 HTTP method
 : ```
@@ -235,7 +235,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/&#123;namespace&#125;/serviceaccounts/&#123;name&#125; {#_apiv1namespaces_namespace_serviceaccounts_name}
+### /api/v1/namespaces/&#123;namespace&#125;/serviceaccounts/&#123;name&#125; {#_apiv1namespacesnamespaceserviceaccountsname}
 
 **Global path parameters**
 
@@ -340,7 +340,7 @@ Description
 | 201 - Created | [`ServiceAccount`](/docs/rest_api/security_apis/serviceaccount-v1#serviceaccount-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/namespaces/&#123;namespace&#125;/serviceaccounts/&#123;name&#125; {#_apiv1watchnamespaces_namespace_serviceaccounts_name}
+### /api/v1/watch/namespaces/&#123;namespace&#125;/serviceaccounts/&#123;name&#125; {#_apiv1watchnamespacesnamespaceserviceaccountsname}
 
 **Global path parameters**
 

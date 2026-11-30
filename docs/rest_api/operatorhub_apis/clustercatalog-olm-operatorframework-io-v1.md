@@ -48,7 +48,7 @@ Required
 | `priority` | `integer` | priority is an optional field that defines a priority for this ClusterCatalog.<br>Clients use the ClusterCatalog priority as a tie-breaker between ClusterCatalogs that meet their requirements. Higher numbers mean higher priority.<br>Clients decide how to handle scenarios where multiple ClusterCatalogs with the same priority meet their requirements. Clients should prompt users for additional input to break the tie.<br>When omitted, the default priority is 0.<br>Use negative numbers to specify a priority lower than the default. Use positive numbers to specify a priority higher than the default.<br>The lowest possible value is -2147483648. The highest possible value is 2147483647. |
 | `source` | `object` | source is a required field that defines the source of a catalog. A catalog contains information on content that can be installed on a cluster. The catalog source makes catalog contents discoverable and usable by other on-cluster components. These components can present the content in a GUI dashboard or install content from the catalog on the cluster. The catalog source must contain catalog metadata in the File-Based Catalog (FBC) format. For more information on FBC, see https://olm.operatorframework.io/docs/reference/file-based-catalogs/#docs.<br>Below is a minimal example of a ClusterCatalogSpec that sources a catalog from an image:<br> source:    type: Image    image:      ref: quay.io/operatorhubio/catalog:latest |
 
-### .spec.source {#_specsource}
+### .spec.source {#_spec_source}
 
 Description
 : source is a required field that defines the source of a catalog. A catalog contains information on content that can be installed on a cluster. The catalog source makes catalog contents discoverable and usable by other on-cluster components. These components can present the content in a GUI dashboard or install content from the catalog on the cluster. The catalog source must contain catalog metadata in the File-Based Catalog (FBC) format. For more information on FBC, see https://olm.operatorframework.io/docs/reference/file-based-catalogs/#docs.
@@ -75,7 +75,7 @@ Required
 | `image` | `object` | image configures how catalog contents are sourced from an OCI image. It is required when type is Image, and forbidden otherwise. |
 | `type` | `string` | type is a required field that specifies the type of source for the catalog.<br>The only allowed value is "Image".<br>When set to "Image", the ClusterCatalog content is sourced from an OCI image. When using an image source, the image field must be set and must be the only field defined for this type. |
 
-### .spec.source.image {#_specsourceimage}
+### .spec.source.image {#_spec_source_image}
 
 Description
 : image configures how catalog contents are sourced from an OCI image. It is required when type is Image, and forbidden otherwise.
@@ -115,7 +115,7 @@ Type
 | `resolvedSource` | `object` | resolvedSource contains information about the resolved source based on the source type. |
 | `urls` | `object` | urls contains the URLs that can be used to access the catalog. |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions represents the current state of this ClusterCatalog.
@@ -144,7 +144,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : Condition contains details for one aspect of the current state of this API Resource.
@@ -170,7 +170,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.resolvedSource {#_statusresolvedsource}
+### .status.resolvedSource {#_status_resolvedsource}
 
 Description
 : resolvedSource contains information about the resolved source based on the source type.
@@ -189,7 +189,7 @@ Required
 | `image` | `object` | image contains resolution information for a catalog sourced from an image. It must be set when type is Image, and forbidden otherwise. |
 | `type` | `string` | type is a required field that specifies the type of source for the catalog.<br>The only allowed value is "Image".<br>When set to "Image", information about the resolved image source is set in the image field. |
 
-### .status.resolvedSource.image {#_statusresolvedsourceimage}
+### .status.resolvedSource.image {#_status_resolvedsource_image}
 
 Description
 : image contains resolution information for a catalog sourced from an image. It must be set when type is Image, and forbidden otherwise.
@@ -206,7 +206,7 @@ Required
 | --- | --- | --- |
 | `ref` | `string` | ref contains the resolved image digest-based reference. The digest format allows you to use other tooling to fetch the exact OCI manifests that were used to extract the catalog contents. |
 
-### .status.urls {#_statusurls}
+### .status.urls {#_status_urls}
 
 Description
 : urls contains the URLs that can be used to access the catalog.
@@ -241,7 +241,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified ClusterCatalog
   - `PUT`: replace status of the specified ClusterCatalog
 
-### /apis/olm.operatorframework.io/v1/clustercatalogs {#_apisolmoperatorframeworkiov1clustercatalogs}
+### /apis/olm.operatorframework.io/v1/clustercatalogs {#_apisolm_operatorframework_iov1clustercatalogs}
 
 HTTP method
 : ```
@@ -309,7 +309,7 @@ Description
 | 202 - Accepted | [`ClusterCatalog`](/docs/rest_api/operatorhub_apis/clustercatalog-olm-operatorframework-io-v1#clustercatalog-olm-operatorframework-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/olm.operatorframework.io/v1/clustercatalogs/&#123;name&#125; {#_apisolmoperatorframeworkiov1clustercatalogs_name}
+### /apis/olm.operatorframework.io/v1/clustercatalogs/&#123;name&#125; {#_apisolm_operatorframework_iov1clustercatalogsname}
 
 **Global path parameters**
 
@@ -413,7 +413,7 @@ Description
 | 201 - Created | [`ClusterCatalog`](/docs/rest_api/operatorhub_apis/clustercatalog-olm-operatorframework-io-v1#clustercatalog-olm-operatorframework-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/olm.operatorframework.io/v1/clustercatalogs/&#123;name&#125;/status {#_apisolmoperatorframeworkiov1clustercatalogs_name_status}
+### /apis/olm.operatorframework.io/v1/clustercatalogs/&#123;name&#125;/status {#_apisolm_operatorframework_iov1clustercatalogsnamestatus}
 
 **Global path parameters**
 

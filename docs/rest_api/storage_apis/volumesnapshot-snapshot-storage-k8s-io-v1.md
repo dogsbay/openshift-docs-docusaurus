@@ -46,7 +46,7 @@ Required
 | `source` | `object` | source specifies where a snapshot will be created from. This field is immutable after creation. Required. |
 | `volumeSnapshotClassName` | `string` | VolumeSnapshotClassName is the name of the VolumeSnapshotClass requested by the VolumeSnapshot. VolumeSnapshotClassName may be left nil to indicate that the default SnapshotClass should be used. A given cluster may have multiple default Volume SnapshotClasses: one default per CSI Driver. If a VolumeSnapshot does not specify a SnapshotClass, VolumeSnapshotSource will be checked to figure out what the associated CSI Driver is, and the default VolumeSnapshotClass associated with that CSI Driver will be used. If more than one VolumeSnapshotClass exist for a given CSI Driver and more than one have been marked as default, CreateSnapshot will fail and generate an event. Empty string is not allowed for this field. |
 
-### .spec.source {#_specsource}
+### .spec.source {#_spec_source}
 
 Description
 : source specifies where a snapshot will be created from. This field is immutable after creation. Required.
@@ -80,7 +80,7 @@ Type
 | `restoreSize` | `integer-or-string` | restoreSize represents the minimum size of volume required to create a volume from this snapshot. In dynamic snapshot creation case, this field will be filled in by the snapshot controller with the "size_bytes" value returned from CSI "CreateSnapshot" gRPC call. For a pre-existing snapshot, this field will be filled with the "size_bytes" value returned from the CSI "ListSnapshots" gRPC call if the driver supports it. When restoring a volume from this snapshot, the size of the volume MUST NOT be smaller than the restoreSize if it is specified, otherwise the restoration will fail. If not specified, it indicates that the size is unknown. |
 | `volumeGroupSnapshotName` | `string` | VolumeGroupSnapshotName is the name of the VolumeGroupSnapshot of which this VolumeSnapshot is a part of. |
 
-### .status.error {#_statuserror}
+### .status.error {#_status_error}
 
 Description
 : error is the last observed error during snapshot creation, if any. This field could be helpful to upper level controllers(i.e., application controller) to decide whether they should continue on waiting for the snapshot to be created based on the type of error reported. The snapshot controller will keep retrying when an error occurs during the snapshot creation. Upon success, this error field will be cleared.
@@ -115,7 +115,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified VolumeSnapshot
   - `PUT`: replace status of the specified VolumeSnapshot
 
-### /apis/snapshot.storage.k8s.io/v1/volumesnapshots {#_apissnapshotstoragek8siov1volumesnapshots}
+### /apis/snapshot.storage.k8s.io/v1/volumesnapshots {#_apissnapshot_storage_k8s_iov1volumesnapshots}
 
 HTTP method
 : ```
@@ -134,7 +134,7 @@ Description
 | 200 - OK | [`VolumeSnapshotList`](/docs/rest_api/objects#io-k8s-storage-snapshot-v1-VolumeSnapshotList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/snapshot.storage.k8s.io/v1/namespaces/&#123;namespace&#125;/volumesnapshots {#_apissnapshotstoragek8siov1namespaces_namespace_volumesnapshots}
+### /apis/snapshot.storage.k8s.io/v1/namespaces/&#123;namespace&#125;/volumesnapshots {#_apissnapshot_storage_k8s_iov1namespacesnamespacevolumesnapshots}
 
 HTTP method
 : ```
@@ -202,7 +202,7 @@ Description
 | 202 - Accepted | [`VolumeSnapshot`](/docs/rest_api/storage_apis/volumesnapshot-snapshot-storage-k8s-io-v1#volumesnapshot-snapshot-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/snapshot.storage.k8s.io/v1/namespaces/&#123;namespace&#125;/volumesnapshots/&#123;name&#125; {#_apissnapshotstoragek8siov1namespaces_namespace_volumesnapshots_name}
+### /apis/snapshot.storage.k8s.io/v1/namespaces/&#123;namespace&#125;/volumesnapshots/&#123;name&#125; {#_apissnapshot_storage_k8s_iov1namespacesnamespacevolumesnapshotsname}
 
 **Global path parameters**
 
@@ -306,7 +306,7 @@ Description
 | 201 - Created | [`VolumeSnapshot`](/docs/rest_api/storage_apis/volumesnapshot-snapshot-storage-k8s-io-v1#volumesnapshot-snapshot-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/snapshot.storage.k8s.io/v1/namespaces/&#123;namespace&#125;/volumesnapshots/&#123;name&#125;/status {#_apissnapshotstoragek8siov1namespaces_namespace_volumesnapshots_name_status}
+### /apis/snapshot.storage.k8s.io/v1/namespaces/&#123;namespace&#125;/volumesnapshots/&#123;name&#125;/status {#_apissnapshot_storage_k8s_iov1namespacesnamespacevolumesnapshotsnamestatus}
 
 **Global path parameters**
 

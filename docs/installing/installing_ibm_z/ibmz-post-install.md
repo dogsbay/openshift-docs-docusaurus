@@ -7,7 +7,7 @@ sidebar_position: 4
 
 <a id="post-install-configure-additional-devices-ibm-z"></a>
 
-After installing OpenShift Container Platform, you can configure additional devices for your cluster in an IBM Z(R) or IBM(R) LinuxONE environment, which is installed with z/VM.
+After installing OpenShift Container Platform, you can configure additional devices for your cluster in an IBM Z® or IBM® LinuxONE environment, which is installed with z/VM.
 
 The following devices can be configured:
 
@@ -20,7 +20,7 @@ You can configure devices by adding udev rules by using the Machine Config Opera
 
 :::note
 
-The procedures described here apply only to z/VM installations. If you have installed your cluster with RHEL KVM on IBM Z(R) or IBM(R) LinuxONE infrastructure, no additional configuration is needed inside the KVM guest after the devices were added to the KVM guests. However, both in z/VM and RHEL KVM environments the next steps to configure the Local Storage Operator and Kubernetes NMState Operator need to be applied.
+The procedures described here apply only to z/VM installations. If you have installed your cluster with RHEL KVM on IBM Z® or IBM® LinuxONE infrastructure, no additional configuration is needed inside the KVM guest after the devices were added to the KVM guests. However, both in z/VM and RHEL KVM environments the next steps to configure the Local Storage Operator and Kubernetes NMState Operator need to be applied.
 
 :::
 
@@ -30,7 +30,7 @@ The procedures described here apply only to z/VM installations. If you have inst
 
 ## Configuring additional devices by using the Machine Config Operator {#configure-additional-devices-using-mco_post-install-configure-additional-devices-ibm-z}
 
-You can use the Machine Config Operator (MCO) to configure additional devices in an IBM Z(R) or IBM(R) LinuxONE environment. Configuring devices with the MCO is persistent but only allows specific configurations for compute nodes. MCO does not allow control plane nodes to have different configurations.
+You can use the Machine Config Operator (MCO) to configure additional devices in an IBM Z® or IBM® LinuxONE environment. Configuring devices with the MCO is persistent but only allows specific configurations for compute nodes. MCO does not allow control plane nodes to have different configurations.
 
 **Prerequisites**
 
@@ -266,7 +266,7 @@ You can use the Machine Config Operator (MCO) to configure additional devices in
 
 ## Configuring additional devices manually {#configure-additional-devices-manually_post-install-configure-additional-devices-ibm-z}
 
-After installation, you can manually configure additional devices on IBM Z(R) or IBM(R) LinuxONE nodes. This configuration persists across node restarts, but you must redo the steps if you replace the node.
+After installation, you can manually configure additional devices on IBM Z® or IBM® LinuxONE nodes. This configuration persists across node restarts, but you must redo the steps if you replace the node.
 
 **Prerequisites**
 
@@ -293,8 +293,8 @@ After installation, you can manually configure additional devices on IBM Z(R) or
 
 **Additional resources**
 
-- [chzdev - Configure IBM Z(R) devices (IBM(R) Documentation)](https://www.ibm.com/docs/en/linux-on-systems?topic=commands-chzdev)
-- [Persistent device configuration (IBM(R) Documentation)](https://www.ibm.com/docs/en/linux-on-systems?topic=linuxonibm/com.ibm.linux.z.ludd/ludd_c_perscfg.html)
+- [chzdev - Configure IBM Z® devices (IBM® Documentation)](https://www.ibm.com/docs/en/linux-on-systems?topic=commands-chzdev)
+- [Persistent device configuration (IBM® Documentation)](https://www.ibm.com/docs/en/linux-on-systems?topic=linuxonibm/com.ibm.linux.z.ludd/ludd_c_perscfg.html)
 
 ## RoCE network cards {#ibm-z-roce-network-cards_post-install-configure-additional-devices-ibm-z}
 
@@ -302,11 +302,11 @@ You can configure RoCE (RDMA over Converged Ethernet) interfaces with the Kubern
 
 ## Enabling multipathing for FCP LUNs {#enabling-multipathing-fcp-luns_post-install-configure-additional-devices-ibm-z}
 
-After installation, you can enable multipathing for Fibre Channel Protocol (FCP) logical unit numbers (LUNs) on IBM Z(R) or IBM(R) LinuxONE nodes. This configuration persists across node restarts, but you must redo the steps if you replace the node.
+After installation, you can enable multipathing for Fibre Channel Protocol (FCP) logical unit numbers (LUNs) on IBM Z® or IBM® LinuxONE nodes. This configuration persists across node restarts, but you must redo the steps if you replace the node.
 
 :::warning
 
-On IBM Z(R) and IBM(R) LinuxONE, you can enable multipathing only if you configured your cluster for it during installation. For more information, see "Installing RHCOS and starting the OpenShift Container Platform bootstrap process" in *Installing a cluster with z/VM on IBM Z(R) and IBM(R) LinuxONE*.
+On IBM Z® and IBM® LinuxONE, you can enable multipathing only if you configured your cluster for it during installation. For more information, see "Installing RHCOS and starting the OpenShift Container Platform bootstrap process" in *Installing a cluster with z/VM on IBM Z® and IBM® LinuxONE*.
 
 :::
 

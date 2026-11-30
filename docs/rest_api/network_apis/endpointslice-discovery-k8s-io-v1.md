@@ -42,7 +42,7 @@ Type
   `array`
   ```
 
-### .endpoints\[\] {#_endpoints}
+### .endpoints\[\] {#_endpoints_2}
 
 Description
 : Endpoint represents a single logical "backend" implementing a service.
@@ -66,7 +66,7 @@ Required
 | `targetRef` | [`ObjectReference`](/docs/rest_api/objects#io-k8s-api-core-v1-ObjectReference) | targetRef is a reference to a Kubernetes object that represents this endpoint. |
 | `zone` | `string` | zone is the name of the Zone this endpoint exists in. |
 
-### .endpoints\[\].conditions {#_endpointsconditions}
+### .endpoints\[\].conditions {#_endpoints_conditions}
 
 Description
 : EndpointConditions represents the current condition of an endpoint.
@@ -82,7 +82,7 @@ Type
 | `serving` | `boolean` | serving indicates that this endpoint is able to receive traffic, according to whatever system is managing the endpoint. For endpoints backed by pods, the EndpointSlice controller will mark the endpoint as serving if the pod’s Ready condition is True. A nil value should be interpreted as "true". |
 | `terminating` | `boolean` | terminating indicates that this endpoint is terminating. A nil value should be interpreted as "false". |
 
-### .endpoints\[\].hints {#_endpointshints}
+### .endpoints\[\].hints {#_endpoints_hints}
 
 Description
 : EndpointHints provides hints describing how an endpoint should be consumed.
@@ -99,7 +99,7 @@ Type
 | `forZones` | `array` | forZones indicates the zone(s) this endpoint should be consumed by when using topology aware routing. May contain a maximum of 8 entries. |
 | `forZones[]` | `object` | ForZone provides information about which zones should consume this endpoint. |
 
-### .endpoints\[\].hints.forNodes {#_endpointshintsfornodes}
+### .endpoints\[\].hints.forNodes {#_endpoints_hints_fornodes}
 
 Description
 : forNodes indicates the node(s) this endpoint should be consumed by when using topology aware routing. May contain a maximum of 8 entries.
@@ -109,7 +109,7 @@ Type
   `array`
   ```
 
-### .endpoints\[\].hints.forNodes\[\] {#_endpointshintsfornodes}
+### .endpoints\[\].hints.forNodes\[\] {#_endpoints_hints_fornodes_2}
 
 Description
 : ForNode provides information about which nodes should consume this endpoint.
@@ -126,7 +126,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name represents the name of the node. |
 
-### .endpoints\[\].hints.forZones {#_endpointshintsforzones}
+### .endpoints\[\].hints.forZones {#_endpoints_hints_forzones}
 
 Description
 : forZones indicates the zone(s) this endpoint should be consumed by when using topology aware routing. May contain a maximum of 8 entries.
@@ -136,7 +136,7 @@ Type
   `array`
   ```
 
-### .endpoints\[\].hints.forZones\[\] {#_endpointshintsforzones}
+### .endpoints\[\].hints.forZones\[\] {#_endpoints_hints_forzones_2}
 
 Description
 : ForZone provides information about which zones should consume this endpoint.
@@ -163,7 +163,7 @@ Type
   `array`
   ```
 
-### .ports\[\] {#_ports}
+### .ports\[\] {#_ports_2}
 
 Description
 : EndpointPort represents a Port used by an EndpointSlice
@@ -202,7 +202,7 @@ The following API endpoints are available:
 - `/apis/discovery.k8s.io/v1/watch/namespaces/{namespace}/endpointslices/{name}`
   - `GET`: watch changes to an object of kind EndpointSlice. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
 
-### /apis/discovery.k8s.io/v1/endpointslices {#_apisdiscoveryk8siov1endpointslices}
+### /apis/discovery.k8s.io/v1/endpointslices {#_apisdiscovery_k8s_iov1endpointslices}
 
 HTTP method
 : ```
@@ -221,7 +221,7 @@ Description
 | 200 - OK | [`EndpointSliceList`](/docs/rest_api/objects#io-k8s-api-discovery-v1-EndpointSliceList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/discovery.k8s.io/v1/watch/endpointslices {#_apisdiscoveryk8siov1watchendpointslices}
+### /apis/discovery.k8s.io/v1/watch/endpointslices {#_apisdiscovery_k8s_iov1watchendpointslices}
 
 HTTP method
 : ```
@@ -240,7 +240,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/discovery.k8s.io/v1/namespaces/&#123;namespace&#125;/endpointslices {#_apisdiscoveryk8siov1namespaces_namespace_endpointslices}
+### /apis/discovery.k8s.io/v1/namespaces/&#123;namespace&#125;/endpointslices {#_apisdiscovery_k8s_iov1namespacesnamespaceendpointslices}
 
 HTTP method
 : ```
@@ -314,7 +314,7 @@ Description
 | 202 - Accepted | [`EndpointSlice`](/docs/rest_api/network_apis/endpointslice-discovery-k8s-io-v1#endpointslice-discovery-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/discovery.k8s.io/v1/watch/namespaces/&#123;namespace&#125;/endpointslices {#_apisdiscoveryk8siov1watchnamespaces_namespace_endpointslices}
+### /apis/discovery.k8s.io/v1/watch/namespaces/&#123;namespace&#125;/endpointslices {#_apisdiscovery_k8s_iov1watchnamespacesnamespaceendpointslices}
 
 HTTP method
 : ```
@@ -333,7 +333,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/discovery.k8s.io/v1/namespaces/&#123;namespace&#125;/endpointslices/&#123;name&#125; {#_apisdiscoveryk8siov1namespaces_namespace_endpointslices_name}
+### /apis/discovery.k8s.io/v1/namespaces/&#123;namespace&#125;/endpointslices/&#123;name&#125; {#_apisdiscovery_k8s_iov1namespacesnamespaceendpointslicesname}
 
 **Global path parameters**
 
@@ -438,7 +438,7 @@ Description
 | 201 - Created | [`EndpointSlice`](/docs/rest_api/network_apis/endpointslice-discovery-k8s-io-v1#endpointslice-discovery-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/discovery.k8s.io/v1/watch/namespaces/&#123;namespace&#125;/endpointslices/&#123;name&#125; {#_apisdiscoveryk8siov1watchnamespaces_namespace_endpointslices_name}
+### /apis/discovery.k8s.io/v1/watch/namespaces/&#123;namespace&#125;/endpointslices/&#123;name&#125; {#_apisdiscovery_k8s_iov1watchnamespacesnamespaceendpointslicesname}
 
 **Global path parameters**
 

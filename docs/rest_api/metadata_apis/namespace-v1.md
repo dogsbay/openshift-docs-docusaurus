@@ -55,7 +55,7 @@ Type
 | `conditions[]` | `object` | NamespaceCondition contains details about state of namespace. |
 | `phase` | `string` | Phase is the current lifecycle phase of the namespace. More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/<br>Possible enum values:  - `"Active"` means the namespace is available for use in the system  - `"Terminating"` means the namespace is undergoing graceful termination |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : Represents the latest available observations of a namespace’s current state.
@@ -65,7 +65,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : NamespaceCondition contains details about state of namespace.
@@ -180,7 +180,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/&#123;name&#125; {#_apiv1namespaces_name}
+### /api/v1/namespaces/&#123;name&#125; {#_apiv1namespacesname}
 
 **Global path parameters**
 
@@ -285,7 +285,7 @@ Description
 | 201 - Created | [`Namespace`](/docs/rest_api/metadata_apis/namespace-v1#namespace-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/namespaces/&#123;name&#125; {#_apiv1watchnamespaces_name}
+### /api/v1/watch/namespaces/&#123;name&#125; {#_apiv1watchnamespacesname}
 
 **Global path parameters**
 
@@ -310,7 +310,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/&#123;name&#125;/status {#_apiv1namespaces_name_status}
+### /api/v1/namespaces/&#123;name&#125;/status {#_apiv1namespacesnamestatus}
 
 **Global path parameters**
 
@@ -391,7 +391,7 @@ Description
 | 201 - Created | [`Namespace`](/docs/rest_api/metadata_apis/namespace-v1#namespace-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/&#123;name&#125;/finalize {#_apiv1namespaces_name_finalize}
+### /api/v1/namespaces/&#123;name&#125;/finalize {#_apiv1namespacesnamefinalize}
 
 **Global path parameters**
 

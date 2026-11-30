@@ -53,7 +53,7 @@ Required
 | `description` | `string` | Description helps describe a GatewayClass with more details. |
 | `parametersRef` | `object` | ParametersRef is a reference to a resource that contains the configuration parameters corresponding to the GatewayClass. This is optional if the controller does not require any additional configuration.<br>ParametersRef can reference a standard Kubernetes resource, i.e. ConfigMap, or an implementation-specific custom resource. The resource can be cluster-scoped or namespace-scoped.<br>If the referent cannot be found, refers to an unsupported kind, or when the data within that resource is malformed, the GatewayClass SHOULD be rejected with the "Accepted" status condition set to "False" and an "InvalidParameters" reason.<br>A Gateway for this GatewayClass may provide its own `parametersRef`. When both are specified, the merging behavior is implementation specific. It is generally recommended that GatewayClass provides defaults that can be overridden by a Gateway.<br>Support: Implementation-specific |
 
-### .spec.parametersRef {#_specparametersref}
+### .spec.parametersRef {#_spec_parametersref}
 
 Description
 : ParametersRef is a reference to a resource that contains the configuration parameters corresponding to the GatewayClass. This is optional if the controller does not require any additional configuration.
@@ -102,7 +102,7 @@ Type
 | `supportedFeatures` | `array` | SupportedFeatures is the set of features the GatewayClass support. It MUST be sorted in ascending alphabetical order by the Name key. |
 | `supportedFeatures[]` | `object` |  |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : Conditions is the current status from the controller for this GatewayClass.
@@ -114,7 +114,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : Condition contains details for one aspect of the current state of this API Resource.
@@ -140,7 +140,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.supportedFeatures {#_statussupportedfeatures}
+### .status.supportedFeatures {#_status_supportedfeatures}
 
 Description
 : SupportedFeatures is the set of features the GatewayClass support. It MUST be sorted in ascending alphabetical order by the Name key.
@@ -150,7 +150,7 @@ Type
   `array`
   ```
 
-### .status.supportedFeatures\[\] {#_statussupportedfeatures}
+### .status.supportedFeatures\[\] {#_status_supportedfeatures_2}
 
 Description
 
@@ -184,7 +184,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified GatewayClass
   - `PUT`: replace status of the specified GatewayClass
 
-### /apis/gateway.networking.k8s.io/v1/gatewayclasses {#_apisgatewaynetworkingk8siov1gatewayclasses}
+### /apis/gateway.networking.k8s.io/v1/gatewayclasses {#_apisgateway_networking_k8s_iov1gatewayclasses}
 
 HTTP method
 : ```
@@ -252,7 +252,7 @@ Description
 | 202 - Accepted | [`GatewayClass`](/docs/rest_api/network_apis/gatewayclass-gateway-networking-k8s-io-v1#gatewayclass-gateway-networking-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/gateway.networking.k8s.io/v1/gatewayclasses/&#123;name&#125; {#_apisgatewaynetworkingk8siov1gatewayclasses_name}
+### /apis/gateway.networking.k8s.io/v1/gatewayclasses/&#123;name&#125; {#_apisgateway_networking_k8s_iov1gatewayclassesname}
 
 **Global path parameters**
 
@@ -356,7 +356,7 @@ Description
 | 201 - Created | [`GatewayClass`](/docs/rest_api/network_apis/gatewayclass-gateway-networking-k8s-io-v1#gatewayclass-gateway-networking-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/gateway.networking.k8s.io/v1/gatewayclasses/&#123;name&#125;/status {#_apisgatewaynetworkingk8siov1gatewayclasses_name_status}
+### /apis/gateway.networking.k8s.io/v1/gatewayclasses/&#123;name&#125;/status {#_apisgateway_networking_k8s_iov1gatewayclassesnamestatus}
 
 **Global path parameters**
 

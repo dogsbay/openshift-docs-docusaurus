@@ -132,7 +132,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/policy/v1/namespaces/&#123;namespace&#125;/poddisruptionbudgets {#_apispolicyv1namespaces_namespace_poddisruptionbudgets}
+### /apis/policy/v1/namespaces/&#123;namespace&#125;/poddisruptionbudgets {#_apispolicyv1namespacesnamespacepoddisruptionbudgets}
 
 HTTP method
 : ```
@@ -206,7 +206,7 @@ Description
 | 202 - Accepted | [`PodDisruptionBudget`](/docs/rest_api/policy_apis/poddisruptionbudget-policy-v1#poddisruptionbudget-policy-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/policy/v1/watch/namespaces/&#123;namespace&#125;/poddisruptionbudgets {#_apispolicyv1watchnamespaces_namespace_poddisruptionbudgets}
+### /apis/policy/v1/watch/namespaces/&#123;namespace&#125;/poddisruptionbudgets {#_apispolicyv1watchnamespacesnamespacepoddisruptionbudgets}
 
 HTTP method
 : ```
@@ -225,7 +225,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/policy/v1/namespaces/&#123;namespace&#125;/poddisruptionbudgets/&#123;name&#125; {#_apispolicyv1namespaces_namespace_poddisruptionbudgets_name}
+### /apis/policy/v1/namespaces/&#123;namespace&#125;/poddisruptionbudgets/&#123;name&#125; {#_apispolicyv1namespacesnamespacepoddisruptionbudgetsname}
 
 **Global path parameters**
 
@@ -330,7 +330,7 @@ Description
 | 201 - Created | [`PodDisruptionBudget`](/docs/rest_api/policy_apis/poddisruptionbudget-policy-v1#poddisruptionbudget-policy-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/policy/v1/watch/namespaces/&#123;namespace&#125;/poddisruptionbudgets/&#123;name&#125; {#_apispolicyv1watchnamespaces_namespace_poddisruptionbudgets_name}
+### /apis/policy/v1/watch/namespaces/&#123;namespace&#125;/poddisruptionbudgets/&#123;name&#125; {#_apispolicyv1watchnamespacesnamespacepoddisruptionbudgetsname}
 
 **Global path parameters**
 
@@ -355,7 +355,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/policy/v1/namespaces/&#123;namespace&#125;/poddisruptionbudgets/&#123;name&#125;/status {#_apispolicyv1namespaces_namespace_poddisruptionbudgets_name_status}
+### /apis/policy/v1/namespaces/&#123;namespace&#125;/poddisruptionbudgets/&#123;name&#125;/status {#_apispolicyv1namespacesnamespacepoddisruptionbudgetsnamestatus}
 
 **Global path parameters**
 

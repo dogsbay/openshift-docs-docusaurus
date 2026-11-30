@@ -7,15 +7,15 @@ sidebar_position: 6
 
 <a id="installing-ibm-cloud-vpc"></a>
 
-In OpenShift Container Platform version 4.22, you can install a cluster into an existing Virtual Private Cloud (VPC) on IBM Cloud(R). The installation program provisions the rest of the required infrastructure, which you can further customize.
+In OpenShift Container Platform version 4.22, you can install a cluster into an existing Virtual Private Cloud (VPC) on IBM Cloud®. The installation program provisions the rest of the required infrastructure, which you can further customize.
 
-## Prerequisites for installing a cluster on IBM Cloud(R) {#prereqs-ibm-cloud-installer-provisioned_installing-ibm-cloud-vpc}
+## Prerequisites for installing a cluster on IBM Cloud® {#prereqs-ibm-cloud-installer-provisioned_installing-ibm-cloud-vpc}
 
-Before installing an OpenShift Container Platform cluster on IBM Cloud(R) by using installer-provisioned infrastructure, ensure that you have configured your IBM Cloud(R) account, firewall, and the `ccoctl` utility.
+Before installing an OpenShift Container Platform cluster on IBM Cloud® by using installer-provisioned infrastructure, ensure that you have configured your IBM Cloud® account, firewall, and the `ccoctl` utility.
 
 - You reviewed details about the OpenShift Container Platform installation and update processes.
 - You read the documentation on selecting a cluster installation method and preparing it for users.
-- You configured an IBM Cloud(R) account to host the cluster.
+- You configured an IBM Cloud® account to host the cluster.
 - If you use a firewall, you configured it to allow the sites that your cluster requires access to.
 - You configured the `ccoctl` utility before you installed the cluster.
 
@@ -23,13 +23,13 @@ Before installing an OpenShift Container Platform cluster on IBM Cloud(R) by usi
 
 - [OpenShift Container Platform installation and update](/docs/architecture/architecture-installation#architecture-installation)
 - [Selecting a cluster installation method and preparing it for users](/docs/installing/overview/installing-preparing#installing-preparing)
-- [Configuring an IBM Cloud(R) account](/docs/installing/installing_ibm_cloud/installing-ibm-cloud-account#installing-ibm-cloud-account)
+- [Configuring an IBM Cloud® account](/docs/installing/installing_ibm_cloud/installing-ibm-cloud-account#installing-ibm-cloud-account)
 - [Configuring your firewall](/docs/installing/install_config/configuring-firewall#configuring-firewall-module_configuring-firewall)
-- [Configuring IAM for IBM Cloud(R)](/docs/installing/installing_ibm_cloud/configuring-iam-ibm-cloud#configuring-iam-ibm-cloud)
+- [Configuring IAM for IBM Cloud®](/docs/installing/installing_ibm_cloud/configuring-iam-ibm-cloud#configuring-iam-ibm-cloud)
 
 ## About using a custom VPC {#installation-custom-ibm-cloud-vpc_installing-ibm-cloud-vpc}
 
-You can deploy OpenShift Container Platform into the subnets of an existing IBM(R) Virtual Private Cloud (VPC) to avoid account limit constraints or comply with your company’s infrastructure guidelines.
+You can deploy OpenShift Container Platform into the subnets of an existing IBM® Virtual Private Cloud (VPC) to avoid account limit constraints or comply with your company’s infrastructure guidelines.
 
 Because the installation program cannot know what other components are in your existing subnets, it cannot choose subnet CIDRs and so forth. You must configure networking for the subnets to which you will install the cluster.
 
@@ -232,7 +232,7 @@ You must set the API key you created as a global variable; the installation prog
 
 **Prerequisites**
 
-- You have created either a user API key or service ID API key for your IBM Cloud(R) account.
+- You have created either a user API key or service ID API key for your IBM Cloud® account.
 
 **Procedure**
 
@@ -249,7 +249,7 @@ You must set the API key you created as a global variable; the installation prog
 
 ## Creating the installation configuration file {#installation-initializing_installing-ibm-cloud-vpc}
 
-You can customize the OpenShift Container Platform cluster you install on IBM Cloud(R).
+You can customize the OpenShift Container Platform cluster you install on IBM Cloud®.
 
 **Prerequisites**
 
@@ -288,7 +288,7 @@ You can customize the OpenShift Container Platform cluster you install on IBM Cl
 
 **Additional resources**
 
-- [Installation configuration parameters for IBM Cloud(R)](/docs/installing/installing_ibm_cloud/installation-config-parameters-ibm-cloud-vpc#installation-config-parameters-ibm-cloud-vpc)
+- [Installation configuration parameters for IBM Cloud®](/docs/installing/installing_ibm_cloud/installation-config-parameters-ibm-cloud-vpc#installation-config-parameters-ibm-cloud-vpc)
 
 ### Minimum resource requirements for cluster installation {#installation-minimum-resource-requirements_installing-ibm-cloud-vpc}
 
@@ -341,8 +341,8 @@ In OpenShift Container Platform version 4.22, RHCOS uses RHEL version 9.8, which
 
 - x86-64 architecture requires x86-64-v2 ISA
 - ARM64 architecture requires ARMv8.0-A ISA
-- ppc64le architecture requires IBM(R) Power9 ISA
-- s390x architecture requires IBM(R) z14 ISA
+- ppc64le architecture requires IBM® Power9 ISA
+- s390x architecture requires IBM® z14 ISA
 
 For more information, see [Architectures](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html-single/9.8_release_notes/index#architectures) in the RHEL documentation.
 
@@ -352,7 +352,7 @@ If an instance type for your platform meets the minimum requirements for cluster
 
 ### Tested instance types for IBM Cloud {#installation-ibm-cloud-tested-machine-types_installing-ibm-cloud-vpc}
 
-Use these tested IBM Cloud(R) instance types to ensure compatibility when selecting machine types for your OpenShift Container Platform cluster.
+Use these tested IBM Cloud® instance types to ensure compatibility when selecting machine types for your OpenShift Container Platform cluster.
 
 See the following machine series:
 
@@ -444,7 +444,7 @@ where:
 : Specifies the name of your cluster. The installation program prompts you for this value. This value is required.
 
 `platform.ibmcloud.region`
-: Specifies the IBM Cloud(R) region to deploy the cluster to. The installation program prompts you for this value. This value is required.
+: Specifies the IBM Cloud® region to deploy the cluster to. The installation program prompts you for this value. This value is required.
 
 `pullSecret`
 : Specifies your pull secret. The installation program prompts you for this value. This value is required.
@@ -583,7 +583,7 @@ Production environments can deny direct access to the internet and instead have 
 
 To install OpenShift Container Platform, the Cloud Credential Operator (CCO) must operate in manual mode. While the installation program configures the CCO for manual mode, you must specify the identity and access management secrets for your cloud provider.
 
-You can use the Cloud Credential Operator (CCO) utility (`ccoctl`) to create the required IBM Cloud(R) resources.
+You can use the Cloud Credential Operator (CCO) utility (`ccoctl`) to create the required IBM Cloud® resources.
 
 **Prerequisites**
 

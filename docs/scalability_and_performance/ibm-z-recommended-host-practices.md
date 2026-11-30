@@ -7,13 +7,13 @@ sidebar_position: 9
 
 <a id="ibm-z-recommended-host-practices"></a>
 
-You can apply host practices for IBM Z and IBM(R) LinuxONE environments to ensure your s390x architecture meets specific operational requirements.
+You can apply host practices for IBM Z and IBM® LinuxONE environments to ensure your s390x architecture meets specific operational requirements.
 
 The s390x architecture is unique in many aspects. Some host practice recommendations might not apply to other platforms.
 
 :::note
 
-Unless stated otherwise, the host practices apply to both z/VM and Red Hat Enterprise Linux (RHEL) KVM installations on IBM Z(R) and IBM(R) LinuxONE.
+Unless stated otherwise, the host practices apply to both z/VM and Red Hat Enterprise Linux (RHEL) KVM installations on IBM Z® and IBM® LinuxONE.
 
 :::
 
@@ -90,13 +90,13 @@ RFS extends Receive Packet Steering (RPS) by further reducing network latency. R
 
 **Additional resources**
 
-- [OpenShift Container Platform on IBM Z(R): Tune your network performance with RFS](https://developer.ibm.com/tutorials/red-hat-openshift-on-ibm-z-tune-your-network-performance-with-rfs/)
+- [OpenShift Container Platform on IBM Z®: Tune your network performance with RFS](https://developer.ibm.com/tutorials/red-hat-openshift-on-ibm-z-tune-your-network-performance-with-rfs/)
 - [Configuring Receive Flow Steering (RFS)](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/performance_tuning_guide/sect-red_hat_enterprise_linux-performance_tuning_guide-networking-configuration_tools#sect-Red_Hat_Enterprise_Linux-Performance_Tuning_Guide-Configuration_tools-Configuring_Receive_Flow_Steering_RFS)
 - [Scaling in the Linux Networking Stack](https://www.kernel.org/doc/Documentation/networking/scaling.txt)
 
 ## Choose your networking setup {#ibm-z-choose-networking-setup_ibm-z-recommended-host-practices}
 
-For IBM Z(R) setups, the networking setup depends on the hypervisor of your choice. Depending on the workload and the application, the best fit usually changes with the use case and the traffic pattern.
+For IBM Z® setups, the networking setup depends on the hypervisor of your choice. Depending on the workload and the application, the best fit usually changes with the use case and the traffic pattern.
 
 The networking stack is one of the most important components for a Kubernetes-based product like OpenShift Container Platform.
 
@@ -111,15 +111,15 @@ Depending on your setup, consider these best practices:
 
 **Additional resources**
 
-- [OpenShift Container Platform on IBM Z(R) - Performance Experiences, Hints and Tips](https://www.ibm.com/docs/en/linux-on-systems?topic=openshift-performance#openshift_perf__ocp_eval)
-- [OpenShift Container Platform on IBM Z(R) Networking Performance](https://www.ibm.com/docs/en/linux-on-systems?topic=openshift-performance#openshift_perf__ocp_net)
+- [OpenShift Container Platform on IBM Z® - Performance Experiences, Hints and Tips](https://www.ibm.com/docs/en/linux-on-systems?topic=openshift-performance#openshift_perf__ocp_eval)
+- [OpenShift Container Platform on IBM Z® Networking Performance](https://www.ibm.com/docs/en/linux-on-systems?topic=openshift-performance#openshift_perf__ocp_net)
 - [Controlling pod placement on nodes using node affinity rules](/docs/nodes/scheduling/nodes-scheduler-node-affinity)
 
 ## Ensure high disk performance with HyperPAV on z/VM {#ibm-z-ensure-high-disk-performance-hyperpav_ibm-z-recommended-host-practices}
 
 To improve I/O performance for Direct Access Storage Devices (DASD) disks in z/VM, configure HyperPAV alias devices. To increase control plane and compute node throughput, add YAML configurations with full-pack minidisks to Machine Config Operator (MCO) profiles for IBM Z clusters.
 
-DASD and Extended Count Key Data (ECKD) devices are commonly used disk types in IBM Z(R) environments. In a typical OpenShift Container Platform setup in z/VM environments, DASD disks are commonly used to support the local storage for the nodes. You can set up HyperPAV alias devices to provide more throughput and overall better I/O performance for the DASD disks that support the z/VM guests.
+DASD and Extended Count Key Data (ECKD) devices are commonly used disk types in IBM Z® environments. In a typical OpenShift Container Platform setup in z/VM environments, DASD disks are commonly used to support the local storage for the nodes. You can set up HyperPAV alias devices to provide more throughput and overall better I/O performance for the DASD disks that support the z/VM guests.
 
 Using HyperPAV for the local storage devices leads to a significant performance benefit. However, be aware of the trade-off between throughput and CPU costs.
 
@@ -193,7 +193,7 @@ To optimize Kernel-based Virtual Machine (KVM) performance on IBM Z, apply host 
 
 Optimizing a KVM virtual server environment strongly depends on the workloads of the virtual servers and on the available resources. The same action that enhances performance in one environment can have adverse effects in another. Finding the best balance for a particular setting can be a challenge and often involves experimentation.
 
-The following sections introduces some best practices when using OpenShift Container Platform with RHEL KVM on IBM Z(R) and IBM(R) LinuxONE environments.
+The following sections introduces some best practices when using OpenShift Container Platform with RHEL KVM on IBM Z® and IBM® LinuxONE environments.
 
 ### Use I/O threads for your virtual block devices {#use-io-threads-for-your-virtual-block-devices_ibm-z-recommended-host-practices}
 
@@ -336,5 +336,5 @@ During the specified time, polling reduces the wakeup latency for the virtual CP
 
 **Additional resources**
 
-- [Linux on IBM Z(R) Performance Tuning for KVM](https://www.ibm.com/docs/en/linux-on-systems?topic=v-kvm)
-- [Getting started with virtualization on IBM Z(R)](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_virtualization/getting-started-with-virtualization-in-rhel-8-on-ibm-z_configuring-and-managing-virtualization)
+- [Linux on IBM Z® Performance Tuning for KVM](https://www.ibm.com/docs/en/linux-on-systems?topic=v-kvm)
+- [Getting started with virtualization on IBM Z®](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_virtualization/getting-started-with-virtualization-in-rhel-8-on-ibm-z_configuring-and-managing-virtualization)

@@ -31,7 +31,7 @@ Managing the default storage classes is supported by the following Container Sto
 - Azure Disk
 - Azure File
 - Google Cloud Platform (GCP) Persistent Disk (PD)
-- IBM Cloud(R) VPC Block
+- IBM Cloud® VPC Block
 - OpenStack Cinder
 - VMware vSphere
 

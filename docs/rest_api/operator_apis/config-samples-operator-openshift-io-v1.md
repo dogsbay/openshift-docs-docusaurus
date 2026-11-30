@@ -71,7 +71,7 @@ Type
 | `skippedTemplates` | `array (string)` | skippedTemplates specifies names of templates that should NOT be created/updated.  Admins can use this to allow them to delete content they don’t want.  They will still have to manually delete the content but the operator will not recreate(or update) anything listed here. |
 | `version` | `string` | version is the value of the operator’s payload based version indicator when it was last successfully processed |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions represents the available maintenance status of the sample imagestreams and templates.
@@ -81,7 +81,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : ConfigCondition captures various conditions of the Config as entries are processed.
@@ -122,7 +122,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified Config
   - `PUT`: replace status of the specified Config
 
-### /apis/samples.operator.openshift.io/v1/configs {#_apissamplesoperatoropenshiftiov1configs}
+### /apis/samples.operator.openshift.io/v1/configs {#_apissamples_operator_openshift_iov1configs}
 
 HTTP method
 : ```
@@ -190,7 +190,7 @@ Description
 | 202 - Accepted | [`Config`](/docs/rest_api/operator_apis/config-samples-operator-openshift-io-v1#config-samples-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/samples.operator.openshift.io/v1/configs/&#123;name&#125; {#_apissamplesoperatoropenshiftiov1configs_name}
+### /apis/samples.operator.openshift.io/v1/configs/&#123;name&#125; {#_apissamples_operator_openshift_iov1configsname}
 
 **Global path parameters**
 
@@ -294,7 +294,7 @@ Description
 | 201 - Created | [`Config`](/docs/rest_api/operator_apis/config-samples-operator-openshift-io-v1#config-samples-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/samples.operator.openshift.io/v1/configs/&#123;name&#125;/status {#_apissamplesoperatoropenshiftiov1configs_name_status}
+### /apis/samples.operator.openshift.io/v1/configs/&#123;name&#125;/status {#_apissamples_operator_openshift_iov1configsnamestatus}
 
 **Global path parameters**
 

@@ -68,7 +68,7 @@ Type
 | `readyReplicas` | `integer` | readyReplicas indicates how many replicas are ready and at the desired state |
 | `version` | `string` | version is the level this availability applies to |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions is a list of conditions and their status
@@ -78,7 +78,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : OperatorCondition is just the standard condition fields.
@@ -96,7 +96,7 @@ Type
 | `status` | `string` |  |
 | `type` | `string` |  |
 
-### .status.gatherStatus {#_statusgatherstatus}
+### .status.gatherStatus {#_status_gatherstatus}
 
 Description
 : gatherStatus provides basic information about the last Insights data gathering. When omitted, this means no data gathering has taken place yet.
@@ -113,7 +113,7 @@ Type
 | `lastGatherDuration` | `string` | lastGatherDuration is the total time taken to process all gatherers during the last gather event. |
 | `lastGatherTime` | `string` | lastGatherTime is the last time when Insights data gathering finished. An empty value means that no data has been gathered yet. |
 
-### .status.gatherStatus.gatherers {#_statusgatherstatusgatherers}
+### .status.gatherStatus.gatherers {#_status_gatherstatus_gatherers}
 
 Description
 : gatherers is a list of active gatherers (and their statuses) in the last gathering.
@@ -123,7 +123,7 @@ Type
   `array`
   ```
 
-### .status.gatherStatus.gatherers\[\] {#_statusgatherstatusgatherers}
+### .status.gatherStatus.gatherers\[\] {#_status_gatherstatus_gatherers_2}
 
 Description
 : gathererStatus represents information about a particular data gatherer.
@@ -145,7 +145,7 @@ Required
 | `lastGatherDuration` | `string` | lastGatherDuration represents the time spent gathering. |
 | `name` | `string` | name is the name of the gatherer. |
 
-### .status.gatherStatus.gatherers\[\].conditions {#_statusgatherstatusgatherersconditions}
+### .status.gatherStatus.gatherers\[\].conditions {#_status_gatherstatus_gatherers_conditions}
 
 Description
 : conditions provide details on the status of each gatherer.
@@ -155,7 +155,7 @@ Type
   `array`
   ```
 
-### .status.gatherStatus.gatherers\[\].conditions\[\] {#_statusgatherstatusgatherersconditions}
+### .status.gatherStatus.gatherers\[\].conditions\[\] {#_status_gatherstatus_gatherers_conditions_2}
 
 Description
 : Condition contains details for one aspect of the current state of this API Resource. --- This struct is intended for direct use as an array at the field path .status.conditions.  For example, type FooStatus struct&#123;     // Represents the observations of a foo’s current state.     // Known .status.conditions.type are: "Available", "Progressing", and "Degraded"     // +patchMergeKey=type     // +patchStrategy=merge     // +listType=map     // +listMapKey=type     Conditions \[\]metav1.Condition `json:"conditions,omitempty" patchStrategy:"merge" patchMergeKey:"type" protobuf:"bytes,1,rep,name=conditions"` // other fields &#125;
@@ -181,7 +181,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. --- Many .condition.type values are consistent across resources like Available, but because arbitrary conditions can be useful (see .node.status.conditions), the ability to deconflict is important. The regex it matches is (dns1123SubdomainFmt/)?(qualifiedNameFmt) |
 
-### .status.generations {#_statusgenerations}
+### .status.generations {#_status_generations}
 
 Description
 : generations are used to determine when an item needs to be reconciled or has changed in a way that needs a reaction.
@@ -191,7 +191,7 @@ Type
   `array`
   ```
 
-### .status.generations\[\] {#_statusgenerations}
+### .status.generations\[\] {#_status_generations_2}
 
 Description
 : GenerationStatus keeps track of the generation for a given resource so that decisions about forced updates can be made.
@@ -210,7 +210,7 @@ Type
 | `namespace` | `string` | namespace is where the thing you’re tracking is |
 | `resource` | `string` | resource is the resource type of the thing you’re tracking |
 
-### .status.insightsReport {#_statusinsightsreport}
+### .status.insightsReport {#_status_insightsreport}
 
 Description
 : insightsReport provides general Insights analysis results. When omitted, this means no data gathering has taken place yet.
@@ -226,7 +226,7 @@ Type
 | `healthChecks` | `array` | healthChecks provides basic information about active Insights health checks in a cluster. |
 | `healthChecks[]` | `object` | healthCheck represents an Insights health check attributes. |
 
-### .status.insightsReport.healthChecks {#_statusinsightsreporthealthchecks}
+### .status.insightsReport.healthChecks {#_status_insightsreport_healthchecks}
 
 Description
 : healthChecks provides basic information about active Insights health checks in a cluster.
@@ -236,7 +236,7 @@ Type
   `array`
   ```
 
-### .status.insightsReport.healthChecks\[\] {#_statusinsightsreporthealthchecks}
+### .status.insightsReport.healthChecks\[\] {#_status_insightsreport_healthchecks_2}
 
 Description
 : healthCheck represents an Insights health check attributes.
@@ -281,7 +281,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified InsightsOperator
   - `PUT`: replace status of the specified InsightsOperator
 
-### /apis/operator.openshift.io/v1/insightsoperators {#_apisoperatoropenshiftiov1insightsoperators}
+### /apis/operator.openshift.io/v1/insightsoperators {#_apisoperator_openshift_iov1insightsoperators}
 
 HTTP method
 : ```
@@ -349,7 +349,7 @@ Description
 | 202 - Accepted | [`InsightsOperator`](/docs/rest_api/operator_apis/insightsoperator-operator-openshift-io-v1#insightsoperator-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1/insightsoperators/&#123;name&#125; {#_apisoperatoropenshiftiov1insightsoperators_name}
+### /apis/operator.openshift.io/v1/insightsoperators/&#123;name&#125; {#_apisoperator_openshift_iov1insightsoperatorsname}
 
 **Global path parameters**
 
@@ -453,7 +453,7 @@ Description
 | 201 - Created | [`InsightsOperator`](/docs/rest_api/operator_apis/insightsoperator-operator-openshift-io-v1#insightsoperator-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1/insightsoperators/&#123;name&#125;/scale {#_apisoperatoropenshiftiov1insightsoperators_name_scale}
+### /apis/operator.openshift.io/v1/insightsoperators/&#123;name&#125;/scale {#_apisoperator_openshift_iov1insightsoperatorsnamescale}
 
 **Global path parameters**
 
@@ -533,7 +533,7 @@ Description
 | 201 - Created | [`Scale`](/docs/rest_api/autoscale_apis/scale-autoscaling-v1#scale-autoscaling-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1/insightsoperators/&#123;name&#125;/status {#_apisoperatoropenshiftiov1insightsoperators_name_status}
+### /apis/operator.openshift.io/v1/insightsoperators/&#123;name&#125;/status {#_apisoperator_openshift_iov1insightsoperatorsnamestatus}
 
 **Global path parameters**
 

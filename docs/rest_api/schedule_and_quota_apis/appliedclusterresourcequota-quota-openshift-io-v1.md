@@ -50,7 +50,7 @@ Required
 | `quota` | [`ResourceQuotaSpec`](/docs/rest_api/objects#io-k8s-api-core-v1-ResourceQuotaSpec) | quota defines the desired quota |
 | `selector` | `object` | ClusterResourceQuotaSelector is used to select projects.  At least one of LabelSelector or AnnotationSelector must present.  If only one is present, it is the only selection criteria.  If both are specified, the project must match both restrictions. |
 
-### .spec.selector {#_specselector}
+### .spec.selector {#_spec_selector}
 
 Description
 : ClusterResourceQuotaSelector is used to select projects.  At least one of LabelSelector or AnnotationSelector must present.  If only one is present, it is the only selection criteria.  If both are specified, the project must match both restrictions.
@@ -84,7 +84,7 @@ Required
 | `namespaces[]` | `object` | ResourceQuotaStatusByNamespace gives status for a particular project |
 | `total` | [`ResourceQuotaStatus`](/docs/rest_api/objects#io-k8s-api-core-v1-ResourceQuotaStatus) | total defines the actual enforced quota and its current usage across all projects |
 
-### .status.namespaces {#_statusnamespaces}
+### .status.namespaces {#_status_namespaces}
 
 Description
 : namespaces slices the usage by project.  This division allows for quick resolution of deletion reconciliation inside of a single project without requiring a recalculation across all projects.  This can be used to pull the deltas for a given project.
@@ -94,7 +94,7 @@ Type
   `array`
   ```
 
-### .status.namespaces\[\] {#_statusnamespaces}
+### .status.namespaces\[\] {#_status_namespaces_2}
 
 Description
 : ResourceQuotaStatusByNamespace gives status for a particular project
@@ -124,7 +124,7 @@ The following API endpoints are available:
 - `/apis/quota.openshift.io/v1/namespaces/{namespace}/appliedclusterresourcequotas/{name}`
   - `GET`: read the specified AppliedClusterResourceQuota
 
-### /apis/quota.openshift.io/v1/appliedclusterresourcequotas {#_apisquotaopenshiftiov1appliedclusterresourcequotas}
+### /apis/quota.openshift.io/v1/appliedclusterresourcequotas {#_apisquota_openshift_iov1appliedclusterresourcequotas}
 
 HTTP method
 : ```
@@ -143,7 +143,7 @@ Description
 | 200 - OK | [`AppliedClusterResourceQuotaList`](/docs/rest_api/objects#com-github-openshift-api-quota-v1-AppliedClusterResourceQuotaList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/quota.openshift.io/v1/namespaces/&#123;namespace&#125;/appliedclusterresourcequotas {#_apisquotaopenshiftiov1namespaces_namespace_appliedclusterresourcequotas}
+### /apis/quota.openshift.io/v1/namespaces/&#123;namespace&#125;/appliedclusterresourcequotas {#_apisquota_openshift_iov1namespacesnamespaceappliedclusterresourcequotas}
 
 HTTP method
 : ```
@@ -162,7 +162,7 @@ Description
 | 200 - OK | [`AppliedClusterResourceQuotaList`](/docs/rest_api/objects#com-github-openshift-api-quota-v1-AppliedClusterResourceQuotaList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/quota.openshift.io/v1/namespaces/&#123;namespace&#125;/appliedclusterresourcequotas/&#123;name&#125; {#_apisquotaopenshiftiov1namespaces_namespace_appliedclusterresourcequotas_name}
+### /apis/quota.openshift.io/v1/namespaces/&#123;namespace&#125;/appliedclusterresourcequotas/&#123;name&#125; {#_apisquota_openshift_iov1namespacesnamespaceappliedclusterresourcequotasname}
 
 **Global path parameters**
 

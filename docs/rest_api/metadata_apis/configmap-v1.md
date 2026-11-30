@@ -86,7 +86,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/&#123;namespace&#125;/configmaps {#_apiv1namespaces_namespace_configmaps}
+### /api/v1/namespaces/&#123;namespace&#125;/configmaps {#_apiv1namespacesnamespaceconfigmaps}
 
 HTTP method
 : ```
@@ -160,7 +160,7 @@ Description
 | 202 - Accepted | [`ConfigMap`](/docs/rest_api/metadata_apis/configmap-v1#configmap-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/namespaces/&#123;namespace&#125;/configmaps {#_apiv1watchnamespaces_namespace_configmaps}
+### /api/v1/watch/namespaces/&#123;namespace&#125;/configmaps {#_apiv1watchnamespacesnamespaceconfigmaps}
 
 HTTP method
 : ```
@@ -179,7 +179,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/&#123;namespace&#125;/configmaps/&#123;name&#125; {#_apiv1namespaces_namespace_configmaps_name}
+### /api/v1/namespaces/&#123;namespace&#125;/configmaps/&#123;name&#125; {#_apiv1namespacesnamespaceconfigmapsname}
 
 **Global path parameters**
 
@@ -284,7 +284,7 @@ Description
 | 201 - Created | [`ConfigMap`](/docs/rest_api/metadata_apis/configmap-v1#configmap-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/namespaces/&#123;namespace&#125;/configmaps/&#123;name&#125; {#_apiv1watchnamespaces_namespace_configmaps_name}
+### /api/v1/watch/namespaces/&#123;namespace&#125;/configmaps/&#123;name&#125; {#_apiv1watchnamespacesnamespaceconfigmapsname}
 
 **Global path parameters**
 

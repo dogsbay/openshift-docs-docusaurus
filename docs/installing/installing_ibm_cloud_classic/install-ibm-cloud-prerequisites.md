@@ -3,15 +3,15 @@ title: Prerequisites for installing a cluster on IBM Cloud(R) Bare Metal (Classi
 sidebar_position: 1
 ---
 
-# Prerequisites for installing a cluster on IBM Cloud(R) Bare Metal (Classic) {#install-ibm-cloud-prerequisites}
+# Prerequisites for installing a cluster on IBM Cloud® Bare Metal (Classic) {#install-ibm-cloud-prerequisites}
 
 <a id="install-ibm-cloud-prerequisites"></a>
 
-You can use installer-provisioned installation to install OpenShift Container Platform on IBM Cloud(R) Bare Metal (Classic) nodes. Review the prerequisites and requirements before you begin an installer-provisioned installation on IBM Cloud(R) nodes.
+You can use installer-provisioned installation to install OpenShift Container Platform on IBM Cloud® Bare Metal (Classic) nodes. Review the prerequisites and requirements before you begin an installer-provisioned installation on IBM Cloud® nodes.
 
 :::warning
 
-Red Hat supports Intelligent Platform Management Interface (IPMI) and PXE on the provisioning network only. Red Hat has not tested Red Fish, virtual media, or other complementary technologies such as Secure Boot on IBM Cloud(R) deployments. You must configure a provisioning network.
+Red Hat supports Intelligent Platform Management Interface (IPMI) and PXE on the provisioning network only. Red Hat has not tested Red Fish, virtual media, or other complementary technologies such as Secure Boot on IBM Cloud® deployments. You must configure a provisioning network.
 
 :::
 
@@ -24,19 +24,19 @@ Installer-provisioned installation of OpenShift Container Platform requires:
 
 ## About setting up IBM Cloud Bare Metal (Classic) infrastructure {#setting-up-ibm-cloud-infrastructure_install-ibm-cloud}
 
-To deploy an OpenShift Container Platform cluster on IBM Cloud(R) Bare Metal (Classic) infrastructure, you must provision the IBM Cloud(R) nodes and configure the supporting infrastructure. This includes setting up virtual networking and creating the bare-metal servers that make up the cluster.
+To deploy an OpenShift Container Platform cluster on IBM Cloud® Bare Metal (Classic) infrastructure, you must provision the IBM Cloud® nodes and configure the supporting infrastructure. This includes setting up virtual networking and creating the bare-metal servers that make up the cluster.
 
 :::warning
 
-Red Hat supports Intelligent Platform Management Interface (IPMI) and PXE on the `provisioning` network only. Red Hat has not tested Red Fish, virtual media, or other complementary technologies such as Secure Boot on IBM Cloud(R) deployments. You must configure a `provisioning` network.
+Red Hat supports Intelligent Platform Management Interface (IPMI) and PXE on the `provisioning` network only. Red Hat has not tested Red Fish, virtual media, or other complementary technologies such as Secure Boot on IBM Cloud® deployments. You must configure a `provisioning` network.
 
 :::
 
-You can customize IBM Cloud(R) nodes by using the IBM Cloud(R) API. When creating IBM Cloud(R) nodes, you must consider the following requirements.
+You can customize IBM Cloud® nodes by using the IBM Cloud® API. When creating IBM Cloud® nodes, you must consider the following requirements.
 
 ### Use one data center per cluster {#_use_one_data_center_per_cluster}
 
-All nodes in the OpenShift Container Platform cluster must run in the same IBM Cloud(R) data center.
+All nodes in the OpenShift Container Platform cluster must run in the same IBM Cloud® data center.
 
 ### Create public and private VLANs {#_create_public_and_private_vlans}
 
@@ -44,9 +44,9 @@ Create all nodes with a single public virtual LAN (VLAN) and a single private VL
 
 ### Ensure subnets have enough IP addresses {#_ensure_subnets_have_enough_ip_addresses}
 
-IBM Cloud(R) public VLAN subnets use a `/28` prefix by default, which provides 16 IP addresses. That is enough for a cluster consisting of three control plane nodes, four compute nodes, and two IP addresses for the API virtual IP (VIP) and Ingress VIP on the `baremetal` network. For larger clusters, you might need a smaller prefix.
+IBM Cloud® public VLAN subnets use a `/28` prefix by default, which provides 16 IP addresses. That is enough for a cluster consisting of three control plane nodes, four compute nodes, and two IP addresses for the API virtual IP (VIP) and Ingress VIP on the `baremetal` network. For larger clusters, you might need a smaller prefix.
 
-IBM Cloud(R) private VLAN subnets use a `/26` prefix by default, which provides 64 IP addresses. IBM Cloud(R) Bare Metal (Classic) uses private network IP addresses to access the Baseboard Management Controller (BMC) of each node. OpenShift Container Platform creates an additional subnet for the `provisioning` network. Network traffic for the `provisioning` network subnet routes through the private VLAN. For larger clusters, you might need a smaller prefix.
+IBM Cloud® private VLAN subnets use a `/26` prefix by default, which provides 64 IP addresses. IBM Cloud® Bare Metal (Classic) uses private network IP addresses to access the Baseboard Management Controller (BMC) of each node. OpenShift Container Platform creates an additional subnet for the `provisioning` network. Network traffic for the `provisioning` network subnet routes through the private VLAN. For larger clusters, you might need a smaller prefix.
 
 **IP addresses per prefix**
 
@@ -86,7 +86,7 @@ Enable PXE on the NIC used for the `provisioning` network and disable it on all 
 
 ### Configure canonical names {#_configure_canonical_names}
 
-Clients access the OpenShift Container Platform cluster nodes over the `baremetal` network. Configure IBM Cloud(R) subdomains or subzones where the canonical name extension is the cluster name.
+Clients access the OpenShift Container Platform cluster nodes over the `baremetal` network. Configure IBM Cloud® subdomains or subzones where the canonical name extension is the cluster name.
 
 ```
 <cluster_name>.<domain>
@@ -127,7 +127,7 @@ OpenShift Container Platform includes functionality that uses cluster membership
 
 :::warning
 
-After provisioning the IBM Cloud(R) nodes, you must create a DNS entry for the `api.<cluster_name>.<domain>` domain name on the external DNS because removing CoreDNS causes the local entry to disappear. Failure to create a DNS record for the `api.<cluster_name>.<domain>` domain name in the external DNS server prevents worker nodes from joining the cluster.
+After provisioning the IBM Cloud® nodes, you must create a DNS entry for the `api.<cluster_name>.<domain>` domain name on the external DNS because removing CoreDNS causes the local entry to disappear. Failure to create a DNS record for the `api.<cluster_name>.<domain>` domain name in the external DNS server prevents worker nodes from joining the cluster.
 
 :::
 
@@ -143,11 +143,11 @@ Define a consistent clock date and time format in each cluster node’s firmware
 
 ### Configure a DHCP server {#_configure_a_dhcp_server}
 
-IBM Cloud(R) Bare Metal (Classic) does not run DHCP on the public or private VLANs. After provisioning IBM Cloud(R) nodes, you must set up a DHCP server for the public VLAN, which corresponds to OpenShift Container Platform's `baremetal` network.
+IBM Cloud® Bare Metal (Classic) does not run DHCP on the public or private VLANs. After provisioning IBM Cloud® nodes, you must set up a DHCP server for the public VLAN, which corresponds to OpenShift Container Platform’s `baremetal` network.
 
 :::note
 
-The IP addresses allocated to each node do not need to match the IP addresses allocated by the IBM Cloud(R) Bare Metal (Classic) provisioning system.
+The IP addresses allocated to each node do not need to match the IP addresses allocated by the IBM Cloud® Bare Metal (Classic) provisioning system.
 
 :::
 
@@ -163,11 +163,11 @@ In the `install-config.yaml` file, add the `privilegelevel` parameter to the URL
 ipmi://<IP>:<port>?privilegelevel=OPERATOR
 ```
 
-Contact IBM Cloud(R) support to request that they increase the IPMI privileges to `ADMINISTRATOR` for each node.
+Contact IBM Cloud® support to request that they increase the IPMI privileges to `ADMINISTRATOR` for each node.
 
-### Create bare-metal servers {#_create_bare-metal_servers}
+### Create bare-metal servers {#_create_bare_metal_servers}
 
-Create bare-metal servers in the IBM Cloud(R) dashboard by navigating to **Create resource** → **Bare Metal Servers for Classic**.
+Create bare-metal servers in the IBM Cloud® dashboard by navigating to **Create resource** → **Bare Metal Servers for Classic**.
 
 You can also create bare-metal servers with the `ibmcloud` CLI utility. For example:
 
@@ -183,11 +183,11 @@ $ ibmcloud sl hardware create --hostname <SERVERNAME> \
 
 :::note
 
-IBM Cloud(R) servers might take 3-5 hours to become available.
+IBM Cloud® servers might take 3-5 hours to become available.
 
 :::
 
 **Additional resources**
 
-- [IBM Cloud(R) dashboard](https://cloud.ibm.com)
-- [Installing the standalone IBM Cloud(R) CLI](https://cloud.ibm.com/docs/cli?topic=cli-install-ibmcloud-cli)
+- [IBM Cloud® dashboard](https://cloud.ibm.com)
+- [Installing the standalone IBM Cloud® CLI](https://cloud.ibm.com/docs/cli?topic=cli-install-ibmcloud-cli)

@@ -50,7 +50,7 @@ Type
 | `requiredHSTSPolicies` | `array` | requiredHSTSPolicies specifies HSTS policies that are required to be set on newly created  or updated routes matching the domainPattern/s and namespaceSelector/s that are specified in the policy. Each requiredHSTSPolicy must have at least a domainPattern and a maxAge to validate a route HSTS Policy route annotation, and affect route admission.<br>A candidate route is checked for HSTS Policies if it has the HSTS Policy route annotation: "haproxy.router.openshift.io/hsts_header" E.g. haproxy.router.openshift.io/hsts_header: max-age=31536000;preload;includeSubDomains<br>- For each candidate route, if it matches a requiredHSTSPolicy domainPattern and optional namespaceSelector, then the maxAge, preloadPolicy, and includeSubdomainsPolicy must be valid to be admitted.  Otherwise, the route is rejected. - The first match, by domainPattern and optional namespaceSelector, in the ordering of the RequiredHSTSPolicies determines the route’s admission status. - If the candidate route doesn’t match any requiredHSTSPolicy domainPattern and optional namespaceSelector, then it may use any HSTS Policy annotation.<br>The HSTS policy configuration may be changed after routes have already been created. An update to a previously admitted route may then fail if the updated route does not conform to the updated HSTS policy configuration. However, changing the HSTS policy configuration will not cause a route that is already admitted to stop working.<br>Note that if there are no RequiredHSTSPolicies, any HSTS Policy annotation on the route is valid. |
 | `requiredHSTSPolicies[]` | `object` |  |
 
-### .spec.componentRoutes {#_speccomponentroutes}
+### .spec.componentRoutes {#_spec_componentroutes}
 
 Description
 : componentRoutes is an optional list of routes that are managed by OpenShift components that a cluster-admin is able to configure the hostname and serving certificate for. The namespace and name of each route in this list should match an existing entry in the status.componentRoutes list.
@@ -62,7 +62,7 @@ Type
   `array`
   ```
 
-### .spec.componentRoutes\[\] {#_speccomponentroutes}
+### .spec.componentRoutes\[\] {#_spec_componentroutes_2}
 
 Description
 : ComponentRouteSpec allows for configuration of a route’s hostname and serving certificate.
@@ -84,7 +84,7 @@ Required
 | `namespace` | `string` | namespace is the namespace of the route to customize.<br>The namespace and name of this componentRoute must match a corresponding entry in the list of status.componentRoutes if the route is to be customized. |
 | `servingCertKeyPairSecret` | `object` | servingCertKeyPairSecret is a reference to a secret of type `kubernetes.io/tls` in the openshift-config namespace. The serving cert/key pair must match and will be used by the operator to fulfill the intent of serving with this name. If the custom hostname uses the default routing suffix of the cluster, the Secret specification for a serving certificate will not be needed. |
 
-### .spec.componentRoutes\[\].servingCertKeyPairSecret {#_speccomponentroutesservingcertkeypairsecret}
+### .spec.componentRoutes\[\].servingCertKeyPairSecret {#_spec_componentroutes_servingcertkeypairsecret}
 
 Description
 : servingCertKeyPairSecret is a reference to a secret of type `kubernetes.io/tls` in the openshift-config namespace. The serving cert/key pair must match and will be used by the operator to fulfill the intent of serving with this name. If the custom hostname uses the default routing suffix of the cluster, the Secret specification for a serving certificate will not be needed.
@@ -101,7 +101,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced secret |
 
-### .spec.loadBalancer {#_specloadbalancer}
+### .spec.loadBalancer {#_spec_loadbalancer}
 
 Description
 : loadBalancer contains the load balancer details in general which are not only specific to the underlying infrastructure provider of the current cluster and are required for Ingress Controller to work on OpenShift.
@@ -115,7 +115,7 @@ Type
 | --- | --- | --- |
 | `platform` | `object` | platform holds configuration specific to the underlying infrastructure provider for the ingress load balancers. When omitted, this means the user has no opinion and the platform is left to choose reasonable defaults. These defaults are subject to change over time. |
 
-### .spec.loadBalancer.platform {#_specloadbalancerplatform}
+### .spec.loadBalancer.platform {#_spec_loadbalancer_platform}
 
 Description
 : platform holds configuration specific to the underlying infrastructure provider for the ingress load balancers. When omitted, this means the user has no opinion and the platform is left to choose reasonable defaults. These defaults are subject to change over time.
@@ -130,7 +130,7 @@ Type
 | `aws` | `object` | aws contains settings specific to the Amazon Web Services infrastructure provider. |
 | `type` | `string` | type is the underlying infrastructure provider for the cluster. Allowed values are "AWS", "Azure", "BareMetal", "GCP", "Libvirt", "OpenStack", "VSphere", "oVirt", "KubeVirt", "EquinixMetal", "PowerVS", "AlibabaCloud", "Nutanix" and "None". Individual components may not support all platforms, and must handle unrecognized platforms as None if they do not support that platform. |
 
-### .spec.loadBalancer.platform.aws {#_specloadbalancerplatformaws}
+### .spec.loadBalancer.platform.aws {#_spec_loadbalancer_platform_aws}
 
 Description
 : aws contains settings specific to the Amazon Web Services infrastructure provider.
@@ -147,7 +147,7 @@ Required
 | --- | --- | --- |
 | `type` | `string` | type allows user to set a load balancer type. When this field is set the default ingresscontroller will get created using the specified LBType. If this field is not set then the default ingress controller of LBType Classic will be created. Valid values are:<br>\* "Classic": A Classic Load Balancer that makes routing decisions at either   the transport layer (TCP/SSL) or the application layer (HTTP/HTTPS). See   the following for additional details:<br>    https://docs.aws.amazon.com/AmazonECS/latest/developerguide/load-balancer-types.html#clb<br>\* "NLB": A Network Load Balancer that makes routing decisions at the   transport layer (TCP/SSL). See the following for additional details:<br>    https://docs.aws.amazon.com/AmazonECS/latest/developerguide/load-balancer-types.html#nlb |
 
-### .spec.requiredHSTSPolicies {#_specrequiredhstspolicies}
+### .spec.requiredHSTSPolicies {#_spec_requiredhstspolicies}
 
 Description
 : requiredHSTSPolicies specifies HSTS policies that are required to be set on newly created  or updated routes matching the domainPattern/s and namespaceSelector/s that are specified in the policy. Each requiredHSTSPolicy must have at least a domainPattern and a maxAge to validate a route HSTS Policy route annotation, and affect route admission.
@@ -167,7 +167,7 @@ Type
   `array`
   ```
 
-### .spec.requiredHSTSPolicies\[\] {#_specrequiredhstspolicies}
+### .spec.requiredHSTSPolicies\[\] {#_spec_requiredhstspolicies_2}
 
 Description
 
@@ -187,7 +187,7 @@ Required
 | `namespaceSelector` | `object` | namespaceSelector specifies a label selector such that the policy applies only to those routes that are in namespaces with labels that match the selector, and are in one of the DomainPatterns. Defaults to the empty LabelSelector, which matches everything. |
 | `preloadPolicy` | `string` | preloadPolicy directs the client to include hosts in its host preload list so that it never needs to do an initial load to get the HSTS header (note that this is not defined in RFC 6797 and is therefore client implementation-dependent). |
 
-### .spec.requiredHSTSPolicies\[\].maxAge {#_specrequiredhstspoliciesmaxage}
+### .spec.requiredHSTSPolicies\[\].maxAge {#_spec_requiredhstspolicies_maxage}
 
 Description
 : maxAge is the delta time range in seconds during which hosts are regarded as HSTS hosts. If set to 0, it negates the effect, and hosts are removed as HSTS hosts. If set to 0 and includeSubdomains is specified, all subdomains of the host are also removed as HSTS hosts. maxAge is a time-to-live value, and if this policy is not refreshed on a client, the HSTS policy will eventually expire on that client.
@@ -202,7 +202,7 @@ Type
 | `largestMaxAge` | `integer` | The largest allowed value (in seconds) of the RequiredHSTSPolicy max-age This value can be left unspecified, in which case no upper limit is enforced. |
 | `smallestMaxAge` | `integer` | The smallest allowed value (in seconds) of the RequiredHSTSPolicy max-age Setting max-age=0 allows the deletion of an existing HSTS header from a host.  This is a necessary tool for administrators to quickly correct mistakes. This value can be left unspecified, in which case no lower limit is enforced. |
 
-### .spec.requiredHSTSPolicies\[\].namespaceSelector {#_specrequiredhstspoliciesnamespaceselector}
+### .spec.requiredHSTSPolicies\[\].namespaceSelector {#_spec_requiredhstspolicies_namespaceselector}
 
 Description
 : namespaceSelector specifies a label selector such that the policy applies only to those routes that are in namespaces with labels that match the selector, and are in one of the DomainPatterns. Defaults to the empty LabelSelector, which matches everything.
@@ -218,7 +218,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of &#123;key,value&#125; pairs. A single &#123;key,value&#125; in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.requiredHSTSPolicies\[\].namespaceSelector.matchExpressions {#_specrequiredhstspoliciesnamespaceselectormatchexpressions}
+### .spec.requiredHSTSPolicies\[\].namespaceSelector.matchExpressions {#_spec_requiredhstspolicies_namespaceselector_matchexpressions}
 
 Description
 : matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -228,7 +228,7 @@ Type
   `array`
   ```
 
-### .spec.requiredHSTSPolicies\[\].namespaceSelector.matchExpressions\[\] {#_specrequiredhstspoliciesnamespaceselectormatchexpressions}
+### .spec.requiredHSTSPolicies\[\].namespaceSelector.matchExpressions\[\] {#_spec_requiredhstspolicies_namespaceselector_matchexpressions_2}
 
 Description
 : A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values.
@@ -264,7 +264,7 @@ Type
 | `componentRoutes[]` | `object` | ComponentRouteStatus contains information allowing configuration of a route’s hostname and serving certificate. |
 | `defaultPlacement` | `string` | defaultPlacement is set at installation time to control which nodes will host the ingress router pods by default. The options are control-plane nodes or worker nodes.<br>This field works by dictating how the Cluster Ingress Operator will consider unset replicas and nodePlacement fields in IngressController resources when creating the corresponding Deployments.<br>See the documentation for the IngressController replicas and nodePlacement fields for more information.<br>When omitted, the default value is Workers |
 
-### .status.componentRoutes {#_statuscomponentroutes}
+### .status.componentRoutes {#_status_componentroutes}
 
 Description
 : componentRoutes is where participating operators place the current route status for routes whose hostnames and serving certificates can be customized by the cluster-admin.
@@ -274,7 +274,7 @@ Type
   `array`
   ```
 
-### .status.componentRoutes\[\] {#_statuscomponentroutes}
+### .status.componentRoutes\[\] {#_status_componentroutes_2}
 
 Description
 : ComponentRouteStatus contains information allowing configuration of a route’s hostname and serving certificate.
@@ -302,7 +302,7 @@ Required
 | `relatedObjects` | `array` | relatedObjects is a list of resources which are useful when debugging or inspecting how spec.componentRoutes is applied. |
 | `relatedObjects[]` | `object` | ObjectReference contains enough information to let you inspect or modify the referred object. |
 
-### .status.componentRoutes\[\].conditions {#_statuscomponentroutesconditions}
+### .status.componentRoutes\[\].conditions {#_status_componentroutes_conditions}
 
 Description
 : conditions are used to communicate the state of the componentRoutes entry.
@@ -320,7 +320,7 @@ Type
   `array`
   ```
 
-### .status.componentRoutes\[\].conditions\[\] {#_statuscomponentroutesconditions}
+### .status.componentRoutes\[\].conditions\[\] {#_status_componentroutes_conditions_2}
 
 Description
 : Condition contains details for one aspect of the current state of this API Resource.
@@ -346,7 +346,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.componentRoutes\[\].relatedObjects {#_statuscomponentroutesrelatedobjects}
+### .status.componentRoutes\[\].relatedObjects {#_status_componentroutes_relatedobjects}
 
 Description
 : relatedObjects is a list of resources which are useful when debugging or inspecting how spec.componentRoutes is applied.
@@ -356,7 +356,7 @@ Type
   `array`
   ```
 
-### .status.componentRoutes\[\].relatedObjects\[\] {#_statuscomponentroutesrelatedobjects}
+### .status.componentRoutes\[\].relatedObjects\[\] {#_status_componentroutes_relatedobjects_2}
 
 Description
 : ObjectReference contains enough information to let you inspect or modify the referred object.
@@ -396,7 +396,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified Ingress
   - `PUT`: replace status of the specified Ingress
 
-### /apis/config.openshift.io/v1/ingresses {#_apisconfigopenshiftiov1ingresses}
+### /apis/config.openshift.io/v1/ingresses {#_apisconfig_openshift_iov1ingresses}
 
 HTTP method
 : ```
@@ -464,7 +464,7 @@ Description
 | 202 - Accepted | [`Ingress`](/docs/rest_api/config_apis/ingress-config-openshift-io-v1#ingress-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/ingresses/&#123;name&#125; {#_apisconfigopenshiftiov1ingresses_name}
+### /apis/config.openshift.io/v1/ingresses/&#123;name&#125; {#_apisconfig_openshift_iov1ingressesname}
 
 **Global path parameters**
 
@@ -568,7 +568,7 @@ Description
 | 201 - Created | [`Ingress`](/docs/rest_api/config_apis/ingress-config-openshift-io-v1#ingress-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/ingresses/&#123;name&#125;/status {#_apisconfigopenshiftiov1ingresses_name_status}
+### /apis/config.openshift.io/v1/ingresses/&#123;name&#125;/status {#_apisconfig_openshift_iov1ingressesnamestatus}
 
 **Global path parameters**
 

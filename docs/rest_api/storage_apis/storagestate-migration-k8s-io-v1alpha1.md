@@ -39,7 +39,7 @@ Type
 | --- | --- | --- |
 | `resource` | `object` | The resource this storageState is about. |
 
-### .spec.resource {#_specresource}
+### .spec.resource {#_spec_resource}
 
 Description
 : The resource this storageState is about.
@@ -88,7 +88,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified StorageState
   - `PUT`: replace status of the specified StorageState
 
-### /apis/migration.k8s.io/v1alpha1/storagestates {#_apismigrationk8siov1alpha1storagestates}
+### /apis/migration.k8s.io/v1alpha1/storagestates {#_apismigration_k8s_iov1alpha1storagestates}
 
 HTTP method
 : ```
@@ -156,7 +156,7 @@ Description
 | 202 - Accepted | [`StorageState`](/docs/rest_api/storage_apis/storagestate-migration-k8s-io-v1alpha1#storagestate-migration-k8s-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/migration.k8s.io/v1alpha1/storagestates/&#123;name&#125; {#_apismigrationk8siov1alpha1storagestates_name}
+### /apis/migration.k8s.io/v1alpha1/storagestates/&#123;name&#125; {#_apismigration_k8s_iov1alpha1storagestatesname}
 
 **Global path parameters**
 
@@ -260,7 +260,7 @@ Description
 | 201 - Created | [`StorageState`](/docs/rest_api/storage_apis/storagestate-migration-k8s-io-v1alpha1#storagestate-migration-k8s-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/migration.k8s.io/v1alpha1/storagestates/&#123;name&#125;/status {#_apismigrationk8siov1alpha1storagestates_name_status}
+### /apis/migration.k8s.io/v1alpha1/storagestates/&#123;name&#125;/status {#_apismigration_k8s_iov1alpha1storagestatesnamestatus}
 
 **Global path parameters**
 

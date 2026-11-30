@@ -7,7 +7,7 @@ sidebar_position: 1
 
 <a id="metadata-apis"></a>
 
-## APIRequestCount \[apiserver.openshift.io/v1\] {#_apirequestcount_apiserveropenshiftiov1}
+## APIRequestCount \[apiserver.openshift.io/v1\] {#_apirequestcount_apiserver_openshift_iov1}
 
 Description
 : APIRequestCount tracks requests made to an API. The instance name must be of the form `resource.version.group`, matching the resource. Compatibility level 1: Stable within a major release for a minimum of 12 months or 3 minor releases (whichever is longer).
@@ -57,7 +57,7 @@ Type
   `object`
   ```
 
-## Event \[events.k8s.io/v1\] {#_event_eventsk8siov1}
+## Event \[events.k8s.io/v1\] {#_event_events_k8s_iov1}
 
 Description
 : Event is a report of an event somewhere in the cluster. It generally denotes some state change in the system. Events have a limited retention time and triggers and messages may evolve with time.  Event consumers should not rely on the timing of an event with a given Reason reflecting a consistent underlying trigger, or the continued existence of events with that Reason.  Events should be treated as informative, best-effort, supplemental data.
@@ -77,7 +77,7 @@ Type
   `object`
   ```
 
-## Lease \[coordination.k8s.io/v1\] {#_lease_coordinationk8siov1}
+## Lease \[coordination.k8s.io/v1\] {#_lease_coordination_k8s_iov1}
 
 Description
 : Lease defines a lease concept.

@@ -44,7 +44,7 @@ Required
 | `allocations{}` | `object` | IPAllocation represents metadata about the pod/container owner of a specific IP |
 | `range` | `string` | Range is a RFC 4632/4291-style string that represents an IP address and prefix length in CIDR notation |
 
-### .spec.allocations {#_specallocations}
+### .spec.allocations {#_spec_allocations}
 
 Description
 : Allocations is the set of allocated IPs for the given range. Its&#96; indices are a direct mapping to the IP with the same index/offset for the pool’s range.
@@ -54,7 +54,7 @@ Type
   `object`
   ```
 
-### .spec.allocations&#123;&#125; {#_specallocations}
+### .spec.allocations&#123;&#125; {#_spec_allocations_2}
 
 Description
 : IPAllocation represents metadata about the pod/container owner of a specific IP
@@ -90,7 +90,7 @@ The following API endpoints are available:
   - `PATCH`: partially update the specified IPPool
   - `PUT`: replace the specified IPPool
 
-### /apis/whereabouts.cni.cncf.io/v1alpha1/ippools {#_apiswhereaboutscnicncfiov1alpha1ippools}
+### /apis/whereabouts.cni.cncf.io/v1alpha1/ippools {#_apiswhereabouts_cni_cncf_iov1alpha1ippools}
 
 HTTP method
 : ```
@@ -109,7 +109,7 @@ Description
 | 200 - OK | [`IPPoolList`](/docs/rest_api/objects#io-cncf-cni-whereabouts-v1alpha1-IPPoolList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/whereabouts.cni.cncf.io/v1alpha1/namespaces/&#123;namespace&#125;/ippools {#_apiswhereaboutscnicncfiov1alpha1namespaces_namespace_ippools}
+### /apis/whereabouts.cni.cncf.io/v1alpha1/namespaces/&#123;namespace&#125;/ippools {#_apiswhereabouts_cni_cncf_iov1alpha1namespacesnamespaceippools}
 
 HTTP method
 : ```
@@ -177,7 +177,7 @@ Description
 | 202 - Accepted | [`IPPool`](/docs/rest_api/network_apis/ippool-whereabouts-cni-cncf-io-v1alpha1#ippool-whereabouts-cni-cncf-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/whereabouts.cni.cncf.io/v1alpha1/namespaces/&#123;namespace&#125;/ippools/&#123;name&#125; {#_apiswhereaboutscnicncfiov1alpha1namespaces_namespace_ippools_name}
+### /apis/whereabouts.cni.cncf.io/v1alpha1/namespaces/&#123;namespace&#125;/ippools/&#123;name&#125; {#_apiswhereabouts_cni_cncf_iov1alpha1namespacesnamespaceippoolsname}
 
 **Global path parameters**
 

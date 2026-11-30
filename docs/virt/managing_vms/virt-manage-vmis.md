@@ -71,7 +71,7 @@ You can search for standalone virtual machine instances (VMIs) from the search b
 2. In the search bar at the top of the page, type a VM name, label, or IP address.
 3. In the suggestions list, choose one of the following options:
    - Click a VM name to open its details page.
-   - Click **All search results found for ...** to view results on a dedicated page.
+   - Click **All search results found for …​** to view results on a dedicated page.
    - Click a related suggestion to prefill search filters.
 4. Optional: To open advanced search options, click the sliders icon next to the search bar. Expand the **Details** section and specify one or more of the available filters: **Name**, **Project**, **Description**, **Labels**, **Date created**, **vCPU**, and **Memory**.
 5. Optional: Expand the **Network** section and enter an IP address to filter by.

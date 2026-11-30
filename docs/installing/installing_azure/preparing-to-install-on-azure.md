@@ -13,7 +13,7 @@ The default installation type uses installer-provisioned infrastructure, where t
 
 You can also install OpenShift Container Platform on infrastructure that you provision. If you do not use infrastructure that the installation program provisions, you must manage and support the cluster resources yourself.
 
-## Installing a cluster on installer-provisioned infrastructure {#_installing_a_cluster_on_installer-provisioned_infrastructure}
+## Installing a cluster on installer-provisioned infrastructure {#_installing_a_cluster_on_installer_provisioned_infrastructure}
 
 You can install a cluster on Microsoft Azure infrastructure that is provisioned by the OpenShift Container Platform installation program, by using one of the following methods:
 

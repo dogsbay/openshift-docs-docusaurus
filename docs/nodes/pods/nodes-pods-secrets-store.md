@@ -9,7 +9,7 @@ sidebar_position: 8
 
 As an alternative to using `secret` objects to provide sensitive information, such as passwords and user names, to applications, you can use an external secret management system to store the information. You can then use the Secrets Store CSI Driver Operator to access the information and mount the secret content as a pod volume. Using an external secret store protects information that you do not want developers to have and can be more secure than `secret` objects.
 
-## About the Secrets Store CSI Driver Operator {#_about_the_secrets_store_operator}
+## About the Secrets Store CSI Driver Operator {#_about_the_secrets_store_csi_driver_operator}
 
 The Secrets Store CSI Driver Operator mounts secrets from external secret management systems, such as Azure Key Vault, into pods by using a provider plugin. The secrets do not persist on the system after pod termination.
 

@@ -48,7 +48,7 @@ Required
 | `configs` | `array` | configs is a list of sequentially evaluated alert relabel configs. |
 | `configs[]` | `object` | RelabelConfig allows dynamic rewriting of label sets for alerts. See Prometheus documentation: - https://prometheus.io/docs/prometheus/latest/configuration/configuration/#alert_relabel_configs - https://prometheus.io/docs/prometheus/latest/configuration/configuration/#relabel_config |
 
-### .spec.configs {#_specconfigs}
+### .spec.configs {#_spec_configs}
 
 Description
 : configs is a list of sequentially evaluated alert relabel configs.
@@ -58,7 +58,7 @@ Type
   `array`
   ```
 
-### .spec.configs\[\] {#_specconfigs}
+### .spec.configs\[\] {#_spec_configs_2}
 
 Description
 : RelabelConfig allows dynamic rewriting of label sets for alerts. See Prometheus documentation:
@@ -96,7 +96,7 @@ Type
 | `conditions` | `array` | conditions contains details on the state of the AlertRelabelConfig, may be empty. |
 | `conditions[]` | `object` | Condition contains details for one aspect of the current state of this API Resource. |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions contains details on the state of the AlertRelabelConfig, may be empty.
@@ -106,7 +106,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : Condition contains details for one aspect of the current state of this API Resource.
@@ -152,7 +152,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified AlertRelabelConfig
   - `PUT`: replace status of the specified AlertRelabelConfig
 
-### /apis/monitoring.openshift.io/v1/alertrelabelconfigs {#_apismonitoringopenshiftiov1alertrelabelconfigs}
+### /apis/monitoring.openshift.io/v1/alertrelabelconfigs {#_apismonitoring_openshift_iov1alertrelabelconfigs}
 
 HTTP method
 : ```
@@ -171,7 +171,7 @@ Description
 | 200 - OK | [`AlertRelabelConfigList`](/docs/rest_api/objects#io-openshift-monitoring-v1-AlertRelabelConfigList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/monitoring.openshift.io/v1/namespaces/&#123;namespace&#125;/alertrelabelconfigs {#_apismonitoringopenshiftiov1namespaces_namespace_alertrelabelconfigs}
+### /apis/monitoring.openshift.io/v1/namespaces/&#123;namespace&#125;/alertrelabelconfigs {#_apismonitoring_openshift_iov1namespacesnamespacealertrelabelconfigs}
 
 HTTP method
 : ```
@@ -239,7 +239,7 @@ Description
 | 202 - Accepted | [`AlertRelabelConfig`](/docs/rest_api/monitoring_apis/alertrelabelconfig-monitoring-openshift-io-v1#alertrelabelconfig-monitoring-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/monitoring.openshift.io/v1/namespaces/&#123;namespace&#125;/alertrelabelconfigs/&#123;name&#125; {#_apismonitoringopenshiftiov1namespaces_namespace_alertrelabelconfigs_name}
+### /apis/monitoring.openshift.io/v1/namespaces/&#123;namespace&#125;/alertrelabelconfigs/&#123;name&#125; {#_apismonitoring_openshift_iov1namespacesnamespacealertrelabelconfigsname}
 
 **Global path parameters**
 
@@ -343,7 +343,7 @@ Description
 | 201 - Created | [`AlertRelabelConfig`](/docs/rest_api/monitoring_apis/alertrelabelconfig-monitoring-openshift-io-v1#alertrelabelconfig-monitoring-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/monitoring.openshift.io/v1/namespaces/&#123;namespace&#125;/alertrelabelconfigs/&#123;name&#125;/status {#_apismonitoringopenshiftiov1namespaces_namespace_alertrelabelconfigs_name_status}
+### /apis/monitoring.openshift.io/v1/namespaces/&#123;namespace&#125;/alertrelabelconfigs/&#123;name&#125;/status {#_apismonitoring_openshift_iov1namespacesnamespacealertrelabelconfigsnamestatus}
 
 **Global path parameters**
 

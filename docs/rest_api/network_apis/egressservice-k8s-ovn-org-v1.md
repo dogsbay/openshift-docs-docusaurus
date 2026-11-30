@@ -41,7 +41,7 @@ Type
 | `nodeSelector` | `object` | Allows limiting the nodes that can be selected to handle the service’s traffic when sourceIPBy=LoadBalancerIP. When present only a node whose labels match the specified selectors can be selected for handling the service’s traffic. When it is not specified any node in the cluster can be chosen to manage the service’s traffic. |
 | `sourceIPBy` | `string` | Determines the source IP of egress traffic originating from the pods backing the LoadBalancer Service. When `LoadBalancerIP` the source IP is set to its LoadBalancer ingress IP. When `Network` the source IP is set according to the interface of the Network, leveraging the masquerade rules that are already in place. Typically these rules specify SNAT to the IP of the outgoing interface, which means the packet will typically leave with the IP of the node. |
 
-### .spec.nodeSelector {#_specnodeselector}
+### .spec.nodeSelector {#_spec_nodeselector}
 
 Description
 : Allows limiting the nodes that can be selected to handle the service’s traffic when sourceIPBy=LoadBalancerIP. When present only a node whose labels match the specified selectors can be selected for handling the service’s traffic. When it is not specified any node in the cluster can be chosen to manage the service’s traffic.
@@ -57,7 +57,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of &#123;key,value&#125; pairs. A single &#123;key,value&#125; in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.nodeSelector.matchExpressions {#_specnodeselectormatchexpressions}
+### .spec.nodeSelector.matchExpressions {#_spec_nodeselector_matchexpressions}
 
 Description
 : matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -67,7 +67,7 @@ Type
   `array`
   ```
 
-### .spec.nodeSelector.matchExpressions\[\] {#_specnodeselectormatchexpressions}
+### .spec.nodeSelector.matchExpressions\[\] {#_spec_nodeselector_matchexpressions_2}
 
 Description
 : A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values.
@@ -124,7 +124,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified EgressService
   - `PUT`: replace status of the specified EgressService
 
-### /apis/k8s.ovn.org/v1/egressservices {#_apisk8sovnorgv1egressservices}
+### /apis/k8s.ovn.org/v1/egressservices {#_apisk8s_ovn_orgv1egressservices}
 
 HTTP method
 : ```
@@ -143,7 +143,7 @@ Description
 | 200 - OK | [`EgressServiceList`](/docs/rest_api/objects#org-ovn-k8s-v1-EgressServiceList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.ovn.org/v1/namespaces/&#123;namespace&#125;/egressservices {#_apisk8sovnorgv1namespaces_namespace_egressservices}
+### /apis/k8s.ovn.org/v1/namespaces/&#123;namespace&#125;/egressservices {#_apisk8s_ovn_orgv1namespacesnamespaceegressservices}
 
 HTTP method
 : ```
@@ -211,7 +211,7 @@ Description
 | 202 - Accepted | [`EgressService`](/docs/rest_api/network_apis/egressservice-k8s-ovn-org-v1#egressservice-k8s-ovn-org-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.ovn.org/v1/namespaces/&#123;namespace&#125;/egressservices/&#123;name&#125; {#_apisk8sovnorgv1namespaces_namespace_egressservices_name}
+### /apis/k8s.ovn.org/v1/namespaces/&#123;namespace&#125;/egressservices/&#123;name&#125; {#_apisk8s_ovn_orgv1namespacesnamespaceegressservicesname}
 
 **Global path parameters**
 
@@ -315,7 +315,7 @@ Description
 | 201 - Created | [`EgressService`](/docs/rest_api/network_apis/egressservice-k8s-ovn-org-v1#egressservice-k8s-ovn-org-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.ovn.org/v1/namespaces/&#123;namespace&#125;/egressservices/&#123;name&#125;/status {#_apisk8sovnorgv1namespaces_namespace_egressservices_name_status}
+### /apis/k8s.ovn.org/v1/namespaces/&#123;namespace&#125;/egressservices/&#123;name&#125;/status {#_apisk8s_ovn_orgv1namespacesnamespaceegressservicesnamestatus}
 
 **Global path parameters**
 

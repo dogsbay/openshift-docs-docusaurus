@@ -7,7 +7,7 @@ sidebar_position: 1
 
 <a id="autoscale-apis"></a>
 
-## ClusterAutoscaler \[autoscaling.openshift.io/v1\] {#_clusterautoscaler_autoscalingopenshiftiov1}
+## ClusterAutoscaler \[autoscaling.openshift.io/v1\] {#_clusterautoscaler_autoscaling_openshift_iov1}
 
 Description
 : ClusterAutoscaler is the Schema for the clusterautoscalers API
@@ -17,7 +17,7 @@ Type
   `object`
   ```
 
-## MachineAutoscaler \[autoscaling.openshift.io/v1beta1\] {#_machineautoscaler_autoscalingopenshiftiov1beta1}
+## MachineAutoscaler \[autoscaling.openshift.io/v1beta1\] {#_machineautoscaler_autoscaling_openshift_iov1beta1}
 
 Description
 : MachineAutoscaler is the Schema for the machineautoscalers API

@@ -61,7 +61,7 @@ Required
 | `networkInterface` | `object` | Specification of interface to create/use. The default is macvlan. Currently only macvlan is supported. |
 | `redirect` | `object` | redirect represents the configuration parameters specific to redirect mode. |
 
-### .spec.addresses {#_specaddresses}
+### .spec.addresses {#_spec_addresses}
 
 Description
 : List of IP addresses to configure on the pod’s secondary interface.
@@ -71,7 +71,7 @@ Type
   `array`
   ```
 
-### .spec.addresses\[\] {#_specaddresses}
+### .spec.addresses\[\] {#_spec_addresses_2}
 
 Description
 : EgressRouterAddress contains a pair of IP CIDR and gateway to be configured on the router’s interface
@@ -89,7 +89,7 @@ Required
 | `gateway` | `string` | IP address of the next-hop gateway, if it cannot be automatically determined. Can be IPv4 or IPv6. |
 | `ip` | `string` | ip is the address to configure on the router’s interface. Can be IPv4 or IPv6. |
 
-### .spec.networkInterface {#_specnetworkinterface}
+### .spec.networkInterface {#_spec_networkinterface}
 
 Description
 : Specification of interface to create/use. The default is macvlan. Currently only macvlan is supported.
@@ -103,7 +103,7 @@ Type
 | --- | --- | --- |
 | `macvlan` | `object` | Arguments specific to the interfaceType macvlan |
 
-### .spec.networkInterface.macvlan {#_specnetworkinterfacemacvlan}
+### .spec.networkInterface.macvlan {#_spec_networkinterface_macvlan}
 
 Description
 : Arguments specific to the interfaceType macvlan
@@ -121,7 +121,7 @@ Required
 | `master` | `string` | Name of the master interface. Need not be specified if it can be inferred from the IP address. |
 | `mode` | `string` | mode depicts the mode that is used for the macvlan interface; one of Bridge\|Private\|VEPA\|Passthru. The default mode is "Bridge". |
 
-### .spec.redirect {#_specredirect}
+### .spec.redirect {#_spec_redirect}
 
 Description
 : redirect represents the configuration parameters specific to redirect mode.
@@ -137,7 +137,7 @@ Type
 | `redirectRules` | `array` | List of L4RedirectRules that define the DNAT redirection from the pod to the destination in redirect mode. |
 | `redirectRules[]` | `object` | L4RedirectRule defines a DNAT redirection from a given port to a destination IP and port. |
 
-### .spec.redirect.redirectRules {#_specredirectredirectrules}
+### .spec.redirect.redirectRules {#_spec_redirect_redirectrules}
 
 Description
 : List of L4RedirectRules that define the DNAT redirection from the pod to the destination in redirect mode.
@@ -147,7 +147,7 @@ Type
   `array`
   ```
 
-### .spec.redirect.redirectRules\[\] {#_specredirectredirectrules}
+### .spec.redirect.redirectRules\[\] {#_spec_redirect_redirectrules_2}
 
 Description
 : L4RedirectRule defines a DNAT redirection from a given port to a destination IP and port.
@@ -187,7 +187,7 @@ Required
 | `conditions` | `array` | Observed status of the egress router |
 | `conditions[]` | `object` | EgressRouterStatusCondition represents the state of the egress router’s managed and monitored components. |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : Observed status of the egress router
@@ -197,7 +197,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : EgressRouterStatusCondition represents the state of the egress router’s managed and monitored components.
@@ -239,7 +239,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified EgressRouter
   - `PUT`: replace status of the specified EgressRouter
 
-### /apis/network.operator.openshift.io/v1/egressrouters {#_apisnetworkoperatoropenshiftiov1egressrouters}
+### /apis/network.operator.openshift.io/v1/egressrouters {#_apisnetwork_operator_openshift_iov1egressrouters}
 
 HTTP method
 : ```
@@ -258,7 +258,7 @@ Description
 | 200 - OK | [`EgressRouterList`](/docs/rest_api/objects#io-openshift-operator-network-v1-EgressRouterList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/network.operator.openshift.io/v1/namespaces/&#123;namespace&#125;/egressrouters {#_apisnetworkoperatoropenshiftiov1namespaces_namespace_egressrouters}
+### /apis/network.operator.openshift.io/v1/namespaces/&#123;namespace&#125;/egressrouters {#_apisnetwork_operator_openshift_iov1namespacesnamespaceegressrouters}
 
 HTTP method
 : ```
@@ -326,7 +326,7 @@ Description
 | 202 - Accepted | [`EgressRouter`](/docs/rest_api/network_apis/egressrouter-network-operator-openshift-io-v1#egressrouter-network-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/network.operator.openshift.io/v1/namespaces/&#123;namespace&#125;/egressrouters/&#123;name&#125; {#_apisnetworkoperatoropenshiftiov1namespaces_namespace_egressrouters_name}
+### /apis/network.operator.openshift.io/v1/namespaces/&#123;namespace&#125;/egressrouters/&#123;name&#125; {#_apisnetwork_operator_openshift_iov1namespacesnamespaceegressroutersname}
 
 **Global path parameters**
 
@@ -430,7 +430,7 @@ Description
 | 201 - Created | [`EgressRouter`](/docs/rest_api/network_apis/egressrouter-network-operator-openshift-io-v1#egressrouter-network-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/network.operator.openshift.io/v1/namespaces/&#123;namespace&#125;/egressrouters/&#123;name&#125;/status {#_apisnetworkoperatoropenshiftiov1namespaces_namespace_egressrouters_name_status}
+### /apis/network.operator.openshift.io/v1/namespaces/&#123;namespace&#125;/egressrouters/&#123;name&#125;/status {#_apisnetwork_operator_openshift_iov1namespacesnamespaceegressroutersnamestatus}
 
 **Global path parameters**
 

@@ -47,7 +47,7 @@ Type
 | `policy` | `object` | DEPRECATED: the scheduler Policy API has been deprecated and will be removed in a future release. policy is a reference to a ConfigMap containing scheduler policy which has user specified predicates and priorities. If this ConfigMap is not available scheduler will default to use DefaultAlgorithmProvider. The namespace for this configmap is openshift-config. |
 | `profile` | `string` | profile sets which scheduling profile should be set in order to configure scheduling decisions for new pods.<br>Valid values are "LowNodeUtilization", "HighNodeUtilization", "NoScoring" Defaults to "LowNodeUtilization" |
 
-### .spec.policy {#_specpolicy}
+### .spec.policy {#_spec_policy}
 
 Description
 : DEPRECATED: the scheduler Policy API has been deprecated and will be removed in a future release. policy is a reference to a ConfigMap containing scheduler policy which has user specified predicates and priorities. If this ConfigMap is not available scheduler will default to use DefaultAlgorithmProvider. The namespace for this configmap is openshift-config.
@@ -92,7 +92,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified Scheduler
   - `PUT`: replace status of the specified Scheduler
 
-### /apis/config.openshift.io/v1/schedulers {#_apisconfigopenshiftiov1schedulers}
+### /apis/config.openshift.io/v1/schedulers {#_apisconfig_openshift_iov1schedulers}
 
 HTTP method
 : ```
@@ -160,7 +160,7 @@ Description
 | 202 - Accepted | [`Scheduler`](/docs/rest_api/config_apis/scheduler-config-openshift-io-v1#scheduler-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/schedulers/&#123;name&#125; {#_apisconfigopenshiftiov1schedulers_name}
+### /apis/config.openshift.io/v1/schedulers/&#123;name&#125; {#_apisconfig_openshift_iov1schedulersname}
 
 **Global path parameters**
 
@@ -264,7 +264,7 @@ Description
 | 201 - Created | [`Scheduler`](/docs/rest_api/config_apis/scheduler-config-openshift-io-v1#scheduler-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/schedulers/&#123;name&#125;/status {#_apisconfigopenshiftiov1schedulers_name_status}
+### /apis/config.openshift.io/v1/schedulers/&#123;name&#125;/status {#_apisconfig_openshift_iov1schedulersnamestatus}
 
 **Global path parameters**
 

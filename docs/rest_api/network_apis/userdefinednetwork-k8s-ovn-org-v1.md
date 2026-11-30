@@ -47,7 +47,7 @@ Required
 | `layer3` | `object` | Layer3 is the Layer3 topology configuration. |
 | `topology` | `string` | Topology describes network configuration.<br>Allowed values are "Layer3", "Layer2". Layer3 topology creates a layer 2 segment per node, each with a different subnet. Layer 3 routing is used to interconnect node subnets. Layer2 topology creates one logical switch shared by all nodes. |
 
-### .spec.layer2 {#_speclayer2}
+### .spec.layer2 {#_spec_layer2}
 
 Description
 : Layer2 is the Layer2 topology configuration.
@@ -71,7 +71,7 @@ Required
 | `role` | `string` | Role describes the network role in the pod.<br>Allowed value is "Secondary". Secondary network is only assigned to pods that use `k8s.v1.cni.cncf.io/networks` annotation to select given network. |
 | `subnets` | `array (string)` | Subnets are used for the pod network across the cluster. Dual-stack clusters may set 2 subnets (one for each IP family), otherwise only 1 subnet is allowed.<br>The format should match standard CIDR notation (for example, "10.128.0.0/16"). This field must be omitted if `ipam.mode` is `Disabled`. |
 
-### .spec.layer2.ipam {#_speclayer2ipam}
+### .spec.layer2.ipam {#_spec_layer2_ipam}
 
 Description
 : IPAM section contains IPAM-related configuration for the network.
@@ -86,7 +86,7 @@ Type
 | `lifecycle` | `string` | Lifecycle controls IP addresses management lifecycle.<br>The only allowed value is Persistent. When set, OVN Kubernetes assigned IP addresses will be persisted in an `ipamclaims.k8s.cni.cncf.io` object. These IP addresses will be reused by other pods if requested. Only supported when mode is `Enabled`. |
 | `mode` | `string` | Mode controls how much of the IP configuration will be managed by OVN. `Enabled` means OVN-Kubernetes will apply IP configuration to the SDN infrastructure and it will also assign IPs from the selected subnet to the individual pods. `Disabled` means OVN-Kubernetes will only assign MAC addresses and provide layer 2 communication, letting users configure IP addresses for the pods. `Disabled` is only available for Secondary networks. By disabling IPAM, any Kubernetes features that rely on selecting pods by IP will no longer function (such as network policy, services, etc). Additionally, IP port security will also be disabled for interfaces attached to this network. Defaults to `Enabled`. |
 
-### .spec.layer3 {#_speclayer3}
+### .spec.layer3 {#_spec_layer3}
 
 Description
 : Layer3 is the Layer3 topology configuration.
@@ -108,7 +108,7 @@ Required
 | `subnets` | `array` | Subnets are used for the pod network across the cluster.<br>Dual-stack clusters may set 2 subnets (one for each IP family), otherwise only 1 subnet is allowed. Given subnet is split into smaller subnets for every node. |
 | `subnets[]` | `object` |  |
 
-### .spec.layer3.subnets {#_speclayer3subnets}
+### .spec.layer3.subnets {#_spec_layer3_subnets}
 
 Description
 : Subnets are used for the pod network across the cluster.
@@ -120,7 +120,7 @@ Type
   `array`
   ```
 
-### .spec.layer3.subnets\[\] {#_speclayer3subnets}
+### .spec.layer3.subnets\[\] {#_spec_layer3_subnets_2}
 
 Description
 
@@ -152,7 +152,7 @@ Type
 | `conditions` | `array` |  |
 | `conditions[]` | `object` | Condition contains details for one aspect of the current state of this API Resource. |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 
@@ -161,7 +161,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : Condition contains details for one aspect of the current state of this API Resource.
@@ -207,7 +207,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified UserDefinedNetwork
   - `PUT`: replace status of the specified UserDefinedNetwork
 
-### /apis/k8s.ovn.org/v1/userdefinednetworks {#_apisk8sovnorgv1userdefinednetworks}
+### /apis/k8s.ovn.org/v1/userdefinednetworks {#_apisk8s_ovn_orgv1userdefinednetworks}
 
 HTTP method
 : ```
@@ -226,7 +226,7 @@ Description
 | 200 - OK | [`UserDefinedNetworkList`](/docs/rest_api/objects#org-ovn-k8s-v1-UserDefinedNetworkList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.ovn.org/v1/namespaces/&#123;namespace&#125;/userdefinednetworks {#_apisk8sovnorgv1namespaces_namespace_userdefinednetworks}
+### /apis/k8s.ovn.org/v1/namespaces/&#123;namespace&#125;/userdefinednetworks {#_apisk8s_ovn_orgv1namespacesnamespaceuserdefinednetworks}
 
 HTTP method
 : ```
@@ -294,7 +294,7 @@ Description
 | 202 - Accepted | [`UserDefinedNetwork`](/docs/rest_api/network_apis/userdefinednetwork-k8s-ovn-org-v1#userdefinednetwork-k8s-ovn-org-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.ovn.org/v1/namespaces/&#123;namespace&#125;/userdefinednetworks/&#123;name&#125; {#_apisk8sovnorgv1namespaces_namespace_userdefinednetworks_name}
+### /apis/k8s.ovn.org/v1/namespaces/&#123;namespace&#125;/userdefinednetworks/&#123;name&#125; {#_apisk8s_ovn_orgv1namespacesnamespaceuserdefinednetworksname}
 
 **Global path parameters**
 
@@ -398,7 +398,7 @@ Description
 | 201 - Created | [`UserDefinedNetwork`](/docs/rest_api/network_apis/userdefinednetwork-k8s-ovn-org-v1#userdefinednetwork-k8s-ovn-org-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.ovn.org/v1/namespaces/&#123;namespace&#125;/userdefinednetworks/&#123;name&#125;/status {#_apisk8sovnorgv1namespaces_namespace_userdefinednetworks_name_status}
+### /apis/k8s.ovn.org/v1/namespaces/&#123;namespace&#125;/userdefinednetworks/&#123;name&#125;/status {#_apisk8s_ovn_orgv1namespacesnamespaceuserdefinednetworksnamestatus}
 
 **Global path parameters**
 

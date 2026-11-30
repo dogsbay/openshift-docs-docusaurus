@@ -7,7 +7,7 @@ sidebar_position: 7
 
 <a id="creating-multi-arch-compute-nodes-ibm-z-lpar"></a>
 
-To create a cluster with multi-architecture compute machines on IBM Z(R) and IBM(R) LinuxONE (`s390x`) in a logical partition (LPAR), you must have an existing single-architecture `x86_64` cluster. You can then add `s390x` compute machines to your OpenShift Container Platform cluster.
+To create a cluster with multi-architecture compute machines on IBM Z® and IBM® LinuxONE (`s390x`) in a logical partition (LPAR), you must have an existing single-architecture `x86_64` cluster. You can then add `s390x` compute machines to your OpenShift Container Platform cluster.
 
 Before you can add `s390x` nodes to your cluster, you must upgrade your cluster to one that uses the multi-architecture payload. For more information about migrating to the multi-architecture payload, see "Migrating to a cluster with multi-architecture compute machines".
 
@@ -15,19 +15,19 @@ You can create a RHCOS compute machine by using an LPAR instance. By using an LP
 
 :::note
 
-To create an IBM Z(R) or IBM(R) LinuxONE (`s390x`) cluster with multi-architecture compute machines on `x86_64`, follow the instructions for "Installing a cluster on IBM Z(R) and IBM(R) LinuxONE". You can then add `x86_64` compute machines as described in "Creating a cluster with multi-architecture compute machines on bare metal, IBM Power, or IBM Z".
+To create an IBM Z® or IBM® LinuxONE (`s390x`) cluster with multi-architecture compute machines on `x86_64`, follow the instructions for "Installing a cluster on IBM Z® and IBM® LinuxONE". You can then add `x86_64` compute machines as described in "Creating a cluster with multi-architecture compute machines on bare metal, IBM Power, or IBM Z".
 
 :::
 
 **Additional resources**
 
 - [Migrating to a cluster with multi-architecture compute machines](/docs/updating/updating_a_cluster/migrating-to-multi-payload#migrating-to-multi-payload)
-- [Installing a cluster on IBM Z(R) and IBM(R) LinuxONE](/docs/installing/installing_ibm_z/preparing-to-install-on-ibm-z#preparing-to-install-on-ibm-z)
+- [Installing a cluster on IBM Z® and IBM® LinuxONE](/docs/installing/installing_ibm_z/preparing-to-install-on-ibm-z#preparing-to-install-on-ibm-z)
 - [Creating a cluster with multi-architecture compute machines on bare metal, IBM Power, or IBM Z](/docs/post_installation_configuration/configuring-multi-arch-compute-machines/creating-multi-arch-compute-nodes-bare-metal#creating-multi-arch-compute-nodes-bare-metal)
 
 = Creating RHCOS machines on IBM Z in an LPAR
 
-You can create more Red Hat Enterprise Linux CoreOS (RHCOS) compute machines running on IBM Z(R) in a logical partition (LPAR) and attach them to your existing cluster.
+You can create more Red Hat Enterprise Linux CoreOS (RHCOS) compute machines running on IBM Z® in a logical partition (LPAR) and attach them to your existing cluster.
 
 **Prerequisites**
 
@@ -129,7 +129,7 @@ You can create more Red Hat Enterprise Linux CoreOS (RHCOS) compute machines ru
         ```
 
         Write all options in the parameter file as a single line and make sure that you have no newline characters.
-7. As an example for FTP, transfer the initramfs, kernel, parameter files, and RHCOS images to the LPAR. For details about how to transfer the files with FTP and boot, see [Booting the installation on IBM Z(R) to install RHEL in an LPAR](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html-single/interactively_installing_rhel_over_the_network/index#installing-in-an-lpar_booting-the-installation-media).
+7. As an example for FTP, transfer the initramfs, kernel, parameter files, and RHCOS images to the LPAR. For details about how to transfer the files with FTP and boot, see [Booting the installation on IBM Z® to install RHEL in an LPAR](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html-single/interactively_installing_rhel_over_the_network/index#installing-in-an-lpar_booting-the-installation-media).
 8. Boot the machine.
 
 ## Approve the certificate signing requests for your machines {#installation-approve-csrs_creating-multi-arch-compute-nodes-ibm-z-lpar}

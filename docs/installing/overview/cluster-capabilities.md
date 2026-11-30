@@ -192,9 +192,9 @@ If these parameters contain any other values than those listed, you cannot disab
 
 :::note
 
-The status of this Operator is General Availability for Amazon Web Services (AWS), Google Cloud, IBM Cloud(R), global Microsoft Azure, Microsoft Azure Stack Hub, Nutanix, Red Hat OpenStack Platform (RHOSP), and VMware vSphere.
+The status of this Operator is General Availability for Amazon Web Services (AWS), Google Cloud, IBM Cloud®, global Microsoft Azure, Microsoft Azure Stack Hub, Nutanix, Red Hat OpenStack Platform (RHOSP), and VMware vSphere.
 
-The Operator is available as a Technology Preview for IBM Power(R) Virtual Server.
+The Operator is available as a Technology Preview for IBM Power® Virtual Server.
 
 :::
 

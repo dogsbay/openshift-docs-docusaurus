@@ -17,7 +17,7 @@ You complete most of the cluster configuration and customization after you deplo
 
 :::note
 
-If you install your cluster on IBM Z(R), not all features and functions are available.
+If you install your cluster on IBM Z®, not all features and functions are available.
 
 :::
 

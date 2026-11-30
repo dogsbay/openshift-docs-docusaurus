@@ -52,7 +52,7 @@ You can define which IP family to use for single-stack or define the order of IP
 
 :::note
 
-IPv6 single stack and the `[IPv6, IPv4]` array are not supported in IBM Z(R) and IBM(R) LinuxONE.
+IPv6 single stack and the `[IPv6, IPv4]` array are not supported in IBM Z® and IBM® LinuxONE.
 
 :::
 

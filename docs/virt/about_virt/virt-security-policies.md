@@ -412,7 +412,7 @@ The `kubevirt-controller` service account is granted the following SCCs:
 : - `SYS_NICE` allows setting the CPU affinity.
   - `NET_BIND_SERVICE` allows DHCP and Slirp operations.
 
-#### Viewing the SCC and RBAC definitions for the kubevirt-controller {#_viewing_the_scc_and_rbac_definitions_for_the_kubevirt-controller}
+#### Viewing the SCC and RBAC definitions for the kubevirt-controller {#_viewing_the_scc_and_rbac_definitions_for_the_kubevirt_controller}
 
 You can view the `SecurityContextConstraints` definition for the `kubevirt-controller` by using the `oc` tool:
 

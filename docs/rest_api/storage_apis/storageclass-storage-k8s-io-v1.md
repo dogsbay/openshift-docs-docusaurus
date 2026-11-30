@@ -53,7 +53,7 @@ The following API endpoints are available:
 - `/apis/storage.k8s.io/v1/watch/storageclasses/{name}`
   - `GET`: watch changes to an object of kind StorageClass. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
 
-### /apis/storage.k8s.io/v1/storageclasses {#_apisstoragek8siov1storageclasses}
+### /apis/storage.k8s.io/v1/storageclasses {#_apisstorage_k8s_iov1storageclasses}
 
 HTTP method
 : ```
@@ -127,7 +127,7 @@ Description
 | 202 - Accepted | [`StorageClass`](/docs/rest_api/storage_apis/storageclass-storage-k8s-io-v1#storageclass-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/watch/storageclasses {#_apisstoragek8siov1watchstorageclasses}
+### /apis/storage.k8s.io/v1/watch/storageclasses {#_apisstorage_k8s_iov1watchstorageclasses}
 
 HTTP method
 : ```
@@ -146,7 +146,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/storageclasses/&#123;name&#125; {#_apisstoragek8siov1storageclasses_name}
+### /apis/storage.k8s.io/v1/storageclasses/&#123;name&#125; {#_apisstorage_k8s_iov1storageclassesname}
 
 **Global path parameters**
 
@@ -251,7 +251,7 @@ Description
 | 201 - Created | [`StorageClass`](/docs/rest_api/storage_apis/storageclass-storage-k8s-io-v1#storageclass-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/watch/storageclasses/&#123;name&#125; {#_apisstoragek8siov1watchstorageclasses_name}
+### /apis/storage.k8s.io/v1/watch/storageclasses/&#123;name&#125; {#_apisstorage_k8s_iov1watchstorageclassesname}
 
 **Global path parameters**
 

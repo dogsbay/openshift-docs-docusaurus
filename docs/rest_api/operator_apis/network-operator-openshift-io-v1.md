@@ -59,7 +59,7 @@ Type
 | `unsupportedConfigOverrides` | &#96;&#96; | unsupportedConfigOverrides overrides the final configuration that was computed by the operator. Red Hat does not support the use of this field. Misuse of this field could lead to unexpected behavior or conflict with other configuration options. Seek guidance from the Red Hat support before using this field. Use of this property blocks cluster upgrades, it must be removed before upgrading your cluster. |
 | `useMultiNetworkPolicy` | `boolean` | useMultiNetworkPolicy enables a controller which allows for MultiNetworkPolicy objects to be used on additional networks as created by Multus CNI. MultiNetworkPolicy are similar to NetworkPolicy objects, but NetworkPolicy objects only apply to the primary interface. With MultiNetworkPolicy, you can control the traffic that a pod can receive over the secondary interfaces. If unset, this property defaults to 'false' and MultiNetworkPolicy objects are ignored. If 'disableMultiNetwork' is 'true' then the value of this field is ignored. |
 
-### .spec.additionalNetworks {#_specadditionalnetworks}
+### .spec.additionalNetworks {#_spec_additionalnetworks}
 
 Description
 : additionalNetworks is a list of extra networks to make available to pods when multiple networks are enabled.
@@ -69,7 +69,7 @@ Type
   `array`
   ```
 
-### .spec.additionalNetworks\[\] {#_specadditionalnetworks}
+### .spec.additionalNetworks\[\] {#_spec_additionalnetworks_2}
 
 Description
 : AdditionalNetworkDefinition configures an extra network that is available but not created by default. Instead, pods must request them by name. type must be specified, along with exactly one "Config" that matches the type.
@@ -90,7 +90,7 @@ Required
 | `simpleMacvlanConfig` | `object` | simpleMacvlanConfig configures the macvlan interface in case of type:NetworkTypeSimpleMacvlan |
 | `type` | `string` | type is the type of network The supported values are NetworkTypeRaw, NetworkTypeSimpleMacvlan |
 
-### .spec.additionalNetworks\[\].simpleMacvlanConfig {#_specadditionalnetworkssimplemacvlanconfig}
+### .spec.additionalNetworks\[\].simpleMacvlanConfig {#_spec_additionalnetworks_simplemacvlanconfig}
 
 Description
 : simpleMacvlanConfig configures the macvlan interface in case of type:NetworkTypeSimpleMacvlan
@@ -107,7 +107,7 @@ Type
 | `mode` | `string` | mode is the macvlan mode: bridge, private, vepa, passthru. The default is bridge |
 | `mtu` | `integer` | mtu is the mtu to use for the macvlan interface. if unset, host’s kernel will select the value. |
 
-### .spec.additionalNetworks\[\].simpleMacvlanConfig.ipamConfig {#_specadditionalnetworkssimplemacvlanconfigipamconfig}
+### .spec.additionalNetworks\[\].simpleMacvlanConfig.ipamConfig {#_spec_additionalnetworks_simplemacvlanconfig_ipamconfig}
 
 Description
 : ipamConfig configures IPAM module will be used for IP Address Management (IPAM).
@@ -122,7 +122,7 @@ Type
 | `staticIPAMConfig` | `object` | staticIPAMConfig configures the static IP address in case of type:IPAMTypeStatic |
 | `type` | `string` | type is the type of IPAM module will be used for IP Address Management(IPAM). The supported values are IPAMTypeDHCP, IPAMTypeStatic |
 
-### .spec.additionalNetworks\[\].simpleMacvlanConfig.ipamConfig.staticIPAMConfig {#_specadditionalnetworkssimplemacvlanconfigipamconfigstaticipamconfig}
+### .spec.additionalNetworks\[\].simpleMacvlanConfig.ipamConfig.staticIPAMConfig {#_spec_additionalnetworks_simplemacvlanconfig_ipamconfig_staticipamconfig}
 
 Description
 : staticIPAMConfig configures the static IP address in case of type:IPAMTypeStatic
@@ -140,7 +140,7 @@ Type
 | `routes` | `array` | routes configures IP routes for the interface |
 | `routes[]` | `object` | StaticIPAMRoutes provides Destination/Gateway pairs for static IPAM routes |
 
-### .spec.additionalNetworks\[\].simpleMacvlanConfig.ipamConfig.staticIPAMConfig.addresses {#_specadditionalnetworkssimplemacvlanconfigipamconfigstaticipamconfigaddresses}
+### .spec.additionalNetworks\[\].simpleMacvlanConfig.ipamConfig.staticIPAMConfig.addresses {#_spec_additionalnetworks_simplemacvlanconfig_ipamconfig_staticipamconfig_addresses}
 
 Description
 : addresses configures IP address for the interface
@@ -150,7 +150,7 @@ Type
   `array`
   ```
 
-### .spec.additionalNetworks\[\].simpleMacvlanConfig.ipamConfig.staticIPAMConfig.addresses\[\] {#_specadditionalnetworkssimplemacvlanconfigipamconfigstaticipamconfigaddresses}
+### .spec.additionalNetworks\[\].simpleMacvlanConfig.ipamConfig.staticIPAMConfig.addresses\[\] {#_spec_additionalnetworks_simplemacvlanconfig_ipamconfig_staticipamconfig_addresses_2}
 
 Description
 : StaticIPAMAddresses provides IP address and Gateway for static IPAM addresses
@@ -165,7 +165,7 @@ Type
 | `address` | `string` | address is the IP address in CIDR format |
 | `gateway` | `string` | gateway is IP inside of subnet to designate as the gateway |
 
-### .spec.additionalNetworks\[\].simpleMacvlanConfig.ipamConfig.staticIPAMConfig.dns {#_specadditionalnetworkssimplemacvlanconfigipamconfigstaticipamconfigdns}
+### .spec.additionalNetworks\[\].simpleMacvlanConfig.ipamConfig.staticIPAMConfig.dns {#_spec_additionalnetworks_simplemacvlanconfig_ipamconfig_staticipamconfig_dns}
 
 Description
 : dns configures DNS for the interface
@@ -181,7 +181,7 @@ Type
 | `nameservers` | `array (string)` | nameservers points DNS servers for IP lookup |
 | `search` | `array (string)` | search configures priority ordered search domains for short hostname lookups |
 
-### .spec.additionalNetworks\[\].simpleMacvlanConfig.ipamConfig.staticIPAMConfig.routes {#_specadditionalnetworkssimplemacvlanconfigipamconfigstaticipamconfigroutes}
+### .spec.additionalNetworks\[\].simpleMacvlanConfig.ipamConfig.staticIPAMConfig.routes {#_spec_additionalnetworks_simplemacvlanconfig_ipamconfig_staticipamconfig_routes}
 
 Description
 : routes configures IP routes for the interface
@@ -191,7 +191,7 @@ Type
   `array`
   ```
 
-### .spec.additionalNetworks\[\].simpleMacvlanConfig.ipamConfig.staticIPAMConfig.routes\[\] {#_specadditionalnetworkssimplemacvlanconfigipamconfigstaticipamconfigroutes}
+### .spec.additionalNetworks\[\].simpleMacvlanConfig.ipamConfig.staticIPAMConfig.routes\[\] {#_spec_additionalnetworks_simplemacvlanconfig_ipamconfig_staticipamconfig_routes_2}
 
 Description
 : StaticIPAMRoutes provides Destination/Gateway pairs for static IPAM routes
@@ -206,7 +206,7 @@ Type
 | `destination` | `string` | destination points the IP route destination |
 | `gateway` | `string` | gateway is the route’s next-hop IP address If unset, a default gateway is assumed (as determined by the CNI plugin). |
 
-### .spec.additionalRoutingCapabilities {#_specadditionalroutingcapabilities}
+### .spec.additionalRoutingCapabilities {#_spec_additionalroutingcapabilities}
 
 Description
 : additionalRoutingCapabilities describes components and relevant configuration providing additional routing capabilities. When set, it enables such components and the usage of the routing capabilities they provide for the machine network. Upstream operators, like MetalLB operator, requiring these capabilities may rely on, or automatically set this attribute. Network plugins may leverage advanced routing capabilities acquired through the enablement of these components but may require specific configuration on their side to do so; refer to their respective documentation and configuration options.
@@ -223,7 +223,7 @@ Required
 | --- | --- | --- |
 | `providers` | `array (string)` | providers is a set of enabled components that provide additional routing capabilities. Entries on this list must be unique. The  only valid value is currrently "FRR" which provides FRR routing capabilities through the deployment of FRR. |
 
-### .spec.clusterNetwork {#_specclusternetwork}
+### .spec.clusterNetwork {#_spec_clusternetwork}
 
 Description
 : clusterNetwork is the IP address pool to use for pod IPs. Some network providers support multiple ClusterNetworks. Others only support one. This is equivalent to the cluster-cidr.
@@ -233,7 +233,7 @@ Type
   `array`
   ```
 
-### .spec.clusterNetwork\[\] {#_specclusternetwork}
+### .spec.clusterNetwork\[\] {#_spec_clusternetwork_2}
 
 Description
 : ClusterNetworkEntry is a subnet from which to allocate PodIPs. A network of size HostPrefix (in CIDR notation) will be allocated when nodes join the cluster. If the HostPrefix field is not used by the plugin, it can be left unset. Not all network providers support multiple ClusterNetworks
@@ -248,7 +248,7 @@ Type
 | `cidr` | `string` |  |
 | `hostPrefix` | `integer` |  |
 
-### .spec.defaultNetwork {#_specdefaultnetwork}
+### .spec.defaultNetwork {#_spec_defaultnetwork}
 
 Description
 : defaultNetwork is the "default" network that all pods will receive
@@ -264,7 +264,7 @@ Type
 | `ovnKubernetesConfig` | `object` | ovnKubernetesConfig configures the ovn-kubernetes plugin. |
 | `type` | `string` | type is the type of network All NetworkTypes are supported except for NetworkTypeRaw |
 
-### .spec.defaultNetwork.openshiftSDNConfig {#_specdefaultnetworkopenshiftsdnconfig}
+### .spec.defaultNetwork.openshiftSDNConfig {#_spec_defaultnetwork_openshiftsdnconfig}
 
 Description
 : openshiftSDNConfig was previously used to configure the openshift-sdn plugin. DEPRECATED: OpenShift SDN is no longer supported.
@@ -282,7 +282,7 @@ Type
 | `useExternalOpenvswitch` | `boolean` | useExternalOpenvswitch used to control whether the operator would deploy an OVS DaemonSet itself or expect someone else to start OVS. As of 4.6, OVS is always run as a system service, and this flag is ignored. |
 | `vxlanPort` | `integer` | vxlanPort is the port to use for all vxlan packets. The default is 4789. |
 
-### .spec.defaultNetwork.ovnKubernetesConfig {#_specdefaultnetworkovnkubernetesconfig}
+### .spec.defaultNetwork.ovnKubernetesConfig {#_spec_defaultnetwork_ovnkubernetesconfig}
 
 Description
 : ovnKubernetesConfig configures the ovn-kubernetes plugin.
@@ -307,7 +307,7 @@ Type
 | `v4InternalSubnet` | `string` | v4InternalSubnet is a v4 subnet used internally by ovn-kubernetes in case the default one is being already used by something else. It must not overlap with any other subnet being used by OpenShift or by the node network. The size of the subnet must be larger than the number of nodes. Default is 100.64.0.0/16 |
 | `v6InternalSubnet` | `string` | v6InternalSubnet is a v6 subnet used internally by ovn-kubernetes in case the default one is being already used by something else. It must not overlap with any other subnet being used by OpenShift or by the node network. The size of the subnet must be larger than the number of nodes. Default is fd98::/64 |
 
-### .spec.defaultNetwork.ovnKubernetesConfig.egressIPConfig {#_specdefaultnetworkovnkubernetesconfigegressipconfig}
+### .spec.defaultNetwork.ovnKubernetesConfig.egressIPConfig {#_spec_defaultnetwork_ovnkubernetesconfig_egressipconfig}
 
 Description
 : egressIPConfig holds the configuration for EgressIP options.
@@ -321,7 +321,7 @@ Type
 | --- | --- | --- |
 | `reachabilityTotalTimeoutSeconds` | `integer` | reachabilityTotalTimeout configures the EgressIP node reachability check total timeout in seconds. If the EgressIP node cannot be reached within this timeout, the node is declared down. Setting a large value may cause the EgressIP feature to react slowly to node changes. In particular, it may react slowly for EgressIP nodes that really have a genuine problem and are unreachable. When omitted, this means the user has no opinion and the platform is left to choose a reasonable default, which is subject to change over time. The current default is 1 second. A value of 0 disables the EgressIP node’s reachability check. |
 
-### .spec.defaultNetwork.ovnKubernetesConfig.gatewayConfig {#_specdefaultnetworkovnkubernetesconfiggatewayconfig}
+### .spec.defaultNetwork.ovnKubernetesConfig.gatewayConfig {#_spec_defaultnetwork_ovnkubernetesconfig_gatewayconfig}
 
 Description
 : gatewayConfig holds the configuration for node gateway options.
@@ -338,7 +338,7 @@ Type
 | `ipv6` | `object` | ipv6 allows users to configure IP settings for IPv6 connections. When omitted, this means no opinion and the default configuration is used. Check individual members fields within ipv6 for details of default values. |
 | `routingViaHost` | `boolean` | routingViaHost allows pod egress traffic to exit via the ovn-k8s-mp0 management port into the host before sending it out. If this is not set, traffic will always egress directly from OVN to outside without touching the host stack. Setting this to true means hardware offload will not be supported. Default is false if GatewayConfig is specified. |
 
-### .spec.defaultNetwork.ovnKubernetesConfig.gatewayConfig.ipv4 {#_specdefaultnetworkovnkubernetesconfiggatewayconfigipv4}
+### .spec.defaultNetwork.ovnKubernetesConfig.gatewayConfig.ipv4 {#_spec_defaultnetwork_ovnkubernetesconfig_gatewayconfig_ipv4}
 
 Description
 : ipv4 allows users to configure IP settings for IPv4 connections. When omitted, this means no opinion and the default configuration is used. Check individual members fields within ipv4 for details of default values.
@@ -352,7 +352,7 @@ Type
 | --- | --- | --- |
 | `internalMasqueradeSubnet` | `string` | internalMasqueradeSubnet contains the masquerade addresses in IPV4 CIDR format used internally by ovn-kubernetes to enable host to service traffic. Each host in the cluster is configured with these addresses, as well as the shared gateway bridge interface. The values can be changed after installation. The subnet chosen should not overlap with other networks specified for OVN-Kubernetes as well as other networks used on the host. Additionally the subnet must be large enough to accommodate 6 IPs (maximum prefix length /29). When omitted, this means no opinion and the platform is left to choose a reasonable default which is subject to change over time. The current default subnet is 169.254.0.0/17 The value must be in proper IPV4 CIDR format |
 
-### .spec.defaultNetwork.ovnKubernetesConfig.gatewayConfig.ipv6 {#_specdefaultnetworkovnkubernetesconfiggatewayconfigipv6}
+### .spec.defaultNetwork.ovnKubernetesConfig.gatewayConfig.ipv6 {#_spec_defaultnetwork_ovnkubernetesconfig_gatewayconfig_ipv6}
 
 Description
 : ipv6 allows users to configure IP settings for IPv6 connections. When omitted, this means no opinion and the default configuration is used. Check individual members fields within ipv6 for details of default values.
@@ -366,7 +366,7 @@ Type
 | --- | --- | --- |
 | `internalMasqueradeSubnet` | `string` | internalMasqueradeSubnet contains the masquerade addresses in IPV6 CIDR format used internally by ovn-kubernetes to enable host to service traffic. Each host in the cluster is configured with these addresses, as well as the shared gateway bridge interface. The values can be changed after installation. The subnet chosen should not overlap with other networks specified for OVN-Kubernetes as well as other networks used on the host. Additionally the subnet must be large enough to accommodate 6 IPs (maximum prefix length /125). When omitted, this means no opinion and the platform is left to choose a reasonable default which is subject to change over time. The current default subnet is fd69::/112 Note that IPV6 dual addresses are not permitted |
 
-### .spec.defaultNetwork.ovnKubernetesConfig.hybridOverlayConfig {#_specdefaultnetworkovnkubernetesconfighybridoverlayconfig}
+### .spec.defaultNetwork.ovnKubernetesConfig.hybridOverlayConfig {#_spec_defaultnetwork_ovnkubernetesconfig_hybridoverlayconfig}
 
 Description
 : hybridOverlayConfig configures an additional overlay network for peers that are not using OVN.
@@ -382,7 +382,7 @@ Type
 | `hybridClusterNetwork[]` | `object` | ClusterNetworkEntry is a subnet from which to allocate PodIPs. A network of size HostPrefix (in CIDR notation) will be allocated when nodes join the cluster. If the HostPrefix field is not used by the plugin, it can be left unset. Not all network providers support multiple ClusterNetworks |
 | `hybridOverlayVXLANPort` | `integer` | hybridOverlayVXLANPort defines the VXLAN port number to be used by the additional overlay network. Default is 4789 |
 
-### .spec.defaultNetwork.ovnKubernetesConfig.hybridOverlayConfig.hybridClusterNetwork {#_specdefaultnetworkovnkubernetesconfighybridoverlayconfighybridclusternetwork}
+### .spec.defaultNetwork.ovnKubernetesConfig.hybridOverlayConfig.hybridClusterNetwork {#_spec_defaultnetwork_ovnkubernetesconfig_hybridoverlayconfig_hybridclusternetwork}
 
 Description
 : hybridClusterNetwork defines a network space given to nodes on an additional overlay network.
@@ -392,7 +392,7 @@ Type
   `array`
   ```
 
-### .spec.defaultNetwork.ovnKubernetesConfig.hybridOverlayConfig.hybridClusterNetwork\[\] {#_specdefaultnetworkovnkubernetesconfighybridoverlayconfighybridclusternetwork}
+### .spec.defaultNetwork.ovnKubernetesConfig.hybridOverlayConfig.hybridClusterNetwork\[\] {#_spec_defaultnetwork_ovnkubernetesconfig_hybridoverlayconfig_hybridclusternetwork_2}
 
 Description
 : ClusterNetworkEntry is a subnet from which to allocate PodIPs. A network of size HostPrefix (in CIDR notation) will be allocated when nodes join the cluster. If the HostPrefix field is not used by the plugin, it can be left unset. Not all network providers support multiple ClusterNetworks
@@ -407,7 +407,7 @@ Type
 | `cidr` | `string` |  |
 | `hostPrefix` | `integer` |  |
 
-### .spec.defaultNetwork.ovnKubernetesConfig.ipsecConfig {#_specdefaultnetworkovnkubernetesconfigipsecconfig}
+### .spec.defaultNetwork.ovnKubernetesConfig.ipsecConfig {#_spec_defaultnetwork_ovnkubernetesconfig_ipsecconfig}
 
 Description
 : ipsecConfig enables and configures IPsec for pods on the pod network within the cluster.
@@ -422,7 +422,7 @@ Type
 | `full` | `object` | full defines configuration parameters for the IPsec `Full` mode. This is permitted only when mode is configured with `Full`, and forbidden otherwise. |
 | `mode` | `string` | mode defines the behaviour of the ipsec configuration within the platform. Valid values are `Disabled`, `External` and `Full`. When 'Disabled', ipsec will not be enabled at the node level. When 'External', ipsec is enabled on the node level but requires the user to configure the secure communication parameters. This mode is for external secure communications and the configuration can be done using the k8s-nmstate operator. When 'Full', ipsec is configured on the node level and inter-pod secure communication within the cluster is configured. Note with `Full`, if ipsec is desired for communication with external (to the cluster) entities (such as storage arrays), this is left to the user to configure. |
 
-### .spec.defaultNetwork.ovnKubernetesConfig.ipsecConfig.full {#_specdefaultnetworkovnkubernetesconfigipsecconfigfull}
+### .spec.defaultNetwork.ovnKubernetesConfig.ipsecConfig.full {#_spec_defaultnetwork_ovnkubernetesconfig_ipsecconfig_full}
 
 Description
 : full defines configuration parameters for the IPsec `Full` mode. This is permitted only when mode is configured with `Full`, and forbidden otherwise.
@@ -436,7 +436,7 @@ Type
 | --- | --- | --- |
 | `encapsulation` | `string` | encapsulation option to configure libreswan on how inter-pod traffic across nodes are encapsulated to handle NAT traversal. When configured it uses UDP port 4500 for the encapsulation. Valid values are Always, Auto and omitted. Always means enable UDP encapsulation regardless of whether NAT is detected. Auto means enable UDP encapsulation based on the detection of NAT. When omitted, this means no opinion and the platform is left to choose a reasonable default, which is subject to change over time. The current default is Auto. |
 
-### .spec.defaultNetwork.ovnKubernetesConfig.ipv4 {#_specdefaultnetworkovnkubernetesconfigipv4}
+### .spec.defaultNetwork.ovnKubernetesConfig.ipv4 {#_spec_defaultnetwork_ovnkubernetesconfig_ipv4}
 
 Description
 : ipv4 allows users to configure IP settings for IPv4 connections. When ommitted, this means no opinions and the default configuration is used. Check individual fields within ipv4 for details of default values.
@@ -451,7 +451,7 @@ Type
 | `internalJoinSubnet` | `string` | internalJoinSubnet is a v4 subnet used internally by ovn-kubernetes in case the default one is being already used by something else. It must not overlap with any other subnet being used by OpenShift or by the node network. The size of the subnet must be larger than the number of nodes. The current default value is 100.64.0.0/16 The subnet must be large enough to accommodate one IP per node in your cluster The value must be in proper IPV4 CIDR format |
 | `internalTransitSwitchSubnet` | `string` | internalTransitSwitchSubnet is a v4 subnet in IPV4 CIDR format used internally by OVN-Kubernetes for the distributed transit switch in the OVN Interconnect architecture that connects the cluster routers on each node together to enable east west traffic. The subnet chosen should not overlap with other networks specified for OVN-Kubernetes as well as other networks used on the host. When ommitted, this means no opinion and the platform is left to choose a reasonable default which is subject to change over time. The current default subnet is 100.88.0.0/16 The subnet must be large enough to accommodate one IP per node in your cluster The value must be in proper IPV4 CIDR format |
 
-### .spec.defaultNetwork.ovnKubernetesConfig.ipv6 {#_specdefaultnetworkovnkubernetesconfigipv6}
+### .spec.defaultNetwork.ovnKubernetesConfig.ipv6 {#_spec_defaultnetwork_ovnkubernetesconfig_ipv6}
 
 Description
 : ipv6 allows users to configure IP settings for IPv6 connections. When ommitted, this means no opinions and the default configuration is used. Check individual fields within ipv4 for details of default values.
@@ -466,7 +466,7 @@ Type
 | `internalJoinSubnet` | `string` | internalJoinSubnet is a v6 subnet used internally by ovn-kubernetes in case the default one is being already used by something else. It must not overlap with any other subnet being used by OpenShift or by the node network. The size of the subnet must be larger than the number of nodes. The subnet must be large enough to accommodate one IP per node in your cluster The current default value is fd98::/64 The value must be in proper IPV6 CIDR format Note that IPV6 dual addresses are not permitted |
 | `internalTransitSwitchSubnet` | `string` | internalTransitSwitchSubnet is a v4 subnet in IPV4 CIDR format used internally by OVN-Kubernetes for the distributed transit switch in the OVN Interconnect architecture that connects the cluster routers on each node together to enable east west traffic. The subnet chosen should not overlap with other networks specified for OVN-Kubernetes as well as other networks used on the host. When ommitted, this means no opinion and the platform is left to choose a reasonable default which is subject to change over time. The subnet must be large enough to accommodate one IP per node in your cluster The current default subnet is fd97::/64 The value must be in proper IPV6 CIDR format Note that IPV6 dual addresses are not permitted |
 
-### .spec.defaultNetwork.ovnKubernetesConfig.policyAuditConfig {#_specdefaultnetworkovnkubernetesconfigpolicyauditconfig}
+### .spec.defaultNetwork.ovnKubernetesConfig.policyAuditConfig {#_spec_defaultnetwork_ovnkubernetesconfig_policyauditconfig}
 
 Description
 : policyAuditConfig is the configuration for network policy audit events. If unset, reported defaults are used.
@@ -484,7 +484,7 @@ Type
 | `rateLimit` | `integer` | rateLimit is the approximate maximum number of messages to generate per-second per-node. If unset the default of 20 msg/sec is used. |
 | `syslogFacility` | `string` | syslogFacility the RFC5424 facility for generated messages, e.g. "kern". Default is "local0" |
 
-### .spec.exportNetworkFlows {#_specexportnetworkflows}
+### .spec.exportNetworkFlows {#_spec_exportnetworkflows}
 
 Description
 : exportNetworkFlows enables and configures the export of network flow metadata from the pod network by using protocols NetFlow, SFlow or IPFIX. Currently only supported on OVN-Kubernetes plugin. If unset, flows will not be exported to any collector.
@@ -500,7 +500,7 @@ Type
 | `netFlow` | `object` | netFlow defines the NetFlow configuration. |
 | `sFlow` | `object` | sFlow defines the SFlow configuration. |
 
-### .spec.exportNetworkFlows.ipfix {#_specexportnetworkflowsipfix}
+### .spec.exportNetworkFlows.ipfix {#_spec_exportnetworkflows_ipfix}
 
 Description
 : ipfix defines IPFIX configuration.
@@ -514,7 +514,7 @@ Type
 | --- | --- | --- |
 | `collectors` | `array (string)` | ipfixCollectors is list of strings formatted as ip:port with a maximum of ten items |
 
-### .spec.exportNetworkFlows.netFlow {#_specexportnetworkflowsnetflow}
+### .spec.exportNetworkFlows.netFlow {#_spec_exportnetworkflows_netflow}
 
 Description
 : netFlow defines the NetFlow configuration.
@@ -528,7 +528,7 @@ Type
 | --- | --- | --- |
 | `collectors` | `array (string)` | netFlow defines the NetFlow collectors that will consume the flow data exported from OVS. It is a list of strings formatted as ip:port with a maximum of ten items |
 
-### .spec.exportNetworkFlows.sFlow {#_specexportnetworkflowssflow}
+### .spec.exportNetworkFlows.sFlow {#_spec_exportnetworkflows_sflow}
 
 Description
 : sFlow defines the SFlow configuration.
@@ -542,7 +542,7 @@ Type
 | --- | --- | --- |
 | `collectors` | `array (string)` | sFlowCollectors is list of strings formatted as ip:port with a maximum of ten items |
 
-### .spec.kubeProxyConfig {#_speckubeproxyconfig}
+### .spec.kubeProxyConfig {#_spec_kubeproxyconfig}
 
 Description
 : kubeProxyConfig lets us configure desired proxy configuration, if deployKubeProxy is true. If not specified, sensible defaults will be chosen by OpenShift directly.
@@ -559,7 +559,7 @@ Type
 | `proxyArguments` | `object` | Any additional arguments to pass to the kubeproxy process |
 | `proxyArguments{}` | `array (string)` | ProxyArgumentList is a list of arguments to pass to the kubeproxy process |
 
-### .spec.kubeProxyConfig.proxyArguments {#_speckubeproxyconfigproxyarguments}
+### .spec.kubeProxyConfig.proxyArguments {#_spec_kubeproxyconfig_proxyarguments}
 
 Description
 : Any additional arguments to pass to the kubeproxy process
@@ -569,7 +569,7 @@ Type
   `object`
   ```
 
-### .spec.migration {#_specmigration}
+### .spec.migration {#_spec_migration}
 
 Description
 : migration enables and configures cluster network migration, for network changes that cannot be made instantly.
@@ -586,7 +586,7 @@ Type
 | `mtu` | `object` | mtu contains the MTU migration configuration. Set this to allow changing the MTU values for the default network. If unset, the operation of changing the MTU for the default network will be rejected. |
 | `networkType` | `string` | networkType was previously used when changing the default network type. DEPRECATED: network type migration is no longer supported, and setting this to a non-empty value will result in the network operator rejecting the configuration. |
 
-### .spec.migration.features {#_specmigrationfeatures}
+### .spec.migration.features {#_spec_migration_features}
 
 Description
 : features was previously used to configure which network plugin features would be migrated in a network type migration. DEPRECATED: network type migration is no longer supported, and setting this to a non-empty value will result in the network operator rejecting the configuration.
@@ -602,7 +602,7 @@ Type
 | `egressIP` | `boolean` | egressIP specified whether or not the Egress IP configuration was migrated. DEPRECATED: network type migration is no longer supported. |
 | `multicast` | `boolean` | multicast specified whether or not the multicast configuration was migrated. DEPRECATED: network type migration is no longer supported. |
 
-### .spec.migration.mtu {#_specmigrationmtu}
+### .spec.migration.mtu {#_spec_migration_mtu}
 
 Description
 : mtu contains the MTU migration configuration. Set this to allow changing the MTU values for the default network. If unset, the operation of changing the MTU for the default network will be rejected.
@@ -617,7 +617,7 @@ Type
 | `machine` | `object` | machine contains MTU migration configuration for the machine’s uplink. Needs to be migrated along with the default network MTU unless the current uplink MTU already accommodates the default network MTU. |
 | `network` | `object` | network contains information about MTU migration for the default network. Migrations are only allowed to MTU values lower than the machine’s uplink MTU by the minimum appropriate offset. |
 
-### .spec.migration.mtu.machine {#_specmigrationmtumachine}
+### .spec.migration.mtu.machine {#_spec_migration_mtu_machine}
 
 Description
 : machine contains MTU migration configuration for the machine’s uplink. Needs to be migrated along with the default network MTU unless the current uplink MTU already accommodates the default network MTU.
@@ -632,7 +632,7 @@ Type
 | `from` | `integer` | from is the MTU to migrate from. |
 | `to` | `integer` | to is the MTU to migrate to. |
 
-### .spec.migration.mtu.network {#_specmigrationmtunetwork}
+### .spec.migration.mtu.network {#_spec_migration_mtu_network}
 
 Description
 : network contains information about MTU migration for the default network. Migrations are only allowed to MTU values lower than the machine’s uplink MTU by the minimum appropriate offset.
@@ -668,7 +668,7 @@ Type
 | `readyReplicas` | `integer` | readyReplicas indicates how many replicas are ready and at the desired state |
 | `version` | `string` | version is the level this availability applies to |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions is a list of conditions and their status
@@ -678,7 +678,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : OperatorCondition is just the standard condition fields.
@@ -701,7 +701,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.generations {#_statusgenerations}
+### .status.generations {#_status_generations}
 
 Description
 : generations are used to determine when an item needs to be reconciled or has changed in a way that needs a reaction.
@@ -711,7 +711,7 @@ Type
   `array`
   ```
 
-### .status.generations\[\] {#_statusgenerations}
+### .status.generations\[\] {#_status_generations_2}
 
 Description
 : GenerationStatus keeps track of the generation for a given resource so that decisions about forced updates can be made.
@@ -754,7 +754,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified Network
   - `PUT`: replace status of the specified Network
 
-### /apis/operator.openshift.io/v1/networks {#_apisoperatoropenshiftiov1networks}
+### /apis/operator.openshift.io/v1/networks {#_apisoperator_openshift_iov1networks}
 
 HTTP method
 : ```
@@ -822,7 +822,7 @@ Description
 | 202 - Accepted | [`Network`](/docs/rest_api/operator_apis/network-operator-openshift-io-v1#network-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1/networks/&#123;name&#125; {#_apisoperatoropenshiftiov1networks_name}
+### /apis/operator.openshift.io/v1/networks/&#123;name&#125; {#_apisoperator_openshift_iov1networksname}
 
 **Global path parameters**
 
@@ -926,7 +926,7 @@ Description
 | 201 - Created | [`Network`](/docs/rest_api/operator_apis/network-operator-openshift-io-v1#network-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1/networks/&#123;name&#125;/status {#_apisoperatoropenshiftiov1networks_name_status}
+### /apis/operator.openshift.io/v1/networks/&#123;name&#125;/status {#_apisoperator_openshift_iov1networksnamestatus}
 
 **Global path parameters**
 

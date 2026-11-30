@@ -72,7 +72,7 @@ Type
 | `zones` | `array` | zones are the status of the record in each zone. |
 | `zones[]` | `object` | DNSZoneStatus is the status of a record within a specific zone. |
 
-### .status.zones {#_statuszones}
+### .status.zones {#_status_zones}
 
 Description
 : zones are the status of the record in each zone.
@@ -82,7 +82,7 @@ Type
   `array`
   ```
 
-### .status.zones\[\] {#_statuszones}
+### .status.zones\[\] {#_status_zones_2}
 
 Description
 : DNSZoneStatus is the status of a record within a specific zone.
@@ -98,7 +98,7 @@ Type
 | `conditions[]` | `object` | DNSZoneCondition is just the standard condition fields. |
 | `dnsZone` | `object` | dnsZone is the zone where the record is published. |
 
-### .status.zones\[\].conditions {#_statuszonesconditions}
+### .status.zones\[\].conditions {#_status_zones_conditions}
 
 Description
 : conditions are any conditions associated with the record in the zone.
@@ -110,7 +110,7 @@ Type
   `array`
   ```
 
-### .status.zones\[\].conditions\[\] {#_statuszonesconditions}
+### .status.zones\[\].conditions\[\] {#_status_zones_conditions_2}
 
 Description
 : DNSZoneCondition is just the standard condition fields.
@@ -132,7 +132,7 @@ Required
 | `status` | `string` |  |
 | `type` | `string` |  |
 
-### .status.zones\[\].dnsZone {#_statuszonesdnszone}
+### .status.zones\[\].dnsZone {#_status_zones_dnszone}
 
 Description
 : dnsZone is the zone where the record is published.
@@ -167,7 +167,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified DNSRecord
   - `PUT`: replace status of the specified DNSRecord
 
-### /apis/ingress.operator.openshift.io/v1/dnsrecords {#_apisingressoperatoropenshiftiov1dnsrecords}
+### /apis/ingress.operator.openshift.io/v1/dnsrecords {#_apisingress_operator_openshift_iov1dnsrecords}
 
 HTTP method
 : ```
@@ -186,7 +186,7 @@ Description
 | 200 - OK | [`DNSRecordList`](/docs/rest_api/objects#io-openshift-operator-ingress-v1-DNSRecordList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/ingress.operator.openshift.io/v1/namespaces/&#123;namespace&#125;/dnsrecords {#_apisingressoperatoropenshiftiov1namespaces_namespace_dnsrecords}
+### /apis/ingress.operator.openshift.io/v1/namespaces/&#123;namespace&#125;/dnsrecords {#_apisingress_operator_openshift_iov1namespacesnamespacednsrecords}
 
 HTTP method
 : ```
@@ -254,7 +254,7 @@ Description
 | 202 - Accepted | [`DNSRecord`](/docs/rest_api/operator_apis/dnsrecord-ingress-operator-openshift-io-v1#dnsrecord-ingress-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/ingress.operator.openshift.io/v1/namespaces/&#123;namespace&#125;/dnsrecords/&#123;name&#125; {#_apisingressoperatoropenshiftiov1namespaces_namespace_dnsrecords_name}
+### /apis/ingress.operator.openshift.io/v1/namespaces/&#123;namespace&#125;/dnsrecords/&#123;name&#125; {#_apisingress_operator_openshift_iov1namespacesnamespacednsrecordsname}
 
 **Global path parameters**
 
@@ -358,7 +358,7 @@ Description
 | 201 - Created | [`DNSRecord`](/docs/rest_api/operator_apis/dnsrecord-ingress-operator-openshift-io-v1#dnsrecord-ingress-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/ingress.operator.openshift.io/v1/namespaces/&#123;namespace&#125;/dnsrecords/&#123;name&#125;/status {#_apisingressoperatoropenshiftiov1namespaces_namespace_dnsrecords_name_status}
+### /apis/ingress.operator.openshift.io/v1/namespaces/&#123;namespace&#125;/dnsrecords/&#123;name&#125;/status {#_apisingress_operator_openshift_iov1namespacesnamespacednsrecordsnamestatus}
 
 **Global path parameters**
 

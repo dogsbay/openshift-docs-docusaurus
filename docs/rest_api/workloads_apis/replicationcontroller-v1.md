@@ -42,7 +42,7 @@ Type
 | `selector` | `object (string)` | Selector is a label query over pods that should match the Replicas count. If Selector is empty, it is defaulted to the labels present on the Pod template. Label keys and values that must match in order to be controlled by this replication controller, if empty defaulted to labels on Pod template. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors |
 | `template` | `object` | PodTemplateSpec describes the data a pod should have when created from a template |
 
-### .spec.template {#_spectemplate}
+### .spec.template {#_spec_template}
 
 Description
 : PodTemplateSpec describes the data a pod should have when created from a template
@@ -57,7 +57,7 @@ Type
 | `metadata` | [`ObjectMeta`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | PodSpec is a description of a pod. |
 
-### .spec.template.spec {#_spectemplatespec}
+### .spec.template.spec {#_spec_template_spec}
 
 Description
 : PodSpec is a description of a pod.
@@ -126,7 +126,7 @@ Required
 | `volumes[]` | `object` | Volume represents a named volume in a pod that may be accessed by any container in the pod. |
 | `workloadRef` | `object` | WorkloadReference identifies the Workload object and PodGroup membership that a Pod belongs to. The scheduler uses this information to apply workload-aware scheduling semantics. |
 
-### .spec.template.spec.affinity {#_spectemplatespecaffinity}
+### .spec.template.spec.affinity {#_spec_template_spec_affinity}
 
 Description
 : Affinity is a group of affinity scheduling rules.
@@ -142,7 +142,7 @@ Type
 | `podAffinity` | `object` | Pod affinity is a group of inter pod affinity scheduling rules. |
 | `podAntiAffinity` | `object` | Pod anti affinity is a group of inter pod anti affinity scheduling rules. |
 
-### .spec.template.spec.affinity.nodeAffinity {#_spectemplatespecaffinitynodeaffinity}
+### .spec.template.spec.affinity.nodeAffinity {#_spec_template_spec_affinity_nodeaffinity}
 
 Description
 : Node affinity is a group of node affinity scheduling rules.
@@ -158,7 +158,7 @@ Type
 | `preferredDuringSchedulingIgnoredDuringExecution[]` | `object` | An empty preferred scheduling term matches all objects with implicit weight 0 (i.e. it’s a no-op). A null preferred scheduling term matches no objects (i.e. is also a no-op). |
 | `requiredDuringSchedulingIgnoredDuringExecution` | `object` | A node selector represents the union of the results of one or more label queries over a set of nodes; that is, it represents the OR of the selectors represented by the node selector terms. |
 
-### .spec.template.spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution {#_spectemplatespecaffinitynodeaffinitypreferredduringschedulingignoredduringexecution}
+### .spec.template.spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution {#_spec_template_spec_affinity_nodeaffinity_preferredduringschedulingignoredduringexecution}
 
 Description
 : The scheduler will prefer to schedule pods to nodes that satisfy the affinity expressions specified by this field, but it may choose a node that violates one or more of the expressions. The node that is most preferred is the one with the greatest sum of weights, i.e. for each node that meets all of the scheduling requirements (resource request, requiredDuringScheduling affinity expressions, etc.), compute a sum by iterating through the elements of this field and adding "weight" to the sum if the node matches the corresponding matchExpressions; the node(s) with the highest sum are the most preferred.
@@ -168,7 +168,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution\[\] {#_spectemplatespecaffinitynodeaffinitypreferredduringschedulingignoredduringexecution}
+### .spec.template.spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution\[\] {#_spec_template_spec_affinity_nodeaffinity_preferredduringschedulingignoredduringexecution_2}
 
 Description
 : An empty preferred scheduling term matches all objects with implicit weight 0 (i.e. it’s a no-op). A null preferred scheduling term matches no objects (i.e. is also a no-op).
@@ -187,7 +187,7 @@ Required
 | `preference` | `object` | A null or empty node selector term matches no objects. The requirements of them are ANDed. The TopologySelectorTerm type implements a subset of the NodeSelectorTerm. |
 | `weight` | `integer` | Weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100. |
 
-### .spec.template.spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution\[\].preference {#_spectemplatespecaffinitynodeaffinitypreferredduringschedulingignoredduringexecutionpreference}
+### .spec.template.spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution\[\].preference {#_spec_template_spec_affinity_nodeaffinity_preferredduringschedulingignoredduringexecution_preference}
 
 Description
 : A null or empty node selector term matches no objects. The requirements of them are ANDed. The TopologySelectorTerm type implements a subset of the NodeSelectorTerm.
@@ -204,7 +204,7 @@ Type
 | `matchFields` | `array` | A list of node selector requirements by node’s fields. |
 | `matchFields[]` | `object` | A node selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 
-### .spec.template.spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution\[\].preference.matchExpressions {#_spectemplatespecaffinitynodeaffinitypreferredduringschedulingignoredduringexecutionpreferencematchexpressions}
+### .spec.template.spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution\[\].preference.matchExpressions {#_spec_template_spec_affinity_nodeaffinity_preferredduringschedulingignoredduringexecution_preference_matchexpressions}
 
 Description
 : A list of node selector requirements by node’s labels.
@@ -214,7 +214,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution\[\].preference.matchExpressions\[\] {#_spectemplatespecaffinitynodeaffinitypreferredduringschedulingignoredduringexecutionpreferencematchexpressions}
+### .spec.template.spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution\[\].preference.matchExpressions\[\] {#_spec_template_spec_affinity_nodeaffinity_preferredduringschedulingignoredduringexecution_preference_matchexpressions_2}
 
 Description
 : A node selector requirement is a selector that contains values, a key, and an operator that relates the key and values.
@@ -234,7 +234,7 @@ Required
 | `operator` | `string` | Represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.<br>Possible enum values:  - `"DoesNotExist"`  - `"Exists"`  - `"Gt"`  - `"In"`  - `"Lt"`  - `"NotIn"` |
 | `values` | `array (string)` | An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch. |
 
-### .spec.template.spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution\[\].preference.matchFields {#_spectemplatespecaffinitynodeaffinitypreferredduringschedulingignoredduringexecutionpreferencematchfields}
+### .spec.template.spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution\[\].preference.matchFields {#_spec_template_spec_affinity_nodeaffinity_preferredduringschedulingignoredduringexecution_preference_matchfields}
 
 Description
 : A list of node selector requirements by node’s fields.
@@ -244,7 +244,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution\[\].preference.matchFields\[\] {#_spectemplatespecaffinitynodeaffinitypreferredduringschedulingignoredduringexecutionpreferencematchfields}
+### .spec.template.spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution\[\].preference.matchFields\[\] {#_spec_template_spec_affinity_nodeaffinity_preferredduringschedulingignoredduringexecution_preference_matchfields_2}
 
 Description
 : A node selector requirement is a selector that contains values, a key, and an operator that relates the key and values.
@@ -264,7 +264,7 @@ Required
 | `operator` | `string` | Represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.<br>Possible enum values:  - `"DoesNotExist"`  - `"Exists"`  - `"Gt"`  - `"In"`  - `"Lt"`  - `"NotIn"` |
 | `values` | `array (string)` | An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch. |
 
-### .spec.template.spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution {#_spectemplatespecaffinitynodeaffinityrequiredduringschedulingignoredduringexecution}
+### .spec.template.spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution {#_spec_template_spec_affinity_nodeaffinity_requiredduringschedulingignoredduringexecution}
 
 Description
 : A node selector represents the union of the results of one or more label queries over a set of nodes; that is, it represents the OR of the selectors represented by the node selector terms.
@@ -282,7 +282,7 @@ Required
 | `nodeSelectorTerms` | `array` | Required. A list of node selector terms. The terms are ORed. |
 | `nodeSelectorTerms[]` | `object` | A null or empty node selector term matches no objects. The requirements of them are ANDed. The TopologySelectorTerm type implements a subset of the NodeSelectorTerm. |
 
-### .spec.template.spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms {#_spectemplatespecaffinitynodeaffinityrequiredduringschedulingignoredduringexecutionnodeselectorterms}
+### .spec.template.spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms {#_spec_template_spec_affinity_nodeaffinity_requiredduringschedulingignoredduringexecution_nodeselectorterms}
 
 Description
 : Required. A list of node selector terms. The terms are ORed.
@@ -292,7 +292,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms\[\] {#_spectemplatespecaffinitynodeaffinityrequiredduringschedulingignoredduringexecutionnodeselectorterms}
+### .spec.template.spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms\[\] {#_spec_template_spec_affinity_nodeaffinity_requiredduringschedulingignoredduringexecution_nodeselectorterms_2}
 
 Description
 : A null or empty node selector term matches no objects. The requirements of them are ANDed. The TopologySelectorTerm type implements a subset of the NodeSelectorTerm.
@@ -309,7 +309,7 @@ Type
 | `matchFields` | `array` | A list of node selector requirements by node’s fields. |
 | `matchFields[]` | `object` | A node selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 
-### .spec.template.spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms\[\].matchExpressions {#_spectemplatespecaffinitynodeaffinityrequiredduringschedulingignoredduringexecutionnodeselectortermsmatchexpressions}
+### .spec.template.spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms\[\].matchExpressions {#_spec_template_spec_affinity_nodeaffinity_requiredduringschedulingignoredduringexecution_nodeselectorterms_matchexpressions}
 
 Description
 : A list of node selector requirements by node’s labels.
@@ -319,7 +319,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms\[\].matchExpressions\[\] {#_spectemplatespecaffinitynodeaffinityrequiredduringschedulingignoredduringexecutionnodeselectortermsmatchexpressions}
+### .spec.template.spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms\[\].matchExpressions\[\] {#_spec_template_spec_affinity_nodeaffinity_requiredduringschedulingignoredduringexecution_nodeselectorterms_matchexpressions_2}
 
 Description
 : A node selector requirement is a selector that contains values, a key, and an operator that relates the key and values.
@@ -339,7 +339,7 @@ Required
 | `operator` | `string` | Represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.<br>Possible enum values:  - `"DoesNotExist"`  - `"Exists"`  - `"Gt"`  - `"In"`  - `"Lt"`  - `"NotIn"` |
 | `values` | `array (string)` | An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch. |
 
-### .spec.template.spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms\[\].matchFields {#_spectemplatespecaffinitynodeaffinityrequiredduringschedulingignoredduringexecutionnodeselectortermsmatchfields}
+### .spec.template.spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms\[\].matchFields {#_spec_template_spec_affinity_nodeaffinity_requiredduringschedulingignoredduringexecution_nodeselectorterms_matchfields}
 
 Description
 : A list of node selector requirements by node’s fields.
@@ -349,7 +349,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms\[\].matchFields\[\] {#_spectemplatespecaffinitynodeaffinityrequiredduringschedulingignoredduringexecutionnodeselectortermsmatchfields}
+### .spec.template.spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms\[\].matchFields\[\] {#_spec_template_spec_affinity_nodeaffinity_requiredduringschedulingignoredduringexecution_nodeselectorterms_matchfields_2}
 
 Description
 : A node selector requirement is a selector that contains values, a key, and an operator that relates the key and values.
@@ -369,7 +369,7 @@ Required
 | `operator` | `string` | Represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.<br>Possible enum values:  - `"DoesNotExist"`  - `"Exists"`  - `"Gt"`  - `"In"`  - `"Lt"`  - `"NotIn"` |
 | `values` | `array (string)` | An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch. |
 
-### .spec.template.spec.affinity.podAffinity {#_spectemplatespecaffinitypodaffinity}
+### .spec.template.spec.affinity.podAffinity {#_spec_template_spec_affinity_podaffinity}
 
 Description
 : Pod affinity is a group of inter pod affinity scheduling rules.
@@ -386,7 +386,7 @@ Type
 | `requiredDuringSchedulingIgnoredDuringExecution` | `array` | If the affinity requirements specified by this field are not met at scheduling time, the pod will not be scheduled onto the node. If the affinity requirements specified by this field cease to be met at some point during pod execution (e.g. due to a pod label update), the system may or may not try to eventually evict the pod from its node. When there are multiple elements, the lists of nodes corresponding to each podAffinityTerm are intersected, i.e. all terms must be satisfied. |
 | `requiredDuringSchedulingIgnoredDuringExecution[]` | `object` | Defines a set of pods (namely those matching the labelSelector relative to the given namespace(s)) that this pod should be co-located (affinity) or not co-located (anti-affinity) with, where co-located is defined as running on a node whose value of the label with key &lt;topologyKey> matches that of any node on which a pod of the set of pods is running |
 
-### .spec.template.spec.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution {#_spectemplatespecaffinitypodaffinitypreferredduringschedulingignoredduringexecution}
+### .spec.template.spec.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution {#_spec_template_spec_affinity_podaffinity_preferredduringschedulingignoredduringexecution}
 
 Description
 : The scheduler will prefer to schedule pods to nodes that satisfy the affinity expressions specified by this field, but it may choose a node that violates one or more of the expressions. The node that is most preferred is the one with the greatest sum of weights, i.e. for each node that meets all of the scheduling requirements (resource request, requiredDuringScheduling affinity expressions, etc.), compute a sum by iterating through the elements of this field and adding "weight" to the sum if the node has pods which matches the corresponding podAffinityTerm; the node(s) with the highest sum are the most preferred.
@@ -396,7 +396,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution\[\] {#_spectemplatespecaffinitypodaffinitypreferredduringschedulingignoredduringexecution}
+### .spec.template.spec.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution\[\] {#_spec_template_spec_affinity_podaffinity_preferredduringschedulingignoredduringexecution_2}
 
 Description
 : The weights of all of the matched WeightedPodAffinityTerm fields are added per-node to find the most preferred node(s)
@@ -415,7 +415,7 @@ Required
 | `podAffinityTerm` | `object` | Defines a set of pods (namely those matching the labelSelector relative to the given namespace(s)) that this pod should be co-located (affinity) or not co-located (anti-affinity) with, where co-located is defined as running on a node whose value of the label with key &lt;topologyKey> matches that of any node on which a pod of the set of pods is running |
 | `weight` | `integer` | weight associated with matching the corresponding podAffinityTerm, in the range 1-100. |
 
-### .spec.template.spec.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution\[\].podAffinityTerm {#_spectemplatespecaffinitypodaffinitypreferredduringschedulingignoredduringexecutionpodaffinityterm}
+### .spec.template.spec.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution\[\].podAffinityTerm {#_spec_template_spec_affinity_podaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm}
 
 Description
 : Defines a set of pods (namely those matching the labelSelector relative to the given namespace(s)) that this pod should be co-located (affinity) or not co-located (anti-affinity) with, where co-located is defined as running on a node whose value of the label with key &lt;topologyKey> matches that of any node on which a pod of the set of pods is running
@@ -437,7 +437,7 @@ Required
 | `namespaces` | `array (string)` | namespaces specifies a static list of namespace names that the term applies to. The term is applied to the union of the namespaces listed in this field and the ones selected by namespaceSelector. null or empty namespaces list and null namespaceSelector means "this pod’s namespace". |
 | `topologyKey` | `string` | This pod should be co-located (affinity) or not co-located (anti-affinity) with the pods matching the labelSelector in the specified namespaces, where co-located is defined as running on a node whose value of the label with key topologyKey matches that of any node on which any of the selected pods is running. Empty topologyKey is not allowed. |
 
-### .spec.template.spec.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution {#_spectemplatespecaffinitypodaffinityrequiredduringschedulingignoredduringexecution}
+### .spec.template.spec.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution {#_spec_template_spec_affinity_podaffinity_requiredduringschedulingignoredduringexecution}
 
 Description
 : If the affinity requirements specified by this field are not met at scheduling time, the pod will not be scheduled onto the node. If the affinity requirements specified by this field cease to be met at some point during pod execution (e.g. due to a pod label update), the system may or may not try to eventually evict the pod from its node. When there are multiple elements, the lists of nodes corresponding to each podAffinityTerm are intersected, i.e. all terms must be satisfied.
@@ -447,7 +447,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution\[\] {#_spectemplatespecaffinitypodaffinityrequiredduringschedulingignoredduringexecution}
+### .spec.template.spec.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution\[\] {#_spec_template_spec_affinity_podaffinity_requiredduringschedulingignoredduringexecution_2}
 
 Description
 : Defines a set of pods (namely those matching the labelSelector relative to the given namespace(s)) that this pod should be co-located (affinity) or not co-located (anti-affinity) with, where co-located is defined as running on a node whose value of the label with key &lt;topologyKey> matches that of any node on which a pod of the set of pods is running
@@ -469,7 +469,7 @@ Required
 | `namespaces` | `array (string)` | namespaces specifies a static list of namespace names that the term applies to. The term is applied to the union of the namespaces listed in this field and the ones selected by namespaceSelector. null or empty namespaces list and null namespaceSelector means "this pod’s namespace". |
 | `topologyKey` | `string` | This pod should be co-located (affinity) or not co-located (anti-affinity) with the pods matching the labelSelector in the specified namespaces, where co-located is defined as running on a node whose value of the label with key topologyKey matches that of any node on which any of the selected pods is running. Empty topologyKey is not allowed. |
 
-### .spec.template.spec.affinity.podAntiAffinity {#_spectemplatespecaffinitypodantiaffinity}
+### .spec.template.spec.affinity.podAntiAffinity {#_spec_template_spec_affinity_podantiaffinity}
 
 Description
 : Pod anti affinity is a group of inter pod anti affinity scheduling rules.
@@ -486,7 +486,7 @@ Type
 | `requiredDuringSchedulingIgnoredDuringExecution` | `array` | If the anti-affinity requirements specified by this field are not met at scheduling time, the pod will not be scheduled onto the node. If the anti-affinity requirements specified by this field cease to be met at some point during pod execution (e.g. due to a pod label update), the system may or may not try to eventually evict the pod from its node. When there are multiple elements, the lists of nodes corresponding to each podAffinityTerm are intersected, i.e. all terms must be satisfied. |
 | `requiredDuringSchedulingIgnoredDuringExecution[]` | `object` | Defines a set of pods (namely those matching the labelSelector relative to the given namespace(s)) that this pod should be co-located (affinity) or not co-located (anti-affinity) with, where co-located is defined as running on a node whose value of the label with key &lt;topologyKey> matches that of any node on which a pod of the set of pods is running |
 
-### .spec.template.spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution {#_spectemplatespecaffinitypodantiaffinitypreferredduringschedulingignoredduringexecution}
+### .spec.template.spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution {#_spec_template_spec_affinity_podantiaffinity_preferredduringschedulingignoredduringexecution}
 
 Description
 : The scheduler will prefer to schedule pods to nodes that satisfy the anti-affinity expressions specified by this field, but it may choose a node that violates one or more of the expressions. The node that is most preferred is the one with the greatest sum of weights, i.e. for each node that meets all of the scheduling requirements (resource request, requiredDuringScheduling anti-affinity expressions, etc.), compute a sum by iterating through the elements of this field and subtracting "weight" from the sum if the node has pods which matches the corresponding podAffinityTerm; the node(s) with the highest sum are the most preferred.
@@ -496,7 +496,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution\[\] {#_spectemplatespecaffinitypodantiaffinitypreferredduringschedulingignoredduringexecution}
+### .spec.template.spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution\[\] {#_spec_template_spec_affinity_podantiaffinity_preferredduringschedulingignoredduringexecution_2}
 
 Description
 : The weights of all of the matched WeightedPodAffinityTerm fields are added per-node to find the most preferred node(s)
@@ -515,7 +515,7 @@ Required
 | `podAffinityTerm` | `object` | Defines a set of pods (namely those matching the labelSelector relative to the given namespace(s)) that this pod should be co-located (affinity) or not co-located (anti-affinity) with, where co-located is defined as running on a node whose value of the label with key &lt;topologyKey> matches that of any node on which a pod of the set of pods is running |
 | `weight` | `integer` | weight associated with matching the corresponding podAffinityTerm, in the range 1-100. |
 
-### .spec.template.spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution\[\].podAffinityTerm {#_spectemplatespecaffinitypodantiaffinitypreferredduringschedulingignoredduringexecutionpodaffinityterm}
+### .spec.template.spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution\[\].podAffinityTerm {#_spec_template_spec_affinity_podantiaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm}
 
 Description
 : Defines a set of pods (namely those matching the labelSelector relative to the given namespace(s)) that this pod should be co-located (affinity) or not co-located (anti-affinity) with, where co-located is defined as running on a node whose value of the label with key &lt;topologyKey> matches that of any node on which a pod of the set of pods is running
@@ -537,7 +537,7 @@ Required
 | `namespaces` | `array (string)` | namespaces specifies a static list of namespace names that the term applies to. The term is applied to the union of the namespaces listed in this field and the ones selected by namespaceSelector. null or empty namespaces list and null namespaceSelector means "this pod’s namespace". |
 | `topologyKey` | `string` | This pod should be co-located (affinity) or not co-located (anti-affinity) with the pods matching the labelSelector in the specified namespaces, where co-located is defined as running on a node whose value of the label with key topologyKey matches that of any node on which any of the selected pods is running. Empty topologyKey is not allowed. |
 
-### .spec.template.spec.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution {#_spectemplatespecaffinitypodantiaffinityrequiredduringschedulingignoredduringexecution}
+### .spec.template.spec.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution {#_spec_template_spec_affinity_podantiaffinity_requiredduringschedulingignoredduringexecution}
 
 Description
 : If the anti-affinity requirements specified by this field are not met at scheduling time, the pod will not be scheduled onto the node. If the anti-affinity requirements specified by this field cease to be met at some point during pod execution (e.g. due to a pod label update), the system may or may not try to eventually evict the pod from its node. When there are multiple elements, the lists of nodes corresponding to each podAffinityTerm are intersected, i.e. all terms must be satisfied.
@@ -547,7 +547,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution\[\] {#_spectemplatespecaffinitypodantiaffinityrequiredduringschedulingignoredduringexecution}
+### .spec.template.spec.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution\[\] {#_spec_template_spec_affinity_podantiaffinity_requiredduringschedulingignoredduringexecution_2}
 
 Description
 : Defines a set of pods (namely those matching the labelSelector relative to the given namespace(s)) that this pod should be co-located (affinity) or not co-located (anti-affinity) with, where co-located is defined as running on a node whose value of the label with key &lt;topologyKey> matches that of any node on which a pod of the set of pods is running
@@ -569,7 +569,7 @@ Required
 | `namespaces` | `array (string)` | namespaces specifies a static list of namespace names that the term applies to. The term is applied to the union of the namespaces listed in this field and the ones selected by namespaceSelector. null or empty namespaces list and null namespaceSelector means "this pod’s namespace". |
 | `topologyKey` | `string` | This pod should be co-located (affinity) or not co-located (anti-affinity) with the pods matching the labelSelector in the specified namespaces, where co-located is defined as running on a node whose value of the label with key topologyKey matches that of any node on which any of the selected pods is running. Empty topologyKey is not allowed. |
 
-### .spec.template.spec.containers {#_spectemplatespeccontainers}
+### .spec.template.spec.containers {#_spec_template_spec_containers}
 
 Description
 : List of containers belonging to the pod. Containers cannot currently be added or removed. There must be at least one container in a Pod. Cannot be updated.
@@ -579,7 +579,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.containers\[\] {#_spectemplatespeccontainers}
+### .spec.template.spec.containers\[\] {#_spec_template_spec_containers_2}
 
 Description
 : A single application container that you want to run within a pod.
@@ -627,7 +627,7 @@ Required
 | `volumeMounts[]` | `object` | VolumeMount describes a mounting of a Volume within a container. |
 | `workingDir` | `string` | Container’s working directory. If not specified, the container runtime’s default will be used, which might be configured in the container image. Cannot be updated. |
 
-### .spec.template.spec.containers\[\].env {#_spectemplatespeccontainersenv}
+### .spec.template.spec.containers\[\].env {#_spec_template_spec_containers_env}
 
 Description
 : List of environment variables to set in the container. Cannot be updated.
@@ -637,7 +637,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.containers\[\].env\[\] {#_spectemplatespeccontainersenv}
+### .spec.template.spec.containers\[\].env\[\] {#_spec_template_spec_containers_env_2}
 
 Description
 : EnvVar represents an environment variable present in a Container.
@@ -656,7 +656,7 @@ Required
 | `value` | `string` | Variable references &#36;(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double &#36;&#36; are reduced to a single &#36;, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to "". |
 | `valueFrom` | `object` | EnvVarSource represents a source for the value of an EnvVar. |
 
-### .spec.template.spec.containers\[\].env\[\].valueFrom {#_spectemplatespeccontainersenvvaluefrom}
+### .spec.template.spec.containers\[\].env\[\].valueFrom {#_spec_template_spec_containers_env_valuefrom}
 
 Description
 : EnvVarSource represents a source for the value of an EnvVar.
@@ -674,7 +674,7 @@ Type
 | `resourceFieldRef` | `object` | ResourceFieldSelector represents container resources (cpu, memory) and their output format |
 | `secretKeyRef` | `object` | SecretKeySelector selects a key of a Secret. |
 
-### .spec.template.spec.containers\[\].env\[\].valueFrom.configMapKeyRef {#_spectemplatespeccontainersenvvaluefromconfigmapkeyref}
+### .spec.template.spec.containers\[\].env\[\].valueFrom.configMapKeyRef {#_spec_template_spec_containers_env_valuefrom_configmapkeyref}
 
 Description
 : Selects a key from a ConfigMap.
@@ -693,7 +693,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the ConfigMap or its key must be defined |
 
-### .spec.template.spec.containers\[\].env\[\].valueFrom.fieldRef {#_spectemplatespeccontainersenvvaluefromfieldref}
+### .spec.template.spec.containers\[\].env\[\].valueFrom.fieldRef {#_spec_template_spec_containers_env_valuefrom_fieldref}
 
 Description
 : ObjectFieldSelector selects an APIVersioned field of an object.
@@ -711,7 +711,7 @@ Required
 | `apiVersion` | `string` | Version of the schema the FieldPath is written in terms of, defaults to "v1". |
 | `fieldPath` | `string` | Path of the field to select in the specified API version. |
 
-### .spec.template.spec.containers\[\].env\[\].valueFrom.fileKeyRef {#_spectemplatespeccontainersenvvaluefromfilekeyref}
+### .spec.template.spec.containers\[\].env\[\].valueFrom.fileKeyRef {#_spec_template_spec_containers_env_valuefrom_filekeyref}
 
 Description
 : FileKeySelector selects a key of the env file.
@@ -733,7 +733,7 @@ Required
 | `path` | `string` | The path within the volume from which to select the file. Must be relative and may not contain the '..' path or start with '..'. |
 | `volumeName` | `string` | The name of the volume mount containing the env file. |
 
-### .spec.template.spec.containers\[\].env\[\].valueFrom.resourceFieldRef {#_spectemplatespeccontainersenvvaluefromresourcefieldref}
+### .spec.template.spec.containers\[\].env\[\].valueFrom.resourceFieldRef {#_spec_template_spec_containers_env_valuefrom_resourcefieldref}
 
 Description
 : ResourceFieldSelector represents container resources (cpu, memory) and their output format
@@ -752,7 +752,7 @@ Required
 | `divisor` | [`Quantity`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-api-resource-Quantity) | Specifies the output format of the exposed resources, defaults to "1" |
 | `resource` | `string` | Required: resource to select |
 
-### .spec.template.spec.containers\[\].env\[\].valueFrom.secretKeyRef {#_spectemplatespeccontainersenvvaluefromsecretkeyref}
+### .spec.template.spec.containers\[\].env\[\].valueFrom.secretKeyRef {#_spec_template_spec_containers_env_valuefrom_secretkeyref}
 
 Description
 : SecretKeySelector selects a key of a Secret.
@@ -771,7 +771,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.template.spec.containers\[\].envFrom {#_spectemplatespeccontainersenvfrom}
+### .spec.template.spec.containers\[\].envFrom {#_spec_template_spec_containers_envfrom}
 
 Description
 : List of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except '='. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
@@ -781,7 +781,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.containers\[\].envFrom\[\] {#_spectemplatespeccontainersenvfrom}
+### .spec.template.spec.containers\[\].envFrom\[\] {#_spec_template_spec_containers_envfrom_2}
 
 Description
 : EnvFromSource represents the source of a set of ConfigMaps or Secrets
@@ -797,7 +797,7 @@ Type
 | `prefix` | `string` | Optional text to prepend to the name of each environment variable. May consist of any printable ASCII characters except '='. |
 | `secretRef` | `object` | SecretEnvSource selects a Secret to populate the environment variables with.<br>The contents of the target Secret’s Data field will represent the key-value pairs as environment variables. |
 
-### .spec.template.spec.containers\[\].envFrom\[\].configMapRef {#_spectemplatespeccontainersenvfromconfigmapref}
+### .spec.template.spec.containers\[\].envFrom\[\].configMapRef {#_spec_template_spec_containers_envfrom_configmapref}
 
 Description
 : ConfigMapEnvSource selects a ConfigMap to populate the environment variables with.
@@ -814,7 +814,7 @@ Type
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the ConfigMap must be defined |
 
-### .spec.template.spec.containers\[\].envFrom\[\].secretRef {#_spectemplatespeccontainersenvfromsecretref}
+### .spec.template.spec.containers\[\].envFrom\[\].secretRef {#_spec_template_spec_containers_envfrom_secretref}
 
 Description
 : SecretEnvSource selects a Secret to populate the environment variables with.
@@ -831,7 +831,7 @@ Type
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret must be defined |
 
-### .spec.template.spec.containers\[\].lifecycle {#_spectemplatespeccontainerslifecycle}
+### .spec.template.spec.containers\[\].lifecycle {#_spec_template_spec_containers_lifecycle}
 
 Description
 : Lifecycle describes actions that the management system should take in response to container lifecycle events. For the PostStart and PreStop lifecycle handlers, management of the container blocks until the action is complete, unless the container process fails, in which case the handler is aborted.
@@ -847,7 +847,7 @@ Type
 | `preStop` | `object` | LifecycleHandler defines a specific action that should be taken in a lifecycle hook. One and only one of the fields, except TCPSocket must be specified. |
 | `stopSignal` | `string` | StopSignal defines which signal will be sent to a container when it is being stopped. If not specified, the default is defined by the container runtime in use. StopSignal can only be set for Pods with a non-empty .spec.os.name<br>Possible enum values:  - `"SIGABRT"`  - `"SIGALRM"`  - `"SIGBUS"`  - `"SIGCHLD"`  - `"SIGCLD"`  - `"SIGCONT"`  - `"SIGFPE"`  - `"SIGHUP"`  - `"SIGILL"`  - `"SIGINT"`  - `"SIGIO"`  - `"SIGIOT"`  - `"SIGKILL"`  - `"SIGPIPE"`  - `"SIGPOLL"`  - `"SIGPROF"`  - `"SIGPWR"`  - `"SIGQUIT"`  - `"SIGRTMAX"`  - `"SIGRTMAX-1"`  - `"SIGRTMAX-10"`  - `"SIGRTMAX-11"`  - `"SIGRTMAX-12"`  - `"SIGRTMAX-13"`  - `"SIGRTMAX-14"`  - `"SIGRTMAX-2"`  - `"SIGRTMAX-3"`  - `"SIGRTMAX-4"`  - `"SIGRTMAX-5"`  - `"SIGRTMAX-6"`  - `"SIGRTMAX-7"`  - `"SIGRTMAX-8"`  - `"SIGRTMAX-9"`  - `"SIGRTMIN"`  - `"SIGRTMIN+1"`  - `"SIGRTMIN+10"`  - `"SIGRTMIN+11"`  - `"SIGRTMIN+12"`  - `"SIGRTMIN+13"`  - `"SIGRTMIN+14"`  - `"SIGRTMIN+15"`  - `"SIGRTMIN+2"`  - `"SIGRTMIN+3"`  - `"SIGRTMIN+4"`  - `"SIGRTMIN+5"`  - `"SIGRTMIN+6"`  - `"SIGRTMIN+7"`  - `"SIGRTMIN+8"`  - `"SIGRTMIN+9"`  - `"SIGSEGV"`  - `"SIGSTKFLT"`  - `"SIGSTOP"`  - `"SIGSYS"`  - `"SIGTERM"`  - `"SIGTRAP"`  - `"SIGTSTP"`  - `"SIGTTIN"`  - `"SIGTTOU"`  - `"SIGURG"`  - `"SIGUSR1"`  - `"SIGUSR2"`  - `"SIGVTALRM"`  - `"SIGWINCH"`  - `"SIGXCPU"`  - `"SIGXFSZ"` |
 
-### .spec.template.spec.containers\[\].lifecycle.postStart {#_spectemplatespeccontainerslifecyclepoststart}
+### .spec.template.spec.containers\[\].lifecycle.postStart {#_spec_template_spec_containers_lifecycle_poststart}
 
 Description
 : LifecycleHandler defines a specific action that should be taken in a lifecycle hook. One and only one of the fields, except TCPSocket must be specified.
@@ -864,7 +864,7 @@ Type
 | `sleep` | `object` | SleepAction describes a "sleep" action. |
 | `tcpSocket` | `object` | TCPSocketAction describes an action based on opening a socket |
 
-### .spec.template.spec.containers\[\].lifecycle.postStart.exec {#_spectemplatespeccontainerslifecyclepoststartexec}
+### .spec.template.spec.containers\[\].lifecycle.postStart.exec {#_spec_template_spec_containers_lifecycle_poststart_exec}
 
 Description
 : ExecAction describes a "run in container" action.
@@ -878,7 +878,7 @@ Type
 | --- | --- | --- |
 | `command` | `array (string)` | Command is the command line to execute inside the container, the working directory for the command  is root ('/') in the container’s filesystem. The command is simply exec’d, it is not run inside a shell, so traditional shell instructions ('\|', etc) won’t work. To use a shell, you need to explicitly call out to that shell. Exit status of 0 is treated as live/healthy and non-zero is unhealthy. |
 
-### .spec.template.spec.containers\[\].lifecycle.postStart.httpGet {#_spectemplatespeccontainerslifecyclepoststarthttpget}
+### .spec.template.spec.containers\[\].lifecycle.postStart.httpGet {#_spec_template_spec_containers_lifecycle_poststart_httpget}
 
 Description
 : HTTPGetAction describes an action based on HTTP Get requests.
@@ -900,7 +900,7 @@ Required
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 | `scheme` | `string` | Scheme to use for connecting to the host. Defaults to HTTP.<br>Possible enum values:  - `"HTTP"` means that the scheme used will be http://  - `"HTTPS"` means that the scheme used will be https:// |
 
-### .spec.template.spec.containers\[\].lifecycle.postStart.httpGet.httpHeaders {#_spectemplatespeccontainerslifecyclepoststarthttpgethttpheaders}
+### .spec.template.spec.containers\[\].lifecycle.postStart.httpGet.httpHeaders {#_spec_template_spec_containers_lifecycle_poststart_httpget_httpheaders}
 
 Description
 : Custom headers to set in the request. HTTP allows repeated headers.
@@ -910,7 +910,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.containers\[\].lifecycle.postStart.httpGet.httpHeaders\[\] {#_spectemplatespeccontainerslifecyclepoststarthttpgethttpheaders}
+### .spec.template.spec.containers\[\].lifecycle.postStart.httpGet.httpHeaders\[\] {#_spec_template_spec_containers_lifecycle_poststart_httpget_httpheaders_2}
 
 Description
 : HTTPHeader describes a custom header to be used in HTTP probes
@@ -929,7 +929,7 @@ Required
 | `name` | `string` | The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header. |
 | `value` | `string` | The header field value |
 
-### .spec.template.spec.containers\[\].lifecycle.postStart.sleep {#_spectemplatespeccontainerslifecyclepoststartsleep}
+### .spec.template.spec.containers\[\].lifecycle.postStart.sleep {#_spec_template_spec_containers_lifecycle_poststart_sleep}
 
 Description
 : SleepAction describes a "sleep" action.
@@ -946,7 +946,7 @@ Required
 | --- | --- | --- |
 | `seconds` | `integer` | Seconds is the number of seconds to sleep. |
 
-### .spec.template.spec.containers\[\].lifecycle.postStart.tcpSocket {#_spectemplatespeccontainerslifecyclepoststarttcpsocket}
+### .spec.template.spec.containers\[\].lifecycle.postStart.tcpSocket {#_spec_template_spec_containers_lifecycle_poststart_tcpsocket}
 
 Description
 : TCPSocketAction describes an action based on opening a socket
@@ -964,7 +964,7 @@ Required
 | `host` | `string` | Optional: Host name to connect to, defaults to the pod IP. |
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 
-### .spec.template.spec.containers\[\].lifecycle.preStop {#_spectemplatespeccontainerslifecycleprestop}
+### .spec.template.spec.containers\[\].lifecycle.preStop {#_spec_template_spec_containers_lifecycle_prestop}
 
 Description
 : LifecycleHandler defines a specific action that should be taken in a lifecycle hook. One and only one of the fields, except TCPSocket must be specified.
@@ -981,7 +981,7 @@ Type
 | `sleep` | `object` | SleepAction describes a "sleep" action. |
 | `tcpSocket` | `object` | TCPSocketAction describes an action based on opening a socket |
 
-### .spec.template.spec.containers\[\].lifecycle.preStop.exec {#_spectemplatespeccontainerslifecycleprestopexec}
+### .spec.template.spec.containers\[\].lifecycle.preStop.exec {#_spec_template_spec_containers_lifecycle_prestop_exec}
 
 Description
 : ExecAction describes a "run in container" action.
@@ -995,7 +995,7 @@ Type
 | --- | --- | --- |
 | `command` | `array (string)` | Command is the command line to execute inside the container, the working directory for the command  is root ('/') in the container’s filesystem. The command is simply exec’d, it is not run inside a shell, so traditional shell instructions ('\|', etc) won’t work. To use a shell, you need to explicitly call out to that shell. Exit status of 0 is treated as live/healthy and non-zero is unhealthy. |
 
-### .spec.template.spec.containers\[\].lifecycle.preStop.httpGet {#_spectemplatespeccontainerslifecycleprestophttpget}
+### .spec.template.spec.containers\[\].lifecycle.preStop.httpGet {#_spec_template_spec_containers_lifecycle_prestop_httpget}
 
 Description
 : HTTPGetAction describes an action based on HTTP Get requests.
@@ -1017,7 +1017,7 @@ Required
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 | `scheme` | `string` | Scheme to use for connecting to the host. Defaults to HTTP.<br>Possible enum values:  - `"HTTP"` means that the scheme used will be http://  - `"HTTPS"` means that the scheme used will be https:// |
 
-### .spec.template.spec.containers\[\].lifecycle.preStop.httpGet.httpHeaders {#_spectemplatespeccontainerslifecycleprestophttpgethttpheaders}
+### .spec.template.spec.containers\[\].lifecycle.preStop.httpGet.httpHeaders {#_spec_template_spec_containers_lifecycle_prestop_httpget_httpheaders}
 
 Description
 : Custom headers to set in the request. HTTP allows repeated headers.
@@ -1027,7 +1027,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.containers\[\].lifecycle.preStop.httpGet.httpHeaders\[\] {#_spectemplatespeccontainerslifecycleprestophttpgethttpheaders}
+### .spec.template.spec.containers\[\].lifecycle.preStop.httpGet.httpHeaders\[\] {#_spec_template_spec_containers_lifecycle_prestop_httpget_httpheaders_2}
 
 Description
 : HTTPHeader describes a custom header to be used in HTTP probes
@@ -1046,7 +1046,7 @@ Required
 | `name` | `string` | The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header. |
 | `value` | `string` | The header field value |
 
-### .spec.template.spec.containers\[\].lifecycle.preStop.sleep {#_spectemplatespeccontainerslifecycleprestopsleep}
+### .spec.template.spec.containers\[\].lifecycle.preStop.sleep {#_spec_template_spec_containers_lifecycle_prestop_sleep}
 
 Description
 : SleepAction describes a "sleep" action.
@@ -1063,7 +1063,7 @@ Required
 | --- | --- | --- |
 | `seconds` | `integer` | Seconds is the number of seconds to sleep. |
 
-### .spec.template.spec.containers\[\].lifecycle.preStop.tcpSocket {#_spectemplatespeccontainerslifecycleprestoptcpsocket}
+### .spec.template.spec.containers\[\].lifecycle.preStop.tcpSocket {#_spec_template_spec_containers_lifecycle_prestop_tcpsocket}
 
 Description
 : TCPSocketAction describes an action based on opening a socket
@@ -1081,7 +1081,7 @@ Required
 | `host` | `string` | Optional: Host name to connect to, defaults to the pod IP. |
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 
-### .spec.template.spec.containers\[\].livenessProbe {#_spectemplatespeccontainerslivenessprobe}
+### .spec.template.spec.containers\[\].livenessProbe {#_spec_template_spec_containers_livenessprobe}
 
 Description
 : Probe describes a health check to be performed against a container to determine whether it is alive or ready to receive traffic.
@@ -1104,7 +1104,7 @@ Type
 | `terminationGracePeriodSeconds` | `integer` | Optional duration in seconds the pod needs to terminate gracefully upon probe failure. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. If this value is nil, the pod’s terminationGracePeriodSeconds will be used. Otherwise, this value overrides the value provided by the pod spec. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). This is a beta field and requires enabling ProbeTerminationGracePeriod feature gate. Minimum value is 1. spec.terminationGracePeriodSeconds is used if unset. |
 | `timeoutSeconds` | `integer` | Number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes |
 
-### .spec.template.spec.containers\[\].livenessProbe.exec {#_spectemplatespeccontainerslivenessprobeexec}
+### .spec.template.spec.containers\[\].livenessProbe.exec {#_spec_template_spec_containers_livenessprobe_exec}
 
 Description
 : ExecAction describes a "run in container" action.
@@ -1118,7 +1118,7 @@ Type
 | --- | --- | --- |
 | `command` | `array (string)` | Command is the command line to execute inside the container, the working directory for the command  is root ('/') in the container’s filesystem. The command is simply exec’d, it is not run inside a shell, so traditional shell instructions ('\|', etc) won’t work. To use a shell, you need to explicitly call out to that shell. Exit status of 0 is treated as live/healthy and non-zero is unhealthy. |
 
-### .spec.template.spec.containers\[\].livenessProbe.grpc {#_spectemplatespeccontainerslivenessprobegrpc}
+### .spec.template.spec.containers\[\].livenessProbe.grpc {#_spec_template_spec_containers_livenessprobe_grpc}
 
 Description
 : GRPCAction specifies an action involving a GRPC service.
@@ -1136,7 +1136,7 @@ Required
 | `port` | `integer` | Port number of the gRPC service. Number must be in the range 1 to 65535. |
 | `service` | `string` | Service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).<br>If this is not specified, the default behavior is defined by gRPC. |
 
-### .spec.template.spec.containers\[\].livenessProbe.httpGet {#_spectemplatespeccontainerslivenessprobehttpget}
+### .spec.template.spec.containers\[\].livenessProbe.httpGet {#_spec_template_spec_containers_livenessprobe_httpget}
 
 Description
 : HTTPGetAction describes an action based on HTTP Get requests.
@@ -1158,7 +1158,7 @@ Required
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 | `scheme` | `string` | Scheme to use for connecting to the host. Defaults to HTTP.<br>Possible enum values:  - `"HTTP"` means that the scheme used will be http://  - `"HTTPS"` means that the scheme used will be https:// |
 
-### .spec.template.spec.containers\[\].livenessProbe.httpGet.httpHeaders {#_spectemplatespeccontainerslivenessprobehttpgethttpheaders}
+### .spec.template.spec.containers\[\].livenessProbe.httpGet.httpHeaders {#_spec_template_spec_containers_livenessprobe_httpget_httpheaders}
 
 Description
 : Custom headers to set in the request. HTTP allows repeated headers.
@@ -1168,7 +1168,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.containers\[\].livenessProbe.httpGet.httpHeaders\[\] {#_spectemplatespeccontainerslivenessprobehttpgethttpheaders}
+### .spec.template.spec.containers\[\].livenessProbe.httpGet.httpHeaders\[\] {#_spec_template_spec_containers_livenessprobe_httpget_httpheaders_2}
 
 Description
 : HTTPHeader describes a custom header to be used in HTTP probes
@@ -1187,7 +1187,7 @@ Required
 | `name` | `string` | The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header. |
 | `value` | `string` | The header field value |
 
-### .spec.template.spec.containers\[\].livenessProbe.tcpSocket {#_spectemplatespeccontainerslivenessprobetcpsocket}
+### .spec.template.spec.containers\[\].livenessProbe.tcpSocket {#_spec_template_spec_containers_livenessprobe_tcpsocket}
 
 Description
 : TCPSocketAction describes an action based on opening a socket
@@ -1205,7 +1205,7 @@ Required
 | `host` | `string` | Optional: Host name to connect to, defaults to the pod IP. |
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 
-### .spec.template.spec.containers\[\].ports {#_spectemplatespeccontainersports}
+### .spec.template.spec.containers\[\].ports {#_spec_template_spec_containers_ports}
 
 Description
 : List of ports to expose from the container. Not specifying a port here DOES NOT prevent that port from being exposed. Any port which is listening on the default "0.0.0.0" address inside a container will be accessible from the network. Modifying this array with strategic merge patch may corrupt the data. For more information See https://github.com/kubernetes/kubernetes/issues/108255. Cannot be updated.
@@ -1215,7 +1215,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.containers\[\].ports\[\] {#_spectemplatespeccontainersports}
+### .spec.template.spec.containers\[\].ports\[\] {#_spec_template_spec_containers_ports_2}
 
 Description
 : ContainerPort represents a network port in a single container.
@@ -1236,7 +1236,7 @@ Required
 | `name` | `string` | If specified, this must be an IANA_SVC_NAME and unique within the pod. Each named port in a pod must have a unique name. Name for the port that can be referred to by services. |
 | `protocol` | `string` | Protocol for port. Must be UDP, TCP, or SCTP. Defaults to "TCP".<br>Possible enum values:  - `"SCTP"` is the SCTP protocol.  - `"TCP"` is the TCP protocol.  - `"UDP"` is the UDP protocol. |
 
-### .spec.template.spec.containers\[\].readinessProbe {#_spectemplatespeccontainersreadinessprobe}
+### .spec.template.spec.containers\[\].readinessProbe {#_spec_template_spec_containers_readinessprobe}
 
 Description
 : Probe describes a health check to be performed against a container to determine whether it is alive or ready to receive traffic.
@@ -1259,7 +1259,7 @@ Type
 | `terminationGracePeriodSeconds` | `integer` | Optional duration in seconds the pod needs to terminate gracefully upon probe failure. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. If this value is nil, the pod’s terminationGracePeriodSeconds will be used. Otherwise, this value overrides the value provided by the pod spec. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). This is a beta field and requires enabling ProbeTerminationGracePeriod feature gate. Minimum value is 1. spec.terminationGracePeriodSeconds is used if unset. |
 | `timeoutSeconds` | `integer` | Number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes |
 
-### .spec.template.spec.containers\[\].readinessProbe.exec {#_spectemplatespeccontainersreadinessprobeexec}
+### .spec.template.spec.containers\[\].readinessProbe.exec {#_spec_template_spec_containers_readinessprobe_exec}
 
 Description
 : ExecAction describes a "run in container" action.
@@ -1273,7 +1273,7 @@ Type
 | --- | --- | --- |
 | `command` | `array (string)` | Command is the command line to execute inside the container, the working directory for the command  is root ('/') in the container’s filesystem. The command is simply exec’d, it is not run inside a shell, so traditional shell instructions ('\|', etc) won’t work. To use a shell, you need to explicitly call out to that shell. Exit status of 0 is treated as live/healthy and non-zero is unhealthy. |
 
-### .spec.template.spec.containers\[\].readinessProbe.grpc {#_spectemplatespeccontainersreadinessprobegrpc}
+### .spec.template.spec.containers\[\].readinessProbe.grpc {#_spec_template_spec_containers_readinessprobe_grpc}
 
 Description
 : GRPCAction specifies an action involving a GRPC service.
@@ -1291,7 +1291,7 @@ Required
 | `port` | `integer` | Port number of the gRPC service. Number must be in the range 1 to 65535. |
 | `service` | `string` | Service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).<br>If this is not specified, the default behavior is defined by gRPC. |
 
-### .spec.template.spec.containers\[\].readinessProbe.httpGet {#_spectemplatespeccontainersreadinessprobehttpget}
+### .spec.template.spec.containers\[\].readinessProbe.httpGet {#_spec_template_spec_containers_readinessprobe_httpget}
 
 Description
 : HTTPGetAction describes an action based on HTTP Get requests.
@@ -1313,7 +1313,7 @@ Required
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 | `scheme` | `string` | Scheme to use for connecting to the host. Defaults to HTTP.<br>Possible enum values:  - `"HTTP"` means that the scheme used will be http://  - `"HTTPS"` means that the scheme used will be https:// |
 
-### .spec.template.spec.containers\[\].readinessProbe.httpGet.httpHeaders {#_spectemplatespeccontainersreadinessprobehttpgethttpheaders}
+### .spec.template.spec.containers\[\].readinessProbe.httpGet.httpHeaders {#_spec_template_spec_containers_readinessprobe_httpget_httpheaders}
 
 Description
 : Custom headers to set in the request. HTTP allows repeated headers.
@@ -1323,7 +1323,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.containers\[\].readinessProbe.httpGet.httpHeaders\[\] {#_spectemplatespeccontainersreadinessprobehttpgethttpheaders}
+### .spec.template.spec.containers\[\].readinessProbe.httpGet.httpHeaders\[\] {#_spec_template_spec_containers_readinessprobe_httpget_httpheaders_2}
 
 Description
 : HTTPHeader describes a custom header to be used in HTTP probes
@@ -1342,7 +1342,7 @@ Required
 | `name` | `string` | The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header. |
 | `value` | `string` | The header field value |
 
-### .spec.template.spec.containers\[\].readinessProbe.tcpSocket {#_spectemplatespeccontainersreadinessprobetcpsocket}
+### .spec.template.spec.containers\[\].readinessProbe.tcpSocket {#_spec_template_spec_containers_readinessprobe_tcpsocket}
 
 Description
 : TCPSocketAction describes an action based on opening a socket
@@ -1360,7 +1360,7 @@ Required
 | `host` | `string` | Optional: Host name to connect to, defaults to the pod IP. |
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 
-### .spec.template.spec.containers\[\].resizePolicy {#_spectemplatespeccontainersresizepolicy}
+### .spec.template.spec.containers\[\].resizePolicy {#_spec_template_spec_containers_resizepolicy}
 
 Description
 : Resources resize policy for the container. This field cannot be set on ephemeral containers.
@@ -1370,7 +1370,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.containers\[\].resizePolicy\[\] {#_spectemplatespeccontainersresizepolicy}
+### .spec.template.spec.containers\[\].resizePolicy\[\] {#_spec_template_spec_containers_resizepolicy_2}
 
 Description
 : ContainerResizePolicy represents resource resize policy for the container.
@@ -1389,7 +1389,7 @@ Required
 | `resourceName` | `string` | Name of the resource to which this resource resize policy applies. Supported values: cpu, memory. |
 | `restartPolicy` | `string` | Restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired. |
 
-### .spec.template.spec.containers\[\].resources {#_spectemplatespeccontainersresources}
+### .spec.template.spec.containers\[\].resources {#_spec_template_spec_containers_resources}
 
 Description
 : ResourceRequirements describes the compute resource requirements.
@@ -1406,7 +1406,7 @@ Type
 | `limits` | [`object (Quantity)`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-api-resource-Quantity) | Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/ |
 | `requests` | [`object (Quantity)`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-api-resource-Quantity) | Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/ |
 
-### .spec.template.spec.containers\[\].resources.claims {#_spectemplatespeccontainersresourcesclaims}
+### .spec.template.spec.containers\[\].resources.claims {#_spec_template_spec_containers_resources_claims}
 
 Description
 : Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.
@@ -1420,7 +1420,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.containers\[\].resources.claims\[\] {#_spectemplatespeccontainersresourcesclaims}
+### .spec.template.spec.containers\[\].resources.claims\[\] {#_spec_template_spec_containers_resources_claims_2}
 
 Description
 : ResourceClaim references one entry in PodSpec.ResourceClaims.
@@ -1438,7 +1438,7 @@ Required
 | `name` | `string` | Name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container. |
 | `request` | `string` | Request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request. |
 
-### .spec.template.spec.containers\[\].restartPolicyRules {#_spectemplatespeccontainersrestartpolicyrules}
+### .spec.template.spec.containers\[\].restartPolicyRules {#_spec_template_spec_containers_restartpolicyrules}
 
 Description
 : Represents a list of rules to be checked to determine if the container should be restarted on exit. The rules are evaluated in order. Once a rule matches a container exit condition, the remaining rules are ignored. If no rule matches the container exit condition, the Container-level restart policy determines the whether the container is restarted or not. Constraints on the rules: - At most 20 rules are allowed. - Rules can have the same action. - Identical rules are not forbidden in validations. When rules are specified, container MUST set RestartPolicy explicitly even it if matches the Pod’s RestartPolicy.
@@ -1448,7 +1448,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.containers\[\].restartPolicyRules\[\] {#_spectemplatespeccontainersrestartpolicyrules}
+### .spec.template.spec.containers\[\].restartPolicyRules\[\] {#_spec_template_spec_containers_restartpolicyrules_2}
 
 Description
 : ContainerRestartRule describes how a container exit is handled.
@@ -1466,7 +1466,7 @@ Required
 | `action` | `string` | Specifies the action taken on a container exit if the requirements are satisfied. The only possible value is "Restart" to restart the container. |
 | `exitCodes` | `object` | ContainerRestartRuleOnExitCodes describes the condition for handling an exited container based on its exit codes. |
 
-### .spec.template.spec.containers\[\].restartPolicyRules\[\].exitCodes {#_spectemplatespeccontainersrestartpolicyrulesexitcodes}
+### .spec.template.spec.containers\[\].restartPolicyRules\[\].exitCodes {#_spec_template_spec_containers_restartpolicyrules_exitcodes}
 
 Description
 : ContainerRestartRuleOnExitCodes describes the condition for handling an exited container based on its exit codes.
@@ -1484,7 +1484,7 @@ Required
 | `operator` | `string` | Represents the relationship between the container exit code(s) and the specified values. Possible values are: - In: the requirement is satisfied if the container exit code is in the   set of specified values. - NotIn: the requirement is satisfied if the container exit code is   not in the set of specified values. |
 | `values` | `array (integer)` | Specifies the set of values to check for container exit codes. At most 255 elements are allowed. |
 
-### .spec.template.spec.containers\[\].securityContext {#_spectemplatespeccontainerssecuritycontext}
+### .spec.template.spec.containers\[\].securityContext {#_spec_template_spec_containers_securitycontext}
 
 Description
 : SecurityContext holds security configuration that will be applied to a container. Some fields are present in both SecurityContext and PodSecurityContext.  When both are set, the values in SecurityContext take precedence.
@@ -1509,7 +1509,7 @@ Type
 | `seccompProfile` | `object` | SeccompProfile defines a pod/container’s seccomp profile settings. Only one profile source may be set. |
 | `windowsOptions` | `object` | WindowsSecurityContextOptions contain Windows-specific options and credentials. |
 
-### .spec.template.spec.containers\[\].securityContext.appArmorProfile {#_spectemplatespeccontainerssecuritycontextapparmorprofile}
+### .spec.template.spec.containers\[\].securityContext.appArmorProfile {#_spec_template_spec_containers_securitycontext_apparmorprofile}
 
 Description
 : AppArmorProfile defines a pod or container’s AppArmor settings.
@@ -1527,7 +1527,7 @@ Required
 | `localhostProfile` | `string` | localhostProfile indicates a profile loaded on the node that should be used. The profile must be preconfigured on the node to work. Must match the loaded name of the profile. Must be set if and only if type is "Localhost". |
 | `type` | `string` | type indicates which kind of AppArmor profile will be applied. Valid options are:   Localhost - a profile pre-loaded on the node.   RuntimeDefault - the container runtime’s default profile.   Unconfined - no AppArmor enforcement.<br>Possible enum values:  - `"Localhost"` indicates that a profile pre-loaded on the node should be used.  - `"RuntimeDefault"` indicates that the container runtime’s default AppArmor profile should be used.  - `"Unconfined"` indicates that no AppArmor profile should be enforced. |
 
-### .spec.template.spec.containers\[\].securityContext.capabilities {#_spectemplatespeccontainerssecuritycontextcapabilities}
+### .spec.template.spec.containers\[\].securityContext.capabilities {#_spec_template_spec_containers_securitycontext_capabilities}
 
 Description
 : Adds and removes POSIX capabilities from running containers.
@@ -1542,7 +1542,7 @@ Type
 | `add` | `array (string)` | Added capabilities |
 | `drop` | `array (string)` | Removed capabilities |
 
-### .spec.template.spec.containers\[\].securityContext.seLinuxOptions {#_spectemplatespeccontainerssecuritycontextselinuxoptions}
+### .spec.template.spec.containers\[\].securityContext.seLinuxOptions {#_spec_template_spec_containers_securitycontext_selinuxoptions}
 
 Description
 : SELinuxOptions are the labels to be applied to the container
@@ -1559,7 +1559,7 @@ Type
 | `type` | `string` | Type is a SELinux type label that applies to the container. |
 | `user` | `string` | User is a SELinux user label that applies to the container. |
 
-### .spec.template.spec.containers\[\].securityContext.seccompProfile {#_spectemplatespeccontainerssecuritycontextseccompprofile}
+### .spec.template.spec.containers\[\].securityContext.seccompProfile {#_spec_template_spec_containers_securitycontext_seccompprofile}
 
 Description
 : SeccompProfile defines a pod/container’s seccomp profile settings. Only one profile source may be set.
@@ -1577,7 +1577,7 @@ Required
 | `localhostProfile` | `string` | localhostProfile indicates a profile defined in a file on the node should be used. The profile must be preconfigured on the node to work. Must be a descending path, relative to the kubelet’s configured seccomp profile location. Must be set if type is "Localhost". Must NOT be set for any other type. |
 | `type` | `string` | type indicates which kind of seccomp profile will be applied. Valid options are:<br>Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied.<br>Possible enum values:  - `"Localhost"` indicates a profile defined in a file on the node should be used. The file’s location relative to &lt;kubelet-root-dir>/seccomp.  - `"RuntimeDefault"` represents the default container runtime seccomp profile.  - `"Unconfined"` indicates no seccomp profile is applied (A.K.A. unconfined). |
 
-### .spec.template.spec.containers\[\].securityContext.windowsOptions {#_spectemplatespeccontainerssecuritycontextwindowsoptions}
+### .spec.template.spec.containers\[\].securityContext.windowsOptions {#_spec_template_spec_containers_securitycontext_windowsoptions}
 
 Description
 : WindowsSecurityContextOptions contain Windows-specific options and credentials.
@@ -1594,7 +1594,7 @@ Type
 | `hostProcess` | `boolean` | HostProcess determines if a container should be run as a 'Host Process' container. All of a Pod’s containers must have the same effective HostProcess value (it is not allowed to have a mix of HostProcess containers and non-HostProcess containers). In addition, if HostProcess is true then HostNetwork must also be set to true. |
 | `runAsUserName` | `string` | The UserName in Windows to run the entrypoint of the container process. Defaults to the user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. |
 
-### .spec.template.spec.containers\[\].startupProbe {#_spectemplatespeccontainersstartupprobe}
+### .spec.template.spec.containers\[\].startupProbe {#_spec_template_spec_containers_startupprobe}
 
 Description
 : Probe describes a health check to be performed against a container to determine whether it is alive or ready to receive traffic.
@@ -1617,7 +1617,7 @@ Type
 | `terminationGracePeriodSeconds` | `integer` | Optional duration in seconds the pod needs to terminate gracefully upon probe failure. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. If this value is nil, the pod’s terminationGracePeriodSeconds will be used. Otherwise, this value overrides the value provided by the pod spec. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). This is a beta field and requires enabling ProbeTerminationGracePeriod feature gate. Minimum value is 1. spec.terminationGracePeriodSeconds is used if unset. |
 | `timeoutSeconds` | `integer` | Number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes |
 
-### .spec.template.spec.containers\[\].startupProbe.exec {#_spectemplatespeccontainersstartupprobeexec}
+### .spec.template.spec.containers\[\].startupProbe.exec {#_spec_template_spec_containers_startupprobe_exec}
 
 Description
 : ExecAction describes a "run in container" action.
@@ -1631,7 +1631,7 @@ Type
 | --- | --- | --- |
 | `command` | `array (string)` | Command is the command line to execute inside the container, the working directory for the command  is root ('/') in the container’s filesystem. The command is simply exec’d, it is not run inside a shell, so traditional shell instructions ('\|', etc) won’t work. To use a shell, you need to explicitly call out to that shell. Exit status of 0 is treated as live/healthy and non-zero is unhealthy. |
 
-### .spec.template.spec.containers\[\].startupProbe.grpc {#_spectemplatespeccontainersstartupprobegrpc}
+### .spec.template.spec.containers\[\].startupProbe.grpc {#_spec_template_spec_containers_startupprobe_grpc}
 
 Description
 : GRPCAction specifies an action involving a GRPC service.
@@ -1649,7 +1649,7 @@ Required
 | `port` | `integer` | Port number of the gRPC service. Number must be in the range 1 to 65535. |
 | `service` | `string` | Service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).<br>If this is not specified, the default behavior is defined by gRPC. |
 
-### .spec.template.spec.containers\[\].startupProbe.httpGet {#_spectemplatespeccontainersstartupprobehttpget}
+### .spec.template.spec.containers\[\].startupProbe.httpGet {#_spec_template_spec_containers_startupprobe_httpget}
 
 Description
 : HTTPGetAction describes an action based on HTTP Get requests.
@@ -1671,7 +1671,7 @@ Required
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 | `scheme` | `string` | Scheme to use for connecting to the host. Defaults to HTTP.<br>Possible enum values:  - `"HTTP"` means that the scheme used will be http://  - `"HTTPS"` means that the scheme used will be https:// |
 
-### .spec.template.spec.containers\[\].startupProbe.httpGet.httpHeaders {#_spectemplatespeccontainersstartupprobehttpgethttpheaders}
+### .spec.template.spec.containers\[\].startupProbe.httpGet.httpHeaders {#_spec_template_spec_containers_startupprobe_httpget_httpheaders}
 
 Description
 : Custom headers to set in the request. HTTP allows repeated headers.
@@ -1681,7 +1681,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.containers\[\].startupProbe.httpGet.httpHeaders\[\] {#_spectemplatespeccontainersstartupprobehttpgethttpheaders}
+### .spec.template.spec.containers\[\].startupProbe.httpGet.httpHeaders\[\] {#_spec_template_spec_containers_startupprobe_httpget_httpheaders_2}
 
 Description
 : HTTPHeader describes a custom header to be used in HTTP probes
@@ -1700,7 +1700,7 @@ Required
 | `name` | `string` | The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header. |
 | `value` | `string` | The header field value |
 
-### .spec.template.spec.containers\[\].startupProbe.tcpSocket {#_spectemplatespeccontainersstartupprobetcpsocket}
+### .spec.template.spec.containers\[\].startupProbe.tcpSocket {#_spec_template_spec_containers_startupprobe_tcpsocket}
 
 Description
 : TCPSocketAction describes an action based on opening a socket
@@ -1718,7 +1718,7 @@ Required
 | `host` | `string` | Optional: Host name to connect to, defaults to the pod IP. |
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 
-### .spec.template.spec.containers\[\].volumeDevices {#_spectemplatespeccontainersvolumedevices}
+### .spec.template.spec.containers\[\].volumeDevices {#_spec_template_spec_containers_volumedevices}
 
 Description
 : volumeDevices is the list of block devices to be used by the container.
@@ -1728,7 +1728,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.containers\[\].volumeDevices\[\] {#_spectemplatespeccontainersvolumedevices}
+### .spec.template.spec.containers\[\].volumeDevices\[\] {#_spec_template_spec_containers_volumedevices_2}
 
 Description
 : volumeDevice describes a mapping of a raw block device within a container.
@@ -1747,7 +1747,7 @@ Required
 | `devicePath` | `string` | devicePath is the path inside of the container that the device will be mapped to. |
 | `name` | `string` | name must match the name of a persistentVolumeClaim in the pod |
 
-### .spec.template.spec.containers\[\].volumeMounts {#_spectemplatespeccontainersvolumemounts}
+### .spec.template.spec.containers\[\].volumeMounts {#_spec_template_spec_containers_volumemounts}
 
 Description
 : Pod volumes to mount into the container’s filesystem. Cannot be updated.
@@ -1757,7 +1757,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.containers\[\].volumeMounts\[\] {#_spectemplatespeccontainersvolumemounts}
+### .spec.template.spec.containers\[\].volumeMounts\[\] {#_spec_template_spec_containers_volumemounts_2}
 
 Description
 : VolumeMount describes a mounting of a Volume within a container.
@@ -1781,7 +1781,7 @@ Required
 | `subPath` | `string` | Path within the volume from which the container’s volume should be mounted. Defaults to "" (volume’s root). |
 | `subPathExpr` | `string` | Expanded path within the volume from which the container’s volume should be mounted. Behaves similarly to SubPath but environment variable references &#36;(VAR_NAME) are expanded using the container’s environment. Defaults to "" (volume’s root). SubPathExpr and SubPath are mutually exclusive. |
 
-### .spec.template.spec.dnsConfig {#_spectemplatespecdnsconfig}
+### .spec.template.spec.dnsConfig {#_spec_template_spec_dnsconfig}
 
 Description
 : PodDNSConfig defines the DNS parameters of a pod in addition to those generated from DNSPolicy.
@@ -1798,7 +1798,7 @@ Type
 | `options[]` | `object` | PodDNSConfigOption defines DNS resolver options of a pod. |
 | `searches` | `array (string)` | A list of DNS search domains for host-name lookup. This will be appended to the base search paths generated from DNSPolicy. Duplicated search paths will be removed. |
 
-### .spec.template.spec.dnsConfig.options {#_spectemplatespecdnsconfigoptions}
+### .spec.template.spec.dnsConfig.options {#_spec_template_spec_dnsconfig_options}
 
 Description
 : A list of DNS resolver options. This will be merged with the base options generated from DNSPolicy. Duplicated entries will be removed. Resolution options given in Options will override those that appear in the base DNSPolicy.
@@ -1808,7 +1808,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.dnsConfig.options\[\] {#_spectemplatespecdnsconfigoptions}
+### .spec.template.spec.dnsConfig.options\[\] {#_spec_template_spec_dnsconfig_options_2}
 
 Description
 : PodDNSConfigOption defines DNS resolver options of a pod.
@@ -1823,7 +1823,7 @@ Type
 | `name` | `string` | Name is this DNS resolver option’s name. Required. |
 | `value` | `string` | Value is this DNS resolver option’s value. |
 
-### .spec.template.spec.ephemeralContainers {#_spectemplatespecephemeralcontainers}
+### .spec.template.spec.ephemeralContainers {#_spec_template_spec_ephemeralcontainers}
 
 Description
 : List of ephemeral containers run in this pod. Ephemeral containers may be run in an existing pod to perform user-initiated actions such as debugging. This list cannot be specified when creating a pod, and it cannot be modified by updating the pod spec. In order to add an ephemeral container to an existing pod, use the pod’s ephemeralcontainers subresource.
@@ -1833,7 +1833,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.ephemeralContainers\[\] {#_spectemplatespecephemeralcontainers}
+### .spec.template.spec.ephemeralContainers\[\] {#_spec_template_spec_ephemeralcontainers_2}
 
 Description
 : An EphemeralContainer is a temporary container that you may add to an existing Pod for user-initiated activities such as debugging. Ephemeral containers have no resource or scheduling guarantees, and they will not be restarted when they exit or when a Pod is removed or restarted. The kubelet may evict a Pod if an ephemeral container causes the Pod to exceed its resource allocation.
@@ -1884,7 +1884,7 @@ Required
 | `volumeMounts[]` | `object` | VolumeMount describes a mounting of a Volume within a container. |
 | `workingDir` | `string` | Container’s working directory. If not specified, the container runtime’s default will be used, which might be configured in the container image. Cannot be updated. |
 
-### .spec.template.spec.ephemeralContainers\[\].env {#_spectemplatespecephemeralcontainersenv}
+### .spec.template.spec.ephemeralContainers\[\].env {#_spec_template_spec_ephemeralcontainers_env}
 
 Description
 : List of environment variables to set in the container. Cannot be updated.
@@ -1894,7 +1894,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.ephemeralContainers\[\].env\[\] {#_spectemplatespecephemeralcontainersenv}
+### .spec.template.spec.ephemeralContainers\[\].env\[\] {#_spec_template_spec_ephemeralcontainers_env_2}
 
 Description
 : EnvVar represents an environment variable present in a Container.
@@ -1913,7 +1913,7 @@ Required
 | `value` | `string` | Variable references &#36;(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double &#36;&#36; are reduced to a single &#36;, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to "". |
 | `valueFrom` | `object` | EnvVarSource represents a source for the value of an EnvVar. |
 
-### .spec.template.spec.ephemeralContainers\[\].env\[\].valueFrom {#_spectemplatespecephemeralcontainersenvvaluefrom}
+### .spec.template.spec.ephemeralContainers\[\].env\[\].valueFrom {#_spec_template_spec_ephemeralcontainers_env_valuefrom}
 
 Description
 : EnvVarSource represents a source for the value of an EnvVar.
@@ -1931,7 +1931,7 @@ Type
 | `resourceFieldRef` | `object` | ResourceFieldSelector represents container resources (cpu, memory) and their output format |
 | `secretKeyRef` | `object` | SecretKeySelector selects a key of a Secret. |
 
-### .spec.template.spec.ephemeralContainers\[\].env\[\].valueFrom.configMapKeyRef {#_spectemplatespecephemeralcontainersenvvaluefromconfigmapkeyref}
+### .spec.template.spec.ephemeralContainers\[\].env\[\].valueFrom.configMapKeyRef {#_spec_template_spec_ephemeralcontainers_env_valuefrom_configmapkeyref}
 
 Description
 : Selects a key from a ConfigMap.
@@ -1950,7 +1950,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the ConfigMap or its key must be defined |
 
-### .spec.template.spec.ephemeralContainers\[\].env\[\].valueFrom.fieldRef {#_spectemplatespecephemeralcontainersenvvaluefromfieldref}
+### .spec.template.spec.ephemeralContainers\[\].env\[\].valueFrom.fieldRef {#_spec_template_spec_ephemeralcontainers_env_valuefrom_fieldref}
 
 Description
 : ObjectFieldSelector selects an APIVersioned field of an object.
@@ -1968,7 +1968,7 @@ Required
 | `apiVersion` | `string` | Version of the schema the FieldPath is written in terms of, defaults to "v1". |
 | `fieldPath` | `string` | Path of the field to select in the specified API version. |
 
-### .spec.template.spec.ephemeralContainers\[\].env\[\].valueFrom.fileKeyRef {#_spectemplatespecephemeralcontainersenvvaluefromfilekeyref}
+### .spec.template.spec.ephemeralContainers\[\].env\[\].valueFrom.fileKeyRef {#_spec_template_spec_ephemeralcontainers_env_valuefrom_filekeyref}
 
 Description
 : FileKeySelector selects a key of the env file.
@@ -1990,7 +1990,7 @@ Required
 | `path` | `string` | The path within the volume from which to select the file. Must be relative and may not contain the '..' path or start with '..'. |
 | `volumeName` | `string` | The name of the volume mount containing the env file. |
 
-### .spec.template.spec.ephemeralContainers\[\].env\[\].valueFrom.resourceFieldRef {#_spectemplatespecephemeralcontainersenvvaluefromresourcefieldref}
+### .spec.template.spec.ephemeralContainers\[\].env\[\].valueFrom.resourceFieldRef {#_spec_template_spec_ephemeralcontainers_env_valuefrom_resourcefieldref}
 
 Description
 : ResourceFieldSelector represents container resources (cpu, memory) and their output format
@@ -2009,7 +2009,7 @@ Required
 | `divisor` | [`Quantity`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-api-resource-Quantity) | Specifies the output format of the exposed resources, defaults to "1" |
 | `resource` | `string` | Required: resource to select |
 
-### .spec.template.spec.ephemeralContainers\[\].env\[\].valueFrom.secretKeyRef {#_spectemplatespecephemeralcontainersenvvaluefromsecretkeyref}
+### .spec.template.spec.ephemeralContainers\[\].env\[\].valueFrom.secretKeyRef {#_spec_template_spec_ephemeralcontainers_env_valuefrom_secretkeyref}
 
 Description
 : SecretKeySelector selects a key of a Secret.
@@ -2028,7 +2028,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.template.spec.ephemeralContainers\[\].envFrom {#_spectemplatespecephemeralcontainersenvfrom}
+### .spec.template.spec.ephemeralContainers\[\].envFrom {#_spec_template_spec_ephemeralcontainers_envfrom}
 
 Description
 : List of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except '='. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
@@ -2038,7 +2038,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.ephemeralContainers\[\].envFrom\[\] {#_spectemplatespecephemeralcontainersenvfrom}
+### .spec.template.spec.ephemeralContainers\[\].envFrom\[\] {#_spec_template_spec_ephemeralcontainers_envfrom_2}
 
 Description
 : EnvFromSource represents the source of a set of ConfigMaps or Secrets
@@ -2054,7 +2054,7 @@ Type
 | `prefix` | `string` | Optional text to prepend to the name of each environment variable. May consist of any printable ASCII characters except '='. |
 | `secretRef` | `object` | SecretEnvSource selects a Secret to populate the environment variables with.<br>The contents of the target Secret’s Data field will represent the key-value pairs as environment variables. |
 
-### .spec.template.spec.ephemeralContainers\[\].envFrom\[\].configMapRef {#_spectemplatespecephemeralcontainersenvfromconfigmapref}
+### .spec.template.spec.ephemeralContainers\[\].envFrom\[\].configMapRef {#_spec_template_spec_ephemeralcontainers_envfrom_configmapref}
 
 Description
 : ConfigMapEnvSource selects a ConfigMap to populate the environment variables with.
@@ -2071,7 +2071,7 @@ Type
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the ConfigMap must be defined |
 
-### .spec.template.spec.ephemeralContainers\[\].envFrom\[\].secretRef {#_spectemplatespecephemeralcontainersenvfromsecretref}
+### .spec.template.spec.ephemeralContainers\[\].envFrom\[\].secretRef {#_spec_template_spec_ephemeralcontainers_envfrom_secretref}
 
 Description
 : SecretEnvSource selects a Secret to populate the environment variables with.
@@ -2088,7 +2088,7 @@ Type
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret must be defined |
 
-### .spec.template.spec.ephemeralContainers\[\].lifecycle {#_spectemplatespecephemeralcontainerslifecycle}
+### .spec.template.spec.ephemeralContainers\[\].lifecycle {#_spec_template_spec_ephemeralcontainers_lifecycle}
 
 Description
 : Lifecycle describes actions that the management system should take in response to container lifecycle events. For the PostStart and PreStop lifecycle handlers, management of the container blocks until the action is complete, unless the container process fails, in which case the handler is aborted.
@@ -2104,7 +2104,7 @@ Type
 | `preStop` | `object` | LifecycleHandler defines a specific action that should be taken in a lifecycle hook. One and only one of the fields, except TCPSocket must be specified. |
 | `stopSignal` | `string` | StopSignal defines which signal will be sent to a container when it is being stopped. If not specified, the default is defined by the container runtime in use. StopSignal can only be set for Pods with a non-empty .spec.os.name<br>Possible enum values:  - `"SIGABRT"`  - `"SIGALRM"`  - `"SIGBUS"`  - `"SIGCHLD"`  - `"SIGCLD"`  - `"SIGCONT"`  - `"SIGFPE"`  - `"SIGHUP"`  - `"SIGILL"`  - `"SIGINT"`  - `"SIGIO"`  - `"SIGIOT"`  - `"SIGKILL"`  - `"SIGPIPE"`  - `"SIGPOLL"`  - `"SIGPROF"`  - `"SIGPWR"`  - `"SIGQUIT"`  - `"SIGRTMAX"`  - `"SIGRTMAX-1"`  - `"SIGRTMAX-10"`  - `"SIGRTMAX-11"`  - `"SIGRTMAX-12"`  - `"SIGRTMAX-13"`  - `"SIGRTMAX-14"`  - `"SIGRTMAX-2"`  - `"SIGRTMAX-3"`  - `"SIGRTMAX-4"`  - `"SIGRTMAX-5"`  - `"SIGRTMAX-6"`  - `"SIGRTMAX-7"`  - `"SIGRTMAX-8"`  - `"SIGRTMAX-9"`  - `"SIGRTMIN"`  - `"SIGRTMIN+1"`  - `"SIGRTMIN+10"`  - `"SIGRTMIN+11"`  - `"SIGRTMIN+12"`  - `"SIGRTMIN+13"`  - `"SIGRTMIN+14"`  - `"SIGRTMIN+15"`  - `"SIGRTMIN+2"`  - `"SIGRTMIN+3"`  - `"SIGRTMIN+4"`  - `"SIGRTMIN+5"`  - `"SIGRTMIN+6"`  - `"SIGRTMIN+7"`  - `"SIGRTMIN+8"`  - `"SIGRTMIN+9"`  - `"SIGSEGV"`  - `"SIGSTKFLT"`  - `"SIGSTOP"`  - `"SIGSYS"`  - `"SIGTERM"`  - `"SIGTRAP"`  - `"SIGTSTP"`  - `"SIGTTIN"`  - `"SIGTTOU"`  - `"SIGURG"`  - `"SIGUSR1"`  - `"SIGUSR2"`  - `"SIGVTALRM"`  - `"SIGWINCH"`  - `"SIGXCPU"`  - `"SIGXFSZ"` |
 
-### .spec.template.spec.ephemeralContainers\[\].lifecycle.postStart {#_spectemplatespecephemeralcontainerslifecyclepoststart}
+### .spec.template.spec.ephemeralContainers\[\].lifecycle.postStart {#_spec_template_spec_ephemeralcontainers_lifecycle_poststart}
 
 Description
 : LifecycleHandler defines a specific action that should be taken in a lifecycle hook. One and only one of the fields, except TCPSocket must be specified.
@@ -2121,7 +2121,7 @@ Type
 | `sleep` | `object` | SleepAction describes a "sleep" action. |
 | `tcpSocket` | `object` | TCPSocketAction describes an action based on opening a socket |
 
-### .spec.template.spec.ephemeralContainers\[\].lifecycle.postStart.exec {#_spectemplatespecephemeralcontainerslifecyclepoststartexec}
+### .spec.template.spec.ephemeralContainers\[\].lifecycle.postStart.exec {#_spec_template_spec_ephemeralcontainers_lifecycle_poststart_exec}
 
 Description
 : ExecAction describes a "run in container" action.
@@ -2135,7 +2135,7 @@ Type
 | --- | --- | --- |
 | `command` | `array (string)` | Command is the command line to execute inside the container, the working directory for the command  is root ('/') in the container’s filesystem. The command is simply exec’d, it is not run inside a shell, so traditional shell instructions ('\|', etc) won’t work. To use a shell, you need to explicitly call out to that shell. Exit status of 0 is treated as live/healthy and non-zero is unhealthy. |
 
-### .spec.template.spec.ephemeralContainers\[\].lifecycle.postStart.httpGet {#_spectemplatespecephemeralcontainerslifecyclepoststarthttpget}
+### .spec.template.spec.ephemeralContainers\[\].lifecycle.postStart.httpGet {#_spec_template_spec_ephemeralcontainers_lifecycle_poststart_httpget}
 
 Description
 : HTTPGetAction describes an action based on HTTP Get requests.
@@ -2157,7 +2157,7 @@ Required
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 | `scheme` | `string` | Scheme to use for connecting to the host. Defaults to HTTP.<br>Possible enum values:  - `"HTTP"` means that the scheme used will be http://  - `"HTTPS"` means that the scheme used will be https:// |
 
-### .spec.template.spec.ephemeralContainers\[\].lifecycle.postStart.httpGet.httpHeaders {#_spectemplatespecephemeralcontainerslifecyclepoststarthttpgethttpheaders}
+### .spec.template.spec.ephemeralContainers\[\].lifecycle.postStart.httpGet.httpHeaders {#_spec_template_spec_ephemeralcontainers_lifecycle_poststart_httpget_httpheaders}
 
 Description
 : Custom headers to set in the request. HTTP allows repeated headers.
@@ -2167,7 +2167,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.ephemeralContainers\[\].lifecycle.postStart.httpGet.httpHeaders\[\] {#_spectemplatespecephemeralcontainerslifecyclepoststarthttpgethttpheaders}
+### .spec.template.spec.ephemeralContainers\[\].lifecycle.postStart.httpGet.httpHeaders\[\] {#_spec_template_spec_ephemeralcontainers_lifecycle_poststart_httpget_httpheaders_2}
 
 Description
 : HTTPHeader describes a custom header to be used in HTTP probes
@@ -2186,7 +2186,7 @@ Required
 | `name` | `string` | The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header. |
 | `value` | `string` | The header field value |
 
-### .spec.template.spec.ephemeralContainers\[\].lifecycle.postStart.sleep {#_spectemplatespecephemeralcontainerslifecyclepoststartsleep}
+### .spec.template.spec.ephemeralContainers\[\].lifecycle.postStart.sleep {#_spec_template_spec_ephemeralcontainers_lifecycle_poststart_sleep}
 
 Description
 : SleepAction describes a "sleep" action.
@@ -2203,7 +2203,7 @@ Required
 | --- | --- | --- |
 | `seconds` | `integer` | Seconds is the number of seconds to sleep. |
 
-### .spec.template.spec.ephemeralContainers\[\].lifecycle.postStart.tcpSocket {#_spectemplatespecephemeralcontainerslifecyclepoststarttcpsocket}
+### .spec.template.spec.ephemeralContainers\[\].lifecycle.postStart.tcpSocket {#_spec_template_spec_ephemeralcontainers_lifecycle_poststart_tcpsocket}
 
 Description
 : TCPSocketAction describes an action based on opening a socket
@@ -2221,7 +2221,7 @@ Required
 | `host` | `string` | Optional: Host name to connect to, defaults to the pod IP. |
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 
-### .spec.template.spec.ephemeralContainers\[\].lifecycle.preStop {#_spectemplatespecephemeralcontainerslifecycleprestop}
+### .spec.template.spec.ephemeralContainers\[\].lifecycle.preStop {#_spec_template_spec_ephemeralcontainers_lifecycle_prestop}
 
 Description
 : LifecycleHandler defines a specific action that should be taken in a lifecycle hook. One and only one of the fields, except TCPSocket must be specified.
@@ -2238,7 +2238,7 @@ Type
 | `sleep` | `object` | SleepAction describes a "sleep" action. |
 | `tcpSocket` | `object` | TCPSocketAction describes an action based on opening a socket |
 
-### .spec.template.spec.ephemeralContainers\[\].lifecycle.preStop.exec {#_spectemplatespecephemeralcontainerslifecycleprestopexec}
+### .spec.template.spec.ephemeralContainers\[\].lifecycle.preStop.exec {#_spec_template_spec_ephemeralcontainers_lifecycle_prestop_exec}
 
 Description
 : ExecAction describes a "run in container" action.
@@ -2252,7 +2252,7 @@ Type
 | --- | --- | --- |
 | `command` | `array (string)` | Command is the command line to execute inside the container, the working directory for the command  is root ('/') in the container’s filesystem. The command is simply exec’d, it is not run inside a shell, so traditional shell instructions ('\|', etc) won’t work. To use a shell, you need to explicitly call out to that shell. Exit status of 0 is treated as live/healthy and non-zero is unhealthy. |
 
-### .spec.template.spec.ephemeralContainers\[\].lifecycle.preStop.httpGet {#_spectemplatespecephemeralcontainerslifecycleprestophttpget}
+### .spec.template.spec.ephemeralContainers\[\].lifecycle.preStop.httpGet {#_spec_template_spec_ephemeralcontainers_lifecycle_prestop_httpget}
 
 Description
 : HTTPGetAction describes an action based on HTTP Get requests.
@@ -2274,7 +2274,7 @@ Required
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 | `scheme` | `string` | Scheme to use for connecting to the host. Defaults to HTTP.<br>Possible enum values:  - `"HTTP"` means that the scheme used will be http://  - `"HTTPS"` means that the scheme used will be https:// |
 
-### .spec.template.spec.ephemeralContainers\[\].lifecycle.preStop.httpGet.httpHeaders {#_spectemplatespecephemeralcontainerslifecycleprestophttpgethttpheaders}
+### .spec.template.spec.ephemeralContainers\[\].lifecycle.preStop.httpGet.httpHeaders {#_spec_template_spec_ephemeralcontainers_lifecycle_prestop_httpget_httpheaders}
 
 Description
 : Custom headers to set in the request. HTTP allows repeated headers.
@@ -2284,7 +2284,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.ephemeralContainers\[\].lifecycle.preStop.httpGet.httpHeaders\[\] {#_spectemplatespecephemeralcontainerslifecycleprestophttpgethttpheaders}
+### .spec.template.spec.ephemeralContainers\[\].lifecycle.preStop.httpGet.httpHeaders\[\] {#_spec_template_spec_ephemeralcontainers_lifecycle_prestop_httpget_httpheaders_2}
 
 Description
 : HTTPHeader describes a custom header to be used in HTTP probes
@@ -2303,7 +2303,7 @@ Required
 | `name` | `string` | The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header. |
 | `value` | `string` | The header field value |
 
-### .spec.template.spec.ephemeralContainers\[\].lifecycle.preStop.sleep {#_spectemplatespecephemeralcontainerslifecycleprestopsleep}
+### .spec.template.spec.ephemeralContainers\[\].lifecycle.preStop.sleep {#_spec_template_spec_ephemeralcontainers_lifecycle_prestop_sleep}
 
 Description
 : SleepAction describes a "sleep" action.
@@ -2320,7 +2320,7 @@ Required
 | --- | --- | --- |
 | `seconds` | `integer` | Seconds is the number of seconds to sleep. |
 
-### .spec.template.spec.ephemeralContainers\[\].lifecycle.preStop.tcpSocket {#_spectemplatespecephemeralcontainerslifecycleprestoptcpsocket}
+### .spec.template.spec.ephemeralContainers\[\].lifecycle.preStop.tcpSocket {#_spec_template_spec_ephemeralcontainers_lifecycle_prestop_tcpsocket}
 
 Description
 : TCPSocketAction describes an action based on opening a socket
@@ -2338,7 +2338,7 @@ Required
 | `host` | `string` | Optional: Host name to connect to, defaults to the pod IP. |
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 
-### .spec.template.spec.ephemeralContainers\[\].livenessProbe {#_spectemplatespecephemeralcontainerslivenessprobe}
+### .spec.template.spec.ephemeralContainers\[\].livenessProbe {#_spec_template_spec_ephemeralcontainers_livenessprobe}
 
 Description
 : Probe describes a health check to be performed against a container to determine whether it is alive or ready to receive traffic.
@@ -2361,7 +2361,7 @@ Type
 | `terminationGracePeriodSeconds` | `integer` | Optional duration in seconds the pod needs to terminate gracefully upon probe failure. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. If this value is nil, the pod’s terminationGracePeriodSeconds will be used. Otherwise, this value overrides the value provided by the pod spec. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). This is a beta field and requires enabling ProbeTerminationGracePeriod feature gate. Minimum value is 1. spec.terminationGracePeriodSeconds is used if unset. |
 | `timeoutSeconds` | `integer` | Number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes |
 
-### .spec.template.spec.ephemeralContainers\[\].livenessProbe.exec {#_spectemplatespecephemeralcontainerslivenessprobeexec}
+### .spec.template.spec.ephemeralContainers\[\].livenessProbe.exec {#_spec_template_spec_ephemeralcontainers_livenessprobe_exec}
 
 Description
 : ExecAction describes a "run in container" action.
@@ -2375,7 +2375,7 @@ Type
 | --- | --- | --- |
 | `command` | `array (string)` | Command is the command line to execute inside the container, the working directory for the command  is root ('/') in the container’s filesystem. The command is simply exec’d, it is not run inside a shell, so traditional shell instructions ('\|', etc) won’t work. To use a shell, you need to explicitly call out to that shell. Exit status of 0 is treated as live/healthy and non-zero is unhealthy. |
 
-### .spec.template.spec.ephemeralContainers\[\].livenessProbe.grpc {#_spectemplatespecephemeralcontainerslivenessprobegrpc}
+### .spec.template.spec.ephemeralContainers\[\].livenessProbe.grpc {#_spec_template_spec_ephemeralcontainers_livenessprobe_grpc}
 
 Description
 : GRPCAction specifies an action involving a GRPC service.
@@ -2393,7 +2393,7 @@ Required
 | `port` | `integer` | Port number of the gRPC service. Number must be in the range 1 to 65535. |
 | `service` | `string` | Service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).<br>If this is not specified, the default behavior is defined by gRPC. |
 
-### .spec.template.spec.ephemeralContainers\[\].livenessProbe.httpGet {#_spectemplatespecephemeralcontainerslivenessprobehttpget}
+### .spec.template.spec.ephemeralContainers\[\].livenessProbe.httpGet {#_spec_template_spec_ephemeralcontainers_livenessprobe_httpget}
 
 Description
 : HTTPGetAction describes an action based on HTTP Get requests.
@@ -2415,7 +2415,7 @@ Required
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 | `scheme` | `string` | Scheme to use for connecting to the host. Defaults to HTTP.<br>Possible enum values:  - `"HTTP"` means that the scheme used will be http://  - `"HTTPS"` means that the scheme used will be https:// |
 
-### .spec.template.spec.ephemeralContainers\[\].livenessProbe.httpGet.httpHeaders {#_spectemplatespecephemeralcontainerslivenessprobehttpgethttpheaders}
+### .spec.template.spec.ephemeralContainers\[\].livenessProbe.httpGet.httpHeaders {#_spec_template_spec_ephemeralcontainers_livenessprobe_httpget_httpheaders}
 
 Description
 : Custom headers to set in the request. HTTP allows repeated headers.
@@ -2425,7 +2425,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.ephemeralContainers\[\].livenessProbe.httpGet.httpHeaders\[\] {#_spectemplatespecephemeralcontainerslivenessprobehttpgethttpheaders}
+### .spec.template.spec.ephemeralContainers\[\].livenessProbe.httpGet.httpHeaders\[\] {#_spec_template_spec_ephemeralcontainers_livenessprobe_httpget_httpheaders_2}
 
 Description
 : HTTPHeader describes a custom header to be used in HTTP probes
@@ -2444,7 +2444,7 @@ Required
 | `name` | `string` | The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header. |
 | `value` | `string` | The header field value |
 
-### .spec.template.spec.ephemeralContainers\[\].livenessProbe.tcpSocket {#_spectemplatespecephemeralcontainerslivenessprobetcpsocket}
+### .spec.template.spec.ephemeralContainers\[\].livenessProbe.tcpSocket {#_spec_template_spec_ephemeralcontainers_livenessprobe_tcpsocket}
 
 Description
 : TCPSocketAction describes an action based on opening a socket
@@ -2462,7 +2462,7 @@ Required
 | `host` | `string` | Optional: Host name to connect to, defaults to the pod IP. |
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 
-### .spec.template.spec.ephemeralContainers\[\].ports {#_spectemplatespecephemeralcontainersports}
+### .spec.template.spec.ephemeralContainers\[\].ports {#_spec_template_spec_ephemeralcontainers_ports}
 
 Description
 : Ports are not allowed for ephemeral containers.
@@ -2472,7 +2472,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.ephemeralContainers\[\].ports\[\] {#_spectemplatespecephemeralcontainersports}
+### .spec.template.spec.ephemeralContainers\[\].ports\[\] {#_spec_template_spec_ephemeralcontainers_ports_2}
 
 Description
 : ContainerPort represents a network port in a single container.
@@ -2493,7 +2493,7 @@ Required
 | `name` | `string` | If specified, this must be an IANA_SVC_NAME and unique within the pod. Each named port in a pod must have a unique name. Name for the port that can be referred to by services. |
 | `protocol` | `string` | Protocol for port. Must be UDP, TCP, or SCTP. Defaults to "TCP".<br>Possible enum values:  - `"SCTP"` is the SCTP protocol.  - `"TCP"` is the TCP protocol.  - `"UDP"` is the UDP protocol. |
 
-### .spec.template.spec.ephemeralContainers\[\].readinessProbe {#_spectemplatespecephemeralcontainersreadinessprobe}
+### .spec.template.spec.ephemeralContainers\[\].readinessProbe {#_spec_template_spec_ephemeralcontainers_readinessprobe}
 
 Description
 : Probe describes a health check to be performed against a container to determine whether it is alive or ready to receive traffic.
@@ -2516,7 +2516,7 @@ Type
 | `terminationGracePeriodSeconds` | `integer` | Optional duration in seconds the pod needs to terminate gracefully upon probe failure. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. If this value is nil, the pod’s terminationGracePeriodSeconds will be used. Otherwise, this value overrides the value provided by the pod spec. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). This is a beta field and requires enabling ProbeTerminationGracePeriod feature gate. Minimum value is 1. spec.terminationGracePeriodSeconds is used if unset. |
 | `timeoutSeconds` | `integer` | Number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes |
 
-### .spec.template.spec.ephemeralContainers\[\].readinessProbe.exec {#_spectemplatespecephemeralcontainersreadinessprobeexec}
+### .spec.template.spec.ephemeralContainers\[\].readinessProbe.exec {#_spec_template_spec_ephemeralcontainers_readinessprobe_exec}
 
 Description
 : ExecAction describes a "run in container" action.
@@ -2530,7 +2530,7 @@ Type
 | --- | --- | --- |
 | `command` | `array (string)` | Command is the command line to execute inside the container, the working directory for the command  is root ('/') in the container’s filesystem. The command is simply exec’d, it is not run inside a shell, so traditional shell instructions ('\|', etc) won’t work. To use a shell, you need to explicitly call out to that shell. Exit status of 0 is treated as live/healthy and non-zero is unhealthy. |
 
-### .spec.template.spec.ephemeralContainers\[\].readinessProbe.grpc {#_spectemplatespecephemeralcontainersreadinessprobegrpc}
+### .spec.template.spec.ephemeralContainers\[\].readinessProbe.grpc {#_spec_template_spec_ephemeralcontainers_readinessprobe_grpc}
 
 Description
 : GRPCAction specifies an action involving a GRPC service.
@@ -2548,7 +2548,7 @@ Required
 | `port` | `integer` | Port number of the gRPC service. Number must be in the range 1 to 65535. |
 | `service` | `string` | Service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).<br>If this is not specified, the default behavior is defined by gRPC. |
 
-### .spec.template.spec.ephemeralContainers\[\].readinessProbe.httpGet {#_spectemplatespecephemeralcontainersreadinessprobehttpget}
+### .spec.template.spec.ephemeralContainers\[\].readinessProbe.httpGet {#_spec_template_spec_ephemeralcontainers_readinessprobe_httpget}
 
 Description
 : HTTPGetAction describes an action based on HTTP Get requests.
@@ -2570,7 +2570,7 @@ Required
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 | `scheme` | `string` | Scheme to use for connecting to the host. Defaults to HTTP.<br>Possible enum values:  - `"HTTP"` means that the scheme used will be http://  - `"HTTPS"` means that the scheme used will be https:// |
 
-### .spec.template.spec.ephemeralContainers\[\].readinessProbe.httpGet.httpHeaders {#_spectemplatespecephemeralcontainersreadinessprobehttpgethttpheaders}
+### .spec.template.spec.ephemeralContainers\[\].readinessProbe.httpGet.httpHeaders {#_spec_template_spec_ephemeralcontainers_readinessprobe_httpget_httpheaders}
 
 Description
 : Custom headers to set in the request. HTTP allows repeated headers.
@@ -2580,7 +2580,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.ephemeralContainers\[\].readinessProbe.httpGet.httpHeaders\[\] {#_spectemplatespecephemeralcontainersreadinessprobehttpgethttpheaders}
+### .spec.template.spec.ephemeralContainers\[\].readinessProbe.httpGet.httpHeaders\[\] {#_spec_template_spec_ephemeralcontainers_readinessprobe_httpget_httpheaders_2}
 
 Description
 : HTTPHeader describes a custom header to be used in HTTP probes
@@ -2599,7 +2599,7 @@ Required
 | `name` | `string` | The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header. |
 | `value` | `string` | The header field value |
 
-### .spec.template.spec.ephemeralContainers\[\].readinessProbe.tcpSocket {#_spectemplatespecephemeralcontainersreadinessprobetcpsocket}
+### .spec.template.spec.ephemeralContainers\[\].readinessProbe.tcpSocket {#_spec_template_spec_ephemeralcontainers_readinessprobe_tcpsocket}
 
 Description
 : TCPSocketAction describes an action based on opening a socket
@@ -2617,7 +2617,7 @@ Required
 | `host` | `string` | Optional: Host name to connect to, defaults to the pod IP. |
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 
-### .spec.template.spec.ephemeralContainers\[\].resizePolicy {#_spectemplatespecephemeralcontainersresizepolicy}
+### .spec.template.spec.ephemeralContainers\[\].resizePolicy {#_spec_template_spec_ephemeralcontainers_resizepolicy}
 
 Description
 : Resources resize policy for the container.
@@ -2627,7 +2627,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.ephemeralContainers\[\].resizePolicy\[\] {#_spectemplatespecephemeralcontainersresizepolicy}
+### .spec.template.spec.ephemeralContainers\[\].resizePolicy\[\] {#_spec_template_spec_ephemeralcontainers_resizepolicy_2}
 
 Description
 : ContainerResizePolicy represents resource resize policy for the container.
@@ -2646,7 +2646,7 @@ Required
 | `resourceName` | `string` | Name of the resource to which this resource resize policy applies. Supported values: cpu, memory. |
 | `restartPolicy` | `string` | Restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired. |
 
-### .spec.template.spec.ephemeralContainers\[\].resources {#_spectemplatespecephemeralcontainersresources}
+### .spec.template.spec.ephemeralContainers\[\].resources {#_spec_template_spec_ephemeralcontainers_resources}
 
 Description
 : ResourceRequirements describes the compute resource requirements.
@@ -2663,7 +2663,7 @@ Type
 | `limits` | [`object (Quantity)`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-api-resource-Quantity) | Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/ |
 | `requests` | [`object (Quantity)`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-api-resource-Quantity) | Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/ |
 
-### .spec.template.spec.ephemeralContainers\[\].resources.claims {#_spectemplatespecephemeralcontainersresourcesclaims}
+### .spec.template.spec.ephemeralContainers\[\].resources.claims {#_spec_template_spec_ephemeralcontainers_resources_claims}
 
 Description
 : Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.
@@ -2677,7 +2677,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.ephemeralContainers\[\].resources.claims\[\] {#_spectemplatespecephemeralcontainersresourcesclaims}
+### .spec.template.spec.ephemeralContainers\[\].resources.claims\[\] {#_spec_template_spec_ephemeralcontainers_resources_claims_2}
 
 Description
 : ResourceClaim references one entry in PodSpec.ResourceClaims.
@@ -2695,7 +2695,7 @@ Required
 | `name` | `string` | Name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container. |
 | `request` | `string` | Request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request. |
 
-### .spec.template.spec.ephemeralContainers\[\].restartPolicyRules {#_spectemplatespecephemeralcontainersrestartpolicyrules}
+### .spec.template.spec.ephemeralContainers\[\].restartPolicyRules {#_spec_template_spec_ephemeralcontainers_restartpolicyrules}
 
 Description
 : Represents a list of rules to be checked to determine if the container should be restarted on exit. You cannot set this field on ephemeral containers.
@@ -2705,7 +2705,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.ephemeralContainers\[\].restartPolicyRules\[\] {#_spectemplatespecephemeralcontainersrestartpolicyrules}
+### .spec.template.spec.ephemeralContainers\[\].restartPolicyRules\[\] {#_spec_template_spec_ephemeralcontainers_restartpolicyrules_2}
 
 Description
 : ContainerRestartRule describes how a container exit is handled.
@@ -2723,7 +2723,7 @@ Required
 | `action` | `string` | Specifies the action taken on a container exit if the requirements are satisfied. The only possible value is "Restart" to restart the container. |
 | `exitCodes` | `object` | ContainerRestartRuleOnExitCodes describes the condition for handling an exited container based on its exit codes. |
 
-### .spec.template.spec.ephemeralContainers\[\].restartPolicyRules\[\].exitCodes {#_spectemplatespecephemeralcontainersrestartpolicyrulesexitcodes}
+### .spec.template.spec.ephemeralContainers\[\].restartPolicyRules\[\].exitCodes {#_spec_template_spec_ephemeralcontainers_restartpolicyrules_exitcodes}
 
 Description
 : ContainerRestartRuleOnExitCodes describes the condition for handling an exited container based on its exit codes.
@@ -2741,7 +2741,7 @@ Required
 | `operator` | `string` | Represents the relationship between the container exit code(s) and the specified values. Possible values are: - In: the requirement is satisfied if the container exit code is in the   set of specified values. - NotIn: the requirement is satisfied if the container exit code is   not in the set of specified values. |
 | `values` | `array (integer)` | Specifies the set of values to check for container exit codes. At most 255 elements are allowed. |
 
-### .spec.template.spec.ephemeralContainers\[\].securityContext {#_spectemplatespecephemeralcontainerssecuritycontext}
+### .spec.template.spec.ephemeralContainers\[\].securityContext {#_spec_template_spec_ephemeralcontainers_securitycontext}
 
 Description
 : SecurityContext holds security configuration that will be applied to a container. Some fields are present in both SecurityContext and PodSecurityContext.  When both are set, the values in SecurityContext take precedence.
@@ -2766,7 +2766,7 @@ Type
 | `seccompProfile` | `object` | SeccompProfile defines a pod/container’s seccomp profile settings. Only one profile source may be set. |
 | `windowsOptions` | `object` | WindowsSecurityContextOptions contain Windows-specific options and credentials. |
 
-### .spec.template.spec.ephemeralContainers\[\].securityContext.appArmorProfile {#_spectemplatespecephemeralcontainerssecuritycontextapparmorprofile}
+### .spec.template.spec.ephemeralContainers\[\].securityContext.appArmorProfile {#_spec_template_spec_ephemeralcontainers_securitycontext_apparmorprofile}
 
 Description
 : AppArmorProfile defines a pod or container’s AppArmor settings.
@@ -2784,7 +2784,7 @@ Required
 | `localhostProfile` | `string` | localhostProfile indicates a profile loaded on the node that should be used. The profile must be preconfigured on the node to work. Must match the loaded name of the profile. Must be set if and only if type is "Localhost". |
 | `type` | `string` | type indicates which kind of AppArmor profile will be applied. Valid options are:   Localhost - a profile pre-loaded on the node.   RuntimeDefault - the container runtime’s default profile.   Unconfined - no AppArmor enforcement.<br>Possible enum values:  - `"Localhost"` indicates that a profile pre-loaded on the node should be used.  - `"RuntimeDefault"` indicates that the container runtime’s default AppArmor profile should be used.  - `"Unconfined"` indicates that no AppArmor profile should be enforced. |
 
-### .spec.template.spec.ephemeralContainers\[\].securityContext.capabilities {#_spectemplatespecephemeralcontainerssecuritycontextcapabilities}
+### .spec.template.spec.ephemeralContainers\[\].securityContext.capabilities {#_spec_template_spec_ephemeralcontainers_securitycontext_capabilities}
 
 Description
 : Adds and removes POSIX capabilities from running containers.
@@ -2799,7 +2799,7 @@ Type
 | `add` | `array (string)` | Added capabilities |
 | `drop` | `array (string)` | Removed capabilities |
 
-### .spec.template.spec.ephemeralContainers\[\].securityContext.seLinuxOptions {#_spectemplatespecephemeralcontainerssecuritycontextselinuxoptions}
+### .spec.template.spec.ephemeralContainers\[\].securityContext.seLinuxOptions {#_spec_template_spec_ephemeralcontainers_securitycontext_selinuxoptions}
 
 Description
 : SELinuxOptions are the labels to be applied to the container
@@ -2816,7 +2816,7 @@ Type
 | `type` | `string` | Type is a SELinux type label that applies to the container. |
 | `user` | `string` | User is a SELinux user label that applies to the container. |
 
-### .spec.template.spec.ephemeralContainers\[\].securityContext.seccompProfile {#_spectemplatespecephemeralcontainerssecuritycontextseccompprofile}
+### .spec.template.spec.ephemeralContainers\[\].securityContext.seccompProfile {#_spec_template_spec_ephemeralcontainers_securitycontext_seccompprofile}
 
 Description
 : SeccompProfile defines a pod/container’s seccomp profile settings. Only one profile source may be set.
@@ -2834,7 +2834,7 @@ Required
 | `localhostProfile` | `string` | localhostProfile indicates a profile defined in a file on the node should be used. The profile must be preconfigured on the node to work. Must be a descending path, relative to the kubelet’s configured seccomp profile location. Must be set if type is "Localhost". Must NOT be set for any other type. |
 | `type` | `string` | type indicates which kind of seccomp profile will be applied. Valid options are:<br>Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied.<br>Possible enum values:  - `"Localhost"` indicates a profile defined in a file on the node should be used. The file’s location relative to &lt;kubelet-root-dir>/seccomp.  - `"RuntimeDefault"` represents the default container runtime seccomp profile.  - `"Unconfined"` indicates no seccomp profile is applied (A.K.A. unconfined). |
 
-### .spec.template.spec.ephemeralContainers\[\].securityContext.windowsOptions {#_spectemplatespecephemeralcontainerssecuritycontextwindowsoptions}
+### .spec.template.spec.ephemeralContainers\[\].securityContext.windowsOptions {#_spec_template_spec_ephemeralcontainers_securitycontext_windowsoptions}
 
 Description
 : WindowsSecurityContextOptions contain Windows-specific options and credentials.
@@ -2851,7 +2851,7 @@ Type
 | `hostProcess` | `boolean` | HostProcess determines if a container should be run as a 'Host Process' container. All of a Pod’s containers must have the same effective HostProcess value (it is not allowed to have a mix of HostProcess containers and non-HostProcess containers). In addition, if HostProcess is true then HostNetwork must also be set to true. |
 | `runAsUserName` | `string` | The UserName in Windows to run the entrypoint of the container process. Defaults to the user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. |
 
-### .spec.template.spec.ephemeralContainers\[\].startupProbe {#_spectemplatespecephemeralcontainersstartupprobe}
+### .spec.template.spec.ephemeralContainers\[\].startupProbe {#_spec_template_spec_ephemeralcontainers_startupprobe}
 
 Description
 : Probe describes a health check to be performed against a container to determine whether it is alive or ready to receive traffic.
@@ -2874,7 +2874,7 @@ Type
 | `terminationGracePeriodSeconds` | `integer` | Optional duration in seconds the pod needs to terminate gracefully upon probe failure. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. If this value is nil, the pod’s terminationGracePeriodSeconds will be used. Otherwise, this value overrides the value provided by the pod spec. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). This is a beta field and requires enabling ProbeTerminationGracePeriod feature gate. Minimum value is 1. spec.terminationGracePeriodSeconds is used if unset. |
 | `timeoutSeconds` | `integer` | Number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes |
 
-### .spec.template.spec.ephemeralContainers\[\].startupProbe.exec {#_spectemplatespecephemeralcontainersstartupprobeexec}
+### .spec.template.spec.ephemeralContainers\[\].startupProbe.exec {#_spec_template_spec_ephemeralcontainers_startupprobe_exec}
 
 Description
 : ExecAction describes a "run in container" action.
@@ -2888,7 +2888,7 @@ Type
 | --- | --- | --- |
 | `command` | `array (string)` | Command is the command line to execute inside the container, the working directory for the command  is root ('/') in the container’s filesystem. The command is simply exec’d, it is not run inside a shell, so traditional shell instructions ('\|', etc) won’t work. To use a shell, you need to explicitly call out to that shell. Exit status of 0 is treated as live/healthy and non-zero is unhealthy. |
 
-### .spec.template.spec.ephemeralContainers\[\].startupProbe.grpc {#_spectemplatespecephemeralcontainersstartupprobegrpc}
+### .spec.template.spec.ephemeralContainers\[\].startupProbe.grpc {#_spec_template_spec_ephemeralcontainers_startupprobe_grpc}
 
 Description
 : GRPCAction specifies an action involving a GRPC service.
@@ -2906,7 +2906,7 @@ Required
 | `port` | `integer` | Port number of the gRPC service. Number must be in the range 1 to 65535. |
 | `service` | `string` | Service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).<br>If this is not specified, the default behavior is defined by gRPC. |
 
-### .spec.template.spec.ephemeralContainers\[\].startupProbe.httpGet {#_spectemplatespecephemeralcontainersstartupprobehttpget}
+### .spec.template.spec.ephemeralContainers\[\].startupProbe.httpGet {#_spec_template_spec_ephemeralcontainers_startupprobe_httpget}
 
 Description
 : HTTPGetAction describes an action based on HTTP Get requests.
@@ -2928,7 +2928,7 @@ Required
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 | `scheme` | `string` | Scheme to use for connecting to the host. Defaults to HTTP.<br>Possible enum values:  - `"HTTP"` means that the scheme used will be http://  - `"HTTPS"` means that the scheme used will be https:// |
 
-### .spec.template.spec.ephemeralContainers\[\].startupProbe.httpGet.httpHeaders {#_spectemplatespecephemeralcontainersstartupprobehttpgethttpheaders}
+### .spec.template.spec.ephemeralContainers\[\].startupProbe.httpGet.httpHeaders {#_spec_template_spec_ephemeralcontainers_startupprobe_httpget_httpheaders}
 
 Description
 : Custom headers to set in the request. HTTP allows repeated headers.
@@ -2938,7 +2938,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.ephemeralContainers\[\].startupProbe.httpGet.httpHeaders\[\] {#_spectemplatespecephemeralcontainersstartupprobehttpgethttpheaders}
+### .spec.template.spec.ephemeralContainers\[\].startupProbe.httpGet.httpHeaders\[\] {#_spec_template_spec_ephemeralcontainers_startupprobe_httpget_httpheaders_2}
 
 Description
 : HTTPHeader describes a custom header to be used in HTTP probes
@@ -2957,7 +2957,7 @@ Required
 | `name` | `string` | The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header. |
 | `value` | `string` | The header field value |
 
-### .spec.template.spec.ephemeralContainers\[\].startupProbe.tcpSocket {#_spectemplatespecephemeralcontainersstartupprobetcpsocket}
+### .spec.template.spec.ephemeralContainers\[\].startupProbe.tcpSocket {#_spec_template_spec_ephemeralcontainers_startupprobe_tcpsocket}
 
 Description
 : TCPSocketAction describes an action based on opening a socket
@@ -2975,7 +2975,7 @@ Required
 | `host` | `string` | Optional: Host name to connect to, defaults to the pod IP. |
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 
-### .spec.template.spec.ephemeralContainers\[\].volumeDevices {#_spectemplatespecephemeralcontainersvolumedevices}
+### .spec.template.spec.ephemeralContainers\[\].volumeDevices {#_spec_template_spec_ephemeralcontainers_volumedevices}
 
 Description
 : volumeDevices is the list of block devices to be used by the container.
@@ -2985,7 +2985,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.ephemeralContainers\[\].volumeDevices\[\] {#_spectemplatespecephemeralcontainersvolumedevices}
+### .spec.template.spec.ephemeralContainers\[\].volumeDevices\[\] {#_spec_template_spec_ephemeralcontainers_volumedevices_2}
 
 Description
 : volumeDevice describes a mapping of a raw block device within a container.
@@ -3004,7 +3004,7 @@ Required
 | `devicePath` | `string` | devicePath is the path inside of the container that the device will be mapped to. |
 | `name` | `string` | name must match the name of a persistentVolumeClaim in the pod |
 
-### .spec.template.spec.ephemeralContainers\[\].volumeMounts {#_spectemplatespecephemeralcontainersvolumemounts}
+### .spec.template.spec.ephemeralContainers\[\].volumeMounts {#_spec_template_spec_ephemeralcontainers_volumemounts}
 
 Description
 : Pod volumes to mount into the container’s filesystem. Subpath mounts are not allowed for ephemeral containers. Cannot be updated.
@@ -3014,7 +3014,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.ephemeralContainers\[\].volumeMounts\[\] {#_spectemplatespecephemeralcontainersvolumemounts}
+### .spec.template.spec.ephemeralContainers\[\].volumeMounts\[\] {#_spec_template_spec_ephemeralcontainers_volumemounts_2}
 
 Description
 : VolumeMount describes a mounting of a Volume within a container.
@@ -3038,7 +3038,7 @@ Required
 | `subPath` | `string` | Path within the volume from which the container’s volume should be mounted. Defaults to "" (volume’s root). |
 | `subPathExpr` | `string` | Expanded path within the volume from which the container’s volume should be mounted. Behaves similarly to SubPath but environment variable references &#36;(VAR_NAME) are expanded using the container’s environment. Defaults to "" (volume’s root). SubPathExpr and SubPath are mutually exclusive. |
 
-### .spec.template.spec.hostAliases {#_spectemplatespechostaliases}
+### .spec.template.spec.hostAliases {#_spec_template_spec_hostaliases}
 
 Description
 : HostAliases is an optional list of hosts and IPs that will be injected into the pod’s hosts file if specified.
@@ -3048,7 +3048,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.hostAliases\[\] {#_spectemplatespechostaliases}
+### .spec.template.spec.hostAliases\[\] {#_spec_template_spec_hostaliases_2}
 
 Description
 : HostAlias holds the mapping between IP and hostnames that will be injected as an entry in the pod’s hosts file.
@@ -3066,7 +3066,7 @@ Required
 | `hostnames` | `array (string)` | Hostnames for the above IP address. |
 | `ip` | `string` | IP address of the host file entry. |
 
-### .spec.template.spec.imagePullSecrets {#_spectemplatespecimagepullsecrets}
+### .spec.template.spec.imagePullSecrets {#_spec_template_spec_imagepullsecrets}
 
 Description
 : ImagePullSecrets is an optional list of references to secrets in the same namespace to use for pulling any of the images used by this PodSpec. If specified, these secrets will be passed to individual puller implementations for them to use. More info: https://kubernetes.io/docs/concepts/containers/images#specifying-imagepullsecrets-on-a-pod
@@ -3076,7 +3076,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.imagePullSecrets\[\] {#_spectemplatespecimagepullsecrets}
+### .spec.template.spec.imagePullSecrets\[\] {#_spec_template_spec_imagepullsecrets_2}
 
 Description
 : LocalObjectReference contains enough information to let you locate the referenced object inside the same namespace.
@@ -3090,7 +3090,7 @@ Type
 | --- | --- | --- |
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 
-### .spec.template.spec.initContainers {#_spectemplatespecinitcontainers}
+### .spec.template.spec.initContainers {#_spec_template_spec_initcontainers}
 
 Description
 : List of initialization containers belonging to the pod. Init containers are executed in order prior to containers being started. If any init container fails, the pod is considered to have failed and is handled according to its restartPolicy. The name for an init container or normal container must be unique among all containers. Init containers may not have Lifecycle actions, Readiness probes, Liveness probes, or Startup probes. The resourceRequirements of an init container are taken into account during scheduling by finding the highest request/limit for each resource type, and then using the max of that value or the sum of the normal containers. Limits are applied to init containers in a similar fashion. Init containers cannot currently be added or removed. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
@@ -3100,7 +3100,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.initContainers\[\] {#_spectemplatespecinitcontainers}
+### .spec.template.spec.initContainers\[\] {#_spec_template_spec_initcontainers_2}
 
 Description
 : A single application container that you want to run within a pod.
@@ -3148,7 +3148,7 @@ Required
 | `volumeMounts[]` | `object` | VolumeMount describes a mounting of a Volume within a container. |
 | `workingDir` | `string` | Container’s working directory. If not specified, the container runtime’s default will be used, which might be configured in the container image. Cannot be updated. |
 
-### .spec.template.spec.initContainers\[\].env {#_spectemplatespecinitcontainersenv}
+### .spec.template.spec.initContainers\[\].env {#_spec_template_spec_initcontainers_env}
 
 Description
 : List of environment variables to set in the container. Cannot be updated.
@@ -3158,7 +3158,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.initContainers\[\].env\[\] {#_spectemplatespecinitcontainersenv}
+### .spec.template.spec.initContainers\[\].env\[\] {#_spec_template_spec_initcontainers_env_2}
 
 Description
 : EnvVar represents an environment variable present in a Container.
@@ -3177,7 +3177,7 @@ Required
 | `value` | `string` | Variable references &#36;(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double &#36;&#36; are reduced to a single &#36;, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to "". |
 | `valueFrom` | `object` | EnvVarSource represents a source for the value of an EnvVar. |
 
-### .spec.template.spec.initContainers\[\].env\[\].valueFrom {#_spectemplatespecinitcontainersenvvaluefrom}
+### .spec.template.spec.initContainers\[\].env\[\].valueFrom {#_spec_template_spec_initcontainers_env_valuefrom}
 
 Description
 : EnvVarSource represents a source for the value of an EnvVar.
@@ -3195,7 +3195,7 @@ Type
 | `resourceFieldRef` | `object` | ResourceFieldSelector represents container resources (cpu, memory) and their output format |
 | `secretKeyRef` | `object` | SecretKeySelector selects a key of a Secret. |
 
-### .spec.template.spec.initContainers\[\].env\[\].valueFrom.configMapKeyRef {#_spectemplatespecinitcontainersenvvaluefromconfigmapkeyref}
+### .spec.template.spec.initContainers\[\].env\[\].valueFrom.configMapKeyRef {#_spec_template_spec_initcontainers_env_valuefrom_configmapkeyref}
 
 Description
 : Selects a key from a ConfigMap.
@@ -3214,7 +3214,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the ConfigMap or its key must be defined |
 
-### .spec.template.spec.initContainers\[\].env\[\].valueFrom.fieldRef {#_spectemplatespecinitcontainersenvvaluefromfieldref}
+### .spec.template.spec.initContainers\[\].env\[\].valueFrom.fieldRef {#_spec_template_spec_initcontainers_env_valuefrom_fieldref}
 
 Description
 : ObjectFieldSelector selects an APIVersioned field of an object.
@@ -3232,7 +3232,7 @@ Required
 | `apiVersion` | `string` | Version of the schema the FieldPath is written in terms of, defaults to "v1". |
 | `fieldPath` | `string` | Path of the field to select in the specified API version. |
 
-### .spec.template.spec.initContainers\[\].env\[\].valueFrom.fileKeyRef {#_spectemplatespecinitcontainersenvvaluefromfilekeyref}
+### .spec.template.spec.initContainers\[\].env\[\].valueFrom.fileKeyRef {#_spec_template_spec_initcontainers_env_valuefrom_filekeyref}
 
 Description
 : FileKeySelector selects a key of the env file.
@@ -3254,7 +3254,7 @@ Required
 | `path` | `string` | The path within the volume from which to select the file. Must be relative and may not contain the '..' path or start with '..'. |
 | `volumeName` | `string` | The name of the volume mount containing the env file. |
 
-### .spec.template.spec.initContainers\[\].env\[\].valueFrom.resourceFieldRef {#_spectemplatespecinitcontainersenvvaluefromresourcefieldref}
+### .spec.template.spec.initContainers\[\].env\[\].valueFrom.resourceFieldRef {#_spec_template_spec_initcontainers_env_valuefrom_resourcefieldref}
 
 Description
 : ResourceFieldSelector represents container resources (cpu, memory) and their output format
@@ -3273,7 +3273,7 @@ Required
 | `divisor` | [`Quantity`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-api-resource-Quantity) | Specifies the output format of the exposed resources, defaults to "1" |
 | `resource` | `string` | Required: resource to select |
 
-### .spec.template.spec.initContainers\[\].env\[\].valueFrom.secretKeyRef {#_spectemplatespecinitcontainersenvvaluefromsecretkeyref}
+### .spec.template.spec.initContainers\[\].env\[\].valueFrom.secretKeyRef {#_spec_template_spec_initcontainers_env_valuefrom_secretkeyref}
 
 Description
 : SecretKeySelector selects a key of a Secret.
@@ -3292,7 +3292,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.template.spec.initContainers\[\].envFrom {#_spectemplatespecinitcontainersenvfrom}
+### .spec.template.spec.initContainers\[\].envFrom {#_spec_template_spec_initcontainers_envfrom}
 
 Description
 : List of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except '='. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
@@ -3302,7 +3302,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.initContainers\[\].envFrom\[\] {#_spectemplatespecinitcontainersenvfrom}
+### .spec.template.spec.initContainers\[\].envFrom\[\] {#_spec_template_spec_initcontainers_envfrom_2}
 
 Description
 : EnvFromSource represents the source of a set of ConfigMaps or Secrets
@@ -3318,7 +3318,7 @@ Type
 | `prefix` | `string` | Optional text to prepend to the name of each environment variable. May consist of any printable ASCII characters except '='. |
 | `secretRef` | `object` | SecretEnvSource selects a Secret to populate the environment variables with.<br>The contents of the target Secret’s Data field will represent the key-value pairs as environment variables. |
 
-### .spec.template.spec.initContainers\[\].envFrom\[\].configMapRef {#_spectemplatespecinitcontainersenvfromconfigmapref}
+### .spec.template.spec.initContainers\[\].envFrom\[\].configMapRef {#_spec_template_spec_initcontainers_envfrom_configmapref}
 
 Description
 : ConfigMapEnvSource selects a ConfigMap to populate the environment variables with.
@@ -3335,7 +3335,7 @@ Type
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the ConfigMap must be defined |
 
-### .spec.template.spec.initContainers\[\].envFrom\[\].secretRef {#_spectemplatespecinitcontainersenvfromsecretref}
+### .spec.template.spec.initContainers\[\].envFrom\[\].secretRef {#_spec_template_spec_initcontainers_envfrom_secretref}
 
 Description
 : SecretEnvSource selects a Secret to populate the environment variables with.
@@ -3352,7 +3352,7 @@ Type
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret must be defined |
 
-### .spec.template.spec.initContainers\[\].lifecycle {#_spectemplatespecinitcontainerslifecycle}
+### .spec.template.spec.initContainers\[\].lifecycle {#_spec_template_spec_initcontainers_lifecycle}
 
 Description
 : Lifecycle describes actions that the management system should take in response to container lifecycle events. For the PostStart and PreStop lifecycle handlers, management of the container blocks until the action is complete, unless the container process fails, in which case the handler is aborted.
@@ -3368,7 +3368,7 @@ Type
 | `preStop` | `object` | LifecycleHandler defines a specific action that should be taken in a lifecycle hook. One and only one of the fields, except TCPSocket must be specified. |
 | `stopSignal` | `string` | StopSignal defines which signal will be sent to a container when it is being stopped. If not specified, the default is defined by the container runtime in use. StopSignal can only be set for Pods with a non-empty .spec.os.name<br>Possible enum values:  - `"SIGABRT"`  - `"SIGALRM"`  - `"SIGBUS"`  - `"SIGCHLD"`  - `"SIGCLD"`  - `"SIGCONT"`  - `"SIGFPE"`  - `"SIGHUP"`  - `"SIGILL"`  - `"SIGINT"`  - `"SIGIO"`  - `"SIGIOT"`  - `"SIGKILL"`  - `"SIGPIPE"`  - `"SIGPOLL"`  - `"SIGPROF"`  - `"SIGPWR"`  - `"SIGQUIT"`  - `"SIGRTMAX"`  - `"SIGRTMAX-1"`  - `"SIGRTMAX-10"`  - `"SIGRTMAX-11"`  - `"SIGRTMAX-12"`  - `"SIGRTMAX-13"`  - `"SIGRTMAX-14"`  - `"SIGRTMAX-2"`  - `"SIGRTMAX-3"`  - `"SIGRTMAX-4"`  - `"SIGRTMAX-5"`  - `"SIGRTMAX-6"`  - `"SIGRTMAX-7"`  - `"SIGRTMAX-8"`  - `"SIGRTMAX-9"`  - `"SIGRTMIN"`  - `"SIGRTMIN+1"`  - `"SIGRTMIN+10"`  - `"SIGRTMIN+11"`  - `"SIGRTMIN+12"`  - `"SIGRTMIN+13"`  - `"SIGRTMIN+14"`  - `"SIGRTMIN+15"`  - `"SIGRTMIN+2"`  - `"SIGRTMIN+3"`  - `"SIGRTMIN+4"`  - `"SIGRTMIN+5"`  - `"SIGRTMIN+6"`  - `"SIGRTMIN+7"`  - `"SIGRTMIN+8"`  - `"SIGRTMIN+9"`  - `"SIGSEGV"`  - `"SIGSTKFLT"`  - `"SIGSTOP"`  - `"SIGSYS"`  - `"SIGTERM"`  - `"SIGTRAP"`  - `"SIGTSTP"`  - `"SIGTTIN"`  - `"SIGTTOU"`  - `"SIGURG"`  - `"SIGUSR1"`  - `"SIGUSR2"`  - `"SIGVTALRM"`  - `"SIGWINCH"`  - `"SIGXCPU"`  - `"SIGXFSZ"` |
 
-### .spec.template.spec.initContainers\[\].lifecycle.postStart {#_spectemplatespecinitcontainerslifecyclepoststart}
+### .spec.template.spec.initContainers\[\].lifecycle.postStart {#_spec_template_spec_initcontainers_lifecycle_poststart}
 
 Description
 : LifecycleHandler defines a specific action that should be taken in a lifecycle hook. One and only one of the fields, except TCPSocket must be specified.
@@ -3385,7 +3385,7 @@ Type
 | `sleep` | `object` | SleepAction describes a "sleep" action. |
 | `tcpSocket` | `object` | TCPSocketAction describes an action based on opening a socket |
 
-### .spec.template.spec.initContainers\[\].lifecycle.postStart.exec {#_spectemplatespecinitcontainerslifecyclepoststartexec}
+### .spec.template.spec.initContainers\[\].lifecycle.postStart.exec {#_spec_template_spec_initcontainers_lifecycle_poststart_exec}
 
 Description
 : ExecAction describes a "run in container" action.
@@ -3399,7 +3399,7 @@ Type
 | --- | --- | --- |
 | `command` | `array (string)` | Command is the command line to execute inside the container, the working directory for the command  is root ('/') in the container’s filesystem. The command is simply exec’d, it is not run inside a shell, so traditional shell instructions ('\|', etc) won’t work. To use a shell, you need to explicitly call out to that shell. Exit status of 0 is treated as live/healthy and non-zero is unhealthy. |
 
-### .spec.template.spec.initContainers\[\].lifecycle.postStart.httpGet {#_spectemplatespecinitcontainerslifecyclepoststarthttpget}
+### .spec.template.spec.initContainers\[\].lifecycle.postStart.httpGet {#_spec_template_spec_initcontainers_lifecycle_poststart_httpget}
 
 Description
 : HTTPGetAction describes an action based on HTTP Get requests.
@@ -3421,7 +3421,7 @@ Required
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 | `scheme` | `string` | Scheme to use for connecting to the host. Defaults to HTTP.<br>Possible enum values:  - `"HTTP"` means that the scheme used will be http://  - `"HTTPS"` means that the scheme used will be https:// |
 
-### .spec.template.spec.initContainers\[\].lifecycle.postStart.httpGet.httpHeaders {#_spectemplatespecinitcontainerslifecyclepoststarthttpgethttpheaders}
+### .spec.template.spec.initContainers\[\].lifecycle.postStart.httpGet.httpHeaders {#_spec_template_spec_initcontainers_lifecycle_poststart_httpget_httpheaders}
 
 Description
 : Custom headers to set in the request. HTTP allows repeated headers.
@@ -3431,7 +3431,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.initContainers\[\].lifecycle.postStart.httpGet.httpHeaders\[\] {#_spectemplatespecinitcontainerslifecyclepoststarthttpgethttpheaders}
+### .spec.template.spec.initContainers\[\].lifecycle.postStart.httpGet.httpHeaders\[\] {#_spec_template_spec_initcontainers_lifecycle_poststart_httpget_httpheaders_2}
 
 Description
 : HTTPHeader describes a custom header to be used in HTTP probes
@@ -3450,7 +3450,7 @@ Required
 | `name` | `string` | The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header. |
 | `value` | `string` | The header field value |
 
-### .spec.template.spec.initContainers\[\].lifecycle.postStart.sleep {#_spectemplatespecinitcontainerslifecyclepoststartsleep}
+### .spec.template.spec.initContainers\[\].lifecycle.postStart.sleep {#_spec_template_spec_initcontainers_lifecycle_poststart_sleep}
 
 Description
 : SleepAction describes a "sleep" action.
@@ -3467,7 +3467,7 @@ Required
 | --- | --- | --- |
 | `seconds` | `integer` | Seconds is the number of seconds to sleep. |
 
-### .spec.template.spec.initContainers\[\].lifecycle.postStart.tcpSocket {#_spectemplatespecinitcontainerslifecyclepoststarttcpsocket}
+### .spec.template.spec.initContainers\[\].lifecycle.postStart.tcpSocket {#_spec_template_spec_initcontainers_lifecycle_poststart_tcpsocket}
 
 Description
 : TCPSocketAction describes an action based on opening a socket
@@ -3485,7 +3485,7 @@ Required
 | `host` | `string` | Optional: Host name to connect to, defaults to the pod IP. |
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 
-### .spec.template.spec.initContainers\[\].lifecycle.preStop {#_spectemplatespecinitcontainerslifecycleprestop}
+### .spec.template.spec.initContainers\[\].lifecycle.preStop {#_spec_template_spec_initcontainers_lifecycle_prestop}
 
 Description
 : LifecycleHandler defines a specific action that should be taken in a lifecycle hook. One and only one of the fields, except TCPSocket must be specified.
@@ -3502,7 +3502,7 @@ Type
 | `sleep` | `object` | SleepAction describes a "sleep" action. |
 | `tcpSocket` | `object` | TCPSocketAction describes an action based on opening a socket |
 
-### .spec.template.spec.initContainers\[\].lifecycle.preStop.exec {#_spectemplatespecinitcontainerslifecycleprestopexec}
+### .spec.template.spec.initContainers\[\].lifecycle.preStop.exec {#_spec_template_spec_initcontainers_lifecycle_prestop_exec}
 
 Description
 : ExecAction describes a "run in container" action.
@@ -3516,7 +3516,7 @@ Type
 | --- | --- | --- |
 | `command` | `array (string)` | Command is the command line to execute inside the container, the working directory for the command  is root ('/') in the container’s filesystem. The command is simply exec’d, it is not run inside a shell, so traditional shell instructions ('\|', etc) won’t work. To use a shell, you need to explicitly call out to that shell. Exit status of 0 is treated as live/healthy and non-zero is unhealthy. |
 
-### .spec.template.spec.initContainers\[\].lifecycle.preStop.httpGet {#_spectemplatespecinitcontainerslifecycleprestophttpget}
+### .spec.template.spec.initContainers\[\].lifecycle.preStop.httpGet {#_spec_template_spec_initcontainers_lifecycle_prestop_httpget}
 
 Description
 : HTTPGetAction describes an action based on HTTP Get requests.
@@ -3538,7 +3538,7 @@ Required
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 | `scheme` | `string` | Scheme to use for connecting to the host. Defaults to HTTP.<br>Possible enum values:  - `"HTTP"` means that the scheme used will be http://  - `"HTTPS"` means that the scheme used will be https:// |
 
-### .spec.template.spec.initContainers\[\].lifecycle.preStop.httpGet.httpHeaders {#_spectemplatespecinitcontainerslifecycleprestophttpgethttpheaders}
+### .spec.template.spec.initContainers\[\].lifecycle.preStop.httpGet.httpHeaders {#_spec_template_spec_initcontainers_lifecycle_prestop_httpget_httpheaders}
 
 Description
 : Custom headers to set in the request. HTTP allows repeated headers.
@@ -3548,7 +3548,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.initContainers\[\].lifecycle.preStop.httpGet.httpHeaders\[\] {#_spectemplatespecinitcontainerslifecycleprestophttpgethttpheaders}
+### .spec.template.spec.initContainers\[\].lifecycle.preStop.httpGet.httpHeaders\[\] {#_spec_template_spec_initcontainers_lifecycle_prestop_httpget_httpheaders_2}
 
 Description
 : HTTPHeader describes a custom header to be used in HTTP probes
@@ -3567,7 +3567,7 @@ Required
 | `name` | `string` | The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header. |
 | `value` | `string` | The header field value |
 
-### .spec.template.spec.initContainers\[\].lifecycle.preStop.sleep {#_spectemplatespecinitcontainerslifecycleprestopsleep}
+### .spec.template.spec.initContainers\[\].lifecycle.preStop.sleep {#_spec_template_spec_initcontainers_lifecycle_prestop_sleep}
 
 Description
 : SleepAction describes a "sleep" action.
@@ -3584,7 +3584,7 @@ Required
 | --- | --- | --- |
 | `seconds` | `integer` | Seconds is the number of seconds to sleep. |
 
-### .spec.template.spec.initContainers\[\].lifecycle.preStop.tcpSocket {#_spectemplatespecinitcontainerslifecycleprestoptcpsocket}
+### .spec.template.spec.initContainers\[\].lifecycle.preStop.tcpSocket {#_spec_template_spec_initcontainers_lifecycle_prestop_tcpsocket}
 
 Description
 : TCPSocketAction describes an action based on opening a socket
@@ -3602,7 +3602,7 @@ Required
 | `host` | `string` | Optional: Host name to connect to, defaults to the pod IP. |
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 
-### .spec.template.spec.initContainers\[\].livenessProbe {#_spectemplatespecinitcontainerslivenessprobe}
+### .spec.template.spec.initContainers\[\].livenessProbe {#_spec_template_spec_initcontainers_livenessprobe}
 
 Description
 : Probe describes a health check to be performed against a container to determine whether it is alive or ready to receive traffic.
@@ -3625,7 +3625,7 @@ Type
 | `terminationGracePeriodSeconds` | `integer` | Optional duration in seconds the pod needs to terminate gracefully upon probe failure. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. If this value is nil, the pod’s terminationGracePeriodSeconds will be used. Otherwise, this value overrides the value provided by the pod spec. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). This is a beta field and requires enabling ProbeTerminationGracePeriod feature gate. Minimum value is 1. spec.terminationGracePeriodSeconds is used if unset. |
 | `timeoutSeconds` | `integer` | Number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes |
 
-### .spec.template.spec.initContainers\[\].livenessProbe.exec {#_spectemplatespecinitcontainerslivenessprobeexec}
+### .spec.template.spec.initContainers\[\].livenessProbe.exec {#_spec_template_spec_initcontainers_livenessprobe_exec}
 
 Description
 : ExecAction describes a "run in container" action.
@@ -3639,7 +3639,7 @@ Type
 | --- | --- | --- |
 | `command` | `array (string)` | Command is the command line to execute inside the container, the working directory for the command  is root ('/') in the container’s filesystem. The command is simply exec’d, it is not run inside a shell, so traditional shell instructions ('\|', etc) won’t work. To use a shell, you need to explicitly call out to that shell. Exit status of 0 is treated as live/healthy and non-zero is unhealthy. |
 
-### .spec.template.spec.initContainers\[\].livenessProbe.grpc {#_spectemplatespecinitcontainerslivenessprobegrpc}
+### .spec.template.spec.initContainers\[\].livenessProbe.grpc {#_spec_template_spec_initcontainers_livenessprobe_grpc}
 
 Description
 : GRPCAction specifies an action involving a GRPC service.
@@ -3657,7 +3657,7 @@ Required
 | `port` | `integer` | Port number of the gRPC service. Number must be in the range 1 to 65535. |
 | `service` | `string` | Service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).<br>If this is not specified, the default behavior is defined by gRPC. |
 
-### .spec.template.spec.initContainers\[\].livenessProbe.httpGet {#_spectemplatespecinitcontainerslivenessprobehttpget}
+### .spec.template.spec.initContainers\[\].livenessProbe.httpGet {#_spec_template_spec_initcontainers_livenessprobe_httpget}
 
 Description
 : HTTPGetAction describes an action based on HTTP Get requests.
@@ -3679,7 +3679,7 @@ Required
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 | `scheme` | `string` | Scheme to use for connecting to the host. Defaults to HTTP.<br>Possible enum values:  - `"HTTP"` means that the scheme used will be http://  - `"HTTPS"` means that the scheme used will be https:// |
 
-### .spec.template.spec.initContainers\[\].livenessProbe.httpGet.httpHeaders {#_spectemplatespecinitcontainerslivenessprobehttpgethttpheaders}
+### .spec.template.spec.initContainers\[\].livenessProbe.httpGet.httpHeaders {#_spec_template_spec_initcontainers_livenessprobe_httpget_httpheaders}
 
 Description
 : Custom headers to set in the request. HTTP allows repeated headers.
@@ -3689,7 +3689,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.initContainers\[\].livenessProbe.httpGet.httpHeaders\[\] {#_spectemplatespecinitcontainerslivenessprobehttpgethttpheaders}
+### .spec.template.spec.initContainers\[\].livenessProbe.httpGet.httpHeaders\[\] {#_spec_template_spec_initcontainers_livenessprobe_httpget_httpheaders_2}
 
 Description
 : HTTPHeader describes a custom header to be used in HTTP probes
@@ -3708,7 +3708,7 @@ Required
 | `name` | `string` | The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header. |
 | `value` | `string` | The header field value |
 
-### .spec.template.spec.initContainers\[\].livenessProbe.tcpSocket {#_spectemplatespecinitcontainerslivenessprobetcpsocket}
+### .spec.template.spec.initContainers\[\].livenessProbe.tcpSocket {#_spec_template_spec_initcontainers_livenessprobe_tcpsocket}
 
 Description
 : TCPSocketAction describes an action based on opening a socket
@@ -3726,7 +3726,7 @@ Required
 | `host` | `string` | Optional: Host name to connect to, defaults to the pod IP. |
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 
-### .spec.template.spec.initContainers\[\].ports {#_spectemplatespecinitcontainersports}
+### .spec.template.spec.initContainers\[\].ports {#_spec_template_spec_initcontainers_ports}
 
 Description
 : List of ports to expose from the container. Not specifying a port here DOES NOT prevent that port from being exposed. Any port which is listening on the default "0.0.0.0" address inside a container will be accessible from the network. Modifying this array with strategic merge patch may corrupt the data. For more information See https://github.com/kubernetes/kubernetes/issues/108255. Cannot be updated.
@@ -3736,7 +3736,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.initContainers\[\].ports\[\] {#_spectemplatespecinitcontainersports}
+### .spec.template.spec.initContainers\[\].ports\[\] {#_spec_template_spec_initcontainers_ports_2}
 
 Description
 : ContainerPort represents a network port in a single container.
@@ -3757,7 +3757,7 @@ Required
 | `name` | `string` | If specified, this must be an IANA_SVC_NAME and unique within the pod. Each named port in a pod must have a unique name. Name for the port that can be referred to by services. |
 | `protocol` | `string` | Protocol for port. Must be UDP, TCP, or SCTP. Defaults to "TCP".<br>Possible enum values:  - `"SCTP"` is the SCTP protocol.  - `"TCP"` is the TCP protocol.  - `"UDP"` is the UDP protocol. |
 
-### .spec.template.spec.initContainers\[\].readinessProbe {#_spectemplatespecinitcontainersreadinessprobe}
+### .spec.template.spec.initContainers\[\].readinessProbe {#_spec_template_spec_initcontainers_readinessprobe}
 
 Description
 : Probe describes a health check to be performed against a container to determine whether it is alive or ready to receive traffic.
@@ -3780,7 +3780,7 @@ Type
 | `terminationGracePeriodSeconds` | `integer` | Optional duration in seconds the pod needs to terminate gracefully upon probe failure. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. If this value is nil, the pod’s terminationGracePeriodSeconds will be used. Otherwise, this value overrides the value provided by the pod spec. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). This is a beta field and requires enabling ProbeTerminationGracePeriod feature gate. Minimum value is 1. spec.terminationGracePeriodSeconds is used if unset. |
 | `timeoutSeconds` | `integer` | Number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes |
 
-### .spec.template.spec.initContainers\[\].readinessProbe.exec {#_spectemplatespecinitcontainersreadinessprobeexec}
+### .spec.template.spec.initContainers\[\].readinessProbe.exec {#_spec_template_spec_initcontainers_readinessprobe_exec}
 
 Description
 : ExecAction describes a "run in container" action.
@@ -3794,7 +3794,7 @@ Type
 | --- | --- | --- |
 | `command` | `array (string)` | Command is the command line to execute inside the container, the working directory for the command  is root ('/') in the container’s filesystem. The command is simply exec’d, it is not run inside a shell, so traditional shell instructions ('\|', etc) won’t work. To use a shell, you need to explicitly call out to that shell. Exit status of 0 is treated as live/healthy and non-zero is unhealthy. |
 
-### .spec.template.spec.initContainers\[\].readinessProbe.grpc {#_spectemplatespecinitcontainersreadinessprobegrpc}
+### .spec.template.spec.initContainers\[\].readinessProbe.grpc {#_spec_template_spec_initcontainers_readinessprobe_grpc}
 
 Description
 : GRPCAction specifies an action involving a GRPC service.
@@ -3812,7 +3812,7 @@ Required
 | `port` | `integer` | Port number of the gRPC service. Number must be in the range 1 to 65535. |
 | `service` | `string` | Service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).<br>If this is not specified, the default behavior is defined by gRPC. |
 
-### .spec.template.spec.initContainers\[\].readinessProbe.httpGet {#_spectemplatespecinitcontainersreadinessprobehttpget}
+### .spec.template.spec.initContainers\[\].readinessProbe.httpGet {#_spec_template_spec_initcontainers_readinessprobe_httpget}
 
 Description
 : HTTPGetAction describes an action based on HTTP Get requests.
@@ -3834,7 +3834,7 @@ Required
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 | `scheme` | `string` | Scheme to use for connecting to the host. Defaults to HTTP.<br>Possible enum values:  - `"HTTP"` means that the scheme used will be http://  - `"HTTPS"` means that the scheme used will be https:// |
 
-### .spec.template.spec.initContainers\[\].readinessProbe.httpGet.httpHeaders {#_spectemplatespecinitcontainersreadinessprobehttpgethttpheaders}
+### .spec.template.spec.initContainers\[\].readinessProbe.httpGet.httpHeaders {#_spec_template_spec_initcontainers_readinessprobe_httpget_httpheaders}
 
 Description
 : Custom headers to set in the request. HTTP allows repeated headers.
@@ -3844,7 +3844,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.initContainers\[\].readinessProbe.httpGet.httpHeaders\[\] {#_spectemplatespecinitcontainersreadinessprobehttpgethttpheaders}
+### .spec.template.spec.initContainers\[\].readinessProbe.httpGet.httpHeaders\[\] {#_spec_template_spec_initcontainers_readinessprobe_httpget_httpheaders_2}
 
 Description
 : HTTPHeader describes a custom header to be used in HTTP probes
@@ -3863,7 +3863,7 @@ Required
 | `name` | `string` | The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header. |
 | `value` | `string` | The header field value |
 
-### .spec.template.spec.initContainers\[\].readinessProbe.tcpSocket {#_spectemplatespecinitcontainersreadinessprobetcpsocket}
+### .spec.template.spec.initContainers\[\].readinessProbe.tcpSocket {#_spec_template_spec_initcontainers_readinessprobe_tcpsocket}
 
 Description
 : TCPSocketAction describes an action based on opening a socket
@@ -3881,7 +3881,7 @@ Required
 | `host` | `string` | Optional: Host name to connect to, defaults to the pod IP. |
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 
-### .spec.template.spec.initContainers\[\].resizePolicy {#_spectemplatespecinitcontainersresizepolicy}
+### .spec.template.spec.initContainers\[\].resizePolicy {#_spec_template_spec_initcontainers_resizepolicy}
 
 Description
 : Resources resize policy for the container. This field cannot be set on ephemeral containers.
@@ -3891,7 +3891,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.initContainers\[\].resizePolicy\[\] {#_spectemplatespecinitcontainersresizepolicy}
+### .spec.template.spec.initContainers\[\].resizePolicy\[\] {#_spec_template_spec_initcontainers_resizepolicy_2}
 
 Description
 : ContainerResizePolicy represents resource resize policy for the container.
@@ -3910,7 +3910,7 @@ Required
 | `resourceName` | `string` | Name of the resource to which this resource resize policy applies. Supported values: cpu, memory. |
 | `restartPolicy` | `string` | Restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired. |
 
-### .spec.template.spec.initContainers\[\].resources {#_spectemplatespecinitcontainersresources}
+### .spec.template.spec.initContainers\[\].resources {#_spec_template_spec_initcontainers_resources}
 
 Description
 : ResourceRequirements describes the compute resource requirements.
@@ -3927,7 +3927,7 @@ Type
 | `limits` | [`object (Quantity)`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-api-resource-Quantity) | Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/ |
 | `requests` | [`object (Quantity)`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-api-resource-Quantity) | Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/ |
 
-### .spec.template.spec.initContainers\[\].resources.claims {#_spectemplatespecinitcontainersresourcesclaims}
+### .spec.template.spec.initContainers\[\].resources.claims {#_spec_template_spec_initcontainers_resources_claims}
 
 Description
 : Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.
@@ -3941,7 +3941,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.initContainers\[\].resources.claims\[\] {#_spectemplatespecinitcontainersresourcesclaims}
+### .spec.template.spec.initContainers\[\].resources.claims\[\] {#_spec_template_spec_initcontainers_resources_claims_2}
 
 Description
 : ResourceClaim references one entry in PodSpec.ResourceClaims.
@@ -3959,7 +3959,7 @@ Required
 | `name` | `string` | Name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container. |
 | `request` | `string` | Request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request. |
 
-### .spec.template.spec.initContainers\[\].restartPolicyRules {#_spectemplatespecinitcontainersrestartpolicyrules}
+### .spec.template.spec.initContainers\[\].restartPolicyRules {#_spec_template_spec_initcontainers_restartpolicyrules}
 
 Description
 : Represents a list of rules to be checked to determine if the container should be restarted on exit. The rules are evaluated in order. Once a rule matches a container exit condition, the remaining rules are ignored. If no rule matches the container exit condition, the Container-level restart policy determines the whether the container is restarted or not. Constraints on the rules: - At most 20 rules are allowed. - Rules can have the same action. - Identical rules are not forbidden in validations. When rules are specified, container MUST set RestartPolicy explicitly even it if matches the Pod’s RestartPolicy.
@@ -3969,7 +3969,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.initContainers\[\].restartPolicyRules\[\] {#_spectemplatespecinitcontainersrestartpolicyrules}
+### .spec.template.spec.initContainers\[\].restartPolicyRules\[\] {#_spec_template_spec_initcontainers_restartpolicyrules_2}
 
 Description
 : ContainerRestartRule describes how a container exit is handled.
@@ -3987,7 +3987,7 @@ Required
 | `action` | `string` | Specifies the action taken on a container exit if the requirements are satisfied. The only possible value is "Restart" to restart the container. |
 | `exitCodes` | `object` | ContainerRestartRuleOnExitCodes describes the condition for handling an exited container based on its exit codes. |
 
-### .spec.template.spec.initContainers\[\].restartPolicyRules\[\].exitCodes {#_spectemplatespecinitcontainersrestartpolicyrulesexitcodes}
+### .spec.template.spec.initContainers\[\].restartPolicyRules\[\].exitCodes {#_spec_template_spec_initcontainers_restartpolicyrules_exitcodes}
 
 Description
 : ContainerRestartRuleOnExitCodes describes the condition for handling an exited container based on its exit codes.
@@ -4005,7 +4005,7 @@ Required
 | `operator` | `string` | Represents the relationship between the container exit code(s) and the specified values. Possible values are: - In: the requirement is satisfied if the container exit code is in the   set of specified values. - NotIn: the requirement is satisfied if the container exit code is   not in the set of specified values. |
 | `values` | `array (integer)` | Specifies the set of values to check for container exit codes. At most 255 elements are allowed. |
 
-### .spec.template.spec.initContainers\[\].securityContext {#_spectemplatespecinitcontainerssecuritycontext}
+### .spec.template.spec.initContainers\[\].securityContext {#_spec_template_spec_initcontainers_securitycontext}
 
 Description
 : SecurityContext holds security configuration that will be applied to a container. Some fields are present in both SecurityContext and PodSecurityContext.  When both are set, the values in SecurityContext take precedence.
@@ -4030,7 +4030,7 @@ Type
 | `seccompProfile` | `object` | SeccompProfile defines a pod/container’s seccomp profile settings. Only one profile source may be set. |
 | `windowsOptions` | `object` | WindowsSecurityContextOptions contain Windows-specific options and credentials. |
 
-### .spec.template.spec.initContainers\[\].securityContext.appArmorProfile {#_spectemplatespecinitcontainerssecuritycontextapparmorprofile}
+### .spec.template.spec.initContainers\[\].securityContext.appArmorProfile {#_spec_template_spec_initcontainers_securitycontext_apparmorprofile}
 
 Description
 : AppArmorProfile defines a pod or container’s AppArmor settings.
@@ -4048,7 +4048,7 @@ Required
 | `localhostProfile` | `string` | localhostProfile indicates a profile loaded on the node that should be used. The profile must be preconfigured on the node to work. Must match the loaded name of the profile. Must be set if and only if type is "Localhost". |
 | `type` | `string` | type indicates which kind of AppArmor profile will be applied. Valid options are:   Localhost - a profile pre-loaded on the node.   RuntimeDefault - the container runtime’s default profile.   Unconfined - no AppArmor enforcement.<br>Possible enum values:  - `"Localhost"` indicates that a profile pre-loaded on the node should be used.  - `"RuntimeDefault"` indicates that the container runtime’s default AppArmor profile should be used.  - `"Unconfined"` indicates that no AppArmor profile should be enforced. |
 
-### .spec.template.spec.initContainers\[\].securityContext.capabilities {#_spectemplatespecinitcontainerssecuritycontextcapabilities}
+### .spec.template.spec.initContainers\[\].securityContext.capabilities {#_spec_template_spec_initcontainers_securitycontext_capabilities}
 
 Description
 : Adds and removes POSIX capabilities from running containers.
@@ -4063,7 +4063,7 @@ Type
 | `add` | `array (string)` | Added capabilities |
 | `drop` | `array (string)` | Removed capabilities |
 
-### .spec.template.spec.initContainers\[\].securityContext.seLinuxOptions {#_spectemplatespecinitcontainerssecuritycontextselinuxoptions}
+### .spec.template.spec.initContainers\[\].securityContext.seLinuxOptions {#_spec_template_spec_initcontainers_securitycontext_selinuxoptions}
 
 Description
 : SELinuxOptions are the labels to be applied to the container
@@ -4080,7 +4080,7 @@ Type
 | `type` | `string` | Type is a SELinux type label that applies to the container. |
 | `user` | `string` | User is a SELinux user label that applies to the container. |
 
-### .spec.template.spec.initContainers\[\].securityContext.seccompProfile {#_spectemplatespecinitcontainerssecuritycontextseccompprofile}
+### .spec.template.spec.initContainers\[\].securityContext.seccompProfile {#_spec_template_spec_initcontainers_securitycontext_seccompprofile}
 
 Description
 : SeccompProfile defines a pod/container’s seccomp profile settings. Only one profile source may be set.
@@ -4098,7 +4098,7 @@ Required
 | `localhostProfile` | `string` | localhostProfile indicates a profile defined in a file on the node should be used. The profile must be preconfigured on the node to work. Must be a descending path, relative to the kubelet’s configured seccomp profile location. Must be set if type is "Localhost". Must NOT be set for any other type. |
 | `type` | `string` | type indicates which kind of seccomp profile will be applied. Valid options are:<br>Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied.<br>Possible enum values:  - `"Localhost"` indicates a profile defined in a file on the node should be used. The file’s location relative to &lt;kubelet-root-dir>/seccomp.  - `"RuntimeDefault"` represents the default container runtime seccomp profile.  - `"Unconfined"` indicates no seccomp profile is applied (A.K.A. unconfined). |
 
-### .spec.template.spec.initContainers\[\].securityContext.windowsOptions {#_spectemplatespecinitcontainerssecuritycontextwindowsoptions}
+### .spec.template.spec.initContainers\[\].securityContext.windowsOptions {#_spec_template_spec_initcontainers_securitycontext_windowsoptions}
 
 Description
 : WindowsSecurityContextOptions contain Windows-specific options and credentials.
@@ -4115,7 +4115,7 @@ Type
 | `hostProcess` | `boolean` | HostProcess determines if a container should be run as a 'Host Process' container. All of a Pod’s containers must have the same effective HostProcess value (it is not allowed to have a mix of HostProcess containers and non-HostProcess containers). In addition, if HostProcess is true then HostNetwork must also be set to true. |
 | `runAsUserName` | `string` | The UserName in Windows to run the entrypoint of the container process. Defaults to the user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. |
 
-### .spec.template.spec.initContainers\[\].startupProbe {#_spectemplatespecinitcontainersstartupprobe}
+### .spec.template.spec.initContainers\[\].startupProbe {#_spec_template_spec_initcontainers_startupprobe}
 
 Description
 : Probe describes a health check to be performed against a container to determine whether it is alive or ready to receive traffic.
@@ -4138,7 +4138,7 @@ Type
 | `terminationGracePeriodSeconds` | `integer` | Optional duration in seconds the pod needs to terminate gracefully upon probe failure. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. If this value is nil, the pod’s terminationGracePeriodSeconds will be used. Otherwise, this value overrides the value provided by the pod spec. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). This is a beta field and requires enabling ProbeTerminationGracePeriod feature gate. Minimum value is 1. spec.terminationGracePeriodSeconds is used if unset. |
 | `timeoutSeconds` | `integer` | Number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes |
 
-### .spec.template.spec.initContainers\[\].startupProbe.exec {#_spectemplatespecinitcontainersstartupprobeexec}
+### .spec.template.spec.initContainers\[\].startupProbe.exec {#_spec_template_spec_initcontainers_startupprobe_exec}
 
 Description
 : ExecAction describes a "run in container" action.
@@ -4152,7 +4152,7 @@ Type
 | --- | --- | --- |
 | `command` | `array (string)` | Command is the command line to execute inside the container, the working directory for the command  is root ('/') in the container’s filesystem. The command is simply exec’d, it is not run inside a shell, so traditional shell instructions ('\|', etc) won’t work. To use a shell, you need to explicitly call out to that shell. Exit status of 0 is treated as live/healthy and non-zero is unhealthy. |
 
-### .spec.template.spec.initContainers\[\].startupProbe.grpc {#_spectemplatespecinitcontainersstartupprobegrpc}
+### .spec.template.spec.initContainers\[\].startupProbe.grpc {#_spec_template_spec_initcontainers_startupprobe_grpc}
 
 Description
 : GRPCAction specifies an action involving a GRPC service.
@@ -4170,7 +4170,7 @@ Required
 | `port` | `integer` | Port number of the gRPC service. Number must be in the range 1 to 65535. |
 | `service` | `string` | Service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).<br>If this is not specified, the default behavior is defined by gRPC. |
 
-### .spec.template.spec.initContainers\[\].startupProbe.httpGet {#_spectemplatespecinitcontainersstartupprobehttpget}
+### .spec.template.spec.initContainers\[\].startupProbe.httpGet {#_spec_template_spec_initcontainers_startupprobe_httpget}
 
 Description
 : HTTPGetAction describes an action based on HTTP Get requests.
@@ -4192,7 +4192,7 @@ Required
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 | `scheme` | `string` | Scheme to use for connecting to the host. Defaults to HTTP.<br>Possible enum values:  - `"HTTP"` means that the scheme used will be http://  - `"HTTPS"` means that the scheme used will be https:// |
 
-### .spec.template.spec.initContainers\[\].startupProbe.httpGet.httpHeaders {#_spectemplatespecinitcontainersstartupprobehttpgethttpheaders}
+### .spec.template.spec.initContainers\[\].startupProbe.httpGet.httpHeaders {#_spec_template_spec_initcontainers_startupprobe_httpget_httpheaders}
 
 Description
 : Custom headers to set in the request. HTTP allows repeated headers.
@@ -4202,7 +4202,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.initContainers\[\].startupProbe.httpGet.httpHeaders\[\] {#_spectemplatespecinitcontainersstartupprobehttpgethttpheaders}
+### .spec.template.spec.initContainers\[\].startupProbe.httpGet.httpHeaders\[\] {#_spec_template_spec_initcontainers_startupprobe_httpget_httpheaders_2}
 
 Description
 : HTTPHeader describes a custom header to be used in HTTP probes
@@ -4221,7 +4221,7 @@ Required
 | `name` | `string` | The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header. |
 | `value` | `string` | The header field value |
 
-### .spec.template.spec.initContainers\[\].startupProbe.tcpSocket {#_spectemplatespecinitcontainersstartupprobetcpsocket}
+### .spec.template.spec.initContainers\[\].startupProbe.tcpSocket {#_spec_template_spec_initcontainers_startupprobe_tcpsocket}
 
 Description
 : TCPSocketAction describes an action based on opening a socket
@@ -4239,7 +4239,7 @@ Required
 | `host` | `string` | Optional: Host name to connect to, defaults to the pod IP. |
 | `port` | [`IntOrString`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-util-intstr-IntOrString) | Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. |
 
-### .spec.template.spec.initContainers\[\].volumeDevices {#_spectemplatespecinitcontainersvolumedevices}
+### .spec.template.spec.initContainers\[\].volumeDevices {#_spec_template_spec_initcontainers_volumedevices}
 
 Description
 : volumeDevices is the list of block devices to be used by the container.
@@ -4249,7 +4249,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.initContainers\[\].volumeDevices\[\] {#_spectemplatespecinitcontainersvolumedevices}
+### .spec.template.spec.initContainers\[\].volumeDevices\[\] {#_spec_template_spec_initcontainers_volumedevices_2}
 
 Description
 : volumeDevice describes a mapping of a raw block device within a container.
@@ -4268,7 +4268,7 @@ Required
 | `devicePath` | `string` | devicePath is the path inside of the container that the device will be mapped to. |
 | `name` | `string` | name must match the name of a persistentVolumeClaim in the pod |
 
-### .spec.template.spec.initContainers\[\].volumeMounts {#_spectemplatespecinitcontainersvolumemounts}
+### .spec.template.spec.initContainers\[\].volumeMounts {#_spec_template_spec_initcontainers_volumemounts}
 
 Description
 : Pod volumes to mount into the container’s filesystem. Cannot be updated.
@@ -4278,7 +4278,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.initContainers\[\].volumeMounts\[\] {#_spectemplatespecinitcontainersvolumemounts}
+### .spec.template.spec.initContainers\[\].volumeMounts\[\] {#_spec_template_spec_initcontainers_volumemounts_2}
 
 Description
 : VolumeMount describes a mounting of a Volume within a container.
@@ -4302,7 +4302,7 @@ Required
 | `subPath` | `string` | Path within the volume from which the container’s volume should be mounted. Defaults to "" (volume’s root). |
 | `subPathExpr` | `string` | Expanded path within the volume from which the container’s volume should be mounted. Behaves similarly to SubPath but environment variable references &#36;(VAR_NAME) are expanded using the container’s environment. Defaults to "" (volume’s root). SubPathExpr and SubPath are mutually exclusive. |
 
-### .spec.template.spec.os {#_spectemplatespecos}
+### .spec.template.spec.os {#_spec_template_spec_os}
 
 Description
 : PodOS defines the OS parameters of a pod.
@@ -4319,7 +4319,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | Name is the name of the operating system. The currently supported values are linux and windows. Additional value may be defined in future and can be one of: https://github.com/opencontainers/runtime-spec/blob/master/config.md#platform-specific-configuration Clients should expect to handle additional values and treat unrecognized values in this field as os: null |
 
-### .spec.template.spec.readinessGates {#_spectemplatespecreadinessgates}
+### .spec.template.spec.readinessGates {#_spec_template_spec_readinessgates}
 
 Description
 : If specified, all readiness gates will be evaluated for pod readiness. A pod is ready when all its containers are ready AND all conditions specified in the readiness gates have status equal to "True" More info: https://git.k8s.io/enhancements/keps/sig-network/580-pod-readiness-gates
@@ -4329,7 +4329,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.readinessGates\[\] {#_spectemplatespecreadinessgates}
+### .spec.template.spec.readinessGates\[\] {#_spec_template_spec_readinessgates_2}
 
 Description
 : PodReadinessGate contains the reference to a pod condition
@@ -4346,7 +4346,7 @@ Required
 | --- | --- | --- |
 | `conditionType` | `string` | ConditionType refers to a condition in the pod’s condition list with matching type. |
 
-### .spec.template.spec.resourceClaims {#_spectemplatespecresourceclaims}
+### .spec.template.spec.resourceClaims {#_spec_template_spec_resourceclaims}
 
 Description
 : ResourceClaims defines which ResourceClaims must be allocated and reserved before the Pod is allowed to start. The resources will be made available to those containers which consume them by name.
@@ -4360,7 +4360,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.resourceClaims\[\] {#_spectemplatespecresourceclaims}
+### .spec.template.spec.resourceClaims\[\] {#_spec_template_spec_resourceclaims_2}
 
 Description
 : PodResourceClaim references exactly one ResourceClaim, either directly or by naming a ResourceClaimTemplate which is then turned into a ResourceClaim for the pod.
@@ -4381,7 +4381,7 @@ Required
 | `resourceClaimName` | `string` | ResourceClaimName is the name of a ResourceClaim object in the same namespace as this pod.<br>Exactly one of ResourceClaimName and ResourceClaimTemplateName must be set. |
 | `resourceClaimTemplateName` | `string` | ResourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace as this pod.<br>The template will be used to create a new ResourceClaim, which will be bound to this pod. When this pod is deleted, the ResourceClaim will also be deleted. The pod name and resource name, along with a generated component, will be used to form a unique name for the ResourceClaim, which will be recorded in pod.status.resourceClaimStatuses.<br>This field is immutable and no changes will be made to the corresponding ResourceClaim by the control plane after creating the ResourceClaim.<br>Exactly one of ResourceClaimName and ResourceClaimTemplateName must be set. |
 
-### .spec.template.spec.resources {#_spectemplatespecresources}
+### .spec.template.spec.resources {#_spec_template_spec_resources}
 
 Description
 : ResourceRequirements describes the compute resource requirements.
@@ -4398,7 +4398,7 @@ Type
 | `limits` | [`object (Quantity)`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-api-resource-Quantity) | Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/ |
 | `requests` | [`object (Quantity)`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-api-resource-Quantity) | Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/ |
 
-### .spec.template.spec.resources.claims {#_spectemplatespecresourcesclaims}
+### .spec.template.spec.resources.claims {#_spec_template_spec_resources_claims}
 
 Description
 : Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.
@@ -4412,7 +4412,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.resources.claims\[\] {#_spectemplatespecresourcesclaims}
+### .spec.template.spec.resources.claims\[\] {#_spec_template_spec_resources_claims_2}
 
 Description
 : ResourceClaim references one entry in PodSpec.ResourceClaims.
@@ -4430,7 +4430,7 @@ Required
 | `name` | `string` | Name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container. |
 | `request` | `string` | Request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request. |
 
-### .spec.template.spec.schedulingGates {#_spectemplatespecschedulinggates}
+### .spec.template.spec.schedulingGates {#_spec_template_spec_schedulinggates}
 
 Description
 : SchedulingGates is an opaque list of values that if specified will block scheduling the pod. If schedulingGates is not empty, the pod will stay in the SchedulingGated state and the scheduler will not attempt to schedule the pod.
@@ -4442,7 +4442,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.schedulingGates\[\] {#_spectemplatespecschedulinggates}
+### .spec.template.spec.schedulingGates\[\] {#_spec_template_spec_schedulinggates_2}
 
 Description
 : PodSchedulingGate is associated to a Pod to guard its scheduling.
@@ -4459,7 +4459,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | Name of the scheduling gate. Each scheduling gate must have a unique name field. |
 
-### .spec.template.spec.securityContext {#_spectemplatespecsecuritycontext}
+### .spec.template.spec.securityContext {#_spec_template_spec_securitycontext}
 
 Description
 : PodSecurityContext holds pod-level security attributes and common container settings. Some fields are also present in container.securityContext.  Field values of container.securityContext take precedence over field values of PodSecurityContext.
@@ -4486,7 +4486,7 @@ Type
 | `sysctls[]` | `object` | Sysctl defines a kernel parameter to be set |
 | `windowsOptions` | `object` | WindowsSecurityContextOptions contain Windows-specific options and credentials. |
 
-### .spec.template.spec.securityContext.appArmorProfile {#_spectemplatespecsecuritycontextapparmorprofile}
+### .spec.template.spec.securityContext.appArmorProfile {#_spec_template_spec_securitycontext_apparmorprofile}
 
 Description
 : AppArmorProfile defines a pod or container’s AppArmor settings.
@@ -4504,7 +4504,7 @@ Required
 | `localhostProfile` | `string` | localhostProfile indicates a profile loaded on the node that should be used. The profile must be preconfigured on the node to work. Must match the loaded name of the profile. Must be set if and only if type is "Localhost". |
 | `type` | `string` | type indicates which kind of AppArmor profile will be applied. Valid options are:   Localhost - a profile pre-loaded on the node.   RuntimeDefault - the container runtime’s default profile.   Unconfined - no AppArmor enforcement.<br>Possible enum values:  - `"Localhost"` indicates that a profile pre-loaded on the node should be used.  - `"RuntimeDefault"` indicates that the container runtime’s default AppArmor profile should be used.  - `"Unconfined"` indicates that no AppArmor profile should be enforced. |
 
-### .spec.template.spec.securityContext.seLinuxOptions {#_spectemplatespecsecuritycontextselinuxoptions}
+### .spec.template.spec.securityContext.seLinuxOptions {#_spec_template_spec_securitycontext_selinuxoptions}
 
 Description
 : SELinuxOptions are the labels to be applied to the container
@@ -4521,7 +4521,7 @@ Type
 | `type` | `string` | Type is a SELinux type label that applies to the container. |
 | `user` | `string` | User is a SELinux user label that applies to the container. |
 
-### .spec.template.spec.securityContext.seccompProfile {#_spectemplatespecsecuritycontextseccompprofile}
+### .spec.template.spec.securityContext.seccompProfile {#_spec_template_spec_securitycontext_seccompprofile}
 
 Description
 : SeccompProfile defines a pod/container’s seccomp profile settings. Only one profile source may be set.
@@ -4539,7 +4539,7 @@ Required
 | `localhostProfile` | `string` | localhostProfile indicates a profile defined in a file on the node should be used. The profile must be preconfigured on the node to work. Must be a descending path, relative to the kubelet’s configured seccomp profile location. Must be set if type is "Localhost". Must NOT be set for any other type. |
 | `type` | `string` | type indicates which kind of seccomp profile will be applied. Valid options are:<br>Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied.<br>Possible enum values:  - `"Localhost"` indicates a profile defined in a file on the node should be used. The file’s location relative to &lt;kubelet-root-dir>/seccomp.  - `"RuntimeDefault"` represents the default container runtime seccomp profile.  - `"Unconfined"` indicates no seccomp profile is applied (A.K.A. unconfined). |
 
-### .spec.template.spec.securityContext.sysctls {#_spectemplatespecsecuritycontextsysctls}
+### .spec.template.spec.securityContext.sysctls {#_spec_template_spec_securitycontext_sysctls}
 
 Description
 : Sysctls hold a list of namespaced sysctls used for the pod. Pods with unsupported sysctls (by the container runtime) might fail to launch. Note that this field cannot be set when spec.os.name is windows.
@@ -4549,7 +4549,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.securityContext.sysctls\[\] {#_spectemplatespecsecuritycontextsysctls}
+### .spec.template.spec.securityContext.sysctls\[\] {#_spec_template_spec_securitycontext_sysctls_2}
 
 Description
 : Sysctl defines a kernel parameter to be set
@@ -4568,7 +4568,7 @@ Required
 | `name` | `string` | Name of a property to set |
 | `value` | `string` | Value of a property to set |
 
-### .spec.template.spec.securityContext.windowsOptions {#_spectemplatespecsecuritycontextwindowsoptions}
+### .spec.template.spec.securityContext.windowsOptions {#_spec_template_spec_securitycontext_windowsoptions}
 
 Description
 : WindowsSecurityContextOptions contain Windows-specific options and credentials.
@@ -4585,7 +4585,7 @@ Type
 | `hostProcess` | `boolean` | HostProcess determines if a container should be run as a 'Host Process' container. All of a Pod’s containers must have the same effective HostProcess value (it is not allowed to have a mix of HostProcess containers and non-HostProcess containers). In addition, if HostProcess is true then HostNetwork must also be set to true. |
 | `runAsUserName` | `string` | The UserName in Windows to run the entrypoint of the container process. Defaults to the user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. |
 
-### .spec.template.spec.tolerations {#_spectemplatespectolerations}
+### .spec.template.spec.tolerations {#_spec_template_spec_tolerations}
 
 Description
 : If specified, the pod’s tolerations.
@@ -4595,7 +4595,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.tolerations\[\] {#_spectemplatespectolerations}
+### .spec.template.spec.tolerations\[\] {#_spec_template_spec_tolerations_2}
 
 Description
 : The pod this Toleration is attached to tolerates any taint that matches the triple &lt;key,value,effect> using the matching operator &lt;operator>.
@@ -4613,7 +4613,7 @@ Type
 | `tolerationSeconds` | `integer` | TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. |
 | `value` | `string` | Value is the taint value the toleration matches to. If the operator is Exists, the value should be empty, otherwise just a regular string. |
 
-### .spec.template.spec.topologySpreadConstraints {#_spectemplatespectopologyspreadconstraints}
+### .spec.template.spec.topologySpreadConstraints {#_spec_template_spec_topologyspreadconstraints}
 
 Description
 : TopologySpreadConstraints describes how a group of pods ought to spread across topology domains. Scheduler will schedule pods in a way which abides by the constraints. All topologySpreadConstraints are ANDed.
@@ -4623,7 +4623,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.topologySpreadConstraints\[\] {#_spectemplatespectopologyspreadconstraints}
+### .spec.template.spec.topologySpreadConstraints\[\] {#_spec_template_spec_topologyspreadconstraints_2}
 
 Description
 : TopologySpreadConstraint specifies how to spread matching pods among the given topology.
@@ -4649,7 +4649,7 @@ Required
 | `topologyKey` | `string` | TopologyKey is the key of node labels. Nodes that have a label with this key and identical values are considered to be in the same topology. We consider each &lt;key, value> as a "bucket", and try to put balanced number of pods into each bucket. We define a domain as a particular instance of a topology. Also, we define an eligible domain as a domain whose nodes meet the requirements of nodeAffinityPolicy and nodeTaintsPolicy. e.g. If TopologyKey is "kubernetes.io/hostname", each Node is a domain of that topology. And, if TopologyKey is "topology.kubernetes.io/zone", each zone is a domain of that topology. It’s a required field. |
 | `whenUnsatisfiable` | `string` | WhenUnsatisfiable indicates how to deal with a pod if it doesn’t satisfy the spread constraint. - DoNotSchedule (default) tells the scheduler not to schedule it. - ScheduleAnyway tells the scheduler to schedule the pod in any location,   but giving higher precedence to topologies that would help reduce the   skew. A constraint is considered "Unsatisfiable" for an incoming pod if and only if every possible node assignment for that pod would violate "MaxSkew" on some topology. For example, in a 3-zone cluster, MaxSkew is set to 1, and pods with the same labelSelector spread as 3/1/1: \| zone1 \| zone2 \| zone3 \| \| P P P \|   P   \|   P   \| If WhenUnsatisfiable is set to DoNotSchedule, incoming pod can only be scheduled to zone2(zone3) to become 3/2/1(3/1/2) as ActualSkew(2-1) on zone2(zone3) satisfies MaxSkew(1). In other words, the cluster can still be imbalanced, but scheduler won’t make it **more** imbalanced. It’s a required field.<br>Possible enum values:  - `"DoNotSchedule"` instructs the scheduler not to schedule the pod when constraints are not satisfied.  - `"ScheduleAnyway"` instructs the scheduler to schedule the pod even if constraints are not satisfied. |
 
-### .spec.template.spec.volumes {#_spectemplatespecvolumes}
+### .spec.template.spec.volumes {#_spec_template_spec_volumes}
 
 Description
 : List of volumes that can be mounted by containers belonging to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes
@@ -4659,7 +4659,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.volumes\[\] {#_spectemplatespecvolumes}
+### .spec.template.spec.volumes\[\] {#_spec_template_spec_volumes_2}
 
 Description
 : Volume represents a named volume in a pod that may be accessed by any container in the pod.
@@ -4706,7 +4706,7 @@ Required
 | `storageos` | `object` | Represents a StorageOS persistent volume resource. |
 | `vsphereVolume` | `object` | Represents a vSphere volume resource. |
 
-### .spec.template.spec.volumes\[\].awsElasticBlockStore {#_spectemplatespecvolumesawselasticblockstore}
+### .spec.template.spec.volumes\[\].awsElasticBlockStore {#_spec_template_spec_volumes_awselasticblockstore}
 
 Description
 : Represents a Persistent Disk resource in AWS.
@@ -4728,7 +4728,7 @@ Required
 | `readOnly` | `boolean` | readOnly value true will force the readOnly setting in VolumeMounts. More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore |
 | `volumeID` | `string` | volumeID is unique ID of the persistent disk resource in AWS (Amazon EBS volume). More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore |
 
-### .spec.template.spec.volumes\[\].azureDisk {#_spectemplatespecvolumesazuredisk}
+### .spec.template.spec.volumes\[\].azureDisk {#_spec_template_spec_volumes_azuredisk}
 
 Description
 : AzureDisk represents an Azure Data Disk mount on the host and bind mount to the pod.
@@ -4751,7 +4751,7 @@ Required
 | `kind` | `string` | kind expected values are Shared: multiple blob disks per storage account  Dedicated: single blob disk per storage account  Managed: azure managed data disk (only in managed availability set). defaults to shared<br>Possible enum values:  - `"Dedicated"`  - `"Managed"`  - `"Shared"` |
 | `readOnly` | `boolean` | readOnly Defaults to false (read/write). ReadOnly here will force the ReadOnly setting in VolumeMounts. |
 
-### .spec.template.spec.volumes\[\].azureFile {#_spectemplatespecvolumesazurefile}
+### .spec.template.spec.volumes\[\].azureFile {#_spec_template_spec_volumes_azurefile}
 
 Description
 : AzureFile represents an Azure File Service mount on the host and bind mount to the pod.
@@ -4771,7 +4771,7 @@ Required
 | `secretName` | `string` | secretName is the  name of secret that contains Azure Storage Account Name and Key |
 | `shareName` | `string` | shareName is the azure share Name |
 
-### .spec.template.spec.volumes\[\].cephfs {#_spectemplatespecvolumescephfs}
+### .spec.template.spec.volumes\[\].cephfs {#_spec_template_spec_volumes_cephfs}
 
 Description
 : Represents a Ceph Filesystem mount that lasts the lifetime of a pod Cephfs volumes do not support ownership management or SELinux relabeling.
@@ -4793,7 +4793,7 @@ Required
 | `secretRef` | `object` | LocalObjectReference contains enough information to let you locate the referenced object inside the same namespace. |
 | `user` | `string` | user is optional: User is the rados user name, default is admin More info: https://examples.k8s.io/volumes/cephfs/README.md#how-to-use-it |
 
-### .spec.template.spec.volumes\[\].cephfs.secretRef {#_spectemplatespecvolumescephfssecretref}
+### .spec.template.spec.volumes\[\].cephfs.secretRef {#_spec_template_spec_volumes_cephfs_secretref}
 
 Description
 : LocalObjectReference contains enough information to let you locate the referenced object inside the same namespace.
@@ -4807,7 +4807,7 @@ Type
 | --- | --- | --- |
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 
-### .spec.template.spec.volumes\[\].cinder {#_spectemplatespecvolumescinder}
+### .spec.template.spec.volumes\[\].cinder {#_spec_template_spec_volumes_cinder}
 
 Description
 : Represents a cinder volume resource in Openstack. A Cinder volume must exist before mounting to a container. The volume must also be in the same region as the kubelet. Cinder volumes support ownership management and SELinux relabeling.
@@ -4827,7 +4827,7 @@ Required
 | `secretRef` | `object` | LocalObjectReference contains enough information to let you locate the referenced object inside the same namespace. |
 | `volumeID` | `string` | volumeID used to identify the volume in cinder. More info: https://examples.k8s.io/mysql-cinder-pd/README.md |
 
-### .spec.template.spec.volumes\[\].cinder.secretRef {#_spectemplatespecvolumescindersecretref}
+### .spec.template.spec.volumes\[\].cinder.secretRef {#_spec_template_spec_volumes_cinder_secretref}
 
 Description
 : LocalObjectReference contains enough information to let you locate the referenced object inside the same namespace.
@@ -4841,7 +4841,7 @@ Type
 | --- | --- | --- |
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 
-### .spec.template.spec.volumes\[\].configMap {#_spectemplatespecvolumesconfigmap}
+### .spec.template.spec.volumes\[\].configMap {#_spec_template_spec_volumes_configmap}
 
 Description
 : Adapts a ConfigMap into a volume.
@@ -4861,7 +4861,7 @@ Type
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | optional specify whether the ConfigMap or its keys must be defined |
 
-### .spec.template.spec.volumes\[\].configMap.items {#_spectemplatespecvolumesconfigmapitems}
+### .spec.template.spec.volumes\[\].configMap.items {#_spec_template_spec_volumes_configmap_items}
 
 Description
 : items if unspecified, each key-value pair in the Data field of the referenced ConfigMap will be projected into the volume as a file whose name is the key and content is the value. If specified, the listed keys will be projected into the specified paths, and unlisted keys will not be present. If a key is specified which is not present in the ConfigMap, the volume setup will error unless it is marked optional. Paths must be relative and may not contain the '..' path or start with '..'.
@@ -4871,7 +4871,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.volumes\[\].configMap.items\[\] {#_spectemplatespecvolumesconfigmapitems}
+### .spec.template.spec.volumes\[\].configMap.items\[\] {#_spec_template_spec_volumes_configmap_items_2}
 
 Description
 : Maps a string key to a path within a volume.
@@ -4891,7 +4891,7 @@ Required
 | `mode` | `integer` | mode is Optional: mode bits used to set permissions on this file. Must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. If not specified, the volume defaultMode will be used. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set. |
 | `path` | `string` | path is the relative path of the file to map the key to. May not be an absolute path. May not contain the path element '..'. May not start with the string '..'. |
 
-### .spec.template.spec.volumes\[\].csi {#_spectemplatespecvolumescsi}
+### .spec.template.spec.volumes\[\].csi {#_spec_template_spec_volumes_csi}
 
 Description
 : Represents a source location of a volume to mount, managed by an external CSI driver
@@ -4912,7 +4912,7 @@ Required
 | `readOnly` | `boolean` | readOnly specifies a read-only configuration for the volume. Defaults to false (read/write). |
 | `volumeAttributes` | `object (string)` | volumeAttributes stores driver-specific properties that are passed to the CSI driver. Consult your driver’s documentation for supported values. |
 
-### .spec.template.spec.volumes\[\].csi.nodePublishSecretRef {#_spectemplatespecvolumescsinodepublishsecretref}
+### .spec.template.spec.volumes\[\].csi.nodePublishSecretRef {#_spec_template_spec_volumes_csi_nodepublishsecretref}
 
 Description
 : LocalObjectReference contains enough information to let you locate the referenced object inside the same namespace.
@@ -4926,7 +4926,7 @@ Type
 | --- | --- | --- |
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 
-### .spec.template.spec.volumes\[\].downwardAPI {#_spectemplatespecvolumesdownwardapi}
+### .spec.template.spec.volumes\[\].downwardAPI {#_spec_template_spec_volumes_downwardapi}
 
 Description
 : DownwardAPIVolumeSource represents a volume containing downward API info. Downward API volumes support ownership management and SELinux relabeling.
@@ -4942,7 +4942,7 @@ Type
 | `items` | `array` | Items is a list of downward API volume file |
 | `items[]` | `object` | DownwardAPIVolumeFile represents information to create the file containing the pod field |
 
-### .spec.template.spec.volumes\[\].downwardAPI.items {#_spectemplatespecvolumesdownwardapiitems}
+### .spec.template.spec.volumes\[\].downwardAPI.items {#_spec_template_spec_volumes_downwardapi_items}
 
 Description
 : Items is a list of downward API volume file
@@ -4952,7 +4952,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.volumes\[\].downwardAPI.items\[\] {#_spectemplatespecvolumesdownwardapiitems}
+### .spec.template.spec.volumes\[\].downwardAPI.items\[\] {#_spec_template_spec_volumes_downwardapi_items_2}
 
 Description
 : DownwardAPIVolumeFile represents information to create the file containing the pod field
@@ -4972,7 +4972,7 @@ Required
 | `path` | `string` | Required: Path is  the relative path name of the file to be created. Must not be absolute or contain the '..' path. Must be utf-8 encoded. The first item of the relative path must not start with '..' |
 | `resourceFieldRef` | `object` | ResourceFieldSelector represents container resources (cpu, memory) and their output format |
 
-### .spec.template.spec.volumes\[\].downwardAPI.items\[\].fieldRef {#_spectemplatespecvolumesdownwardapiitemsfieldref}
+### .spec.template.spec.volumes\[\].downwardAPI.items\[\].fieldRef {#_spec_template_spec_volumes_downwardapi_items_fieldref}
 
 Description
 : ObjectFieldSelector selects an APIVersioned field of an object.
@@ -4990,7 +4990,7 @@ Required
 | `apiVersion` | `string` | Version of the schema the FieldPath is written in terms of, defaults to "v1". |
 | `fieldPath` | `string` | Path of the field to select in the specified API version. |
 
-### .spec.template.spec.volumes\[\].downwardAPI.items\[\].resourceFieldRef {#_spectemplatespecvolumesdownwardapiitemsresourcefieldref}
+### .spec.template.spec.volumes\[\].downwardAPI.items\[\].resourceFieldRef {#_spec_template_spec_volumes_downwardapi_items_resourcefieldref}
 
 Description
 : ResourceFieldSelector represents container resources (cpu, memory) and their output format
@@ -5009,7 +5009,7 @@ Required
 | `divisor` | [`Quantity`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-api-resource-Quantity) | Specifies the output format of the exposed resources, defaults to "1" |
 | `resource` | `string` | Required: resource to select |
 
-### .spec.template.spec.volumes\[\].emptyDir {#_spectemplatespecvolumesemptydir}
+### .spec.template.spec.volumes\[\].emptyDir {#_spec_template_spec_volumes_emptydir}
 
 Description
 : Represents an empty directory for a pod. Empty directory volumes support ownership management and SELinux relabeling.
@@ -5024,7 +5024,7 @@ Type
 | `medium` | `string` | medium represents what type of storage medium should back this directory. The default is "" which means to use the node’s default medium. Must be an empty string (default) or Memory. More info: https://kubernetes.io/docs/concepts/storage/volumes#emptydir |
 | `sizeLimit` | [`Quantity`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-api-resource-Quantity) | sizeLimit is the total amount of local storage required for this EmptyDir volume. The size limit is also applicable for memory medium. The maximum usage on memory medium EmptyDir would be the minimum value between the SizeLimit specified here and the sum of memory limits of all containers in a pod. The default is nil which means that the limit is undefined. More info: https://kubernetes.io/docs/concepts/storage/volumes#emptydir |
 
-### .spec.template.spec.volumes\[\].ephemeral {#_spectemplatespecvolumesephemeral}
+### .spec.template.spec.volumes\[\].ephemeral {#_spec_template_spec_volumes_ephemeral}
 
 Description
 : Represents an ephemeral volume that is handled by a normal storage driver.
@@ -5038,7 +5038,7 @@ Type
 | --- | --- | --- |
 | `volumeClaimTemplate` | `object` | PersistentVolumeClaimTemplate is used to produce PersistentVolumeClaim objects as part of an EphemeralVolumeSource. |
 
-### .spec.template.spec.volumes\[\].ephemeral.volumeClaimTemplate {#_spectemplatespecvolumesephemeralvolumeclaimtemplate}
+### .spec.template.spec.volumes\[\].ephemeral.volumeClaimTemplate {#_spec_template_spec_volumes_ephemeral_volumeclaimtemplate}
 
 Description
 : PersistentVolumeClaimTemplate is used to produce PersistentVolumeClaim objects as part of an EphemeralVolumeSource.
@@ -5056,7 +5056,7 @@ Required
 | `metadata` | [`ObjectMeta`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | May contain labels and annotations that will be copied into the PVC when creating it. No other fields are allowed and will be rejected during validation. |
 | `spec` | `object` | PersistentVolumeClaimSpec describes the common attributes of storage devices and allows a Source for provider-specific attributes |
 
-### .spec.template.spec.volumes\[\].ephemeral.volumeClaimTemplate.spec {#_spectemplatespecvolumesephemeralvolumeclaimtemplatespec}
+### .spec.template.spec.volumes\[\].ephemeral.volumeClaimTemplate.spec {#_spec_template_spec_volumes_ephemeral_volumeclaimtemplate_spec}
 
 Description
 : PersistentVolumeClaimSpec describes the common attributes of storage devices and allows a Source for provider-specific attributes
@@ -5078,7 +5078,7 @@ Type
 | `volumeMode` | `string` | volumeMode defines what type of volume is required by the claim. Value of Filesystem is implied when not included in claim spec.<br>Possible enum values:  - `"Block"` means the volume will not be formatted with a filesystem and will remain a raw block device.  - `"Filesystem"` means the volume will be or is formatted with a filesystem. |
 | `volumeName` | `string` | volumeName is the binding reference to the PersistentVolume backing this claim. |
 
-### .spec.template.spec.volumes\[\].ephemeral.volumeClaimTemplate.spec.dataSource {#_spectemplatespecvolumesephemeralvolumeclaimtemplatespecdatasource}
+### .spec.template.spec.volumes\[\].ephemeral.volumeClaimTemplate.spec.dataSource {#_spec_template_spec_volumes_ephemeral_volumeclaimtemplate_spec_datasource}
 
 Description
 : TypedLocalObjectReference contains enough information to let you locate the typed referenced object inside the same namespace.
@@ -5098,7 +5098,7 @@ Required
 | `kind` | `string` | Kind is the type of resource being referenced |
 | `name` | `string` | Name is the name of resource being referenced |
 
-### .spec.template.spec.volumes\[\].ephemeral.volumeClaimTemplate.spec.dataSourceRef {#_spectemplatespecvolumesephemeralvolumeclaimtemplatespecdatasourceref}
+### .spec.template.spec.volumes\[\].ephemeral.volumeClaimTemplate.spec.dataSourceRef {#_spec_template_spec_volumes_ephemeral_volumeclaimtemplate_spec_datasourceref}
 
 Description
 : TypedObjectReference contains enough information to let you locate the typed referenced object
@@ -5119,7 +5119,7 @@ Required
 | `name` | `string` | Name is the name of resource being referenced |
 | `namespace` | `string` | Namespace is the namespace of resource being referenced Note that when a namespace is specified, a gateway.networking.k8s.io/ReferenceGrant object is required in the referent namespace to allow that namespace’s owner to accept the reference. See the ReferenceGrant documentation for details. (Alpha) This field requires the CrossNamespaceVolumeDataSource feature gate to be enabled. |
 
-### .spec.template.spec.volumes\[\].ephemeral.volumeClaimTemplate.spec.resources {#_spectemplatespecvolumesephemeralvolumeclaimtemplatespecresources}
+### .spec.template.spec.volumes\[\].ephemeral.volumeClaimTemplate.spec.resources {#_spec_template_spec_volumes_ephemeral_volumeclaimtemplate_spec_resources}
 
 Description
 : VolumeResourceRequirements describes the storage resource requirements for a volume.
@@ -5134,7 +5134,7 @@ Type
 | `limits` | [`object (Quantity)`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-api-resource-Quantity) | Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/ |
 | `requests` | [`object (Quantity)`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-api-resource-Quantity) | Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/ |
 
-### .spec.template.spec.volumes\[\].fc {#_spectemplatespecvolumesfc}
+### .spec.template.spec.volumes\[\].fc {#_spec_template_spec_volumes_fc}
 
 Description
 : Represents a Fibre Channel volume. Fibre Channel volumes can only be mounted as read/write once. Fibre Channel volumes support ownership management and SELinux relabeling.
@@ -5152,7 +5152,7 @@ Type
 | `targetWWNs` | `array (string)` | targetWWNs is Optional: FC target worldwide names (WWNs) |
 | `wwids` | `array (string)` | wwids Optional: FC volume world wide identifiers (wwids) Either wwids or combination of targetWWNs and lun must be set, but not both simultaneously. |
 
-### .spec.template.spec.volumes\[\].flexVolume {#_spectemplatespecvolumesflexvolume}
+### .spec.template.spec.volumes\[\].flexVolume {#_spec_template_spec_volumes_flexvolume}
 
 Description
 : FlexVolume represents a generic volume resource that is provisioned/attached using an exec based plugin.
@@ -5173,7 +5173,7 @@ Required
 | `readOnly` | `boolean` | readOnly is Optional: defaults to false (read/write). ReadOnly here will force the ReadOnly setting in VolumeMounts. |
 | `secretRef` | `object` | LocalObjectReference contains enough information to let you locate the referenced object inside the same namespace. |
 
-### .spec.template.spec.volumes\[\].flexVolume.secretRef {#_spectemplatespecvolumesflexvolumesecretref}
+### .spec.template.spec.volumes\[\].flexVolume.secretRef {#_spec_template_spec_volumes_flexvolume_secretref}
 
 Description
 : LocalObjectReference contains enough information to let you locate the referenced object inside the same namespace.
@@ -5187,7 +5187,7 @@ Type
 | --- | --- | --- |
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 
-### .spec.template.spec.volumes\[\].flocker {#_spectemplatespecvolumesflocker}
+### .spec.template.spec.volumes\[\].flocker {#_spec_template_spec_volumes_flocker}
 
 Description
 : Represents a Flocker volume mounted by the Flocker agent. One and only one of datasetName and datasetUUID should be set. Flocker volumes do not support ownership management or SELinux relabeling.
@@ -5202,7 +5202,7 @@ Type
 | `datasetName` | `string` | datasetName is Name of the dataset stored as metadata → name on the dataset for Flocker should be considered as deprecated |
 | `datasetUUID` | `string` | datasetUUID is the UUID of the dataset. This is unique identifier of a Flocker dataset |
 
-### .spec.template.spec.volumes\[\].gcePersistentDisk {#_spectemplatespecvolumesgcepersistentdisk}
+### .spec.template.spec.volumes\[\].gcePersistentDisk {#_spec_template_spec_volumes_gcepersistentdisk}
 
 Description
 : Represents a Persistent Disk resource in Google Compute Engine.
@@ -5224,7 +5224,7 @@ Required
 | `pdName` | `string` | pdName is unique name of the PD resource in GCE. Used to identify the disk in GCE. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk |
 | `readOnly` | `boolean` | readOnly here will force the ReadOnly setting in VolumeMounts. Defaults to false. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk |
 
-### .spec.template.spec.volumes\[\].gitRepo {#_spectemplatespecvolumesgitrepo}
+### .spec.template.spec.volumes\[\].gitRepo {#_spec_template_spec_volumes_gitrepo}
 
 Description
 : Represents a volume that is populated with the contents of a git repository. Git repo volumes do not support ownership management. Git repo volumes support SELinux relabeling.
@@ -5245,7 +5245,7 @@ Required
 | `repository` | `string` | repository is the URL |
 | `revision` | `string` | revision is the commit hash for the specified revision. |
 
-### .spec.template.spec.volumes\[\].glusterfs {#_spectemplatespecvolumesglusterfs}
+### .spec.template.spec.volumes\[\].glusterfs {#_spec_template_spec_volumes_glusterfs}
 
 Description
 : Represents a Glusterfs mount that lasts the lifetime of a pod. Glusterfs volumes do not support ownership management or SELinux relabeling.
@@ -5265,7 +5265,7 @@ Required
 | `path` | `string` | path is the Glusterfs volume path. More info: https://examples.k8s.io/volumes/glusterfs/README.md#create-a-pod |
 | `readOnly` | `boolean` | readOnly here will force the Glusterfs volume to be mounted with read-only permissions. Defaults to false. More info: https://examples.k8s.io/volumes/glusterfs/README.md#create-a-pod |
 
-### .spec.template.spec.volumes\[\].hostPath {#_spectemplatespecvolumeshostpath}
+### .spec.template.spec.volumes\[\].hostPath {#_spec_template_spec_volumes_hostpath}
 
 Description
 : Represents a host path mapped into a pod. Host path volumes do not support ownership management or SELinux relabeling.
@@ -5283,7 +5283,7 @@ Required
 | `path` | `string` | path of the directory on the host. If the path is a symlink, it will follow the link to the real path. More info: https://kubernetes.io/docs/concepts/storage/volumes#hostpath |
 | `type` | `string` | type for HostPath Volume Defaults to "" More info: https://kubernetes.io/docs/concepts/storage/volumes#hostpath<br>Possible enum values:  - `""` For backwards compatible, leave it empty if unset  - `"BlockDevice"` A block device must exist at the given path  - `"CharDevice"` A character device must exist at the given path  - `"Directory"` A directory must exist at the given path  - `"DirectoryOrCreate"` If nothing exists at the given path, an empty directory will be created there as needed with file mode 0755, having the same group and ownership with Kubelet.  - `"File"` A file must exist at the given path  - `"FileOrCreate"` If nothing exists at the given path, an empty file will be created there as needed with file mode 0644, having the same group and ownership with Kubelet.  - `"Socket"` A UNIX socket must exist at the given path |
 
-### .spec.template.spec.volumes\[\].image {#_spectemplatespecvolumesimage}
+### .spec.template.spec.volumes\[\].image {#_spec_template_spec_volumes_image}
 
 Description
 : ImageVolumeSource represents a image volume resource.
@@ -5298,7 +5298,7 @@ Type
 | `pullPolicy` | `string` | Policy for pulling OCI objects. Possible values are: Always: the kubelet always attempts to pull the reference. Container creation will fail If the pull fails. Never: the kubelet never pulls the reference and only uses a local image or artifact. Container creation will fail if the reference isn’t present. IfNotPresent: the kubelet pulls if the reference isn’t already present on disk. Container creation will fail if the reference isn’t present and the pull fails. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise.<br>Possible enum values:  - `"Always"` means that kubelet always attempts to pull the latest image. Container will fail If the pull fails.  - `"IfNotPresent"` means that kubelet pulls if the image isn’t present on disk. Container will fail if the image isn’t present and the pull fails.  - `"Never"` means that kubelet never pulls an image, but only uses a local image. Container will fail if the image isn’t present |
 | `reference` | `string` | Required: Image or artifact reference to be used. Behaves in the same way as pod.spec.containers\[\*\].image. Pull secrets will be assembled in the same way as for the container image by looking up node credentials, SA image pull secrets, and pod spec image pull secrets. More info: https://kubernetes.io/docs/concepts/containers/images This field is optional to allow higher level config management to default or override container images in workload controllers like Deployments and StatefulSets. |
 
-### .spec.template.spec.volumes\[\].iscsi {#_spectemplatespecvolumesiscsi}
+### .spec.template.spec.volumes\[\].iscsi {#_spec_template_spec_volumes_iscsi}
 
 Description
 : Represents an ISCSI disk. ISCSI volumes can only be mounted as read/write once. ISCSI volumes support ownership management and SELinux relabeling.
@@ -5327,7 +5327,7 @@ Required
 | `secretRef` | `object` | LocalObjectReference contains enough information to let you locate the referenced object inside the same namespace. |
 | `targetPortal` | `string` | targetPortal is iSCSI Target Portal. The Portal is either an IP or ip_addr:port if the port is other than default (typically TCP ports 860 and 3260). |
 
-### .spec.template.spec.volumes\[\].iscsi.secretRef {#_spectemplatespecvolumesiscsisecretref}
+### .spec.template.spec.volumes\[\].iscsi.secretRef {#_spec_template_spec_volumes_iscsi_secretref}
 
 Description
 : LocalObjectReference contains enough information to let you locate the referenced object inside the same namespace.
@@ -5341,7 +5341,7 @@ Type
 | --- | --- | --- |
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 
-### .spec.template.spec.volumes\[\].nfs {#_spectemplatespecvolumesnfs}
+### .spec.template.spec.volumes\[\].nfs {#_spec_template_spec_volumes_nfs}
 
 Description
 : Represents an NFS mount that lasts the lifetime of a pod. NFS volumes do not support ownership management or SELinux relabeling.
@@ -5361,7 +5361,7 @@ Required
 | `readOnly` | `boolean` | readOnly here will force the NFS export to be mounted with read-only permissions. Defaults to false. More info: https://kubernetes.io/docs/concepts/storage/volumes#nfs |
 | `server` | `string` | server is the hostname or IP address of the NFS server. More info: https://kubernetes.io/docs/concepts/storage/volumes#nfs |
 
-### .spec.template.spec.volumes\[\].persistentVolumeClaim {#_spectemplatespecvolumespersistentvolumeclaim}
+### .spec.template.spec.volumes\[\].persistentVolumeClaim {#_spec_template_spec_volumes_persistentvolumeclaim}
 
 Description
 : PersistentVolumeClaimVolumeSource references the user’s PVC in the same namespace. This volume finds the bound PV and mounts that volume for the pod. A PersistentVolumeClaimVolumeSource is, essentially, a wrapper around another type of volume that is owned by someone else (the system).
@@ -5379,7 +5379,7 @@ Required
 | `claimName` | `string` | claimName is the name of a PersistentVolumeClaim in the same namespace as the pod using this volume. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#persistentvolumeclaims |
 | `readOnly` | `boolean` | readOnly Will force the ReadOnly setting in VolumeMounts. Default false. |
 
-### .spec.template.spec.volumes\[\].photonPersistentDisk {#_spectemplatespecvolumesphotonpersistentdisk}
+### .spec.template.spec.volumes\[\].photonPersistentDisk {#_spec_template_spec_volumes_photonpersistentdisk}
 
 Description
 : Represents a Photon Controller persistent disk resource.
@@ -5397,7 +5397,7 @@ Required
 | `fsType` | `string` | fsType is the filesystem type to mount. Must be a filesystem type supported by the host operating system. Ex. "ext4", "xfs", "ntfs". Implicitly inferred to be "ext4" if unspecified. |
 | `pdID` | `string` | pdID is the ID that identifies Photon Controller persistent disk |
 
-### .spec.template.spec.volumes\[\].portworxVolume {#_spectemplatespecvolumesportworxvolume}
+### .spec.template.spec.volumes\[\].portworxVolume {#_spec_template_spec_volumes_portworxvolume}
 
 Description
 : PortworxVolumeSource represents a Portworx volume resource.
@@ -5416,7 +5416,7 @@ Required
 | `readOnly` | `boolean` | readOnly defaults to false (read/write). ReadOnly here will force the ReadOnly setting in VolumeMounts. |
 | `volumeID` | `string` | volumeID uniquely identifies a Portworx volume |
 
-### .spec.template.spec.volumes\[\].projected {#_spectemplatespecvolumesprojected}
+### .spec.template.spec.volumes\[\].projected {#_spec_template_spec_volumes_projected}
 
 Description
 : Represents a projected volume source
@@ -5432,7 +5432,7 @@ Type
 | `sources` | `array` | sources is the list of volume projections. Each entry in this list handles one source. |
 | `sources[]` | `object` | Projection that may be projected along with other supported volume types. Exactly one of these fields must be set. |
 
-### .spec.template.spec.volumes\[\].projected.sources {#_spectemplatespecvolumesprojectedsources}
+### .spec.template.spec.volumes\[\].projected.sources {#_spec_template_spec_volumes_projected_sources}
 
 Description
 : sources is the list of volume projections. Each entry in this list handles one source.
@@ -5442,7 +5442,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.volumes\[\].projected.sources\[\] {#_spectemplatespecvolumesprojectedsources}
+### .spec.template.spec.volumes\[\].projected.sources\[\] {#_spec_template_spec_volumes_projected_sources_2}
 
 Description
 : Projection that may be projected along with other supported volume types. Exactly one of these fields must be set.
@@ -5461,7 +5461,7 @@ Type
 | `secret` | `object` | Adapts a secret into a projected volume.<br>The contents of the target Secret’s Data field will be presented in a projected volume as files using the keys in the Data field as the file names. Note that this is identical to a secret volume source without the default mode. |
 | `serviceAccountToken` | `object` | ServiceAccountTokenProjection represents a projected service account token volume. This projection can be used to insert a service account token into the pods runtime filesystem for use against APIs (Kubernetes API Server or otherwise). |
 
-### .spec.template.spec.volumes\[\].projected.sources\[\].clusterTrustBundle {#_spectemplatespecvolumesprojectedsourcesclustertrustbundle}
+### .spec.template.spec.volumes\[\].projected.sources\[\].clusterTrustBundle {#_spec_template_spec_volumes_projected_sources_clustertrustbundle}
 
 Description
 : ClusterTrustBundleProjection describes how to select a set of ClusterTrustBundle objects and project their contents into the pod filesystem.
@@ -5482,7 +5482,7 @@ Required
 | `path` | `string` | Relative path from the volume root to write the bundle. |
 | `signerName` | `string` | Select all ClusterTrustBundles that match this signer name. Mutually-exclusive with name.  The contents of all selected ClusterTrustBundles will be unified and deduplicated. |
 
-### .spec.template.spec.volumes\[\].projected.sources\[\].configMap {#_spectemplatespecvolumesprojectedsourcesconfigmap}
+### .spec.template.spec.volumes\[\].projected.sources\[\].configMap {#_spec_template_spec_volumes_projected_sources_configmap}
 
 Description
 : Adapts a ConfigMap into a projected volume.
@@ -5501,7 +5501,7 @@ Type
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | optional specify whether the ConfigMap or its keys must be defined |
 
-### .spec.template.spec.volumes\[\].projected.sources\[\].configMap.items {#_spectemplatespecvolumesprojectedsourcesconfigmapitems}
+### .spec.template.spec.volumes\[\].projected.sources\[\].configMap.items {#_spec_template_spec_volumes_projected_sources_configmap_items}
 
 Description
 : items if unspecified, each key-value pair in the Data field of the referenced ConfigMap will be projected into the volume as a file whose name is the key and content is the value. If specified, the listed keys will be projected into the specified paths, and unlisted keys will not be present. If a key is specified which is not present in the ConfigMap, the volume setup will error unless it is marked optional. Paths must be relative and may not contain the '..' path or start with '..'.
@@ -5511,7 +5511,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.volumes\[\].projected.sources\[\].configMap.items\[\] {#_spectemplatespecvolumesprojectedsourcesconfigmapitems}
+### .spec.template.spec.volumes\[\].projected.sources\[\].configMap.items\[\] {#_spec_template_spec_volumes_projected_sources_configmap_items_2}
 
 Description
 : Maps a string key to a path within a volume.
@@ -5531,7 +5531,7 @@ Required
 | `mode` | `integer` | mode is Optional: mode bits used to set permissions on this file. Must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. If not specified, the volume defaultMode will be used. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set. |
 | `path` | `string` | path is the relative path of the file to map the key to. May not be an absolute path. May not contain the path element '..'. May not start with the string '..'. |
 
-### .spec.template.spec.volumes\[\].projected.sources\[\].downwardAPI {#_spectemplatespecvolumesprojectedsourcesdownwardapi}
+### .spec.template.spec.volumes\[\].projected.sources\[\].downwardAPI {#_spec_template_spec_volumes_projected_sources_downwardapi}
 
 Description
 : Represents downward API info for projecting into a projected volume. Note that this is identical to a downwardAPI volume source without the default mode.
@@ -5546,7 +5546,7 @@ Type
 | `items` | `array` | Items is a list of DownwardAPIVolume file |
 | `items[]` | `object` | DownwardAPIVolumeFile represents information to create the file containing the pod field |
 
-### .spec.template.spec.volumes\[\].projected.sources\[\].downwardAPI.items {#_spectemplatespecvolumesprojectedsourcesdownwardapiitems}
+### .spec.template.spec.volumes\[\].projected.sources\[\].downwardAPI.items {#_spec_template_spec_volumes_projected_sources_downwardapi_items}
 
 Description
 : Items is a list of DownwardAPIVolume file
@@ -5556,7 +5556,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.volumes\[\].projected.sources\[\].downwardAPI.items\[\] {#_spectemplatespecvolumesprojectedsourcesdownwardapiitems}
+### .spec.template.spec.volumes\[\].projected.sources\[\].downwardAPI.items\[\] {#_spec_template_spec_volumes_projected_sources_downwardapi_items_2}
 
 Description
 : DownwardAPIVolumeFile represents information to create the file containing the pod field
@@ -5576,7 +5576,7 @@ Required
 | `path` | `string` | Required: Path is  the relative path name of the file to be created. Must not be absolute or contain the '..' path. Must be utf-8 encoded. The first item of the relative path must not start with '..' |
 | `resourceFieldRef` | `object` | ResourceFieldSelector represents container resources (cpu, memory) and their output format |
 
-### .spec.template.spec.volumes\[\].projected.sources\[\].downwardAPI.items\[\].fieldRef {#_spectemplatespecvolumesprojectedsourcesdownwardapiitemsfieldref}
+### .spec.template.spec.volumes\[\].projected.sources\[\].downwardAPI.items\[\].fieldRef {#_spec_template_spec_volumes_projected_sources_downwardapi_items_fieldref}
 
 Description
 : ObjectFieldSelector selects an APIVersioned field of an object.
@@ -5594,7 +5594,7 @@ Required
 | `apiVersion` | `string` | Version of the schema the FieldPath is written in terms of, defaults to "v1". |
 | `fieldPath` | `string` | Path of the field to select in the specified API version. |
 
-### .spec.template.spec.volumes\[\].projected.sources\[\].downwardAPI.items\[\].resourceFieldRef {#_spectemplatespecvolumesprojectedsourcesdownwardapiitemsresourcefieldref}
+### .spec.template.spec.volumes\[\].projected.sources\[\].downwardAPI.items\[\].resourceFieldRef {#_spec_template_spec_volumes_projected_sources_downwardapi_items_resourcefieldref}
 
 Description
 : ResourceFieldSelector represents container resources (cpu, memory) and their output format
@@ -5613,7 +5613,7 @@ Required
 | `divisor` | [`Quantity`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-api-resource-Quantity) | Specifies the output format of the exposed resources, defaults to "1" |
 | `resource` | `string` | Required: resource to select |
 
-### .spec.template.spec.volumes\[\].projected.sources\[\].podCertificate {#_spectemplatespecvolumesprojectedsourcespodcertificate}
+### .spec.template.spec.volumes\[\].projected.sources\[\].podCertificate {#_spec_template_spec_volumes_projected_sources_podcertificate}
 
 Description
 : PodCertificateProjection provides a private key and X.509 certificate in the pod filesystem.
@@ -5637,7 +5637,7 @@ Required
 | `signerName` | `string` | Kubelet’s generated CSRs will be addressed to this signer. |
 | `userAnnotations` | `object (string)` | userAnnotations allow pod authors to pass additional information to the signer implementation.  Kubernetes does not restrict or validate this metadata in any way.<br>These values are copied verbatim into the `spec.unverifiedUserAnnotations` field of the PodCertificateRequest objects that Kubelet creates.<br>Entries are subject to the same validation as object metadata annotations, with the addition that all keys must be domain-prefixed. No restrictions are placed on values, except an overall size limitation on the entire field.<br>Signers should document the keys and values they support. Signers should deny requests that contain keys they do not recognize. |
 
-### .spec.template.spec.volumes\[\].projected.sources\[\].secret {#_spectemplatespecvolumesprojectedsourcessecret}
+### .spec.template.spec.volumes\[\].projected.sources\[\].secret {#_spec_template_spec_volumes_projected_sources_secret}
 
 Description
 : Adapts a secret into a projected volume.
@@ -5656,7 +5656,7 @@ Type
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | optional field specify whether the Secret or its key must be defined |
 
-### .spec.template.spec.volumes\[\].projected.sources\[\].secret.items {#_spectemplatespecvolumesprojectedsourcessecretitems}
+### .spec.template.spec.volumes\[\].projected.sources\[\].secret.items {#_spec_template_spec_volumes_projected_sources_secret_items}
 
 Description
 : items if unspecified, each key-value pair in the Data field of the referenced Secret will be projected into the volume as a file whose name is the key and content is the value. If specified, the listed keys will be projected into the specified paths, and unlisted keys will not be present. If a key is specified which is not present in the Secret, the volume setup will error unless it is marked optional. Paths must be relative and may not contain the '..' path or start with '..'.
@@ -5666,7 +5666,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.volumes\[\].projected.sources\[\].secret.items\[\] {#_spectemplatespecvolumesprojectedsourcessecretitems}
+### .spec.template.spec.volumes\[\].projected.sources\[\].secret.items\[\] {#_spec_template_spec_volumes_projected_sources_secret_items_2}
 
 Description
 : Maps a string key to a path within a volume.
@@ -5686,7 +5686,7 @@ Required
 | `mode` | `integer` | mode is Optional: mode bits used to set permissions on this file. Must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. If not specified, the volume defaultMode will be used. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set. |
 | `path` | `string` | path is the relative path of the file to map the key to. May not be an absolute path. May not contain the path element '..'. May not start with the string '..'. |
 
-### .spec.template.spec.volumes\[\].projected.sources\[\].serviceAccountToken {#_spectemplatespecvolumesprojectedsourcesserviceaccounttoken}
+### .spec.template.spec.volumes\[\].projected.sources\[\].serviceAccountToken {#_spec_template_spec_volumes_projected_sources_serviceaccounttoken}
 
 Description
 : ServiceAccountTokenProjection represents a projected service account token volume. This projection can be used to insert a service account token into the pods runtime filesystem for use against APIs (Kubernetes API Server or otherwise).
@@ -5705,7 +5705,7 @@ Required
 | `expirationSeconds` | `integer` | expirationSeconds is the requested duration of validity of the service account token. As the token approaches expiration, the kubelet volume plugin will proactively rotate the service account token. The kubelet will start trying to rotate the token if the token is older than 80 percent of its time to live or if the token is older than 24 hours.Defaults to 1 hour and must be at least 10 minutes. |
 | `path` | `string` | path is the path relative to the mount point of the file to project the token into. |
 
-### .spec.template.spec.volumes\[\].quobyte {#_spectemplatespecvolumesquobyte}
+### .spec.template.spec.volumes\[\].quobyte {#_spec_template_spec_volumes_quobyte}
 
 Description
 : Represents a Quobyte mount that lasts the lifetime of a pod. Quobyte volumes do not support ownership management or SELinux relabeling.
@@ -5728,7 +5728,7 @@ Required
 | `user` | `string` | user to map volume access to Defaults to serivceaccount user |
 | `volume` | `string` | volume is a string that references an already created Quobyte volume by name. |
 
-### .spec.template.spec.volumes\[\].rbd {#_spectemplatespecvolumesrbd}
+### .spec.template.spec.volumes\[\].rbd {#_spec_template_spec_volumes_rbd}
 
 Description
 : Represents a Rados Block Device mount that lasts the lifetime of a pod. RBD volumes support ownership management and SELinux relabeling.
@@ -5753,7 +5753,7 @@ Required
 | `secretRef` | `object` | LocalObjectReference contains enough information to let you locate the referenced object inside the same namespace. |
 | `user` | `string` | user is the rados user name. Default is admin. More info: https://examples.k8s.io/volumes/rbd/README.md#how-to-use-it |
 
-### .spec.template.spec.volumes\[\].rbd.secretRef {#_spectemplatespecvolumesrbdsecretref}
+### .spec.template.spec.volumes\[\].rbd.secretRef {#_spec_template_spec_volumes_rbd_secretref}
 
 Description
 : LocalObjectReference contains enough information to let you locate the referenced object inside the same namespace.
@@ -5767,7 +5767,7 @@ Type
 | --- | --- | --- |
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 
-### .spec.template.spec.volumes\[\].scaleIO {#_spectemplatespecvolumesscaleio}
+### .spec.template.spec.volumes\[\].scaleIO {#_spec_template_spec_volumes_scaleio}
 
 Description
 : ScaleIOVolumeSource represents a persistent ScaleIO volume
@@ -5795,7 +5795,7 @@ Required
 | `system` | `string` | system is the name of the storage system as configured in ScaleIO. |
 | `volumeName` | `string` | volumeName is the name of a volume already created in the ScaleIO system that is associated with this volume source. |
 
-### .spec.template.spec.volumes\[\].scaleIO.secretRef {#_spectemplatespecvolumesscaleiosecretref}
+### .spec.template.spec.volumes\[\].scaleIO.secretRef {#_spec_template_spec_volumes_scaleio_secretref}
 
 Description
 : LocalObjectReference contains enough information to let you locate the referenced object inside the same namespace.
@@ -5809,7 +5809,7 @@ Type
 | --- | --- | --- |
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 
-### .spec.template.spec.volumes\[\].secret {#_spectemplatespecvolumessecret}
+### .spec.template.spec.volumes\[\].secret {#_spec_template_spec_volumes_secret}
 
 Description
 : Adapts a Secret into a volume.
@@ -5829,7 +5829,7 @@ Type
 | `optional` | `boolean` | optional field specify whether the Secret or its keys must be defined |
 | `secretName` | `string` | secretName is the name of the secret in the pod’s namespace to use. More info: https://kubernetes.io/docs/concepts/storage/volumes#secret |
 
-### .spec.template.spec.volumes\[\].secret.items {#_spectemplatespecvolumessecretitems}
+### .spec.template.spec.volumes\[\].secret.items {#_spec_template_spec_volumes_secret_items}
 
 Description
 : items If unspecified, each key-value pair in the Data field of the referenced Secret will be projected into the volume as a file whose name is the key and content is the value. If specified, the listed keys will be projected into the specified paths, and unlisted keys will not be present. If a key is specified which is not present in the Secret, the volume setup will error unless it is marked optional. Paths must be relative and may not contain the '..' path or start with '..'.
@@ -5839,7 +5839,7 @@ Type
   `array`
   ```
 
-### .spec.template.spec.volumes\[\].secret.items\[\] {#_spectemplatespecvolumessecretitems}
+### .spec.template.spec.volumes\[\].secret.items\[\] {#_spec_template_spec_volumes_secret_items_2}
 
 Description
 : Maps a string key to a path within a volume.
@@ -5859,7 +5859,7 @@ Required
 | `mode` | `integer` | mode is Optional: mode bits used to set permissions on this file. Must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. If not specified, the volume defaultMode will be used. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set. |
 | `path` | `string` | path is the relative path of the file to map the key to. May not be an absolute path. May not contain the path element '..'. May not start with the string '..'. |
 
-### .spec.template.spec.volumes\[\].storageos {#_spectemplatespecvolumesstorageos}
+### .spec.template.spec.volumes\[\].storageos {#_spec_template_spec_volumes_storageos}
 
 Description
 : Represents a StorageOS persistent volume resource.
@@ -5877,7 +5877,7 @@ Type
 | `volumeName` | `string` | volumeName is the human-readable name of the StorageOS volume.  Volume names are only unique within a namespace. |
 | `volumeNamespace` | `string` | volumeNamespace specifies the scope of the volume within StorageOS.  If no namespace is specified then the Pod’s namespace will be used.  This allows the Kubernetes name scoping to be mirrored within StorageOS for tighter integration. Set VolumeName to any name to override the default behaviour. Set to "default" if you are not using namespaces within StorageOS. Namespaces that do not pre-exist within StorageOS will be created. |
 
-### .spec.template.spec.volumes\[\].storageos.secretRef {#_spectemplatespecvolumesstorageossecretref}
+### .spec.template.spec.volumes\[\].storageos.secretRef {#_spec_template_spec_volumes_storageos_secretref}
 
 Description
 : LocalObjectReference contains enough information to let you locate the referenced object inside the same namespace.
@@ -5891,7 +5891,7 @@ Type
 | --- | --- | --- |
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 
-### .spec.template.spec.volumes\[\].vsphereVolume {#_spectemplatespecvolumesvspherevolume}
+### .spec.template.spec.volumes\[\].vsphereVolume {#_spec_template_spec_volumes_vspherevolume}
 
 Description
 : Represents a vSphere volume resource.
@@ -5911,7 +5911,7 @@ Required
 | `storagePolicyName` | `string` | storagePolicyName is the storage Policy Based Management (SPBM) profile name. |
 | `volumePath` | `string` | volumePath is the path that identifies vSphere volume vmdk |
 
-### .spec.template.spec.workloadRef {#_spectemplatespecworkloadref}
+### .spec.template.spec.workloadRef {#_spec_template_spec_workloadref}
 
 Description
 : WorkloadReference identifies the Workload object and PodGroup membership that a Pod belongs to. The scheduler uses this information to apply workload-aware scheduling semantics.
@@ -5954,7 +5954,7 @@ Required
 | `readyReplicas` | `integer` | The number of ready replicas for this replication controller. |
 | `replicas` | `integer` | Replicas is the most recently observed number of replicas. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#what-is-a-replicationcontroller |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : Represents the latest available observations of a replication controller’s current state.
@@ -5964,7 +5964,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : ReplicationControllerCondition describes the state of a replication controller at a certain point.
@@ -6050,7 +6050,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/&#123;namespace&#125;/replicationcontrollers {#_apiv1namespaces_namespace_replicationcontrollers}
+### /api/v1/namespaces/&#123;namespace&#125;/replicationcontrollers {#_apiv1namespacesnamespacereplicationcontrollers}
 
 HTTP method
 : ```
@@ -6124,7 +6124,7 @@ Description
 | 202 - Accepted | [`ReplicationController`](/docs/rest_api/workloads_apis/replicationcontroller-v1#replicationcontroller-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/namespaces/&#123;namespace&#125;/replicationcontrollers {#_apiv1watchnamespaces_namespace_replicationcontrollers}
+### /api/v1/watch/namespaces/&#123;namespace&#125;/replicationcontrollers {#_apiv1watchnamespacesnamespacereplicationcontrollers}
 
 HTTP method
 : ```
@@ -6143,7 +6143,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/&#123;namespace&#125;/replicationcontrollers/&#123;name&#125; {#_apiv1namespaces_namespace_replicationcontrollers_name}
+### /api/v1/namespaces/&#123;namespace&#125;/replicationcontrollers/&#123;name&#125; {#_apiv1namespacesnamespacereplicationcontrollersname}
 
 **Global path parameters**
 
@@ -6248,7 +6248,7 @@ Description
 | 201 - Created | [`ReplicationController`](/docs/rest_api/workloads_apis/replicationcontroller-v1#replicationcontroller-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/namespaces/&#123;namespace&#125;/replicationcontrollers/&#123;name&#125; {#_apiv1watchnamespaces_namespace_replicationcontrollers_name}
+### /api/v1/watch/namespaces/&#123;namespace&#125;/replicationcontrollers/&#123;name&#125; {#_apiv1watchnamespacesnamespacereplicationcontrollersname}
 
 **Global path parameters**
 
@@ -6273,7 +6273,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/&#123;namespace&#125;/replicationcontrollers/&#123;name&#125;/status {#_apiv1namespaces_namespace_replicationcontrollers_name_status}
+### /api/v1/namespaces/&#123;namespace&#125;/replicationcontrollers/&#123;name&#125;/status {#_apiv1namespacesnamespacereplicationcontrollersnamestatus}
 
 **Global path parameters**
 

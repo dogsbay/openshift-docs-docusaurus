@@ -54,7 +54,7 @@ The following API endpoints are available:
 - `/apis/oauth.openshift.io/v1/watch/oauthaccesstokens/{name}`
   - `GET`: watch changes to an object of kind OAuthAccessToken. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
 
-### /apis/oauth.openshift.io/v1/oauthaccesstokens {#_apisoauthopenshiftiov1oauthaccesstokens}
+### /apis/oauth.openshift.io/v1/oauthaccesstokens {#_apisoauth_openshift_iov1oauthaccesstokens}
 
 HTTP method
 : ```
@@ -128,7 +128,7 @@ Description
 | 202 - Accepted | [`OAuthAccessToken`](/docs/rest_api/oauth_apis/oauthaccesstoken-oauth-openshift-io-v1#oauthaccesstoken-oauth-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/oauth.openshift.io/v1/watch/oauthaccesstokens {#_apisoauthopenshiftiov1watchoauthaccesstokens}
+### /apis/oauth.openshift.io/v1/watch/oauthaccesstokens {#_apisoauth_openshift_iov1watchoauthaccesstokens}
 
 HTTP method
 : ```
@@ -147,7 +147,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/oauth.openshift.io/v1/oauthaccesstokens/&#123;name&#125; {#_apisoauthopenshiftiov1oauthaccesstokens_name}
+### /apis/oauth.openshift.io/v1/oauthaccesstokens/&#123;name&#125; {#_apisoauth_openshift_iov1oauthaccesstokensname}
 
 **Global path parameters**
 
@@ -252,7 +252,7 @@ Description
 | 201 - Created | [`OAuthAccessToken`](/docs/rest_api/oauth_apis/oauthaccesstoken-oauth-openshift-io-v1#oauthaccesstoken-oauth-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/oauth.openshift.io/v1/watch/oauthaccesstokens/&#123;name&#125; {#_apisoauthopenshiftiov1watchoauthaccesstokens_name}
+### /apis/oauth.openshift.io/v1/watch/oauthaccesstokens/&#123;name&#125; {#_apisoauth_openshift_iov1watchoauthaccesstokensname}
 
 **Global path parameters**
 

@@ -50,7 +50,7 @@ Type
 | `serviceNetwork` | `array (string)` | IP address pool for services. Currently, we only support a single entry here. This field is immutable after installation. |
 | `serviceNodePortRange` | `string` | The port range allowed for Services of type NodePort. If not specified, the default of 30000-32767 will be used. Such Services without a NodePort specified will have one automatically allocated from this range. This parameter can be updated after the cluster is installed. |
 
-### .spec.clusterNetwork {#_specclusternetwork}
+### .spec.clusterNetwork {#_spec_clusternetwork}
 
 Description
 : IP address pool to use for pod IPs. This field is immutable after installation.
@@ -60,7 +60,7 @@ Type
   `array`
   ```
 
-### .spec.clusterNetwork\[\] {#_specclusternetwork}
+### .spec.clusterNetwork\[\] {#_spec_clusternetwork_2}
 
 Description
 : ClusterNetworkEntry is a contiguous block of IP addresses from which pod IPs are allocated.
@@ -75,7 +75,7 @@ Type
 | `cidr` | `string` | The complete block for pod IPs. |
 | `hostPrefix` | `integer` | The size (prefix) of block to allocate to each node. If this field is not used by the plugin, it can be left unset. |
 
-### .spec.externalIP {#_specexternalip}
+### .spec.externalIP {#_spec_externalip}
 
 Description
 : externalIP defines configuration for controllers that affect Service.ExternalIP. If nil, then ExternalIP is not allowed to be set.
@@ -90,7 +90,7 @@ Type
 | `autoAssignCIDRs` | `array (string)` | autoAssignCIDRs is a list of CIDRs from which to automatically assign Service.ExternalIP. These are assigned when the service is of type LoadBalancer. In general, this is only useful for bare-metal clusters. In Openshift 3.x, this was misleadingly called "IngressIPs". Automatically assigned External IPs are not affected by any ExternalIPPolicy rules. Currently, only one entry may be provided. |
 | `policy` | `object` | policy is a set of restrictions applied to the ExternalIP field. If nil or empty, then ExternalIP is not allowed to be set. |
 
-### .spec.externalIP.policy {#_specexternalippolicy}
+### .spec.externalIP.policy {#_spec_externalip_policy}
 
 Description
 : policy is a set of restrictions applied to the ExternalIP field. If nil or empty, then ExternalIP is not allowed to be set.
@@ -105,7 +105,7 @@ Type
 | `allowedCIDRs` | `array (string)` | allowedCIDRs is the list of allowed CIDRs. |
 | `rejectedCIDRs` | `array (string)` | rejectedCIDRs is the list of disallowed CIDRs. These take precedence over allowedCIDRs. |
 
-### .spec.networkDiagnostics {#_specnetworkdiagnostics}
+### .spec.networkDiagnostics {#_spec_networkdiagnostics}
 
 Description
 : networkDiagnostics defines network diagnostics configuration.
@@ -123,7 +123,7 @@ Type
 | `sourcePlacement` | `object` | sourcePlacement controls the scheduling of network diagnostics source deployment<br>See NetworkDiagnosticsSourcePlacement for more details about default values. |
 | `targetPlacement` | `object` | targetPlacement controls the scheduling of network diagnostics target daemonset<br>See NetworkDiagnosticsTargetPlacement for more details about default values. |
 
-### .spec.networkDiagnostics.sourcePlacement {#_specnetworkdiagnosticssourceplacement}
+### .spec.networkDiagnostics.sourcePlacement {#_spec_networkdiagnostics_sourceplacement}
 
 Description
 : sourcePlacement controls the scheduling of network diagnostics source deployment
@@ -141,7 +141,7 @@ Type
 | `tolerations` | `array` | tolerations is a list of tolerations applied to network diagnostics components<br>When omitted, this means the user has no opinion and the platform is left to choose reasonable defaults. These defaults are subject to change over time. The current default is an empty list. |
 | `tolerations[]` | `object` | The pod this Toleration is attached to tolerates any taint that matches the triple &lt;key,value,effect> using the matching operator &lt;operator>. |
 
-### .spec.networkDiagnostics.sourcePlacement.tolerations {#_specnetworkdiagnosticssourceplacementtolerations}
+### .spec.networkDiagnostics.sourcePlacement.tolerations {#_spec_networkdiagnostics_sourceplacement_tolerations}
 
 Description
 : tolerations is a list of tolerations applied to network diagnostics components
@@ -153,7 +153,7 @@ Type
   `array`
   ```
 
-### .spec.networkDiagnostics.sourcePlacement.tolerations\[\] {#_specnetworkdiagnosticssourceplacementtolerations}
+### .spec.networkDiagnostics.sourcePlacement.tolerations\[\] {#_spec_networkdiagnostics_sourceplacement_tolerations_2}
 
 Description
 : The pod this Toleration is attached to tolerates any taint that matches the triple &lt;key,value,effect> using the matching operator &lt;operator>.
@@ -171,7 +171,7 @@ Type
 | `tolerationSeconds` | `integer` | TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. |
 | `value` | `string` | Value is the taint value the toleration matches to. If the operator is Exists, the value should be empty, otherwise just a regular string. |
 
-### .spec.networkDiagnostics.targetPlacement {#_specnetworkdiagnosticstargetplacement}
+### .spec.networkDiagnostics.targetPlacement {#_spec_networkdiagnostics_targetplacement}
 
 Description
 : targetPlacement controls the scheduling of network diagnostics target daemonset
@@ -189,7 +189,7 @@ Type
 | `tolerations` | `array` | tolerations is a list of tolerations applied to network diagnostics components<br>When omitted, this means the user has no opinion and the platform is left to choose reasonable defaults. These defaults are subject to change over time. The current default is `- operator: "Exists"` which means that all taints are tolerated. |
 | `tolerations[]` | `object` | The pod this Toleration is attached to tolerates any taint that matches the triple &lt;key,value,effect> using the matching operator &lt;operator>. |
 
-### .spec.networkDiagnostics.targetPlacement.tolerations {#_specnetworkdiagnosticstargetplacementtolerations}
+### .spec.networkDiagnostics.targetPlacement.tolerations {#_spec_networkdiagnostics_targetplacement_tolerations}
 
 Description
 : tolerations is a list of tolerations applied to network diagnostics components
@@ -201,7 +201,7 @@ Type
   `array`
   ```
 
-### .spec.networkDiagnostics.targetPlacement.tolerations\[\] {#_specnetworkdiagnosticstargetplacementtolerations}
+### .spec.networkDiagnostics.targetPlacement.tolerations\[\] {#_spec_networkdiagnostics_targetplacement_tolerations_2}
 
 Description
 : The pod this Toleration is attached to tolerates any taint that matches the triple &lt;key,value,effect> using the matching operator &lt;operator>.
@@ -240,7 +240,7 @@ Type
 | `networkType` | `string` | networkType is the plugin that is deployed (e.g. OVNKubernetes). |
 | `serviceNetwork` | `array (string)` | IP address pool for services. Currently, we only support a single entry here. |
 
-### .status.clusterNetwork {#_statusclusternetwork}
+### .status.clusterNetwork {#_status_clusternetwork}
 
 Description
 : IP address pool to use for pod IPs.
@@ -250,7 +250,7 @@ Type
   `array`
   ```
 
-### .status.clusterNetwork\[\] {#_statusclusternetwork}
+### .status.clusterNetwork\[\] {#_status_clusternetwork_2}
 
 Description
 : ClusterNetworkEntry is a contiguous block of IP addresses from which pod IPs are allocated.
@@ -265,7 +265,7 @@ Type
 | `cidr` | `string` | The complete block for pod IPs. |
 | `hostPrefix` | `integer` | The size (prefix) of block to allocate to each node. If this field is not used by the plugin, it can be left unset. |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions represents the observations of a network.config current state. Known .status.conditions.type are: "NetworkDiagnosticsAvailable"
@@ -275,7 +275,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : Condition contains details for one aspect of the current state of this API Resource.
@@ -301,7 +301,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.migration {#_statusmigration}
+### .status.migration {#_status_migration}
 
 Description
 : migration contains the cluster network migration configuration.
@@ -316,7 +316,7 @@ Type
 | `mtu` | `object` | mtu is the MTU configuration that is being deployed. |
 | `networkType` | `string` | networkType is the target plugin that is being deployed. DEPRECATED: network type migration is no longer supported, so this should always be unset. |
 
-### .status.migration.mtu {#_statusmigrationmtu}
+### .status.migration.mtu {#_status_migration_mtu}
 
 Description
 : mtu is the MTU configuration that is being deployed.
@@ -331,7 +331,7 @@ Type
 | `machine` | `object` | machine contains MTU migration configuration for the machine’s uplink. |
 | `network` | `object` | network contains MTU migration configuration for the default network. |
 
-### .status.migration.mtu.machine {#_statusmigrationmtumachine}
+### .status.migration.mtu.machine {#_status_migration_mtu_machine}
 
 Description
 : machine contains MTU migration configuration for the machine’s uplink.
@@ -346,7 +346,7 @@ Type
 | `from` | `integer` | from is the MTU to migrate from. |
 | `to` | `integer` | to is the MTU to migrate to. |
 
-### .status.migration.mtu.network {#_statusmigrationmtunetwork}
+### .status.migration.mtu.network {#_status_migration_mtu_network}
 
 Description
 : network contains MTU migration configuration for the default network.
@@ -375,7 +375,7 @@ The following API endpoints are available:
   - `PATCH`: partially update the specified Network
   - `PUT`: replace the specified Network
 
-### /apis/config.openshift.io/v1/networks {#_apisconfigopenshiftiov1networks}
+### /apis/config.openshift.io/v1/networks {#_apisconfig_openshift_iov1networks}
 
 HTTP method
 : ```
@@ -443,7 +443,7 @@ Description
 | 202 - Accepted | [`Network`](/docs/rest_api/config_apis/network-config-openshift-io-v1#network-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/networks/&#123;name&#125; {#_apisconfigopenshiftiov1networks_name}
+### /apis/config.openshift.io/v1/networks/&#123;name&#125; {#_apisconfig_openshift_iov1networksname}
 
 **Global path parameters**
 

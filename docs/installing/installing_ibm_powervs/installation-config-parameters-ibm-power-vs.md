@@ -7,7 +7,7 @@ sidebar_position: 9
 
 <a id="installation-config-parameters-ibm-power-vs"></a>
 
-Before you deploy an OpenShift Container Platform cluster on IBM Power(R) Virtual Server, you supply parameters to customize your cluster and the platform that hosts it.
+Before you deploy an OpenShift Container Platform cluster on IBM Power® Virtual Server, you supply parameters to customize your cluster and the platform that hosts it.
 
 When you create the `install-config.yaml` file, you provide values for the required parameters through the command line. You can then modify the `install-config.yaml` file to customize your cluster further.
 

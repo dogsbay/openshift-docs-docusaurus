@@ -368,8 +368,8 @@ For clusters that use a default RHCOS image, you can configure the cluster to au
         Replace `<architecture_type>` with one of the following values:
 
         - Specify `aarch64` for the AArch64 or ARM64 architecture.
-        - Specify `ppc64le` for the IBM Power(R) (ppc64le) architecture.
-        - Specify `s390x` for the IBM Z(R) and IBM(R) LinuxONE (s390x) architecture.
+        - Specify `ppc64le` for the IBM Power® (ppc64le) architecture.
+        - Specify `s390x` for the IBM Z® and IBM® LinuxONE (s390x) architecture.
         - Specify `x86_64` for the x86_64 or AMD64 architecture.
 
         You can find the architecture as a label in any `MachineSet` object.
@@ -595,8 +595,8 @@ For clusters that use a default Red Hat Enterprise Linux CoreOS (RHCOS) image, 
         Replace `<architecture_type>` with one of the following values:
 
         - Specify `aarch64` for the AArch64 or ARM64 architecture.
-        - Specify `ppc64le` for the IBM Power(R) (ppc64le) architecture.
-        - Specify `s390x` for the IBM Z(R) and IBM(R) LinuxONE (s390x) architecture.
+        - Specify `ppc64le` for the IBM Power® (ppc64le) architecture.
+        - Specify `s390x` for the IBM Z® and IBM® LinuxONE (s390x) architecture.
         - Specify `x86_64` for the x86_64 or AMD64 architecture.
 
         You can find the architecture as a label in any `MachineSet` object.
@@ -655,8 +655,8 @@ For clusters that use a default Red Hat Enterprise Linux CoreOS (RHCOS) image, 
         Replace `<architecture_type>` with one of the following values:
 
         - Specify `aarch64` for the AArch64 or ARM64 architecture.
-        - Specify `ppc64le` for the IBM Power(R) (ppc64le) architecture.
-        - Specify `s390x` for the IBM Z(R) and IBM(R) LinuxONE (s390x) architecture.
+        - Specify `ppc64le` for the IBM Power® (ppc64le) architecture.
+        - Specify `s390x` for the IBM Z® and IBM® LinuxONE (s390x) architecture.
         - Specify `x86_64` for the x86_64 or AMD64 architecture.
      2. Set an environment variable with the name of the new boot image by running the following command:
         ```terminal
@@ -858,7 +858,7 @@ Boot image updates are not required for Agent-based Installer clusters. The boot
    <dd>Specifies the boot image version.</dd>
    </dl>
 
-## Manually updating the boot image on an IBM Cloud(R) cluster {#mco-update-boot-images-ibm-cloud_mco-update-boot-images-manual}
+## Manually updating the boot image on an IBM Cloud® cluster {#mco-update-boot-images-ibm-cloud_mco-update-boot-images-manual}
 
 For an IBM Cloud cluster, you can manually update the boot image for the compute nodes in your cluster by configuring your machine sets to use the latest OpenShift Container Platform image as the boot image to help ensure any new nodes can scale up properly.
 
@@ -928,7 +928,7 @@ This procedure uses the default IBM Cloud Cloud Object Storage (COS) bucket in y
      ```terminal
      $ export RHCOS_URL=$(openshift-install coreos print-stream-json | jq -r '.architectures.x86_64.artifacts.ibmcloud.formats["qcow2.gz"].disk.location')
      ```
-   - Linux on IBM Z(R) and IBM(R) LinuxONE (s390x):
+   - Linux on IBM Z® and IBM® LinuxONE (s390x):
      ```terminal
      export RHCOS_URL=$(openshift-install coreos print-stream-json | jq -r '.architectures.s390x.artifacts.ibmcloud.formats["qcow2.gz"].disk.location')
      ```
@@ -990,7 +990,7 @@ This procedure uses the default IBM Cloud Cloud Object Storage (COS) bucket in y
         You must set  the `--os-name` argument to `rhel-coreos-stable-amd64` as shown. This parameter configures several Red Hat Enterprise Linux CoreOS (RHCOS) default values that are required.
 
         `RESOURCE_GROUP`, `IMAGE_NAME`, and `REGION` are environment variables you created in previous steps.
-      - Linux on IBM Z(R) and IBM(R) LinuxONE (s390x):
+      - Linux on IBM Z® and IBM® LinuxONE (s390x):
         ```terminal
         $ ibmcloud is image-create "${RESOURCE_GROUP}-${IMAGE_NAME}" --file "cos://${REGION}/${RESOURCE_GROUP}-vsi-image/rhcos-new.qcow2" --os-name red-8-s390x-byol --resource-group-name "${RESOURCE_GROUP}"
         ```
@@ -1365,7 +1365,7 @@ Updating control plane machine sets is not supported in RHOSP.
      $ export RHCOS_URL=$(openshift-install coreos print-stream-json | jq -r \
        '.architectures.x86_64.artifacts.openstack.formats."qcow2.gz".disk.location')
      ```
-   - Linux on IBM Z(R) and IBM(R) LinuxONE (s390x):
+   - Linux on IBM Z® and IBM® LinuxONE (s390x):
      ```terminal
      $ export RHCOS_URL=$(openshift-install coreos print-stream-json | jq -r \
        '.architectures.s390x.artifacts.openstack.formats."qcow2.gz".disk.location')

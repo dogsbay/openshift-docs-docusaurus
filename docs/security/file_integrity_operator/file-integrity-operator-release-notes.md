@@ -173,7 +173,7 @@ The following Red Hat Bug Fix Advisory (RHBA) is available for the OpenShift Fil
 
 ### Known Issues {#file-integrity-operator-1-3-1-known-issues_file-integrity-operator-release-notes-v0}
 
-In FIO 1.3.1, increasing nodes in IBM Z(R) clusters might result in `Failed` File Integrity node status. For more information, see [Adding nodes in IBM Power(R) clusters can result in failed File Integrity node status](https://access.redhat.com/solutions/7028861).
+In FIO 1.3.1, increasing nodes in IBM Z® clusters might result in `Failed` File Integrity node status. For more information, see [Adding nodes in IBM Power® clusters can result in failed File Integrity node status](https://access.redhat.com/solutions/7028861).
 
 ## Release notes for OpenShift File Integrity Operator 1.2.1 {#file-integrity-operator-release-notes-1-2-1_file-integrity-operator-release-notes-v0}
 
@@ -229,8 +229,8 @@ The following Red Hat Bug Fix Advisory (RHBA) is available for the OpenShift Fil
 ### New features and enhancements {#file-integrity-operator-0-1-30-new-features-and-enhancements_file-integrity-operator-release-notes-v0}
 
 - The File Integrity Operator is now supported on the following architectures:
-  - IBM Power(R)
-  - IBM Z(R) and IBM(R) LinuxONE
+  - IBM Power®
+  - IBM Z® and IBM® LinuxONE
 
 ### Bug fixes {#file-integrity-operator-0-1-30-bug-fixes_file-integrity-operator-release-notes-v0}
 

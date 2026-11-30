@@ -46,7 +46,7 @@ The following API endpoints are available:
 - `/apis/storage.k8s.io/v1/watch/volumeattributesclasses/{name}`
   - `GET`: watch changes to an object of kind VolumeAttributesClass. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
 
-### /apis/storage.k8s.io/v1/volumeattributesclasses {#_apisstoragek8siov1volumeattributesclasses}
+### /apis/storage.k8s.io/v1/volumeattributesclasses {#_apisstorage_k8s_iov1volumeattributesclasses}
 
 HTTP method
 : ```
@@ -120,7 +120,7 @@ Description
 | 202 - Accepted | [`VolumeAttributesClass`](/docs/rest_api/storage_apis/volumeattributesclass-storage-k8s-io-v1#volumeattributesclass-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/watch/volumeattributesclasses {#_apisstoragek8siov1watchvolumeattributesclasses}
+### /apis/storage.k8s.io/v1/watch/volumeattributesclasses {#_apisstorage_k8s_iov1watchvolumeattributesclasses}
 
 HTTP method
 : ```
@@ -139,7 +139,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/volumeattributesclasses/&#123;name&#125; {#_apisstoragek8siov1volumeattributesclasses_name}
+### /apis/storage.k8s.io/v1/volumeattributesclasses/&#123;name&#125; {#_apisstorage_k8s_iov1volumeattributesclassesname}
 
 **Global path parameters**
 
@@ -244,7 +244,7 @@ Description
 | 201 - Created | [`VolumeAttributesClass`](/docs/rest_api/storage_apis/volumeattributesclass-storage-k8s-io-v1#volumeattributesclass-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/watch/volumeattributesclasses/&#123;name&#125; {#_apisstoragek8siov1watchvolumeattributesclasses_name}
+### /apis/storage.k8s.io/v1/watch/volumeattributesclasses/&#123;name&#125; {#_apisstorage_k8s_iov1watchvolumeattributesclassesname}
 
 **Global path parameters**
 

@@ -47,7 +47,7 @@ Type
 | `privateZone` | `object` | privateZone is the location where all the DNS records that are only available internally to the cluster exist.<br>If this field is nil, no private records should be created.<br>Once set, this field cannot be changed. |
 | `publicZone` | `object` | publicZone is the location where all the DNS records that are publicly accessible to the internet exist.<br>If this field is nil, no public records should be created.<br>Once set, this field cannot be changed. |
 
-### .spec.platform {#_specplatform}
+### .spec.platform {#_spec_platform}
 
 Description
 : platform holds configuration specific to the underlying infrastructure provider for DNS. When omitted, this means the user has no opinion and the platform is left to choose reasonable defaults. These defaults are subject to change over time.
@@ -65,7 +65,7 @@ Required
 | `aws` | `object` | aws contains DNS configuration specific to the Amazon Web Services cloud provider. |
 | `type` | `string` | type is the underlying infrastructure provider for the cluster. Allowed values: "", "AWS".<br>Individual components may not support all platforms, and must handle unrecognized platforms with best-effort defaults. |
 
-### .spec.platform.aws {#_specplatformaws}
+### .spec.platform.aws {#_spec_platform_aws}
 
 Description
 : aws contains DNS configuration specific to the Amazon Web Services cloud provider.
@@ -79,7 +79,7 @@ Type
 | --- | --- | --- |
 | `privateZoneIAMRole` | `string` | privateZoneIAMRole contains the ARN of an IAM role that should be assumed when performing operations on the cluster’s private hosted zone specified in the cluster DNS config. When left empty, no role should be assumed.<br>The ARN must follow the format: arn:&lt;partition>:iam::&lt;account-id>:role/&lt;role-name>, where: &lt;partition> is the AWS partition (aws, aws-cn, aws-us-gov, or aws-eusc), &lt;account-id> is a 12-digit numeric identifier for the AWS account, &lt;role-name> is the IAM role name. |
 
-### .spec.privateZone {#_specprivatezone}
+### .spec.privateZone {#_spec_privatezone}
 
 Description
 : privateZone is the location where all the DNS records that are only available internally to the cluster exist.
@@ -98,7 +98,7 @@ Type
 | `id` | `string` | id is the identifier that can be used to find the DNS hosted zone.<br>on AWS zone can be fetched using `ID` as id in \[1\] on Azure zone can be fetched using `ID` as a pre-determined name in \[2\], on GCP zone can be fetched using `ID` as a pre-determined name in \[3\].<br>\[1\]: https://docs.aws.amazon.com/cli/latest/reference/route53/get-hosted-zone.html#options \[2\]: https://docs.microsoft.com/en-us/cli/azure/network/dns/zone?view=azure-cli-latest#az-network-dns-zone-show \[3\]: https://cloud.google.com/dns/docs/reference/v1/managedZones/get |
 | `tags` | `object (string)` | tags can be used to query the DNS hosted zone.<br>on AWS, resourcegroupstaggingapi \[1\] can be used to fetch a zone using `Tags` as tag-filters,<br>\[1\]: https://docs.aws.amazon.com/cli/latest/reference/resourcegroupstaggingapi/get-resources.html#options |
 
-### .spec.publicZone {#_specpubliczone}
+### .spec.publicZone {#_spec_publiczone}
 
 Description
 : publicZone is the location where all the DNS records that are publicly accessible to the internet exist.
@@ -145,7 +145,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified DNS
   - `PUT`: replace status of the specified DNS
 
-### /apis/config.openshift.io/v1/dnses {#_apisconfigopenshiftiov1dnses}
+### /apis/config.openshift.io/v1/dnses {#_apisconfig_openshift_iov1dnses}
 
 HTTP method
 : ```
@@ -213,7 +213,7 @@ Description
 | 202 - Accepted | [`DNS`](/docs/rest_api/config_apis/dns-config-openshift-io-v1#dns-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/dnses/&#123;name&#125; {#_apisconfigopenshiftiov1dnses_name}
+### /apis/config.openshift.io/v1/dnses/&#123;name&#125; {#_apisconfig_openshift_iov1dnsesname}
 
 **Global path parameters**
 
@@ -317,7 +317,7 @@ Description
 | 201 - Created | [`DNS`](/docs/rest_api/config_apis/dns-config-openshift-io-v1#dns-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/dnses/&#123;name&#125;/status {#_apisconfigopenshiftiov1dnses_name_status}
+### /apis/config.openshift.io/v1/dnses/&#123;name&#125;/status {#_apisconfig_openshift_iov1dnsesnamestatus}
 
 **Global path parameters**
 

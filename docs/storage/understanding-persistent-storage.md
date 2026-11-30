@@ -210,7 +210,7 @@ OpenShift Container Platform supports the following persistent volume plugins:
 - GCP Persistent Disk
 - GCP Filestore
 - IBM Power Virtual Server Block
-- IBM Cloud(R) VPC Block
+- IBM Cloud® VPC Block
 - HostPath
 - iSCSI
 - Local volume

@@ -7,11 +7,11 @@ sidebar_position: 3
 
 <a id="installation-config-parameters-ibm-z"></a>
 
-Before you deploy an OpenShift Container Platform cluster on IBM Z(R) or IBM(R) LinuxONE, you provide a customized `install-config.yaml` file. This reference describes the required and optional parameters for that file.
+Before you deploy an OpenShift Container Platform cluster on IBM Z® or IBM® LinuxONE, you provide a customized `install-config.yaml` file. This reference describes the required and optional parameters for that file.
 
 :::note
 
-While this document refers only to IBM Z(R), all information in it also applies to IBM(R) LinuxONE.
+While this document refers only to IBM Z®, all information in it also applies to IBM® LinuxONE.
 
 :::
 

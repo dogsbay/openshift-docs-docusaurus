@@ -70,7 +70,7 @@ The following API endpoints are available:
 - `/apis/security.openshift.io/v1/namespaces/{namespace}/podsecuritypolicyselfsubjectreviews`
   - `POST`: create a PodSecurityPolicySelfSubjectReview
 
-### /apis/security.openshift.io/v1/namespaces/&#123;namespace&#125;/podsecuritypolicyselfsubjectreviews {#_apissecurityopenshiftiov1namespaces_namespace_podsecuritypolicyselfsubjectreviews}
+### /apis/security.openshift.io/v1/namespaces/&#123;namespace&#125;/podsecuritypolicyselfsubjectreviews {#_apissecurity_openshift_iov1namespacesnamespacepodsecuritypolicyselfsubjectreviews}
 
 **Global query parameters**
 

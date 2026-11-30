@@ -60,7 +60,7 @@ Type
 | `error` | `string` | Error indicates that the token couldn’t be checked |
 | `user` | `object` | UserInfo holds the information about the user needed to implement the user.Info interface. |
 
-### .status.user {#_statususer}
+### .status.user {#_status_user}
 
 Description
 : UserInfo holds the information about the user needed to implement the user.Info interface.
@@ -78,7 +78,7 @@ Type
 | `uid` | `string` | A unique value that identifies this user across time. If this user is deleted and another user by the same name is added, they will have different UIDs. |
 | `username` | `string` | The name that uniquely identifies this user among all active users. |
 
-### .status.user.extra {#_statususerextra}
+### .status.user.extra {#_status_user_extra}
 
 Description
 : Any additional information provided by the authenticator.
@@ -97,7 +97,7 @@ The following API endpoints are available:
 - `/apis/authentication.k8s.io/v1/tokenreviews`
   - `POST`: create a TokenReview
 
-### /apis/oauth.openshift.io/v1/tokenreviews {#_apisoauthopenshiftiov1tokenreviews}
+### /apis/oauth.openshift.io/v1/tokenreviews {#_apisoauth_openshift_iov1tokenreviews}
 
 **Global query parameters**
 
@@ -131,7 +131,7 @@ Description
 | 202 - Accepted | [`TokenReview`](/docs/rest_api/authorization_apis/tokenreview-authentication-k8s-io-v1#tokenreview-authentication-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/authentication.k8s.io/v1/tokenreviews {#_apisauthenticationk8siov1tokenreviews}
+### /apis/authentication.k8s.io/v1/tokenreviews {#_apisauthentication_k8s_iov1tokenreviews}
 
 **Global query parameters**
 

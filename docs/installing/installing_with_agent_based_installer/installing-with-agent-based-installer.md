@@ -853,7 +853,7 @@ After you have prepared the configuration inputs for your installation, create t
 
 ## Adding IBM Z agents with RHEL KVM {#installing-ocp-agent-ibm-z-kvm_installing-with-agent-based-installer}
 
-You can manually add IBM Z(R) agents with RHEL KVM. Only use this procedure for IBM Z(R) clusters with RHEL KVM.
+You can manually add IBM Z® agents with RHEL KVM. Only use this procedure for IBM Z® clusters with RHEL KVM.
 
 :::note
 
@@ -889,7 +889,7 @@ The `nmstateconfig` parameter must be configured for the KVM boot.
 
    :::
 3. Optional: Enable FIPS mode.
-   To enable FIPS mode on IBM Z(R) clusters with RHEL KVM you must use PXE boot instead and run the `virt-install` command with the following parameters:
+   To enable FIPS mode on IBM Z® clusters with RHEL KVM you must use PXE boot instead and run the `virt-install` command with the following parameters:
 
    ```terminal title="PXE boot"
    $ virt-install \
@@ -927,7 +927,7 @@ The `nmstateconfig` parameter must be configured for the KVM boot.
    :::note
 
    - For KVM-based installations using DASD devices on IBM Z, a partition (for example, `/dev/dasdb1`) must be created using the `fdasd` partitioning tool.
-   - Currently, only PXE boot is supported to enable FIPS mode on IBM Z(R).
+   - Currently, only PXE boot is supported to enable FIPS mode on IBM Z®.
 
    :::
 

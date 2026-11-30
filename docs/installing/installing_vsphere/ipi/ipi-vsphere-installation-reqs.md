@@ -50,7 +50,7 @@ You must ensure that the time on your ESXi hosts is synchronized before you inst
 
 :::warning
 
-To ensure the best performance conditions for your cluster workloads that operate on Oracle(R) Cloud Infrastructure (OCI) and on the Oracle(R) Cloud VMware Solution (OCVS) service, ensure volume performance units (VPUs) for your block volume are sized for your workloads.
+To ensure the best performance conditions for your cluster workloads that operate on Oracle® Cloud Infrastructure (OCI) and on the Oracle® Cloud VMware Solution (OCVS) service, ensure volume performance units (VPUs) for your block volume are sized for your workloads.
 
 The following list provides some guidance in selecting the VPUs needed for specific performance needs:
 

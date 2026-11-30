@@ -10,7 +10,7 @@ sidebar_position: 1
 ## Eviction \[policy/v1\] {#_eviction_policyv1}
 
 Description
-: Eviction evicts a pod from its node subject to certain policies and safety constraints. This is a subresource of Pod.  A request to cause such an eviction is created by POSTing to .../pods/&lt;pod name>/evictions.
+: Eviction evicts a pod from its node subject to certain policies and safety constraints. This is a subresource of Pod.  A request to cause such an eviction is created by POSTing to …​/pods/&lt;pod name>/evictions.
 
 Type
 : ```

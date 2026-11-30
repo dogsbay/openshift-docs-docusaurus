@@ -7,13 +7,13 @@ sidebar_position: 6
 
 <a id="creating-multi-arch-compute-nodes-ibm-z"></a>
 
-To create a cluster with multi-architecture compute machines on IBM Z(R) and IBM(R) LinuxONE (`s390x`) with z/VM, you must have an existing single-architecture `x86_64` cluster. You can then add `s390x` compute machines to your OpenShift Container Platform cluster.
+To create a cluster with multi-architecture compute machines on IBM Z® and IBM® LinuxONE (`s390x`) with z/VM, you must have an existing single-architecture `x86_64` cluster. You can then add `s390x` compute machines to your OpenShift Container Platform cluster.
 
 Before you can add `s390x` nodes to your cluster, you must upgrade your cluster to one that uses the multi-architecture payload. For more information on migrating to the multi-architecture payload, see "Migrating to a cluster with multi-architecture compute machines".
 
 The following procedures explain how to create a RHCOS compute machine using a z/VM instance. You can add `s390x` nodes to your cluster and deploy a cluster with multi-architecture compute machines.
 
-To create an IBM Z(R) or IBM(R) LinuxONE (`s390x`) cluster with multi-architecture compute machines on `x86_64`, follow the instructions for "Installing a cluster on IBM Z(R) and IBM(R) LinuxONE". You can then add `x86_64` compute machines as described in "Creating a cluster with multi-architecture compute machines on bare metal, IBM Power, or IBM Z".
+To create an IBM Z® or IBM® LinuxONE (`s390x`) cluster with multi-architecture compute machines on `x86_64`, follow the instructions for "Installing a cluster on IBM Z® and IBM® LinuxONE". You can then add `x86_64` compute machines as described in "Creating a cluster with multi-architecture compute machines on bare metal, IBM Power, or IBM Z".
 
 :::note
 
@@ -24,13 +24,13 @@ Before adding a secondary architecture node to your cluster, installing the Mult
 **Additional resources**
 
 - [Migrating to a cluster with multi-architecture compute machines](/docs/updating/updating_a_cluster/migrating-to-multi-payload#migrating-to-multi-payload)
-- [Installing a cluster on IBM Z(R) and IBM(R) LinuxONE](/docs/installing/installing_ibm_z/preparing-to-install-on-ibm-z#preparing-to-install-on-ibm-z)
+- [Installing a cluster on IBM Z® and IBM® LinuxONE](/docs/installing/installing_ibm_z/preparing-to-install-on-ibm-z#preparing-to-install-on-ibm-z)
 - [Creating a cluster with multi-architecture compute machines on bare metal, IBM Power, or IBM Z](/docs/post_installation_configuration/configuring-multi-arch-compute-machines/creating-multi-arch-compute-nodes-bare-metal#creating-multi-arch-compute-nodes-bare-metal)
 - [Managing workloads on multi-architecture clusters by using the Multiarch Tuning Operator](/docs/post_installation_configuration/configuring-multi-arch-compute-machines/multiarch-tuning-operator#multiarch-tuning-operator)
 
 ## Creating RHCOS machines on IBM Z with z/VM {#machine-user-infra-machines-ibm-z_creating-multi-arch-compute-nodes-ibm-z}
 
-You can create more Red Hat Enterprise Linux CoreOS (RHCOS) compute machines running on IBM Z(R) with z/VM and attach them to your existing cluster.
+You can create more Red Hat Enterprise Linux CoreOS (RHCOS) compute machines running on IBM Z® with z/VM and attach them to your existing cluster.
 
 **Prerequisites**
 
@@ -132,9 +132,9 @@ You can create more Red Hat Enterprise Linux CoreOS (RHCOS) compute machines ru
         ```
 
         Write all options in the parameter file as a single line and make sure that you have no newline characters.
-7. Transfer the `initramfs`, `kernel`, parameter files, and RHCOS images to z/VM, for example, by using FTP. For details about how to transfer the files with FTP and boot from the virtual reader, see [Booting the installation on IBM Z(R) to install RHEL in z/VM](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html-single/interactively_installing_rhel_over_the_network/index#installing-under-z-vm_booting-the-installation-media).
+7. Transfer the `initramfs`, `kernel`, parameter files, and RHCOS images to z/VM, for example, by using FTP. For details about how to transfer the files with FTP and boot from the virtual reader, see [Booting the installation on IBM Z® to install RHEL in z/VM](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html-single/interactively_installing_rhel_over_the_network/index#installing-under-z-vm_booting-the-installation-media).
 8. Punch the files to the virtual reader of the z/VM guest virtual machine.
-   See [PUNCH](https://www.ibm.com/docs/en/zvm/latest?topic=commands-punch) in IBM(R) Documentation.
+   See [PUNCH](https://www.ibm.com/docs/en/zvm/latest?topic=commands-punch) in IBM® Documentation.
 
    :::tip
 
@@ -147,7 +147,7 @@ You can create more Red Hat Enterprise Linux CoreOS (RHCOS) compute machines ru
     $ ipl c
     ```
 
-    See [IPL](https://www.ibm.com/docs/en/zvm/latest?topic=commands-ipl) in IBM(R) Documentation.
+    See [IPL](https://www.ibm.com/docs/en/zvm/latest?topic=commands-ipl) in IBM® Documentation.
 
 ## Approve the certificate signing requests for your machines {#installation-approve-csrs_creating-multi-arch-compute-nodes-ibm-z}
 

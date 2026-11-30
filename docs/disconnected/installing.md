@@ -57,7 +57,7 @@ For more information, see the following:
 
 ## Installing a cluster on IBM Cloud {#installing-ibm-cloud_installing-disconnected-environments}
 
-You can install an OpenShift Container Platform cluster on IBM Cloud(R) in a disconnected environment.
+You can install an OpenShift Container Platform cluster on IBM Cloud® in a disconnected environment.
 
 For more information, see [Installing a cluster on IBM Cloud in a restricted network](/docs/installing/installing_ibm_cloud/installing-ibm-cloud-restricted#installing-ibm-cloud-restricted).
 
@@ -73,9 +73,9 @@ You can install a bare metal OpenShift Container Platform cluster in a disconnec
 
 For more information, see [Installing a user-provisioned bare metal cluster on a restricted network](/docs/installing/installing_bare_metal/upi/installing-restricted-networks-bare-metal#installing-restricted-networks-bare-metal).
 
-## Installing a cluster on IBM Z(R) or IBM(R) LinuxONE {#installing-ibm-z_installing-disconnected-environments}
+## Installing a cluster on IBM Z® or IBM® LinuxONE {#installing-ibm-z_installing-disconnected-environments}
 
-You can install an OpenShift Container Platform cluster on IBM Z(R) or IBM(R) LinuxONE in a disconnected environment.
+You can install an OpenShift Container Platform cluster on IBM Z® or IBM® LinuxONE in a disconnected environment.
 
 For more information, see the following:
 

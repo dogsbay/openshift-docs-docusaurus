@@ -55,7 +55,7 @@ Type
 | `triggers` | `array` | triggers determine how updates to a DeploymentConfig result in new deployments. If no triggers are defined, a new deployment can only occur as a result of an explicit client update to the DeploymentConfig with a new LatestVersion. If null, defaults to having a config change trigger. |
 | `triggers[]` | `object` | DeploymentTriggerPolicy describes a policy for a single trigger that results in a new deployment. |
 
-### .spec.strategy {#_specstrategy}
+### .spec.strategy {#_spec_strategy}
 
 Description
 : DeploymentStrategy describes how to perform a deployment.
@@ -76,7 +76,7 @@ Type
 | `rollingParams` | `object` | RollingDeploymentStrategyParams are the input to the Rolling deployment strategy. |
 | `type` | `string` | type is the name of a deployment strategy. |
 
-### .spec.strategy.customParams {#_specstrategycustomparams}
+### .spec.strategy.customParams {#_spec_strategy_customparams}
 
 Description
 : CustomDeploymentStrategyParams are the input to the Custom deployment strategy.
@@ -92,7 +92,7 @@ Type
 | `environment` | [`array (EnvVar)`](/docs/rest_api/objects#io-k8s-api-core-v1-EnvVar) | environment holds the environment which will be given to the container for Image. |
 | `image` | `string` | image specifies a container image which can carry out a deployment. |
 
-### .spec.strategy.recreateParams {#_specstrategyrecreateparams}
+### .spec.strategy.recreateParams {#_spec_strategy_recreateparams}
 
 Description
 : RecreateDeploymentStrategyParams are the input to the Recreate deployment strategy.
@@ -109,7 +109,7 @@ Type
 | `pre` | `object` | LifecycleHook defines a specific deployment lifecycle action. Only one type of action may be specified at any time. |
 | `timeoutSeconds` | `integer` | timeoutSeconds is the time to wait for updates before giving up. If the value is nil, a default will be used. |
 
-### .spec.strategy.recreateParams.mid {#_specstrategyrecreateparamsmid}
+### .spec.strategy.recreateParams.mid {#_spec_strategy_recreateparams_mid}
 
 Description
 : LifecycleHook defines a specific deployment lifecycle action. Only one type of action may be specified at any time.
@@ -129,7 +129,7 @@ Required
 | `tagImages` | `array` | tagImages instructs the deployer to tag the current image referenced under a container onto an image stream tag. |
 | `tagImages[]` | `object` | TagImageHook is a request to tag the image in a particular container onto an ImageStreamTag. |
 
-### .spec.strategy.recreateParams.mid.execNewPod {#_specstrategyrecreateparamsmidexecnewpod}
+### .spec.strategy.recreateParams.mid.execNewPod {#_spec_strategy_recreateparams_mid_execnewpod}
 
 Description
 : ExecNewPodHook is a hook implementation which runs a command in a new pod based on the specified container which is assumed to be part of the deployment template.
@@ -150,7 +150,7 @@ Required
 | `env` | [`array (EnvVar)`](/docs/rest_api/objects#io-k8s-api-core-v1-EnvVar) | env is a set of environment variables to supply to the hook pod’s container. |
 | `volumes` | `array (string)` | volumes is a list of named volumes from the pod template which should be copied to the hook pod. Volumes names not found in pod spec are ignored. An empty list means no volumes will be copied. |
 
-### .spec.strategy.recreateParams.mid.tagImages {#_specstrategyrecreateparamsmidtagimages}
+### .spec.strategy.recreateParams.mid.tagImages {#_spec_strategy_recreateparams_mid_tagimages}
 
 Description
 : tagImages instructs the deployer to tag the current image referenced under a container onto an image stream tag.
@@ -160,7 +160,7 @@ Type
   `array`
   ```
 
-### .spec.strategy.recreateParams.mid.tagImages\[\] {#_specstrategyrecreateparamsmidtagimages}
+### .spec.strategy.recreateParams.mid.tagImages\[\] {#_spec_strategy_recreateparams_mid_tagimages_2}
 
 Description
 : TagImageHook is a request to tag the image in a particular container onto an ImageStreamTag.
@@ -179,7 +179,7 @@ Required
 | `containerName` | `string` | containerName is the name of a container in the deployment config whose image value will be used as the source of the tag. If there is only a single container this value will be defaulted to the name of that container. |
 | `to` | [`ObjectReference`](/docs/rest_api/objects#io-k8s-api-core-v1-ObjectReference) | to is the target ImageStreamTag to set the container’s image onto. |
 
-### .spec.strategy.recreateParams.post {#_specstrategyrecreateparamspost}
+### .spec.strategy.recreateParams.post {#_spec_strategy_recreateparams_post}
 
 Description
 : LifecycleHook defines a specific deployment lifecycle action. Only one type of action may be specified at any time.
@@ -199,7 +199,7 @@ Required
 | `tagImages` | `array` | tagImages instructs the deployer to tag the current image referenced under a container onto an image stream tag. |
 | `tagImages[]` | `object` | TagImageHook is a request to tag the image in a particular container onto an ImageStreamTag. |
 
-### .spec.strategy.recreateParams.post.execNewPod {#_specstrategyrecreateparamspostexecnewpod}
+### .spec.strategy.recreateParams.post.execNewPod {#_spec_strategy_recreateparams_post_execnewpod}
 
 Description
 : ExecNewPodHook is a hook implementation which runs a command in a new pod based on the specified container which is assumed to be part of the deployment template.
@@ -220,7 +220,7 @@ Required
 | `env` | [`array (EnvVar)`](/docs/rest_api/objects#io-k8s-api-core-v1-EnvVar) | env is a set of environment variables to supply to the hook pod’s container. |
 | `volumes` | `array (string)` | volumes is a list of named volumes from the pod template which should be copied to the hook pod. Volumes names not found in pod spec are ignored. An empty list means no volumes will be copied. |
 
-### .spec.strategy.recreateParams.post.tagImages {#_specstrategyrecreateparamsposttagimages}
+### .spec.strategy.recreateParams.post.tagImages {#_spec_strategy_recreateparams_post_tagimages}
 
 Description
 : tagImages instructs the deployer to tag the current image referenced under a container onto an image stream tag.
@@ -230,7 +230,7 @@ Type
   `array`
   ```
 
-### .spec.strategy.recreateParams.post.tagImages\[\] {#_specstrategyrecreateparamsposttagimages}
+### .spec.strategy.recreateParams.post.tagImages\[\] {#_spec_strategy_recreateparams_post_tagimages_2}
 
 Description
 : TagImageHook is a request to tag the image in a particular container onto an ImageStreamTag.
@@ -249,7 +249,7 @@ Required
 | `containerName` | `string` | containerName is the name of a container in the deployment config whose image value will be used as the source of the tag. If there is only a single container this value will be defaulted to the name of that container. |
 | `to` | [`ObjectReference`](/docs/rest_api/objects#io-k8s-api-core-v1-ObjectReference) | to is the target ImageStreamTag to set the container’s image onto. |
 
-### .spec.strategy.recreateParams.pre {#_specstrategyrecreateparamspre}
+### .spec.strategy.recreateParams.pre {#_spec_strategy_recreateparams_pre}
 
 Description
 : LifecycleHook defines a specific deployment lifecycle action. Only one type of action may be specified at any time.
@@ -269,7 +269,7 @@ Required
 | `tagImages` | `array` | tagImages instructs the deployer to tag the current image referenced under a container onto an image stream tag. |
 | `tagImages[]` | `object` | TagImageHook is a request to tag the image in a particular container onto an ImageStreamTag. |
 
-### .spec.strategy.recreateParams.pre.execNewPod {#_specstrategyrecreateparamspreexecnewpod}
+### .spec.strategy.recreateParams.pre.execNewPod {#_spec_strategy_recreateparams_pre_execnewpod}
 
 Description
 : ExecNewPodHook is a hook implementation which runs a command in a new pod based on the specified container which is assumed to be part of the deployment template.
@@ -290,7 +290,7 @@ Required
 | `env` | [`array (EnvVar)`](/docs/rest_api/objects#io-k8s-api-core-v1-EnvVar) | env is a set of environment variables to supply to the hook pod’s container. |
 | `volumes` | `array (string)` | volumes is a list of named volumes from the pod template which should be copied to the hook pod. Volumes names not found in pod spec are ignored. An empty list means no volumes will be copied. |
 
-### .spec.strategy.recreateParams.pre.tagImages {#_specstrategyrecreateparamspretagimages}
+### .spec.strategy.recreateParams.pre.tagImages {#_spec_strategy_recreateparams_pre_tagimages}
 
 Description
 : tagImages instructs the deployer to tag the current image referenced under a container onto an image stream tag.
@@ -300,7 +300,7 @@ Type
   `array`
   ```
 
-### .spec.strategy.recreateParams.pre.tagImages\[\] {#_specstrategyrecreateparamspretagimages}
+### .spec.strategy.recreateParams.pre.tagImages\[\] {#_spec_strategy_recreateparams_pre_tagimages_2}
 
 Description
 : TagImageHook is a request to tag the image in a particular container onto an ImageStreamTag.
@@ -319,7 +319,7 @@ Required
 | `containerName` | `string` | containerName is the name of a container in the deployment config whose image value will be used as the source of the tag. If there is only a single container this value will be defaulted to the name of that container. |
 | `to` | [`ObjectReference`](/docs/rest_api/objects#io-k8s-api-core-v1-ObjectReference) | to is the target ImageStreamTag to set the container’s image onto. |
 
-### .spec.strategy.rollingParams {#_specstrategyrollingparams}
+### .spec.strategy.rollingParams {#_spec_strategy_rollingparams}
 
 Description
 : RollingDeploymentStrategyParams are the input to the Rolling deployment strategy.
@@ -339,7 +339,7 @@ Type
 | `timeoutSeconds` | `integer` | timeoutSeconds is the time to wait for updates before giving up. If the value is nil, a default will be used. |
 | `updatePeriodSeconds` | `integer` | updatePeriodSeconds is the time to wait between individual pod updates. If the value is nil, a default will be used. |
 
-### .spec.strategy.rollingParams.post {#_specstrategyrollingparamspost}
+### .spec.strategy.rollingParams.post {#_spec_strategy_rollingparams_post}
 
 Description
 : LifecycleHook defines a specific deployment lifecycle action. Only one type of action may be specified at any time.
@@ -359,7 +359,7 @@ Required
 | `tagImages` | `array` | tagImages instructs the deployer to tag the current image referenced under a container onto an image stream tag. |
 | `tagImages[]` | `object` | TagImageHook is a request to tag the image in a particular container onto an ImageStreamTag. |
 
-### .spec.strategy.rollingParams.post.execNewPod {#_specstrategyrollingparamspostexecnewpod}
+### .spec.strategy.rollingParams.post.execNewPod {#_spec_strategy_rollingparams_post_execnewpod}
 
 Description
 : ExecNewPodHook is a hook implementation which runs a command in a new pod based on the specified container which is assumed to be part of the deployment template.
@@ -380,7 +380,7 @@ Required
 | `env` | [`array (EnvVar)`](/docs/rest_api/objects#io-k8s-api-core-v1-EnvVar) | env is a set of environment variables to supply to the hook pod’s container. |
 | `volumes` | `array (string)` | volumes is a list of named volumes from the pod template which should be copied to the hook pod. Volumes names not found in pod spec are ignored. An empty list means no volumes will be copied. |
 
-### .spec.strategy.rollingParams.post.tagImages {#_specstrategyrollingparamsposttagimages}
+### .spec.strategy.rollingParams.post.tagImages {#_spec_strategy_rollingparams_post_tagimages}
 
 Description
 : tagImages instructs the deployer to tag the current image referenced under a container onto an image stream tag.
@@ -390,7 +390,7 @@ Type
   `array`
   ```
 
-### .spec.strategy.rollingParams.post.tagImages\[\] {#_specstrategyrollingparamsposttagimages}
+### .spec.strategy.rollingParams.post.tagImages\[\] {#_spec_strategy_rollingparams_post_tagimages_2}
 
 Description
 : TagImageHook is a request to tag the image in a particular container onto an ImageStreamTag.
@@ -409,7 +409,7 @@ Required
 | `containerName` | `string` | containerName is the name of a container in the deployment config whose image value will be used as the source of the tag. If there is only a single container this value will be defaulted to the name of that container. |
 | `to` | [`ObjectReference`](/docs/rest_api/objects#io-k8s-api-core-v1-ObjectReference) | to is the target ImageStreamTag to set the container’s image onto. |
 
-### .spec.strategy.rollingParams.pre {#_specstrategyrollingparamspre}
+### .spec.strategy.rollingParams.pre {#_spec_strategy_rollingparams_pre}
 
 Description
 : LifecycleHook defines a specific deployment lifecycle action. Only one type of action may be specified at any time.
@@ -429,7 +429,7 @@ Required
 | `tagImages` | `array` | tagImages instructs the deployer to tag the current image referenced under a container onto an image stream tag. |
 | `tagImages[]` | `object` | TagImageHook is a request to tag the image in a particular container onto an ImageStreamTag. |
 
-### .spec.strategy.rollingParams.pre.execNewPod {#_specstrategyrollingparamspreexecnewpod}
+### .spec.strategy.rollingParams.pre.execNewPod {#_spec_strategy_rollingparams_pre_execnewpod}
 
 Description
 : ExecNewPodHook is a hook implementation which runs a command in a new pod based on the specified container which is assumed to be part of the deployment template.
@@ -450,7 +450,7 @@ Required
 | `env` | [`array (EnvVar)`](/docs/rest_api/objects#io-k8s-api-core-v1-EnvVar) | env is a set of environment variables to supply to the hook pod’s container. |
 | `volumes` | `array (string)` | volumes is a list of named volumes from the pod template which should be copied to the hook pod. Volumes names not found in pod spec are ignored. An empty list means no volumes will be copied. |
 
-### .spec.strategy.rollingParams.pre.tagImages {#_specstrategyrollingparamspretagimages}
+### .spec.strategy.rollingParams.pre.tagImages {#_spec_strategy_rollingparams_pre_tagimages}
 
 Description
 : tagImages instructs the deployer to tag the current image referenced under a container onto an image stream tag.
@@ -460,7 +460,7 @@ Type
   `array`
   ```
 
-### .spec.strategy.rollingParams.pre.tagImages\[\] {#_specstrategyrollingparamspretagimages}
+### .spec.strategy.rollingParams.pre.tagImages\[\] {#_spec_strategy_rollingparams_pre_tagimages_2}
 
 Description
 : TagImageHook is a request to tag the image in a particular container onto an ImageStreamTag.
@@ -479,7 +479,7 @@ Required
 | `containerName` | `string` | containerName is the name of a container in the deployment config whose image value will be used as the source of the tag. If there is only a single container this value will be defaulted to the name of that container. |
 | `to` | [`ObjectReference`](/docs/rest_api/objects#io-k8s-api-core-v1-ObjectReference) | to is the target ImageStreamTag to set the container’s image onto. |
 
-### .spec.triggers {#_spectriggers}
+### .spec.triggers {#_spec_triggers}
 
 Description
 : triggers determine how updates to a DeploymentConfig result in new deployments. If no triggers are defined, a new deployment can only occur as a result of an explicit client update to the DeploymentConfig with a new LatestVersion. If null, defaults to having a config change trigger.
@@ -489,7 +489,7 @@ Type
   `array`
   ```
 
-### .spec.triggers\[\] {#_spectriggers}
+### .spec.triggers\[\] {#_spec_triggers_2}
 
 Description
 : DeploymentTriggerPolicy describes a policy for a single trigger that results in a new deployment.
@@ -504,7 +504,7 @@ Type
 | `imageChangeParams` | `object` | DeploymentTriggerImageChangeParams represents the parameters to the ImageChange trigger. |
 | `type` | `string` | type of the trigger |
 
-### .spec.triggers\[\].imageChangeParams {#_spectriggersimagechangeparams}
+### .spec.triggers\[\].imageChangeParams {#_spec_triggers_imagechangeparams}
 
 Description
 : DeploymentTriggerImageChangeParams represents the parameters to the ImageChange trigger.
@@ -547,7 +547,7 @@ Type
 | `unavailableReplicas` | `integer` | unavailableReplicas is the total number of unavailable pods targeted by this deployment config. |
 | `updatedReplicas` | `integer` | updatedReplicas is the total number of non-terminated pods targeted by this deployment config that have the desired template spec. |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions represents the latest available observations of a deployment config’s current state.
@@ -557,7 +557,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : DeploymentCondition describes the state of a deployment config at a certain point.
@@ -580,7 +580,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of deployment condition. |
 
-### .status.details {#_statusdetails}
+### .status.details {#_status_details}
 
 Description
 : DeploymentDetails captures information about the causes of a deployment.
@@ -599,7 +599,7 @@ Required
 | `causes[]` | `object` | DeploymentCause captures information about a particular cause of a deployment. |
 | `message` | `string` | message is the user specified change message, if this deployment was triggered manually by the user |
 
-### .status.details.causes {#_statusdetailscauses}
+### .status.details.causes {#_status_details_causes}
 
 Description
 : causes are extended data associated with all the causes for creating a new deployment
@@ -609,7 +609,7 @@ Type
   `array`
   ```
 
-### .status.details.causes\[\] {#_statusdetailscauses}
+### .status.details.causes\[\] {#_status_details_causes_2}
 
 Description
 : DeploymentCause captures information about a particular cause of a deployment.
@@ -627,7 +627,7 @@ Required
 | `imageTrigger` | `object` | DeploymentCauseImageTrigger represents details about the cause of a deployment originating from an image change trigger |
 | `type` | `string` | type of the trigger that resulted in the creation of a new deployment |
 
-### .status.details.causes\[\].imageTrigger {#_statusdetailscausesimagetrigger}
+### .status.details.causes\[\].imageTrigger {#_status_details_causes_imagetrigger}
 
 Description
 : DeploymentCauseImageTrigger represents details about the cause of a deployment originating from an image change trigger
@@ -670,7 +670,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified DeploymentConfig
   - `PUT`: replace status of the specified DeploymentConfig
 
-### /apis/apps.openshift.io/v1/deploymentconfigs {#_apisappsopenshiftiov1deploymentconfigs}
+### /apis/apps.openshift.io/v1/deploymentconfigs {#_apisapps_openshift_iov1deploymentconfigs}
 
 HTTP method
 : ```
@@ -689,7 +689,7 @@ Description
 | 200 - OK | [`DeploymentConfigList`](/docs/rest_api/objects#com-github-openshift-api-apps-v1-DeploymentConfigList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps.openshift.io/v1/watch/deploymentconfigs {#_apisappsopenshiftiov1watchdeploymentconfigs}
+### /apis/apps.openshift.io/v1/watch/deploymentconfigs {#_apisapps_openshift_iov1watchdeploymentconfigs}
 
 HTTP method
 : ```
@@ -708,7 +708,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps.openshift.io/v1/namespaces/&#123;namespace&#125;/deploymentconfigs {#_apisappsopenshiftiov1namespaces_namespace_deploymentconfigs}
+### /apis/apps.openshift.io/v1/namespaces/&#123;namespace&#125;/deploymentconfigs {#_apisapps_openshift_iov1namespacesnamespacedeploymentconfigs}
 
 HTTP method
 : ```
@@ -782,7 +782,7 @@ Description
 | 202 - Accepted | [`DeploymentConfig`](/docs/rest_api/workloads_apis/deploymentconfig-apps-openshift-io-v1#deploymentconfig-apps-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps.openshift.io/v1/watch/namespaces/&#123;namespace&#125;/deploymentconfigs {#_apisappsopenshiftiov1watchnamespaces_namespace_deploymentconfigs}
+### /apis/apps.openshift.io/v1/watch/namespaces/&#123;namespace&#125;/deploymentconfigs {#_apisapps_openshift_iov1watchnamespacesnamespacedeploymentconfigs}
 
 HTTP method
 : ```
@@ -801,7 +801,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps.openshift.io/v1/namespaces/&#123;namespace&#125;/deploymentconfigs/&#123;name&#125; {#_apisappsopenshiftiov1namespaces_namespace_deploymentconfigs_name}
+### /apis/apps.openshift.io/v1/namespaces/&#123;namespace&#125;/deploymentconfigs/&#123;name&#125; {#_apisapps_openshift_iov1namespacesnamespacedeploymentconfigsname}
 
 **Global path parameters**
 
@@ -906,7 +906,7 @@ Description
 | 201 - Created | [`DeploymentConfig`](/docs/rest_api/workloads_apis/deploymentconfig-apps-openshift-io-v1#deploymentconfig-apps-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps.openshift.io/v1/watch/namespaces/&#123;namespace&#125;/deploymentconfigs/&#123;name&#125; {#_apisappsopenshiftiov1watchnamespaces_namespace_deploymentconfigs_name}
+### /apis/apps.openshift.io/v1/watch/namespaces/&#123;namespace&#125;/deploymentconfigs/&#123;name&#125; {#_apisapps_openshift_iov1watchnamespacesnamespacedeploymentconfigsname}
 
 **Global path parameters**
 
@@ -931,7 +931,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps.openshift.io/v1/namespaces/&#123;namespace&#125;/deploymentconfigs/&#123;name&#125;/status {#_apisappsopenshiftiov1namespaces_namespace_deploymentconfigs_name_status}
+### /apis/apps.openshift.io/v1/namespaces/&#123;namespace&#125;/deploymentconfigs/&#123;name&#125;/status {#_apisapps_openshift_iov1namespacesnamespacedeploymentconfigsnamestatus}
 
 **Global path parameters**
 

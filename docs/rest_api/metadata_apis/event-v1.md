@@ -171,7 +171,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/&#123;namespace&#125;/events {#_apiv1namespaces_namespace_events}
+### /api/v1/namespaces/&#123;namespace&#125;/events {#_apiv1namespacesnamespaceevents}
 
 HTTP method
 : ```
@@ -245,7 +245,7 @@ Description
 | 202 - Accepted | [`Event`](/docs/rest_api/metadata_apis/event-v1#event-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/namespaces/&#123;namespace&#125;/events {#_apiv1watchnamespaces_namespace_events}
+### /api/v1/watch/namespaces/&#123;namespace&#125;/events {#_apiv1watchnamespacesnamespaceevents}
 
 HTTP method
 : ```
@@ -264,7 +264,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/&#123;namespace&#125;/events/&#123;name&#125; {#_apiv1namespaces_namespace_events_name}
+### /api/v1/namespaces/&#123;namespace&#125;/events/&#123;name&#125; {#_apiv1namespacesnamespaceeventsname}
 
 **Global path parameters**
 
@@ -369,7 +369,7 @@ Description
 | 201 - Created | [`Event`](/docs/rest_api/metadata_apis/event-v1#event-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/namespaces/&#123;namespace&#125;/events/&#123;name&#125; {#_apiv1watchnamespaces_namespace_events_name}
+### /api/v1/watch/namespaces/&#123;namespace&#125;/events/&#123;name&#125; {#_apiv1watchnamespacesnamespaceeventsname}
 
 **Global path parameters**
 

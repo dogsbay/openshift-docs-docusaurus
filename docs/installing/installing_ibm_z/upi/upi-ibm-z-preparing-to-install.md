@@ -7,7 +7,7 @@ sidebar_position: 2
 
 <a id="upi-ibm-z-preparing-to-install"></a>
 
-Before installing OpenShift Container Platform on IBM Z(R) or IBM(R) LinuxONE with user-provisioned infrastructure, you must verify connectivity, download the installation program, and prepare your pull secret and SSH key.
+Before installing OpenShift Container Platform on IBM Z® or IBM® LinuxONE with user-provisioned infrastructure, you must verify connectivity, download the installation program, and prepare your pull secret and SSH key.
 
 - Verifying internet connectivity for your cluster.
 - Downloading the installation program.

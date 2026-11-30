@@ -410,7 +410,7 @@ This tutorial walks you through how to create a sample application by creating a
 
 :::note
 
-The Bookinfo sample application cannot be installed on IBM Z(R) and IBM Power(R).
+The Bookinfo sample application cannot be installed on IBM Z® and IBM Power®.
 
 :::
 

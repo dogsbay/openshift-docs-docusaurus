@@ -162,7 +162,7 @@ The following Red Hat Bug Fix Advisory (RHBA) is available for the OpenShift Com
 
 :::note
 
-The OpenShift Compliance Operator 1.7.1 supports PCI-DSS versions 3.2.1 and 4.0.0 on IBM Z(R) (`s390x`) architecture.
+The OpenShift Compliance Operator 1.7.1 supports PCI-DSS versions 3.2.1 and 4.0.0 on IBM Z® (`s390x`) architecture.
 
 :::
 
@@ -361,7 +361,7 @@ The following Red Hat Bug Fix Advisory (RHBA) is available for the OpenShift Com
 ### New features and enhancements {#compliance-operator-1-3-0-new-features-and-enhancements_compliance-operator-release-notes-v0}
 
 - The Defense Information Systems Agency Security Technical Implementation Guide (DISA-STIG) for OpenShift Container Platform is now available from Compliance Operator 1.3.0. See [Supported compliance profiles](/docs/security/compliance_operator/co-scans/compliance-operator-supported-profiles#compliance-supported-profiles_compliance-operator-supported-profiles) for additional information.
-- Compliance Operator 1.3.0 now supports IBM Power(R) and IBM Z(R) for NIST 800-53 Moderate-Impact Baseline for OpenShift Container Platform platform and node profiles.
+- Compliance Operator 1.3.0 now supports IBM Power® and IBM Z® for NIST 800-53 Moderate-Impact Baseline for OpenShift Container Platform platform and node profiles.
 
 ## Release notes for OpenShift Compliance Operator 1.2.0 {#compliance-operator-release-notes-1-2-0_compliance-operator-release-notes-v0}
 
@@ -526,7 +526,7 @@ The following Red Hat Bug Fix Advisory (RHBA) is available for the OpenShift Com
 ### Bug fixes {#compliance-operator-0-1-53-bug-fixes_compliance-operator-release-notes-v0}
 
 - Previously, the `ocp4-kubelet-enable-streaming-connections` rule contained an incorrect variable comparison, resulting in false positive scan results. Now, the Compliance Operator provides accurate scan results when setting `streamingConnectionIdleTimeout`.  ([**BZ#2069891**](https://bugzilla.redhat.com/show_bug.cgi?id=2069891))
-- Previously, group ownership for `/etc/openvswitch/conf.db` was incorrect on IBM Z(R) architectures, resulting in `ocp4-cis-node-worker-file-groupowner-ovs-conf-db` check failures. Now, the check is marked `NOT-APPLICABLE` on IBM Z(R) architecture systems. ([**BZ#2072597**](https://bugzilla.redhat.com/show_bug.cgi?id=2072597))
+- Previously, group ownership for `/etc/openvswitch/conf.db` was incorrect on IBM Z® architectures, resulting in `ocp4-cis-node-worker-file-groupowner-ovs-conf-db` check failures. Now, the check is marked `NOT-APPLICABLE` on IBM Z® architecture systems. ([**BZ#2072597**](https://bugzilla.redhat.com/show_bug.cgi?id=2072597))
 - Previously, the `ocp4-cis-scc-limit-container-allowed-capabilities` rule reported in a `FAIL` state due to incomplete data regarding the security context constraints (SCC) rules in the deployment. Now, the result is `MANUAL`, which is consistent with other checks that require human intervention. ([**BZ#2077916**](https://bugzilla.redhat.com/show_bug.cgi?id=2077916))
 - Previously, the following rules failed to account for additional configuration paths for API servers and TLS certificates and keys, resulting in reported failures even if the certificates and keys were set properly:
   - `ocp4-cis-api-server-kubelet-client-cert`
@@ -589,9 +589,9 @@ The following Red Hat Bug Fix Advisory (RHBA) is available for the OpenShift Com
 ### New features and enhancements {#compliance-operator-0-1-49-new-features-and-enhancements_compliance-operator-release-notes-v0}
 
 - The Compliance Operator is now supported on the following architectures:
-  - IBM Power(R)
-  - IBM Z(R)
-  - IBM(R) LinuxONE
+  - IBM Power®
+  - IBM Z®
+  - IBM® LinuxONE
 
 ### Bug fixes {#compliance-operator-0-1-49-bug-fixes_compliance-operator-release-notes-v0}
 

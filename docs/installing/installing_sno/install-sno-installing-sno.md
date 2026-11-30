@@ -631,34 +631,34 @@ You can create a live RHCOS ISO with SSHd enabled and with predefined credential
 
 You can install a single-node OpenShift cluster with IBM Z and IBM LinuxONE by performing a user-provisioned installation.
 
-Installing a single-node cluster on IBM Z(R) and IBM(R) LinuxONE requires user-provisioned installation using one of the following procedures:
+Installing a single-node cluster on IBM Z® and IBM® LinuxONE requires user-provisioned installation using one of the following procedures:
 
-- "Installing a cluster with z/VM on IBM Z(R) and IBM(R) LinuxONE"
-- "Installing a cluster with RHEL KVM on IBM Z(R) and IBM(R) LinuxONE"
-- "Installing a cluster in an LPAR on IBM Z(R) and IBM(R) LinuxONE"
+- "Installing a cluster with z/VM on IBM Z® and IBM® LinuxONE"
+- "Installing a cluster with RHEL KVM on IBM Z® and IBM® LinuxONE"
+- "Installing a cluster in an LPAR on IBM Z® and IBM® LinuxONE"
 
 :::note
 
-Installing a single-node cluster on IBM Z(R) simplifies installation for development and test environments and requires less resource requirements at entry level.
+Installing a single-node cluster on IBM Z® simplifies installation for development and test environments and requires less resource requirements at entry level.
 
 :::
 
-You must meet the following hardware requirements when installing a single-node cluster on IBM Z(R) and IBM(R) LinuxONE:
+You must meet the following hardware requirements when installing a single-node cluster on IBM Z® and IBM® LinuxONE:
 
 - The equivalent of two Integrated Facilities for Linux (IFL), which are SMT2 enabled, for each cluster.
 - At least one network connection to both connect to the `LoadBalancer` service and to serve data for traffic outside the cluster.
 
 :::note
 
-You can use dedicated or shared IFLs to assign sufficient compute resources. Resource sharing is one of the key strengths of IBM Z(R). However, you must adjust capacity correctly on each hypervisor layer and ensure sufficient resources for every OpenShift Container Platform cluster.
+You can use dedicated or shared IFLs to assign sufficient compute resources. Resource sharing is one of the key strengths of IBM Z®. However, you must adjust capacity correctly on each hypervisor layer and ensure sufficient resources for every OpenShift Container Platform cluster.
 
 :::
 
 **Additional resources**
 
-- [Installing a cluster with z/VM on IBM Z(R) and IBM(R) LinuxONE](/docs/installing/installing_ibm_z/upi/installing-ibm-z#installing-ibm-z)
-- [Installing a cluster with RHEL KVM on IBM Z(R) and IBM(R) LinuxONE](/docs/installing/installing_ibm_z/upi/installing-ibm-z-kvm#installing-ibm-z-kvm)
-- [Installing a cluster in an LPAR on IBM Z(R) and IBM(R) LinuxONE](/docs/installing/installing_ibm_z/upi/installing-ibm-z-lpar#installing-ibm-z-lpar)
+- [Installing a cluster with z/VM on IBM Z® and IBM® LinuxONE](/docs/installing/installing_ibm_z/upi/installing-ibm-z#installing-ibm-z)
+- [Installing a cluster with RHEL KVM on IBM Z® and IBM® LinuxONE](/docs/installing/installing_ibm_z/upi/installing-ibm-z-kvm#installing-ibm-z-kvm)
+- [Installing a cluster in an LPAR on IBM Z® and IBM® LinuxONE](/docs/installing/installing_ibm_z/upi/installing-ibm-z-lpar#installing-ibm-z-lpar)
 
 ### Installing single-node OpenShift with z/VM on IBM Z and IBM LinuxONE {#installing-sno-on-ibm-z_install-sno-installing-sno-with-the-assisted-installer}
 
@@ -812,7 +812,7 @@ You can install single-node OpenShift with z/VM on IBM Z and IBM LinuxONE.
 
    - For the `ignition.config.url=` parameter, specify the Ignition file for the machine role. Only HTTP and HTTPS protocols are supported.
    - For the `coreos.live.rootfs_url=` artifact, specify the matching `rootfs` artifact for the `kernel`and `initramfs` you are booting. Only HTTP and HTTPS protocols are supported.
-   - For the `ip=` parameter, assign the IP address automatically using DHCP or manually as described in "Installing a cluster with z/VM on IBM Z(R) and IBM(R) LinuxONE".
+   - For the `ip=` parameter, assign the IP address automatically using DHCP or manually as described in "Installing a cluster with z/VM on IBM Z® and IBM® LinuxONE".
    - For installations on DASD-type disks, use `rd.dasd=` to specify the DASD where RHCOS is to be installed. Omit this entry for FCP-type disks.
    - For installations on FCP-type disks, use `rd.zfcp=<adapter>,<wwpn>,<lun>` to specify the FCP disk where RHCOS is to be installed. Omit this entry for DASD-type disks.
 
@@ -1047,7 +1047,7 @@ You can install single-node OpenShift with with RHEL KVM on IBM Z and IBM LinuxO
    - For the `--location` parameter, specify the location of the kernel/initrd on the HTTP or HTTPS server.
    - For the `ignition.config.url=` artifact, specify the location of the `bootstrap.ign` config file. Only HTTP and HTTPS protocols are supported.
    - For the `coreos.live.rootfs_url=` artifact, specify the matching `rootfs` artifact for the `kernel` and `initramfs` you are booting. Only HTTP and HTTPS protocols are supported.
-   - For the `ip=` parameter, assign the IP address manually as described in "Installing a cluster with RHEL KVM on IBM Z(R) and IBM(R) LinuxONE".
+   - For the `ip=` parameter, assign the IP address manually as described in "Installing a cluster with RHEL KVM on IBM Z® and IBM® LinuxONE".
 
 ### Installing single-node OpenShift in an LPAR on IBM Z and IBM LinuxONE {#installing-sno-on-ibm-z-lpar_install-sno-installing-sno-with-the-assisted-installer}
 
@@ -1215,7 +1215,7 @@ You can install single-node OpenShift in an LPAR on IBM Z and IBM LinuxONE.
     - For the `coreos.inst.install_dev=` artifact, specify the block device on the system to install to. For installations on DASD-type disk use `dasda`, for installations on FCP-type disks use `sda`.
     - For the `coreos.inst.ignition_url=` artifact, specify the location of the `bootstrap.ign` config file. Only HTTP and HTTPS protocols are supported.
     - For the `coreos.live.rootfs_url=` artifact, specify the matching `rootfs` artifact for the `kernel`and `initramfs` you are booting. Only HTTP and HTTPS protocols are supported.
-    - For the `ip=` parameter, assign the IP address manually as described in "Installing a cluster in an LPAR on IBM Z(R) and IBM(R) LinuxONE".
+    - For the `ip=` parameter, assign the IP address manually as described in "Installing a cluster in an LPAR on IBM Z® and IBM® LinuxONE".
     - For installations on DASD-type disks, use `rd.dasd=` to specify the DASD where RHCOS is to be installed. Omit this entry for FCP-type disks.
     - For installations on FCP-type disks, use `rd.zfcp=<adapter>,<wwpn>,<lun>` to specify the FCP disk where RHCOS is to be installed. Omit this entry for DASD-type disks.
       You can adjust further parameters if required.
@@ -1246,34 +1246,34 @@ You can install single-node OpenShift in an LPAR on IBM Z and IBM LinuxONE.
 
 You can install a single-node OpenShift cluster with IBM Power by performing a user-provisioned installation.
 
-Installing a single-node cluster on IBM Power(R) requires user-provisioned installation using the "Installing a cluster with IBM Power(R)" procedure.
+Installing a single-node cluster on IBM Power® requires user-provisioned installation using the "Installing a cluster with IBM Power®" procedure.
 
 :::note
 
-Installing a single-node cluster on IBM Power(R) simplifies installation for development and test environments and requires less resource requirements at entry level.
+Installing a single-node cluster on IBM Power® simplifies installation for development and test environments and requires less resource requirements at entry level.
 
 :::
 
-You must meet the following hardware requirements when installing a single-node cluster on IBM Z(R) and IBM(R) LinuxONE:
+You must meet the following hardware requirements when installing a single-node cluster on IBM Z® and IBM® LinuxONE:
 
 - The equivalent of two Integrated Facilities for Linux (IFL), which are SMT2 enabled, for each cluster.
 - At least one network connection to connect to the `LoadBalancer` service and to serve data for traffic outside of the cluster.
 
 :::note
 
-You can use dedicated or shared IFLs to assign sufficient compute resources. Resource sharing is one of the key strengths of IBM Power(R). However, you must adjust capacity correctly on each hypervisor layer and ensure sufficient resources for every OpenShift Container Platform cluster.
+You can use dedicated or shared IFLs to assign sufficient compute resources. Resource sharing is one of the key strengths of IBM Power®. However, you must adjust capacity correctly on each hypervisor layer and ensure sufficient resources for every OpenShift Container Platform cluster.
 
 :::
 
 **Additional resources**
 
-- [Installing a cluster on IBM Power(R)](/docs/installing/installing_ibm_power/installing-ibm-power#installing-ibm-power)
+- [Installing a cluster on IBM Power®](/docs/installing/installing_ibm_power/installing-ibm-power#installing-ibm-power)
 
 ### Setting up bastion for single-node OpenShift with IBM Power {#setting-up-bastion-for-sno_install-sno-installing-sno-with-the-assisted-installer}
 
-Before installing single-node OpenShift on IBM Power(R), you must set up bastion.
+Before installing single-node OpenShift on IBM Power®, you must set up bastion.
 
-Setting up a bastion server for single-node OpenShift on IBM Power(R) requires the configuration of the following services:
+Setting up a bastion server for single-node OpenShift on IBM Power® requires the configuration of the following services:
 
 - PXE is used for the single-node OpenShift cluster installation. PXE requires the following services to be configured and run:
   - DNS to define api, api-int, and \*.apps

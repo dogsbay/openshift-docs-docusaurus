@@ -34,7 +34,7 @@ The following API endpoints are available:
 - `/apis/image.openshift.io/v1/namespaces/{namespace}/imagestreams/{name}/secrets`
   - `GET`: read secrets of the specified ImageStream
 
-### /apis/image.openshift.io/v1/namespaces/&#123;namespace&#125;/imagestreams/&#123;name&#125;/secrets {#_apisimageopenshiftiov1namespaces_namespace_imagestreams_name_secrets}
+### /apis/image.openshift.io/v1/namespaces/&#123;namespace&#125;/imagestreams/&#123;name&#125;/secrets {#_apisimage_openshift_iov1namespacesnamespaceimagestreamsnamesecrets}
 
 **Global path parameters**
 

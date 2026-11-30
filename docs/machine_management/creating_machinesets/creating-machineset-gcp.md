@@ -406,7 +406,7 @@ Confidential VMs are currently not supported on 64-bit ARM architectures. If you
 
 - On the Google Cloud console, review the details for a machine deployed by the machine set and verify that the Confidential VM options match the values that you configured.
 
-## Machine sets that deploy machines as Spot VMs {#_machine_sets_that_deploy_machines_as_spot_vms}
+## Machine sets that deploy machines as Spot VMs {#_machine_sets_that_deploy_machines_as_spot_vms_2}
 
 You can save on costs by creating a compute machine set running on Google Cloud that deploys machines as non-guaranteed Spot VMs. Spot VMs use excess Compute Engine capacity and are less expensive than normal instances. You can use Spot VMs for workloads that can tolerate interruptions, such as batch or stateless, horizontally scalable workloads.
 
@@ -425,7 +425,7 @@ Interruptions can occur when using Spot VMs for the following reasons:
 
 When Google Cloud terminates an instance, a termination handler running on the Spot VM node deletes the machine resource. To satisfy the compute machine set `replicas` quantity, the compute machine set creates a machine that requests a Spot VM.
 
-### Creating Spot VMs by using compute machine sets {#_creating_spot_vms_by_using_compute_machine_sets}
+### Creating Spot VMs by using compute machine sets {#_creating_spot_vms_by_using_compute_machine_sets_2}
 
 You can save on costs by creating a compute machine set that deploys machines as non-guaranteed instances. To launch a Spot VM on Google Cloud, you add `provisioningModel: "Spot"` to your compute machine set YAML file.
 

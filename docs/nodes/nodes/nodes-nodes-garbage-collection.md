@@ -218,7 +218,7 @@ Container garbage collection removes terminated containers. Image garbage collec
    <dd>Specifies the minimum age for an unused image before the image is removed by garbage collection.</dd>
    <dt><code>spec.kubeletConfig.imageGCHighThresholdPercent</code></dt>
    <dd>Specifies the percent of disk usage, expressed as an integer, that triggers image garbage collection. This value must be greater than the <code>imageGCLowThresholdPercent</code> value.</dd>
-   <dt><code>spec.kubeletConfig.imageGCHighThresholdPercent</code></dt>
+   <dt><code>spec.kubeletConfig.imageGCLowThresholdPercent</code></dt>
    <dd>Specifies the percent of disk usage, expressed as an integer, to which image garbage collection attempts to free. This value must be less than the <code>imageGCHighThresholdPercent</code> value.</dd>
    </dl>
 2. Run the following command to create the CR:

@@ -49,7 +49,7 @@ Required
 | `serviceAccount` | `object` | serviceAccount specifies a ServiceAccount used to perform all interactions with the cluster that are required to manage the extension. The ServiceAccount must be configured with the necessary permissions to perform these interactions. The ServiceAccount must exist in the namespace referenced in the spec. The serviceAccount field is required. |
 | `source` | `object` | source is required and selects the installation source of content for this ClusterExtension. Set the sourceType field to perform the selection.<br>Catalog is currently the only implemented sourceType. Setting sourceType to "Catalog" requires the catalog field to also be defined.<br>Below is a minimal example of a source definition (in yaml):<br>source:   sourceType: Catalog   catalog:     packageName: example-package |
 
-### .spec.config {#_specconfig}
+### .spec.config {#_spec_config}
 
 Description
 : config is optional and specifies bundle-specific configuration. Configuration is bundle-specific and a bundle may provide a configuration schema. When not specified, the default configuration of the resolved bundle is used.
@@ -69,7 +69,7 @@ Required
 | `configType` | `string` | configType is required and specifies the type of configuration source.<br>The only allowed value is "Inline".<br>When set to "Inline", the cluster extension configuration is defined inline within the ClusterExtension resource. |
 | `inline` | &#96;&#96; | inline contains JSON or YAML values specified directly in the ClusterExtension.<br>It is used to specify arbitrary configuration values for the ClusterExtension. It must be set if configType is 'Inline' and must be a valid JSON/YAML object containing at least one property. The configuration values are validated at runtime against a JSON schema provided by the bundle. |
 
-### .spec.install {#_specinstall}
+### .spec.install {#_spec_install}
 
 Description
 : install is optional and configures installation options for the ClusterExtension, such as the pre-flight check configuration.
@@ -83,7 +83,7 @@ Type
 | --- | --- | --- |
 | `preflight` | `object` | preflight is optional and configures the checks that run before installation or upgrade of the content for the package specified in the packageName field.<br>When specified, it replaces the default preflight configuration for install/upgrade actions. When not specified, the default configuration is used. |
 
-### .spec.install.preflight {#_specinstallpreflight}
+### .spec.install.preflight {#_spec_install_preflight}
 
 Description
 : preflight is optional and configures the checks that run before installation or upgrade of the content for the package specified in the packageName field.
@@ -102,7 +102,7 @@ Required
 | --- | --- | --- |
 | `crdUpgradeSafety` | `object` | crdUpgradeSafety configures the CRD Upgrade Safety pre-flight checks that run before upgrades of installed content.<br>The CRD Upgrade Safety pre-flight check safeguards from unintended consequences of upgrading a CRD, such as data loss. |
 
-### .spec.install.preflight.crdUpgradeSafety {#_specinstallpreflightcrdupgradesafety}
+### .spec.install.preflight.crdUpgradeSafety {#_spec_install_preflight_crdupgradesafety}
 
 Description
 : crdUpgradeSafety configures the CRD Upgrade Safety pre-flight checks that run before upgrades of installed content.
@@ -121,7 +121,7 @@ Required
 | --- | --- | --- |
 | `enforcement` | `string` | enforcement is required and configures the state of the CRD Upgrade Safety pre-flight check.<br>Allowed values are "None" or "Strict". The default value is "Strict".<br>When set to "None", the CRD Upgrade Safety pre-flight check is skipped during an upgrade operation. Use this option with caution as unintended consequences such as data loss can occur.<br>When set to "Strict", the CRD Upgrade Safety pre-flight check runs during an upgrade operation. |
 
-### .spec.serviceAccount {#_specserviceaccount}
+### .spec.serviceAccount {#_spec_serviceaccount}
 
 Description
 : serviceAccount specifies a ServiceAccount used to perform all interactions with the cluster that are required to manage the extension. The ServiceAccount must be configured with the necessary permissions to perform these interactions. The ServiceAccount must exist in the namespace referenced in the spec. The serviceAccount field is required.
@@ -138,7 +138,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is a required, immutable reference to the name of the ServiceAccount used for installation and management of the content for the package specified in the packageName field.<br>This ServiceAccount must exist in the installNamespace.<br>The name field follows the DNS subdomain standard as defined in \[RFC 1123\]. It must contain only lowercase alphanumeric characters, hyphens (-) or periods (.), start and end with an alphanumeric character, and be no longer than 253 characters.<br>Some examples of valid values are:   - some-serviceaccount   - 123-serviceaccount   - 1-serviceaccount-2   - someserviceaccount   - some.serviceaccount<br>Some examples of invalid values are:   - -some-serviceaccount   - some-serviceaccount-<br>\[RFC 1123\]: https://tools.ietf.org/html/rfc1123 |
 
-### .spec.source {#_specsource}
+### .spec.source {#_spec_source}
 
 Description
 : source is required and selects the installation source of content for this ClusterExtension. Set the sourceType field to perform the selection.
@@ -162,7 +162,7 @@ Required
 | `catalog` | `object` | catalog configures how information is sourced from a catalog. It is required when sourceType is "Catalog", and forbidden otherwise. |
 | `sourceType` | `string` | sourceType is required and specifies the type of install source.<br>The only allowed value is "Catalog".<br>When set to "Catalog", information for determining the appropriate bundle of content to install is fetched from ClusterCatalog resources on the cluster. When using the Catalog sourceType, the catalog field must also be set. |
 
-### .spec.source.catalog {#_specsourcecatalog}
+### .spec.source.catalog {#_spec_source_catalog}
 
 Description
 : catalog configures how information is sourced from a catalog. It is required when sourceType is "Catalog", and forbidden otherwise.
@@ -183,7 +183,7 @@ Required
 | `upgradeConstraintPolicy` | `string` | upgradeConstraintPolicy is optional and controls whether the upgrade paths defined in the catalog are enforced for the package referenced in the packageName field.<br>Allowed values are "CatalogProvided", "SelfCertified", or omitted.<br>When set to "CatalogProvided", automatic upgrades only occur when upgrade constraints specified by the package author are met.<br>When set to "SelfCertified", the upgrade constraints specified by the package author are ignored. This allows upgrades and downgrades to any version of the package. This is considered a dangerous operation as it can lead to unknown and potentially disastrous outcomes, such as data loss. Use this option only if you have independently verified the changes.<br>When omitted, the default value is "CatalogProvided". |
 | `version` | `string` | version is an optional semver constraint (a specific version or range of versions). When unspecified, the latest version available is installed.<br>Acceptable version ranges are no longer than 64 characters. Version ranges are composed of comma- or space-delimited values and one or more comparison operators, known as comparison strings. You can add additional comparison strings using the OR operator (\|\|).<br># Range Comparisons<br>To specify a version range, you can use a comparison string like ">=3.0, &lt;3.6". When specifying a range, automatic updates will occur within that range. The example comparison string means "install any version greater than or equal to 3.0.0 but less than 3.6.0.". It also states intent that if any upgrades are available within the version range after initial installation, those upgrades should be automatically performed.<br># Pinned Versions<br>To specify an exact version to install you can use a version range that "pins" to a specific version. When pinning to a specific version, no automatic updates will occur. An example of a pinned version range is "0.6.0", which means "only install version 0.6.0 and never upgrade from this version".<br># Basic Comparison Operators<br>The basic comparison operators and their meanings are:   - "=", equal (not aliased to an operator)   - "!=", not equal   - "&lt;", less than   - ">", greater than   - ">=", greater than OR equal to   - "&lt;=", less than OR equal to<br># Wildcard Comparisons<br>You can use the "x", "X", and "*" characters as wildcard characters in all comparison operations. Some examples of using the wildcard characters:   - "1.2.x", "1.2.X", and "1.2.*" is equivalent to ">=1.2.0, < 1.3.0"   - ">= 1.2.x", ">= 1.2.X", and ">= 1.2.*" is equivalent to ">= 1.2.0"   - "&lt;= 2.x", "&lt;= 2.X", and "&lt;= 2.*" is equivalent to "< 3"   - "x", "X", and "\*" is equivalent to ">= 0.0.0"<br># Patch Release Comparisons<br>When you want to specify a minor version up to the next major version you can use the "~" character to perform patch comparisons. Some examples:   - "~1.2.3" is equivalent to ">=1.2.3, &lt;1.3.0"   - "~1" and "~1.x" is equivalent to ">=1, &lt;2"   - "~2.3" is equivalent to ">=2.3, &lt;2.4"   - "~1.2.x" is equivalent to ">=1.2.0, &lt;1.3.0"<br># Major Release Comparisons<br>You can use the "^" character to make major release comparisons after a stable 1.0.0 version is published. If there is no stable version published, // minor versions define the stability level. Some examples:   - "^1.2.3" is equivalent to ">=1.2.3, &lt;2.0.0"   - "^1.2.x" is equivalent to ">=1.2.0, &lt;2.0.0"   - "^2.3" is equivalent to ">=2.3, &lt;3"   - "^2.x" is equivalent to ">=2.0.0, &lt;3"   - "^0.2.3" is equivalent to ">=0.2.3, &lt;0.3.0"   - "^0.2" is equivalent to ">=0.2.0, &lt;0.3.0"   - "^0.0.3" is equvalent to ">=0.0.3, &lt;0.0.4"   - "^0.0" is equivalent to ">=0.0.0, &lt;0.1.0"   - "^0" is equivalent to ">=0.0.0, &lt;1.0.0"<br># OR Comparisons You can use the "\|\|" character to represent an OR operation in the version range. Some examples:   - ">=1.2.3, &lt;2.0.0 \|\| >3.0.0"   - "^0 \|\| ^3 \|\| ^5"<br>For more information on semver, please see https://semver.org/ |
 
-### .spec.source.catalog.selector {#_specsourcecatalogselector}
+### .spec.source.catalog.selector {#_spec_source_catalog_selector}
 
 Description
 : selector is optional and filters the set of ClusterCatalogs used in the bundle selection process.
@@ -201,7 +201,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of &#123;key,value&#125; pairs. A single &#123;key,value&#125; in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.source.catalog.selector.matchExpressions {#_specsourcecatalogselectormatchexpressions}
+### .spec.source.catalog.selector.matchExpressions {#_spec_source_catalog_selector_matchexpressions}
 
 Description
 : matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -211,7 +211,7 @@ Type
   `array`
   ```
 
-### .spec.source.catalog.selector.matchExpressions\[\] {#_specsourcecatalogselectormatchexpressions}
+### .spec.source.catalog.selector.matchExpressions\[\] {#_spec_source_catalog_selector_matchexpressions_2}
 
 Description
 : A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values.
@@ -249,7 +249,7 @@ Type
 | `conditions[]` | `object` | Condition contains details for one aspect of the current state of this API Resource. |
 | `install` | `object` | install is a representation of the current installation status for this ClusterExtension. |
 
-### .status.activeRevisions {#_statusactiverevisions}
+### .status.activeRevisions {#_status_activerevisions}
 
 Description
 : activeRevisions holds a list of currently active (non-archived) ClusterObjectSets, including both installed and rolling out revisions.
@@ -259,7 +259,7 @@ Type
   `array`
   ```
 
-### .status.activeRevisions\[\] {#_statusactiverevisions}
+### .status.activeRevisions\[\] {#_status_activerevisions_2}
 
 Description
 : RevisionStatus defines the observed state of a ClusterObjectSet.
@@ -278,7 +278,7 @@ Required
 | `conditions[]` | `object` | Condition contains details for one aspect of the current state of this API Resource. |
 | `name` | `string` | name of the ClusterObjectSet resource |
 
-### .status.activeRevisions\[\].conditions {#_statusactiverevisionsconditions}
+### .status.activeRevisions\[\].conditions {#_status_activerevisions_conditions}
 
 Description
 : conditions optionally expose Progressing and Available condition of the revision, in case when it is not yet marked as successfully installed (condition Succeeded is not set to True). Given that a ClusterExtension should remain available during upgrades, an observer may use these conditions to get more insights about reasons for its current state.
@@ -288,7 +288,7 @@ Type
   `array`
   ```
 
-### .status.activeRevisions\[\].conditions\[\] {#_statusactiverevisionsconditions}
+### .status.activeRevisions\[\].conditions\[\] {#_status_activerevisions_conditions_2}
 
 Description
 : Condition contains details for one aspect of the current state of this API Resource.
@@ -314,7 +314,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions represents the current state of the ClusterExtension.
@@ -342,7 +342,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : Condition contains details for one aspect of the current state of this API Resource.
@@ -368,7 +368,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.install {#_statusinstall}
+### .status.install {#_status_install}
 
 Description
 : install is a representation of the current installation status for this ClusterExtension.
@@ -385,7 +385,7 @@ Required
 | --- | --- | --- |
 | `bundle` | `object` | bundle is required and represents the identifying attributes of a bundle.<br>A "bundle" is a versioned set of content that represents the resources that need to be applied to a cluster to install a package. |
 
-### .status.install.bundle {#_statusinstallbundle}
+### .status.install.bundle {#_status_install_bundle}
 
 Description
 : bundle is required and represents the identifying attributes of a bundle.
@@ -424,7 +424,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified ClusterExtension
   - `PUT`: replace status of the specified ClusterExtension
 
-### /apis/olm.operatorframework.io/v1/clusterextensions {#_apisolmoperatorframeworkiov1clusterextensions}
+### /apis/olm.operatorframework.io/v1/clusterextensions {#_apisolm_operatorframework_iov1clusterextensions}
 
 HTTP method
 : ```
@@ -492,7 +492,7 @@ Description
 | 202 - Accepted | [`ClusterExtension`](/docs/rest_api/operatorhub_apis/clusterextension-olm-operatorframework-io-v1#clusterextension-olm-operatorframework-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/olm.operatorframework.io/v1/clusterextensions/&#123;name&#125; {#_apisolmoperatorframeworkiov1clusterextensions_name}
+### /apis/olm.operatorframework.io/v1/clusterextensions/&#123;name&#125; {#_apisolm_operatorframework_iov1clusterextensionsname}
 
 **Global path parameters**
 
@@ -596,7 +596,7 @@ Description
 | 201 - Created | [`ClusterExtension`](/docs/rest_api/operatorhub_apis/clusterextension-olm-operatorframework-io-v1#clusterextension-olm-operatorframework-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/olm.operatorframework.io/v1/clusterextensions/&#123;name&#125;/status {#_apisolmoperatorframeworkiov1clusterextensions_name_status}
+### /apis/olm.operatorframework.io/v1/clusterextensions/&#123;name&#125;/status {#_apisolm_operatorframework_iov1clusterextensionsnamestatus}
 
 **Global path parameters**
 

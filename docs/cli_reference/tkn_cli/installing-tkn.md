@@ -37,8 +37,8 @@ For Linux distributions, you can download the CLI as a `tar.gz` archive.
 
 1. Download the relevant CLI tool.
    - [Linux (x86_64, amd64)](https://mirror.openshift.com/pub/openshift-v4/clients/pipelines/1.18.0/tkn-linux-amd64.tar.gz)
-   - [Linux on IBM Z(R) and IBM(R) LinuxONE (s390x)](https://mirror.openshift.com/pub/openshift-v4/clients/pipelines/1.18.0/tkn-linux-s390x.tar.gz)
-   - [Linux on IBM Power(R) (ppc64le)](https://mirror.openshift.com/pub/openshift-v4/clients/pipelines/1.18.0/tkn-linux-ppc64le.tar.gz)
+   - [Linux on IBM Z® and IBM® LinuxONE (s390x)](https://mirror.openshift.com/pub/openshift-v4/clients/pipelines/1.18.0/tkn-linux-s390x.tar.gz)
+   - [Linux on IBM Power® (ppc64le)](https://mirror.openshift.com/pub/openshift-v4/clients/pipelines/1.18.0/tkn-linux-ppc64le.tar.gz)
    - [Linux on ARM (aarch64, arm64)](https://mirror.openshift.com/pub/openshift-v4/clients/pipelines/1.18.0/tkn-linux-arm64.tar.gz)
 2. Unpack the archive:
    ```terminal
@@ -82,11 +82,11 @@ For Red Hat Enterprise Linux (RHEL) version 8, you can install the Red Hat Ope
      ```terminal
      # subscription-manager repos --enable="pipelines-1.18-for-rhel-8-x86_64-rpms"
      ```
-   - Linux on IBM Z(R) and IBM(R) LinuxONE (s390x)
+   - Linux on IBM Z® and IBM® LinuxONE (s390x)
      ```terminal
      # subscription-manager repos --enable="pipelines-1.18-for-rhel-8-s390x-rpms"
      ```
-   - Linux on IBM Power(R) (ppc64le)
+   - Linux on IBM Power® (ppc64le)
      ```terminal
      # subscription-manager repos --enable="pipelines-1.18-for-rhel-8-ppc64le-rpms"
      ```

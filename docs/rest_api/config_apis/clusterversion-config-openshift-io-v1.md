@@ -53,7 +53,7 @@ Required
 | `overrides[]` | `object` | ComponentOverride allows overriding cluster version operator’s behavior for a component. |
 | `upstream` | `string` | upstream may be used to specify the preferred update server. By default it will use the appropriate update server for the cluster and region. |
 
-### .spec.capabilities {#_speccapabilities}
+### .spec.capabilities {#_spec_capabilities}
 
 Description
 : capabilities configures the installation of optional, core cluster components.  A null value here is identical to an empty object; see the child properties for default semantics.
@@ -68,7 +68,7 @@ Type
 | `additionalEnabledCapabilities` | `array (string)` | additionalEnabledCapabilities extends the set of managed capabilities beyond the baseline defined in baselineCapabilitySet.  The default is an empty set. |
 | `baselineCapabilitySet` | `string` | baselineCapabilitySet selects an initial set of optional capabilities to enable, which can be extended via additionalEnabledCapabilities.  If unset, the cluster will choose a default, and the default may change over time. The current default is vCurrent. |
 
-### .spec.desiredUpdate {#_specdesiredupdate}
+### .spec.desiredUpdate {#_spec_desiredupdate}
 
 Description
 : desiredUpdate is an optional field that indicates the desired value of the cluster version. Setting this value will trigger an upgrade (if the current version does not match the desired version). The set of recommended update values is listed as part of available updates in status, and setting values outside that range may cause the upgrade to fail.
@@ -98,7 +98,7 @@ Type
 | `image` | `string` | image is a container image location that contains the update. image should be used when the desired version does not exist in availableUpdates or history. When image is set, architecture cannot be specified. If both version and image are set, the version extracted from the referenced image must match the specified version. |
 | `version` | `string` | version is a semantic version identifying the update version. version is required if architecture is specified. If both version and image are set, the version extracted from the referenced image must match the specified version. |
 
-### .spec.overrides {#_specoverrides}
+### .spec.overrides {#_spec_overrides}
 
 Description
 : overrides is list of overides for components that are managed by cluster version operator. Marking a component unmanaged will prevent the operator from creating or updating the object.
@@ -108,7 +108,7 @@ Type
   `array`
   ```
 
-### .spec.overrides\[\] {#_specoverrides}
+### .spec.overrides\[\] {#_spec_overrides_2}
 
 Description
 : ComponentOverride allows overriding cluster version operator’s behavior for a component.
@@ -162,7 +162,7 @@ Required
 | `observedGeneration` | `integer` | observedGeneration reports which version of the spec is being synced. If this value is not equal to metadata.generation, then the desired and conditions fields may represent a previous version. |
 | `versionHash` | `string` | versionHash is a fingerprint of the content that the cluster will be updated with. It is used by the operator to avoid unnecessary work and is for internal use only. |
 
-### .status.capabilities {#_statuscapabilities}
+### .status.capabilities {#_status_capabilities}
 
 Description
 : capabilities describes the state of optional, core cluster components.
@@ -177,7 +177,7 @@ Type
 | `enabledCapabilities` | `array (string)` | enabledCapabilities lists all the capabilities that are currently managed. |
 | `knownCapabilities` | `array (string)` | knownCapabilities lists all the capabilities known to the current cluster. |
 
-### .status.conditionalUpdates {#_statusconditionalupdates}
+### .status.conditionalUpdates {#_status_conditionalupdates}
 
 Description
 : conditionalUpdates contains the list of updates that may be recommended for this cluster if it meets specific required conditions. Consumers interested in the set of updates that are actually recommended for this cluster should use availableUpdates. This list may be empty if no updates are recommended, if the update service is unavailable, or if an empty or invalid channel has been specified.
@@ -187,7 +187,7 @@ Type
   `array`
   ```
 
-### .status.conditionalUpdates\[\] {#_statusconditionalupdates}
+### .status.conditionalUpdates\[\] {#_status_conditionalupdates_2}
 
 Description
 : ConditionalUpdate represents an update which is recommended to some clusters on the version the current cluster is reconciling, but which may not be recommended for the current cluster.
@@ -209,7 +209,7 @@ Required
 | `risks` | `array` | risks represents the range of issues associated with updating to the target release. The cluster-version operator will evaluate all entries, and only recommend the update if there is at least one entry and all entries recommend the update. |
 | `risks[]` | `object` | ConditionalUpdateRisk represents a reason and cluster-state for not recommending a conditional update. |
 
-### .status.conditionalUpdates\[\].conditions {#_statusconditionalupdatesconditions}
+### .status.conditionalUpdates\[\].conditions {#_status_conditionalupdates_conditions}
 
 Description
 : conditions represents the observations of the conditional update’s current status. Known types are:
@@ -221,7 +221,7 @@ Type
   `array`
   ```
 
-### .status.conditionalUpdates\[\].conditions\[\] {#_statusconditionalupdatesconditions}
+### .status.conditionalUpdates\[\].conditions\[\] {#_status_conditionalupdates_conditions_2}
 
 Description
 : Condition contains details for one aspect of the current state of this API Resource.
@@ -247,7 +247,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.conditionalUpdates\[\].release {#_statusconditionalupdatesrelease}
+### .status.conditionalUpdates\[\].release {#_status_conditionalupdates_release}
 
 Description
 : release is the target of the update.
@@ -269,7 +269,7 @@ Required
 | `url` | `string` | url contains information about this release. This URL is set by the 'url' metadata property on a release or the metadata returned by the update API and should be displayed as a link in user interfaces. The URL field may not be set for test or nightly releases. |
 | `version` | `string` | version is a semantic version identifying the update version. When this field is part of spec, version is optional if image is specified. |
 
-### .status.conditionalUpdates\[\].risks {#_statusconditionalupdatesrisks}
+### .status.conditionalUpdates\[\].risks {#_status_conditionalupdates_risks}
 
 Description
 : risks represents the range of issues associated with updating to the target release. The cluster-version operator will evaluate all entries, and only recommend the update if there is at least one entry and all entries recommend the update.
@@ -279,7 +279,7 @@ Type
   `array`
   ```
 
-### .status.conditionalUpdates\[\].risks\[\] {#_statusconditionalupdatesrisks}
+### .status.conditionalUpdates\[\].risks\[\] {#_status_conditionalupdates_risks_2}
 
 Description
 : ConditionalUpdateRisk represents a reason and cluster-state for not recommending a conditional update.
@@ -303,7 +303,7 @@ Required
 | `name` | `string` | name is the CamelCase reason for not recommending a conditional update, in the event that matchingRules match the cluster state. |
 | `url` | `string` | url contains information about this risk. |
 
-### .status.conditionalUpdates\[\].risks\[\].matchingRules {#_statusconditionalupdatesrisksmatchingrules}
+### .status.conditionalUpdates\[\].risks\[\].matchingRules {#_status_conditionalupdates_risks_matchingrules}
 
 Description
 : matchingRules is a slice of conditions for deciding which clusters match the risk and which do not. The slice is ordered by decreasing precedence. The cluster-version operator will walk the slice in order, and stop after the first it can successfully evaluate. If no condition can be successfully evaluated, the update will not be recommended.
@@ -313,7 +313,7 @@ Type
   `array`
   ```
 
-### .status.conditionalUpdates\[\].risks\[\].matchingRules\[\] {#_statusconditionalupdatesrisksmatchingrules}
+### .status.conditionalUpdates\[\].risks\[\].matchingRules\[\] {#_status_conditionalupdates_risks_matchingrules_2}
 
 Description
 : ClusterCondition is a union of typed cluster conditions.  The 'type' property determines which of the type-specific properties are relevant. When evaluated on a cluster, the condition may match, not match, or fail to evaluate.
@@ -331,7 +331,7 @@ Required
 | `promql` | `object` | promql represents a cluster condition based on PromQL. |
 | `type` | `string` | type represents the cluster-condition type. This defines the members and semantics of any additional properties. |
 
-### .status.conditionalUpdates\[\].risks\[\].matchingRules\[\].promql {#_statusconditionalupdatesrisksmatchingrulespromql}
+### .status.conditionalUpdates\[\].risks\[\].matchingRules\[\].promql {#_status_conditionalupdates_risks_matchingrules_promql}
 
 Description
 : promql represents a cluster condition based on PromQL.
@@ -348,7 +348,7 @@ Required
 | --- | --- | --- |
 | `promql` | `string` | promql is a PromQL query classifying clusters. This query query should return a 1 in the match case and a 0 in the does-not-match case. Queries which return no time series, or which return values besides 0 or 1, are evaluation failures. |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions provides information about the cluster version. The condition "Available" is set to true if the desiredUpdate has been reached. The condition "Progressing" is set to true if an update is being applied. The condition "Degraded" is set to true if an update is currently blocked by a temporary or permanent error. Conditions are only valid for the current desiredUpdate when metadata.generation is equal to status.generation.
@@ -358,7 +358,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : ClusterOperatorStatusCondition represents the state of the operator’s managed and monitored components.
@@ -381,7 +381,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type specifies the aspect reported by this condition. |
 
-### .status.desired {#_statusdesired}
+### .status.desired {#_status_desired}
 
 Description
 : desired is the version that the cluster is reconciling towards. If the cluster is not yet fully initialized desired will be set with the information available, which may be an image or a tag.
@@ -403,7 +403,7 @@ Required
 | `url` | `string` | url contains information about this release. This URL is set by the 'url' metadata property on a release or the metadata returned by the update API and should be displayed as a link in user interfaces. The URL field may not be set for test or nightly releases. |
 | `version` | `string` | version is a semantic version identifying the update version. When this field is part of spec, version is optional if image is specified. |
 
-### .status.history {#_statushistory}
+### .status.history {#_status_history}
 
 Description
 : history contains a list of the most recent versions applied to the cluster. This value may be empty during cluster startup, and then will be updated when a new update is being applied. The newest update is first in the list and it is ordered by recency. Updates in the history have state Completed if the rollout completed - if an update was failing or halfway applied the state will be Partial. Only a limited amount of update history is preserved.
@@ -413,7 +413,7 @@ Type
   `array`
   ```
 
-### .status.history\[\] {#_statushistory}
+### .status.history\[\] {#_status_history_2}
 
 Description
 : UpdateHistory is a single attempted update to the cluster.
@@ -457,7 +457,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified ClusterVersion
   - `PUT`: replace status of the specified ClusterVersion
 
-### /apis/config.openshift.io/v1/clusterversions {#_apisconfigopenshiftiov1clusterversions}
+### /apis/config.openshift.io/v1/clusterversions {#_apisconfig_openshift_iov1clusterversions}
 
 HTTP method
 : ```
@@ -525,7 +525,7 @@ Description
 | 202 - Accepted | [`ClusterVersion`](/docs/rest_api/config_apis/clusterversion-config-openshift-io-v1#clusterversion-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/clusterversions/&#123;name&#125; {#_apisconfigopenshiftiov1clusterversions_name}
+### /apis/config.openshift.io/v1/clusterversions/&#123;name&#125; {#_apisconfig_openshift_iov1clusterversionsname}
 
 **Global path parameters**
 
@@ -629,7 +629,7 @@ Description
 | 201 - Created | [`ClusterVersion`](/docs/rest_api/config_apis/clusterversion-config-openshift-io-v1#clusterversion-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/clusterversions/&#123;name&#125;/status {#_apisconfigopenshiftiov1clusterversions_name_status}
+### /apis/config.openshift.io/v1/clusterversions/&#123;name&#125;/status {#_apisconfig_openshift_iov1clusterversionsnamestatus}
 
 **Global path parameters**
 

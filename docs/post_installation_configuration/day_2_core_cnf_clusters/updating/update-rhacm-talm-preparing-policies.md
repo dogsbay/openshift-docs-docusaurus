@@ -234,7 +234,7 @@ where:
 - `<label_selector>`: Specifies a label selector for the target clusters, for example `upgrade-wave=1`.
 - `<canary_cluster_name>`: Specifies the name of the canary cluster to update first. TALM updates the canary cluster first, waits for success, and then proceeds with other clusters.
 
-### Pre-update blocking checks {#_pre-update_blocking_checks}
+### Pre-update blocking checks {#_pre_update_blocking_checks}
 
 To require pre-update checks to pass before the update begins, add `blockingCRs` and `beforeEnable` fields:
 
@@ -256,7 +256,7 @@ where:
 - `<blocking_cr_name>`: Specifies the name of the blocking custom resource, for example `etcd-backup`.
 - `<condition_type>`: Specifies the condition that must be met before the update can proceed, for example `BackupComplete`.
 
-### Post-update label management {#_post-update_label_management}
+### Post-update label management {#_post_update_label_management}
 
 To update cluster labels after the update completes, add an `afterCompletion` field:
 
@@ -271,7 +271,7 @@ To update cluster labels after the update completes, add an `afterCompletion` fi
 
 where `<target_version>` is the target version, for example `4.20`.
 
-### Chained ClusterGroupUpgrade CRs for EUS-to-EUS updates {#_chained_clustergroupupgrade_crs_for_eus-to-eus_updates}
+### Chained ClusterGroupUpgrade CRs for EUS-to-EUS updates {#_chained_clustergroupupgrade_crs_for_eus_to_eus_updates}
 
 For Extended Update Support (EUS) to EUS updates, you can create chained `ClusterGroupUpgrade` CRs that use `blockingCRs` and `actions` to orchestrate a multi-step update:
 

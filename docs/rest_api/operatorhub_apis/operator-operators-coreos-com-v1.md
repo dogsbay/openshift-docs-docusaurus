@@ -49,7 +49,7 @@ Type
 | --- | --- | --- |
 | `components` | `object` | Components describes resources that compose the operator. |
 
-### .status.components {#_statuscomponents}
+### .status.components {#_status_components}
 
 Description
 : Components describes resources that compose the operator.
@@ -68,7 +68,7 @@ Required
 | `refs` | `array` | Refs are a set of references to the operator’s component resources, selected with LabelSelector. |
 | `refs[]` | `object` | RichReference is a reference to a resource, enriched with its status conditions. |
 
-### .status.components.labelSelector {#_statuscomponentslabelselector}
+### .status.components.labelSelector {#_status_components_labelselector}
 
 Description
 : LabelSelector is a label query over a set of resources used to select the operator’s components
@@ -84,7 +84,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of &#123;key,value&#125; pairs. A single &#123;key,value&#125; in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .status.components.labelSelector.matchExpressions {#_statuscomponentslabelselectormatchexpressions}
+### .status.components.labelSelector.matchExpressions {#_status_components_labelselector_matchexpressions}
 
 Description
 : matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -94,7 +94,7 @@ Type
   `array`
   ```
 
-### .status.components.labelSelector.matchExpressions\[\] {#_statuscomponentslabelselectormatchexpressions}
+### .status.components.labelSelector.matchExpressions\[\] {#_status_components_labelselector_matchexpressions_2}
 
 Description
 : A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values.
@@ -114,7 +114,7 @@ Required
 | `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .status.components.refs {#_statuscomponentsrefs}
+### .status.components.refs {#_status_components_refs}
 
 Description
 : Refs are a set of references to the operator’s component resources, selected with LabelSelector.
@@ -124,7 +124,7 @@ Type
   `array`
   ```
 
-### .status.components.refs\[\] {#_statuscomponentsrefs}
+### .status.components.refs\[\] {#_status_components_refs_2}
 
 Description
 : RichReference is a reference to a resource, enriched with its status conditions.
@@ -146,7 +146,7 @@ Type
 | `resourceVersion` | `string` | Specific resourceVersion to which this reference is made, if any. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency |
 | `uid` | `string` | UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids |
 
-### .status.components.refs\[\].conditions {#_statuscomponentsrefsconditions}
+### .status.components.refs\[\].conditions {#_status_components_refs_conditions}
 
 Description
 : Conditions represents the latest state of the component.
@@ -156,7 +156,7 @@ Type
   `array`
   ```
 
-### .status.components.refs\[\].conditions\[\] {#_statuscomponentsrefsconditions}
+### .status.components.refs\[\].conditions\[\] {#_status_components_refs_conditions_2}
 
 Description
 : Condition represent the latest available observations of an component’s state.
@@ -197,7 +197,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified Operator
   - `PUT`: replace status of the specified Operator
 
-### /apis/operators.coreos.com/v1/operators {#_apisoperatorscoreoscomv1operators}
+### /apis/operators.coreos.com/v1/operators {#_apisoperators_coreos_comv1operators}
 
 HTTP method
 : ```
@@ -265,7 +265,7 @@ Description
 | 202 - Accepted | [`Operator`](/docs/rest_api/operatorhub_apis/operator-operators-coreos-com-v1#operator-operators-coreos-com-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operators.coreos.com/v1/operators/&#123;name&#125; {#_apisoperatorscoreoscomv1operators_name}
+### /apis/operators.coreos.com/v1/operators/&#123;name&#125; {#_apisoperators_coreos_comv1operatorsname}
 
 **Global path parameters**
 
@@ -369,7 +369,7 @@ Description
 | 201 - Created | [`Operator`](/docs/rest_api/operatorhub_apis/operator-operators-coreos-com-v1#operator-operators-coreos-com-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operators.coreos.com/v1/operators/&#123;name&#125;/status {#_apisoperatorscoreoscomv1operators_name_status}
+### /apis/operators.coreos.com/v1/operators/&#123;name&#125;/status {#_apisoperators_coreos_comv1operatorsnamestatus}
 
 **Global path parameters**
 

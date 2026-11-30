@@ -466,7 +466,7 @@ Machine sets running on Azure Stack Hub do not support non-guaranteed Spot VMs.
 
 You can use the sample YAML file to automate the provisioning of compute or infrastructure nodes within a specific Virtual Private Cloud (VPC).
 
-The sample YAML defines a compute machine set that runs in a specified IBM Cloud(R) zone in a region and creates nodes that are labeled with `node-role.kubernetes.io/infra: ""`.
+The sample YAML defines a compute machine set that runs in a specified IBM Cloud® zone in a region and creates nodes that are labeled with `node-role.kubernetes.io/infra: ""`.
 
 In the sample, `<infrastructure_id>` is the infrastructure ID label that is based on the cluster ID that you set when you provisioned the cluster, and `<infra>` is the node label to add.
 
@@ -543,7 +543,7 @@ where:
 : Specifies the infrastructure ID and zone within your region to place machines on. Be sure that your region supports the zone that you specify.
 
 `<instance_profile>`
-: Specifies the [IBM Cloud(R) instance profile](https://cloud.ibm.com/docs/vpc?topic=vpc-profiles&interface=ui).
+: Specifies the [IBM Cloud® instance profile](https://cloud.ibm.com/docs/vpc?topic=vpc-profiles&interface=ui).
 
 `<region>`
 : Specifies the region to place machines on.

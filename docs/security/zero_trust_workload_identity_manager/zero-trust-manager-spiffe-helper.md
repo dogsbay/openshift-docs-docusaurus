@@ -94,9 +94,9 @@ SPIFFE Helper supports X.509 SPIFFE Verifiable Identity Document (SVID), JSON We
 
 At least one complete set must be specified:
 
-- **X.509 SVID** -- Requires `svid_file_name`, `svid_key_file_name`, and `svid_bundle_file_name`. SPIFFE Helper writes Privacy-Enhanced Mail (PEM) certificate, PEM private key, and PEM trust bundle files under `cert_dir`.
-- **JWT bundle** -- Requires `jwt_bundle_file_name`. SPIFFE Helper writes a JSON bundle file.
-- **JWT SVIDs** -- Requires one or more `jwt_svids` blocks with `jwt_audience`, `jwt_svid_file_name`, and related settings. SPIFFE Helper writes base64-encoded token files.
+- **X.509 SVID** — Requires `svid_file_name`, `svid_key_file_name`, and `svid_bundle_file_name`. SPIFFE Helper writes Privacy-Enhanced Mail (PEM) certificate, PEM private key, and PEM trust bundle files under `cert_dir`.
+- **JWT bundle** — Requires `jwt_bundle_file_name`. SPIFFE Helper writes a JSON bundle file.
+- **JWT SVIDs** — Requires one or more `jwt_svids` blocks with `jwt_audience`, `jwt_svid_file_name`, and related settings. SPIFFE Helper writes base64-encoded token files.
 
 The `cert_dir` directory must exist before SPIFFE Helper starts.
 

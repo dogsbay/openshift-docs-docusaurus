@@ -49,7 +49,7 @@ The following API endpoints are available:
 - `/apis/user.openshift.io/v1/watch/users/{name}`
   - `GET`: watch changes to an object of kind User. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
 
-### /apis/user.openshift.io/v1/users {#_apisuseropenshiftiov1users}
+### /apis/user.openshift.io/v1/users {#_apisuser_openshift_iov1users}
 
 HTTP method
 : ```
@@ -123,7 +123,7 @@ Description
 | 202 - Accepted | [`User`](/docs/rest_api/user_and_group_apis/user-user-openshift-io-v1#user-user-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/user.openshift.io/v1/watch/users {#_apisuseropenshiftiov1watchusers}
+### /apis/user.openshift.io/v1/watch/users {#_apisuser_openshift_iov1watchusers}
 
 HTTP method
 : ```
@@ -142,7 +142,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/user.openshift.io/v1/users/&#123;name&#125; {#_apisuseropenshiftiov1users_name}
+### /apis/user.openshift.io/v1/users/&#123;name&#125; {#_apisuser_openshift_iov1usersname}
 
 **Global path parameters**
 
@@ -247,7 +247,7 @@ Description
 | 201 - Created | [`User`](/docs/rest_api/user_and_group_apis/user-user-openshift-io-v1#user-user-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/user.openshift.io/v1/watch/users/&#123;name&#125; {#_apisuseropenshiftiov1watchusers_name}
+### /apis/user.openshift.io/v1/watch/users/&#123;name&#125; {#_apisuser_openshift_iov1watchusersname}
 
 **Global path parameters**
 

@@ -77,7 +77,7 @@ The following API endpoints are available:
 - `/apis/security.openshift.io/v1/watch/securitycontextconstraints/{name}`
   - `GET`: watch changes to an object of kind SecurityContextConstraints. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
 
-### /apis/security.openshift.io/v1/securitycontextconstraints {#_apissecurityopenshiftiov1securitycontextconstraints}
+### /apis/security.openshift.io/v1/securitycontextconstraints {#_apissecurity_openshift_iov1securitycontextconstraints}
 
 HTTP method
 : ```
@@ -145,7 +145,7 @@ Description
 | 202 - Accepted | [`SecurityContextConstraints`](/docs/rest_api/security_apis/securitycontextconstraints-security-openshift-io-v1#securitycontextconstraints-security-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/security.openshift.io/v1/watch/securitycontextconstraints {#_apissecurityopenshiftiov1watchsecuritycontextconstraints}
+### /apis/security.openshift.io/v1/watch/securitycontextconstraints {#_apissecurity_openshift_iov1watchsecuritycontextconstraints}
 
 HTTP method
 : ```
@@ -164,7 +164,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/security.openshift.io/v1/securitycontextconstraints/&#123;name&#125; {#_apissecurityopenshiftiov1securitycontextconstraints_name}
+### /apis/security.openshift.io/v1/securitycontextconstraints/&#123;name&#125; {#_apissecurity_openshift_iov1securitycontextconstraintsname}
 
 **Global path parameters**
 
@@ -268,7 +268,7 @@ Description
 | 201 - Created | [`SecurityContextConstraints`](/docs/rest_api/security_apis/securitycontextconstraints-security-openshift-io-v1#securitycontextconstraints-security-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/security.openshift.io/v1/watch/securitycontextconstraints/&#123;name&#125; {#_apissecurityopenshiftiov1watchsecuritycontextconstraints_name}
+### /apis/security.openshift.io/v1/watch/securitycontextconstraints/&#123;name&#125; {#_apissecurity_openshift_iov1watchsecuritycontextconstraintsname}
 
 **Global path parameters**
 

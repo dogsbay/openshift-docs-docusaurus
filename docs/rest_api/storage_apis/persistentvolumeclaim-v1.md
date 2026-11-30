@@ -47,7 +47,7 @@ Type
 | `volumeMode` | `string` | volumeMode defines what type of volume is required by the claim. Value of Filesystem is implied when not included in claim spec.<br>Possible enum values:  - `"Block"` means the volume will not be formatted with a filesystem and will remain a raw block device.  - `"Filesystem"` means the volume will be or is formatted with a filesystem. |
 | `volumeName` | `string` | volumeName is the binding reference to the PersistentVolume backing this claim. |
 
-### .spec.dataSource {#_specdatasource}
+### .spec.dataSource {#_spec_datasource}
 
 Description
 : TypedLocalObjectReference contains enough information to let you locate the typed referenced object inside the same namespace.
@@ -67,7 +67,7 @@ Required
 | `kind` | `string` | Kind is the type of resource being referenced |
 | `name` | `string` | Name is the name of resource being referenced |
 
-### .spec.dataSourceRef {#_specdatasourceref}
+### .spec.dataSourceRef {#_spec_datasourceref}
 
 Description
 : TypedObjectReference contains enough information to let you locate the typed referenced object
@@ -88,7 +88,7 @@ Required
 | `name` | `string` | Name is the name of resource being referenced |
 | `namespace` | `string` | Namespace is the namespace of resource being referenced Note that when a namespace is specified, a gateway.networking.k8s.io/ReferenceGrant object is required in the referent namespace to allow that namespace’s owner to accept the reference. See the ReferenceGrant documentation for details. (Alpha) This field requires the CrossNamespaceVolumeDataSource feature gate to be enabled. |
 
-### .spec.resources {#_specresources}
+### .spec.resources {#_spec_resources}
 
 Description
 : VolumeResourceRequirements describes the storage resource requirements for a volume.
@@ -125,7 +125,7 @@ Type
 | `modifyVolumeStatus` | `object` | ModifyVolumeStatus represents the status object of ControllerModifyVolume operation |
 | `phase` | `string` | phase represents the current phase of PersistentVolumeClaim.<br>Possible enum values:  - `"Bound"` used for PersistentVolumeClaims that are bound  - `"Lost"` used for PersistentVolumeClaims that lost their underlying PersistentVolume. The claim was bound to a PersistentVolume and this volume does not exist any longer and all data on it was lost.  - `"Pending"` used for PersistentVolumeClaims that are not yet bound |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions is the current Condition of persistent volume claim. If underlying persistent volume is being resized then the Condition will be set to 'Resizing'.
@@ -135,7 +135,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : PersistentVolumeClaimCondition contains details about state of pvc
@@ -158,7 +158,7 @@ Required
 | `status` | `string` | Status is the status of the condition. Can be True, False, Unknown. More info: https://kubernetes.io/docs/reference/kubernetes-api/config-and-storage-resources/persistent-volume-claim-v1/#:~:text=state%20of%20pvc-,conditions.status,-(string)%2C%20required |
 | `type` | `string` | Type is the type of the condition. More info: https://kubernetes.io/docs/reference/kubernetes-api/config-and-storage-resources/persistent-volume-claim-v1/#:~:text=set%20to%20%27ResizeStarted%27.-,PersistentVolumeClaimCondition,-contains%20details%20about |
 
-### .status.modifyVolumeStatus {#_statusmodifyvolumestatus}
+### .status.modifyVolumeStatus {#_status_modifyvolumestatus}
 
 Description
 : ModifyVolumeStatus represents the status object of ControllerModifyVolume operation
@@ -240,7 +240,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/&#123;namespace&#125;/persistentvolumeclaims {#_apiv1namespaces_namespace_persistentvolumeclaims}
+### /api/v1/namespaces/&#123;namespace&#125;/persistentvolumeclaims {#_apiv1namespacesnamespacepersistentvolumeclaims}
 
 HTTP method
 : ```
@@ -314,7 +314,7 @@ Description
 | 202 - Accepted | [`PersistentVolumeClaim`](/docs/rest_api/storage_apis/persistentvolumeclaim-v1#persistentvolumeclaim-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/namespaces/&#123;namespace&#125;/persistentvolumeclaims {#_apiv1watchnamespaces_namespace_persistentvolumeclaims}
+### /api/v1/watch/namespaces/&#123;namespace&#125;/persistentvolumeclaims {#_apiv1watchnamespacesnamespacepersistentvolumeclaims}
 
 HTTP method
 : ```
@@ -333,7 +333,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/&#123;namespace&#125;/persistentvolumeclaims/&#123;name&#125; {#_apiv1namespaces_namespace_persistentvolumeclaims_name}
+### /api/v1/namespaces/&#123;namespace&#125;/persistentvolumeclaims/&#123;name&#125; {#_apiv1namespacesnamespacepersistentvolumeclaimsname}
 
 **Global path parameters**
 
@@ -438,7 +438,7 @@ Description
 | 201 - Created | [`PersistentVolumeClaim`](/docs/rest_api/storage_apis/persistentvolumeclaim-v1#persistentvolumeclaim-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/namespaces/&#123;namespace&#125;/persistentvolumeclaims/&#123;name&#125; {#_apiv1watchnamespaces_namespace_persistentvolumeclaims_name}
+### /api/v1/watch/namespaces/&#123;namespace&#125;/persistentvolumeclaims/&#123;name&#125; {#_apiv1watchnamespacesnamespacepersistentvolumeclaimsname}
 
 **Global path parameters**
 
@@ -463,7 +463,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/&#123;namespace&#125;/persistentvolumeclaims/&#123;name&#125;/status {#_apiv1namespaces_namespace_persistentvolumeclaims_name_status}
+### /api/v1/namespaces/&#123;namespace&#125;/persistentvolumeclaims/&#123;name&#125;/status {#_apiv1namespacesnamespacepersistentvolumeclaimsnamestatus}
 
 **Global path parameters**
 

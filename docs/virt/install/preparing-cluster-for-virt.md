@@ -11,12 +11,12 @@ Review platform compatibility information before you install OpenShift Virtualiz
 
 ## Compatible platforms {#compatible-platforms_preparing-cluster-for-virt}
 
-OpenShift Virtualization supports bare-metal servers, ARM64-based systems, and IBM Z(R) or IBM(R) LinuxONE systems in logical partitions.
+OpenShift Virtualization supports bare-metal servers, ARM64-based systems, and IBM Z® or IBM® LinuxONE systems in logical partitions.
 
 Compatible platforms
 : - On-premise bare-metal servers. For more information, see "Planning a bare-metal cluster for OpenShift Virtualization" in the Additional resources section.
   - Bare-metal clusters installed on ARM64-based (`arm64`, also known as `aarch64`) systems.
-  - IBM Z(R) or IBM(R) LinuxONE (s390x architecture) systems where an OpenShift Container Platform cluster is installed in logical partitions (LPARs). For more information, see "Preparing to install on IBM Z and IBM LinuxONE" in the Additional resources section.
+  - IBM Z® or IBM® LinuxONE (s390x architecture) systems where an OpenShift Container Platform cluster is installed in logical partitions (LPARs). For more information, see "Preparing to install on IBM Z and IBM LinuxONE" in the Additional resources section.
 
 ## Cloud platforms {#virt-cloud-platforms_preparing-cluster-for-virt}
 
@@ -136,7 +136,7 @@ VM creation
 
 ## IBM Z and IBM LinuxONE compatibility {#virt-ibm-z-compatibility_preparing-cluster-for-virt}
 
-You can use OpenShift Virtualization in an OpenShift Container Platform cluster that is installed in logical partitions (LPARs) on an IBM Z(R) or IBM(R) LinuxONE (`s390x` architecture) system.
+You can use OpenShift Virtualization in an OpenShift Container Platform cluster that is installed in logical partitions (LPARs) on an IBM Z® or IBM® LinuxONE (`s390x` architecture) system.
 
 Some features are not currently available on `s390x` architecture, while others require workarounds or procedural changes. These lists are subject to change.
 
@@ -150,7 +150,7 @@ Currently unavailable features
   - OpenShift Virtualization cluster checkup framework
   - OpenShift Virtualization on a cluster installed in FIPS mode
   - IPv6
-  - IBM(R) Storage scale
+  - IBM® Storage scale
   - Hosted control planes for OpenShift Virtualization
   - VM pages using HugePages
 
@@ -169,7 +169,7 @@ Functionality differences
   - When deleting a virtual machine by using the web console, the **grace period** option is ignored. For more information, see "Deleting a virtual machine by using the web console" in the Additional resources section.
   - When configuring the default CPU model, the `spec.defaultCPUModel` value is `"gen15b"` for an IBM Z cluster. For more information, see "Configuring the default CPU model" in the Additional resources section.
   - When configuring a downward metrics device, if you use a VM preference, the `spec.preference.name` value must be set to `rhel.9.s390x` or another available preference with the format `*.s390x`. For more information, see "Configure a downward metrics device" in the Additional resources section.
-  - When creating virtual machines from instance types, you are not allowed to set `spec.domain.memory.maxGuest` because memory hot plugging is not supported on IBM Z(R). For more information, see "Creating virtual machines from instance types" in the Additional resources section.
+  - When creating virtual machines from instance types, you are not allowed to set `spec.domain.memory.maxGuest` because memory hot plugging is not supported on IBM Z®. For more information, see "Creating virtual machines from instance types" in the Additional resources section.
   - Prometheus queries for VM guests could have inconsistent outcome in comparison to `x86`.
 
 ## Deployment considerations {#virt-important-considerations_preparing-cluster-for-virt}

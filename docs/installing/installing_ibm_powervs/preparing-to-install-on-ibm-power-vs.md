@@ -7,26 +7,26 @@ sidebar_position: 1
 
 <a id="preparing-to-install-on-ibm-power-vs"></a>
 
-Before you install OpenShift Container Platform on IBM Power(R) Virtual Server, review the available installer-provisioned infrastructure methods and configure the Cloud Credential Operator utility.
+Before you install OpenShift Container Platform on IBM Power® Virtual Server, review the available installer-provisioned infrastructure methods and configure the Cloud Credential Operator utility.
 
 ## Installing a cluster on installer-provisioned infrastructure {#installation-methods-ibm-power-vs_preparing-to-install-on-ibm-power-vs}
 
-Review the available installer-provisioned methods for installing a OpenShift Container Platform cluster on IBM Power(R) Virtual Server, including customized, VPC-based, private, and disconnected network options.
+Review the available installer-provisioned methods for installing a OpenShift Container Platform cluster on IBM Power® Virtual Server, including customized, VPC-based, private, and disconnected network options.
 
-- **Installing a customized cluster on IBM Power(R) Virtual Server**: You can install a customized cluster on IBM Power(R) Virtual Server infrastructure that the installation program provisions. The installation program supports some customization at the installation stage. Many other customization options are available postinstallation.
-- **Installing a cluster on IBM Power(R) Virtual Server into an existing VPC**: You can install OpenShift Container Platform on IBM Power(R) Virtual Server into an existing Virtual Private Cloud (VPC). You can use this installation method if you have constraints set by the guidelines of your company, such as limits when creating new accounts or infrastructure.
-- **Installing a private cluster on IBM Power(R) Virtual Server**: You can install a private cluster on IBM Power(R) Virtual Server. You can use this method to deploy OpenShift Container Platform on an internal network that is not visible to the internet.
-- **Installing a cluster on IBM Power(R) Virtual Server in a restricted network**: You can install OpenShift Container Platform on installer-provisioned IBM Power(R) Virtual Server infrastructure by using an internal mirror of the installation release content. You can use this method to install a cluster that does not require an active internet connection to obtain the software components.
+- **Installing a customized cluster on IBM Power® Virtual Server**: You can install a customized cluster on IBM Power® Virtual Server infrastructure that the installation program provisions. The installation program supports some customization at the installation stage. Many other customization options are available postinstallation.
+- **Installing a cluster on IBM Power® Virtual Server into an existing VPC**: You can install OpenShift Container Platform on IBM Power® Virtual Server into an existing Virtual Private Cloud (VPC). You can use this installation method if you have constraints set by the guidelines of your company, such as limits when creating new accounts or infrastructure.
+- **Installing a private cluster on IBM Power® Virtual Server**: You can install a private cluster on IBM Power® Virtual Server. You can use this method to deploy OpenShift Container Platform on an internal network that is not visible to the internet.
+- **Installing a cluster on IBM Power® Virtual Server in a restricted network**: You can install OpenShift Container Platform on installer-provisioned IBM Power® Virtual Server infrastructure by using an internal mirror of the installation release content. You can use this method to install a cluster that does not require an active internet connection to obtain the software components.
 
 :::note
 
-Installing OpenShift Container Platform on IBM Power(R) Virtual Server using user-provisioned infrastructure is the same as for IBM Power(R).
+Installing OpenShift Container Platform on IBM Power® Virtual Server using user-provisioned infrastructure is the same as for IBM Power®.
 
 :::
 
 ## Configuring the Cloud Credential Operator utility {#cco-ccoctl-configuring_preparing-to-install-on-ibm-power-vs}
 
-The Cloud Credential Operator (CCO) manages cloud provider credentials as Kubernetes custom resource definitions (CRDs). To install a cluster on IBM Power(R) Virtual Server, you must set the CCO to `manual` mode as part of the installation process. &#123;.\_abstract&#125; To create and manage cloud credentials from outside of the cluster when the Cloud Credential Operator (CCO) is operating in manual mode, extract and prepare the CCO utility (`ccoctl`) binary.
+The Cloud Credential Operator (CCO) manages cloud provider credentials as Kubernetes custom resource definitions (CRDs). To install a cluster on IBM Power® Virtual Server, you must set the CCO to `manual` mode as part of the installation process. &#123;.\_abstract&#125; To create and manage cloud credentials from outside of the cluster when the Cloud Credential Operator (CCO) is operating in manual mode, extract and prepare the CCO utility (`ccoctl`) binary.
 
 :::note
 
@@ -105,11 +105,11 @@ The `ccoctl` utility is a Linux binary that must run in a Linux environment.
 
 **Additional resources**
 
-- [Installing a cluster on IBM Power(R)](/docs/installing/installing_ibm_power/installing-ibm-power#installing-ibm-power)
+- [Installing a cluster on IBM Power®](/docs/installing/installing_ibm_power/installing-ibm-power#installing-ibm-power)
 - [Rotating API keys](/docs/post_installation_configuration/changing-cloud-credentials-configuration#refreshing-service-ids-ibm-cloud_changing-cloud-credentials-configuration)
 - [Installation process](/docs/architecture/architecture-installation#installation-process_architecture-installation)
-- [Installing a customized cluster on IBM Power(R) Virtual Server](/docs/installing/installing_ibm_powervs/installing-ibm-power-vs-customizations#installing-ibm-power-vs-customizations)
-- [Installing a cluster on IBM Power(R) Virtual Server into an existing VPC](/docs/installing/installing_ibm_powervs/installing-ibm-powervs-vpc#installing-ibm-powervs-vpc)
-- [Installing a private cluster on IBM Power(R) Virtual Server](/docs/installing/installing_ibm_powervs/installing-ibm-power-vs-private-cluster#installing-ibm-power-vs-private-cluster)
-- [Installing a cluster on IBM Power(R) Virtual Server in a restricted network](/docs/installing/installing_ibm_powervs/installing-restricted-networks-ibm-power-vs#installing-restricted-networks-ibm-power-vs)
-- [Configuring an IBM Cloud(R) account](/docs/installing/installing_ibm_powervs/installing-ibm-cloud-account-power-vs#installing-ibm-cloud-account-power-vs)
+- [Installing a customized cluster on IBM Power® Virtual Server](/docs/installing/installing_ibm_powervs/installing-ibm-power-vs-customizations#installing-ibm-power-vs-customizations)
+- [Installing a cluster on IBM Power® Virtual Server into an existing VPC](/docs/installing/installing_ibm_powervs/installing-ibm-powervs-vpc#installing-ibm-powervs-vpc)
+- [Installing a private cluster on IBM Power® Virtual Server](/docs/installing/installing_ibm_powervs/installing-ibm-power-vs-private-cluster#installing-ibm-power-vs-private-cluster)
+- [Installing a cluster on IBM Power® Virtual Server in a restricted network](/docs/installing/installing_ibm_powervs/installing-restricted-networks-ibm-power-vs#installing-restricted-networks-ibm-power-vs)
+- [Configuring an IBM Cloud® account](/docs/installing/installing_ibm_powervs/installing-ibm-cloud-account-power-vs#installing-ibm-cloud-account-power-vs)

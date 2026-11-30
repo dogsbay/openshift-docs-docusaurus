@@ -61,7 +61,7 @@ Required
 | `usages` | `array (string)` | usages specifies a set of key usages requested in the issued certificate.<br>Requests for TLS client certificates typically request: "digital signature", "key encipherment", "client auth".<br>Requests for TLS serving certificates typically request: "key encipherment", "digital signature", "server auth".<br>Valid values are:  "signing", "digital signature", "content commitment",  "key encipherment", "key agreement", "data encipherment",  "cert sign", "crl sign", "encipher only", "decipher only", "any",  "server auth", "client auth",  "code signing", "email protection", "s/mime",  "ipsec end system", "ipsec tunnel", "ipsec user",  "timestamping", "ocsp signing", "microsoft sgc", "netscape sgc" |
 | `username` | `string` | username contains the name of the user that created the CertificateSigningRequest. Populated by the API server on creation and immutable. |
 
-### .spec.extra {#_specextra}
+### .spec.extra {#_spec_extra}
 
 Description
 : extra contains extra attributes of the user that created the CertificateSigningRequest. Populated by the API server on creation and immutable.
@@ -83,11 +83,11 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `certificate` | `string` | certificate is populated with an issued certificate by the signer after an Approved condition is present. This field is set via the /status subresource. Once populated, this field is immutable.<br>If the certificate signing request is denied, a condition of type "Denied" is added and this field remains empty. If the signer cannot issue the certificate, a condition of type "Failed" is added and this field remains empty.<br>Validation requirements:  1. certificate must contain one or more PEM blocks.  2. All PEM blocks must have the "CERTIFICATE" label, contain no headers, and the encoded data   must be a BER-encoded ASN.1 Certificate structure as described in section 4 of RFC5280.  3. Non-PEM content may appear before or after the "CERTIFICATE" PEM blocks and is unvalidated,   to allow for explanatory text as described in section 5.2 of RFC7468.<br>If more than one PEM block is present, and the definition of the requested spec.signerName does not indicate otherwise, the first block is the issued certificate, and subsequent blocks should be treated as intermediate certificates and presented in TLS handshakes.<br>The certificate is encoded in PEM format.<br>When serialized as JSON or YAML, the data is additionally base64-encoded, so it consists of:<br>    base64(     -----BEGIN CERTIFICATE-----     ...     -----END CERTIFICATE-----     ) |
+| `certificate` | `string` | certificate is populated with an issued certificate by the signer after an Approved condition is present. This field is set via the /status subresource. Once populated, this field is immutable.<br>If the certificate signing request is denied, a condition of type "Denied" is added and this field remains empty. If the signer cannot issue the certificate, a condition of type "Failed" is added and this field remains empty.<br>Validation requirements:  1. certificate must contain one or more PEM blocks.  2. All PEM blocks must have the "CERTIFICATE" label, contain no headers, and the encoded data   must be a BER-encoded ASN.1 Certificate structure as described in section 4 of RFC5280.  3. Non-PEM content may appear before or after the "CERTIFICATE" PEM blocks and is unvalidated,   to allow for explanatory text as described in section 5.2 of RFC7468.<br>If more than one PEM block is present, and the definition of the requested spec.signerName does not indicate otherwise, the first block is the issued certificate, and subsequent blocks should be treated as intermediate certificates and presented in TLS handshakes.<br>The certificate is encoded in PEM format.<br>When serialized as JSON or YAML, the data is additionally base64-encoded, so it consists of:<br>    base64(     -----BEGIN CERTIFICATE-----     …​     -----END CERTIFICATE-----     ) |
 | `conditions` | `array` | conditions applied to the request. Known conditions are "Approved", "Denied", and "Failed". |
 | `conditions[]` | `object` | CertificateSigningRequestCondition describes a condition of a CertificateSigningRequest object |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : conditions applied to the request. Known conditions are "Approved", "Denied", and "Failed".
@@ -97,7 +97,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : CertificateSigningRequestCondition describes a condition of a CertificateSigningRequest object
@@ -146,7 +146,7 @@ The following API endpoints are available:
   - `PATCH`: partially update approval of the specified CertificateSigningRequest
   - `PUT`: replace approval of the specified CertificateSigningRequest
 
-### /apis/certificates.k8s.io/v1/certificatesigningrequests {#_apiscertificatesk8siov1certificatesigningrequests}
+### /apis/certificates.k8s.io/v1/certificatesigningrequests {#_apiscertificates_k8s_iov1certificatesigningrequests}
 
 HTTP method
 : ```
@@ -220,7 +220,7 @@ Description
 | 202 - Accepted | [`CertificateSigningRequest`](/docs/rest_api/security_apis/certificatesigningrequest-certificates-k8s-io-v1#certificatesigningrequest-certificates-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/certificates.k8s.io/v1/watch/certificatesigningrequests {#_apiscertificatesk8siov1watchcertificatesigningrequests}
+### /apis/certificates.k8s.io/v1/watch/certificatesigningrequests {#_apiscertificates_k8s_iov1watchcertificatesigningrequests}
 
 HTTP method
 : ```
@@ -239,7 +239,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/certificates.k8s.io/v1/certificatesigningrequests/&#123;name&#125; {#_apiscertificatesk8siov1certificatesigningrequests_name}
+### /apis/certificates.k8s.io/v1/certificatesigningrequests/&#123;name&#125; {#_apiscertificates_k8s_iov1certificatesigningrequestsname}
 
 **Global path parameters**
 
@@ -344,7 +344,7 @@ Description
 | 201 - Created | [`CertificateSigningRequest`](/docs/rest_api/security_apis/certificatesigningrequest-certificates-k8s-io-v1#certificatesigningrequest-certificates-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/certificates.k8s.io/v1/watch/certificatesigningrequests/&#123;name&#125; {#_apiscertificatesk8siov1watchcertificatesigningrequests_name}
+### /apis/certificates.k8s.io/v1/watch/certificatesigningrequests/&#123;name&#125; {#_apiscertificates_k8s_iov1watchcertificatesigningrequestsname}
 
 **Global path parameters**
 
@@ -369,7 +369,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/certificates.k8s.io/v1/certificatesigningrequests/&#123;name&#125;/status {#_apiscertificatesk8siov1certificatesigningrequests_name_status}
+### /apis/certificates.k8s.io/v1/certificatesigningrequests/&#123;name&#125;/status {#_apiscertificates_k8s_iov1certificatesigningrequestsnamestatus}
 
 **Global path parameters**
 
@@ -450,7 +450,7 @@ Description
 | 201 - Created | [`CertificateSigningRequest`](/docs/rest_api/security_apis/certificatesigningrequest-certificates-k8s-io-v1#certificatesigningrequest-certificates-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/certificates.k8s.io/v1/certificatesigningrequests/&#123;name&#125;/approval {#_apiscertificatesk8siov1certificatesigningrequests_name_approval}
+### /apis/certificates.k8s.io/v1/certificatesigningrequests/&#123;name&#125;/approval {#_apiscertificates_k8s_iov1certificatesigningrequestsnameapproval}
 
 **Global path parameters**
 

@@ -44,7 +44,7 @@ Type
 | --- | --- | --- |
 | `devices` | `object` | DeviceClaim defines how to request devices with a ResourceClaim. |
 
-### .spec.devices {#_specdevices}
+### .spec.devices {#_spec_devices}
 
 Description
 : DeviceClaim defines how to request devices with a ResourceClaim.
@@ -63,7 +63,7 @@ Type
 | `requests` | `array` | Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated. |
 | `requests[]` | `object` | DeviceRequest is a request for devices required for a claim. This is typically a request for a single resource like a device, but can also ask for several identical devices. With FirstAvailable it is also possible to provide a prioritized list of requests. |
 
-### .spec.devices.config {#_specdevicesconfig}
+### .spec.devices.config {#_spec_devices_config}
 
 Description
 : This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
@@ -73,7 +73,7 @@ Type
   `array`
   ```
 
-### .spec.devices.config\[\] {#_specdevicesconfig}
+### .spec.devices.config\[\] {#_spec_devices_config_2}
 
 Description
 : DeviceClaimConfiguration is used for configuration parameters in DeviceClaim.
@@ -88,7 +88,7 @@ Type
 | `opaque` | `object` | OpaqueDeviceConfiguration contains configuration parameters for a driver in a format defined by the driver vendor. |
 | `requests` | `array (string)` | Requests lists the names of requests where the configuration applies. If empty, it applies to all requests.<br>References to subrequests must include the name of the main request and may include the subrequest using the format &lt;main request>\[/&lt;subrequest>\]. If just the main request is given, the configuration applies to all subrequests. |
 
-### .spec.devices.config\[\].opaque {#_specdevicesconfigopaque}
+### .spec.devices.config\[\].opaque {#_spec_devices_config_opaque}
 
 Description
 : OpaqueDeviceConfiguration contains configuration parameters for a driver in a format defined by the driver vendor.
@@ -107,7 +107,7 @@ Required
 | `driver` | `string` | Driver is used to determine which kubelet plugin needs to be passed these configuration parameters.<br>An admission policy provided by the driver developer could use this to decide whether it needs to validate them.<br>Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. |
 | `parameters` | [`RawExtension`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-runtime-RawExtension) | Parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.<br>The length of the raw data must be smaller or equal to 10 Ki. |
 
-### .spec.devices.constraints {#_specdevicesconstraints}
+### .spec.devices.constraints {#_spec_devices_constraints}
 
 Description
 : These constraints must be satisfied by the set of devices that get allocated for the claim.
@@ -117,7 +117,7 @@ Type
   `array`
   ```
 
-### .spec.devices.constraints\[\] {#_specdevicesconstraints}
+### .spec.devices.constraints\[\] {#_spec_devices_constraints_2}
 
 Description
 : DeviceConstraint must have exactly one field set besides Requests.
@@ -133,7 +133,7 @@ Type
 | `matchAttribute` | `string` | MatchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.<br>For example, if you specified "dra.example.com/numa" (a hypothetical example!), then only devices in the same NUMA node will be chosen. A device which does not have that attribute will not be chosen. All devices should use a value of the same type for this attribute because that is part of its specification, but if one device doesn’t, then it also will not be chosen.<br>Must include the domain qualifier. |
 | `requests` | `array (string)` | Requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.<br>References to subrequests must include the name of the main request and may include the subrequest using the format &lt;main request>\[/&lt;subrequest>\]. If just the main request is given, the constraint applies to all subrequests. |
 
-### .spec.devices.requests {#_specdevicesrequests}
+### .spec.devices.requests {#_spec_devices_requests}
 
 Description
 : Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
@@ -143,7 +143,7 @@ Type
   `array`
   ```
 
-### .spec.devices.requests\[\] {#_specdevicesrequests}
+### .spec.devices.requests\[\] {#_spec_devices_requests_2}
 
 Description
 : DeviceRequest is a request for devices required for a claim. This is typically a request for a single resource like a device, but can also ask for several identical devices. With FirstAvailable it is also possible to provide a prioritized list of requests.
@@ -163,7 +163,7 @@ Required
 | `firstAvailable[]` | `object` | DeviceSubRequest describes a request for device provided in the claim.spec.devices.requests\[\].firstAvailable array. Each is typically a request for a single resource like a device, but can also ask for several identical devices.<br>DeviceSubRequest is similar to ExactDeviceRequest, but doesn’t expose the AdminAccess field as that one is only supported when requesting a specific device. |
 | `name` | `string` | Name can be used to reference this request in a pod.spec.containers\[\].resources.claims entry and in a constraint of the claim.<br>References using the name in the DeviceRequest will uniquely identify a request when the Exactly field is set. When the FirstAvailable field is set, a reference to the name of the DeviceRequest will match whatever subrequest is chosen by the scheduler.<br>Must be a DNS label. |
 
-### .spec.devices.requests\[\].exactly {#_specdevicesrequestsexactly}
+### .spec.devices.requests\[\].exactly {#_spec_devices_requests_exactly}
 
 Description
 : ExactDeviceRequest is a request for one or more identical devices.
@@ -188,7 +188,7 @@ Required
 | `tolerations` | `array` | If specified, the request’s tolerations.<br>Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.<br>In addition, should any of the allocated devices get tainted with NoExecute after allocation and that effect is not tolerated, then all pods consuming the ResourceClaim get deleted to evict them. The scheduler will not let new pods reserve the claim while it has these tainted devices. Once all pods are evicted, the claim will get deallocated.<br>The maximum number of tolerations is 16.<br>This is an alpha field and requires enabling the DRADeviceTaints feature gate. |
 | `tolerations[]` | `object` | The ResourceClaim this DeviceToleration is attached to tolerates any taint that matches the triple &lt;key,value,effect> using the matching operator &lt;operator>. |
 
-### .spec.devices.requests\[\].exactly.capacity {#_specdevicesrequestsexactlycapacity}
+### .spec.devices.requests\[\].exactly.capacity {#_spec_devices_requests_exactly_capacity}
 
 Description
 : CapacityRequirements defines the capacity requirements for a specific device request.
@@ -202,7 +202,7 @@ Type
 | --- | --- | --- |
 | `requests` | [`object (Quantity)`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-api-resource-Quantity) | Requests represent individual device resource requests for distinct resources, all of which must be provided by the device.<br>This value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity\['test-driver.cdi.k8s.io'\].counters.compareTo(quantity('2')) >= 0.<br>When a requestPolicy is defined, the requested amount is adjusted upward to the nearest valid value based on the policy. If the requested amount cannot be adjusted to a valid value—because it exceeds what the requestPolicy allows— the device is considered ineligible for allocation.<br>For any capacity that is not explicitly requested: - If no requestPolicy is set, the default consumed capacity is equal to the full device capacity   (i.e., the whole device is claimed). - If a requestPolicy is set, the default consumed capacity is determined according to that policy.<br>If the device allows multiple allocation, the aggregated amount across all requests must not exceed the capacity value. The consumed capacity, which may be adjusted based on the requestPolicy if defined, is recorded in the resource claim’s status.devices\[\*\].consumedCapacity field. |
 
-### .spec.devices.requests\[\].exactly.selectors {#_specdevicesrequestsexactlyselectors}
+### .spec.devices.requests\[\].exactly.selectors {#_spec_devices_requests_exactly_selectors}
 
 Description
 : Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
@@ -212,7 +212,7 @@ Type
   `array`
   ```
 
-### .spec.devices.requests\[\].exactly.selectors\[\] {#_specdevicesrequestsexactlyselectors}
+### .spec.devices.requests\[\].exactly.selectors\[\] {#_spec_devices_requests_exactly_selectors_2}
 
 Description
 : DeviceSelector must have exactly one field set.
@@ -226,7 +226,7 @@ Type
 | --- | --- | --- |
 | `cel` | `object` | CELDeviceSelector contains a CEL expression for selecting a device. |
 
-### .spec.devices.requests\[\].exactly.selectors\[\].cel {#_specdevicesrequestsexactlyselectorscel}
+### .spec.devices.requests\[\].exactly.selectors\[\].cel {#_spec_devices_requests_exactly_selectors_cel}
 
 Description
 : CELDeviceSelector contains a CEL expression for selecting a device.
@@ -243,7 +243,7 @@ Required
 | --- | --- | --- |
 | `expression` | `string` | Expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.<br>The expression’s input is an object named "device", which carries the following properties:  - driver (string): the name of the driver which defines this device.  - attributes (map\[string\]object): the device’s attributes, grouped by prefix    (e.g. device.attributes\["dra.example.com"\] evaluates to an object with all    of the attributes which were prefixed by "dra.example.com".  - capacity (map\[string\]object): the device’s capacities, grouped by prefix.  - allowMultipleAllocations (bool): the allowMultipleAllocations property of the device    (v1.34+ with the DRAConsumableCapacity feature enabled).<br>Example: Consider a device with driver="dra.example.com", which exposes two attributes named "model" and "ext.example.com/family" and which exposes one capacity named "modules". This input to this expression would have the following fields:<br>    device.driver     device.attributes\["dra.example.com"\].model     device.attributes\["ext.example.com"\].family     device.capacity\["dra.example.com"\].modules<br>The device.driver field can be used to check for a specific driver, either as a high-level precondition (i.e. you only want to consider devices from this driver) or as part of a multi-clause expression that is meant to consider devices from different drivers.<br>The value type of each attribute is defined by the device definition, and users who write these expressions must consult the documentation for their specific drivers. The value type of each capacity is Quantity.<br>If an unknown prefix is used as a lookup in either device.attributes or device.capacity, an empty map will be returned. Any reference to an unknown field will cause an evaluation error and allocation to abort.<br>A robust expression should check for the existence of attributes before referencing them.<br>For ease of use, the cel.bind() function is enabled, and can be used to simplify expressions that access multiple attributes with the same domain. For example:<br>    cel.bind(dra, device.attributes\["dra.example.com"\], dra.someBool && dra.anotherBool)<br>The length of the expression must be smaller or equal to 10 Ki. The cost of evaluating it is also limited based on the estimated number of logical steps. |
 
-### .spec.devices.requests\[\].exactly.tolerations {#_specdevicesrequestsexactlytolerations}
+### .spec.devices.requests\[\].exactly.tolerations {#_spec_devices_requests_exactly_tolerations}
 
 Description
 : If specified, the request’s tolerations.
@@ -261,7 +261,7 @@ Type
   `array`
   ```
 
-### .spec.devices.requests\[\].exactly.tolerations\[\] {#_specdevicesrequestsexactlytolerations}
+### .spec.devices.requests\[\].exactly.tolerations\[\] {#_spec_devices_requests_exactly_tolerations_2}
 
 Description
 : The ResourceClaim this DeviceToleration is attached to tolerates any taint that matches the triple &lt;key,value,effect> using the matching operator &lt;operator>.
@@ -279,7 +279,7 @@ Type
 | `tolerationSeconds` | `integer` | TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as &lt;time when taint was adedd> + &lt;toleration seconds>. |
 | `value` | `string` | Value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value. |
 
-### .spec.devices.requests\[\].firstAvailable {#_specdevicesrequestsfirstavailable}
+### .spec.devices.requests\[\].firstAvailable {#_spec_devices_requests_firstavailable}
 
 Description
 : FirstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
@@ -291,7 +291,7 @@ Type
   `array`
   ```
 
-### .spec.devices.requests\[\].firstAvailable\[\] {#_specdevicesrequestsfirstavailable}
+### .spec.devices.requests\[\].firstAvailable\[\] {#_spec_devices_requests_firstavailable_2}
 
 Description
 : DeviceSubRequest describes a request for device provided in the claim.spec.devices.requests\[\].firstAvailable array. Each is typically a request for a single resource like a device, but can also ask for several identical devices.
@@ -319,7 +319,7 @@ Required
 | `tolerations` | `array` | If specified, the request’s tolerations.<br>Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.<br>In addition, should any of the allocated devices get tainted with NoExecute after allocation and that effect is not tolerated, then all pods consuming the ResourceClaim get deleted to evict them. The scheduler will not let new pods reserve the claim while it has these tainted devices. Once all pods are evicted, the claim will get deallocated.<br>The maximum number of tolerations is 16.<br>This is an alpha field and requires enabling the DRADeviceTaints feature gate. |
 | `tolerations[]` | `object` | The ResourceClaim this DeviceToleration is attached to tolerates any taint that matches the triple &lt;key,value,effect> using the matching operator &lt;operator>. |
 
-### .spec.devices.requests\[\].firstAvailable\[\].capacity {#_specdevicesrequestsfirstavailablecapacity}
+### .spec.devices.requests\[\].firstAvailable\[\].capacity {#_spec_devices_requests_firstavailable_capacity}
 
 Description
 : CapacityRequirements defines the capacity requirements for a specific device request.
@@ -333,7 +333,7 @@ Type
 | --- | --- | --- |
 | `requests` | [`object (Quantity)`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-api-resource-Quantity) | Requests represent individual device resource requests for distinct resources, all of which must be provided by the device.<br>This value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity\['test-driver.cdi.k8s.io'\].counters.compareTo(quantity('2')) >= 0.<br>When a requestPolicy is defined, the requested amount is adjusted upward to the nearest valid value based on the policy. If the requested amount cannot be adjusted to a valid value—because it exceeds what the requestPolicy allows— the device is considered ineligible for allocation.<br>For any capacity that is not explicitly requested: - If no requestPolicy is set, the default consumed capacity is equal to the full device capacity   (i.e., the whole device is claimed). - If a requestPolicy is set, the default consumed capacity is determined according to that policy.<br>If the device allows multiple allocation, the aggregated amount across all requests must not exceed the capacity value. The consumed capacity, which may be adjusted based on the requestPolicy if defined, is recorded in the resource claim’s status.devices\[\*\].consumedCapacity field. |
 
-### .spec.devices.requests\[\].firstAvailable\[\].selectors {#_specdevicesrequestsfirstavailableselectors}
+### .spec.devices.requests\[\].firstAvailable\[\].selectors {#_spec_devices_requests_firstavailable_selectors}
 
 Description
 : Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
@@ -343,7 +343,7 @@ Type
   `array`
   ```
 
-### .spec.devices.requests\[\].firstAvailable\[\].selectors\[\] {#_specdevicesrequestsfirstavailableselectors}
+### .spec.devices.requests\[\].firstAvailable\[\].selectors\[\] {#_spec_devices_requests_firstavailable_selectors_2}
 
 Description
 : DeviceSelector must have exactly one field set.
@@ -357,7 +357,7 @@ Type
 | --- | --- | --- |
 | `cel` | `object` | CELDeviceSelector contains a CEL expression for selecting a device. |
 
-### .spec.devices.requests\[\].firstAvailable\[\].selectors\[\].cel {#_specdevicesrequestsfirstavailableselectorscel}
+### .spec.devices.requests\[\].firstAvailable\[\].selectors\[\].cel {#_spec_devices_requests_firstavailable_selectors_cel}
 
 Description
 : CELDeviceSelector contains a CEL expression for selecting a device.
@@ -374,7 +374,7 @@ Required
 | --- | --- | --- |
 | `expression` | `string` | Expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.<br>The expression’s input is an object named "device", which carries the following properties:  - driver (string): the name of the driver which defines this device.  - attributes (map\[string\]object): the device’s attributes, grouped by prefix    (e.g. device.attributes\["dra.example.com"\] evaluates to an object with all    of the attributes which were prefixed by "dra.example.com".  - capacity (map\[string\]object): the device’s capacities, grouped by prefix.  - allowMultipleAllocations (bool): the allowMultipleAllocations property of the device    (v1.34+ with the DRAConsumableCapacity feature enabled).<br>Example: Consider a device with driver="dra.example.com", which exposes two attributes named "model" and "ext.example.com/family" and which exposes one capacity named "modules". This input to this expression would have the following fields:<br>    device.driver     device.attributes\["dra.example.com"\].model     device.attributes\["ext.example.com"\].family     device.capacity\["dra.example.com"\].modules<br>The device.driver field can be used to check for a specific driver, either as a high-level precondition (i.e. you only want to consider devices from this driver) or as part of a multi-clause expression that is meant to consider devices from different drivers.<br>The value type of each attribute is defined by the device definition, and users who write these expressions must consult the documentation for their specific drivers. The value type of each capacity is Quantity.<br>If an unknown prefix is used as a lookup in either device.attributes or device.capacity, an empty map will be returned. Any reference to an unknown field will cause an evaluation error and allocation to abort.<br>A robust expression should check for the existence of attributes before referencing them.<br>For ease of use, the cel.bind() function is enabled, and can be used to simplify expressions that access multiple attributes with the same domain. For example:<br>    cel.bind(dra, device.attributes\["dra.example.com"\], dra.someBool && dra.anotherBool)<br>The length of the expression must be smaller or equal to 10 Ki. The cost of evaluating it is also limited based on the estimated number of logical steps. |
 
-### .spec.devices.requests\[\].firstAvailable\[\].tolerations {#_specdevicesrequestsfirstavailabletolerations}
+### .spec.devices.requests\[\].firstAvailable\[\].tolerations {#_spec_devices_requests_firstavailable_tolerations}
 
 Description
 : If specified, the request’s tolerations.
@@ -392,7 +392,7 @@ Type
   `array`
   ```
 
-### .spec.devices.requests\[\].firstAvailable\[\].tolerations\[\] {#_specdevicesrequestsfirstavailabletolerations}
+### .spec.devices.requests\[\].firstAvailable\[\].tolerations\[\] {#_spec_devices_requests_firstavailable_tolerations_2}
 
 Description
 : The ResourceClaim this DeviceToleration is attached to tolerates any taint that matches the triple &lt;key,value,effect> using the matching operator &lt;operator>.
@@ -428,7 +428,7 @@ Type
 | `reservedFor` | `array` | ReservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.<br>In a cluster with multiple scheduler instances, two pods might get scheduled concurrently by different schedulers. When they reference the same ResourceClaim which already has reached its maximum number of consumers, only one pod can be scheduled.<br>Both schedulers try to add their pod to the claim.status.reservedFor field, but only the update that reaches the API server first gets stored. The other one fails with an error and the scheduler which issued it knows that it must put the pod back into the queue, waiting for the ResourceClaim to become usable again.<br>There can be at most 256 such reservations. This may get increased in the future, but not reduced. |
 | `reservedFor[]` | `object` | ResourceClaimConsumerReference contains enough information to let you locate the consumer of a ResourceClaim. The user must be a resource in the same namespace as the ResourceClaim. |
 
-### .status.allocation {#_statusallocation}
+### .status.allocation {#_status_allocation}
 
 Description
 : AllocationResult contains attributes of an allocated resource.
@@ -444,7 +444,7 @@ Type
 | `devices` | `object` | DeviceAllocationResult is the result of allocating devices. |
 | `nodeSelector` | [`NodeSelector`](/docs/rest_api/objects#io-k8s-api-core-v1-NodeSelector) | NodeSelector defines where the allocated resources are available. If unset, they are available everywhere. |
 
-### .status.allocation.devices {#_statusallocationdevices}
+### .status.allocation.devices {#_status_allocation_devices}
 
 Description
 : DeviceAllocationResult is the result of allocating devices.
@@ -461,7 +461,7 @@ Type
 | `results` | `array` | Results lists all allocated devices. |
 | `results[]` | `object` | DeviceRequestAllocationResult contains the allocation result for one request. |
 
-### .status.allocation.devices.config {#_statusallocationdevicesconfig}
+### .status.allocation.devices.config {#_status_allocation_devices_config}
 
 Description
 : This field is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
@@ -473,7 +473,7 @@ Type
   `array`
   ```
 
-### .status.allocation.devices.config\[\] {#_statusallocationdevicesconfig}
+### .status.allocation.devices.config\[\] {#_status_allocation_devices_config_2}
 
 Description
 : DeviceAllocationConfiguration gets embedded in an AllocationResult.
@@ -492,7 +492,7 @@ Required
 | `requests` | `array (string)` | Requests lists the names of requests where the configuration applies. If empty, its applies to all requests.<br>References to subrequests must include the name of the main request and may include the subrequest using the format &lt;main request>\[/&lt;subrequest>\]. If just the main request is given, the configuration applies to all subrequests. |
 | `source` | `string` | Source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.<br>Possible enum values:  - `"FromClaim"`  - `"FromClass"` |
 
-### .status.allocation.devices.config\[\].opaque {#_statusallocationdevicesconfigopaque}
+### .status.allocation.devices.config\[\].opaque {#_status_allocation_devices_config_opaque}
 
 Description
 : OpaqueDeviceConfiguration contains configuration parameters for a driver in a format defined by the driver vendor.
@@ -511,7 +511,7 @@ Required
 | `driver` | `string` | Driver is used to determine which kubelet plugin needs to be passed these configuration parameters.<br>An admission policy provided by the driver developer could use this to decide whether it needs to validate them.<br>Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. |
 | `parameters` | [`RawExtension`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-runtime-RawExtension) | Parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.<br>The length of the raw data must be smaller or equal to 10 Ki. |
 
-### .status.allocation.devices.results {#_statusallocationdevicesresults}
+### .status.allocation.devices.results {#_status_allocation_devices_results}
 
 Description
 : Results lists all allocated devices.
@@ -521,7 +521,7 @@ Type
   `array`
   ```
 
-### .status.allocation.devices.results\[\] {#_statusallocationdevicesresults}
+### .status.allocation.devices.results\[\] {#_status_allocation_devices_results_2}
 
 Description
 : DeviceRequestAllocationResult contains the allocation result for one request.
@@ -551,7 +551,7 @@ Required
 | `tolerations` | `array` | A copy of all tolerations specified in the request at the time when the device got allocated.<br>The maximum number of tolerations is 16.<br>This is an alpha field and requires enabling the DRADeviceTaints feature gate. |
 | `tolerations[]` | `object` | The ResourceClaim this DeviceToleration is attached to tolerates any taint that matches the triple &lt;key,value,effect> using the matching operator &lt;operator>. |
 
-### .status.allocation.devices.results\[\].tolerations {#_statusallocationdevicesresultstolerations}
+### .status.allocation.devices.results\[\].tolerations {#_status_allocation_devices_results_tolerations}
 
 Description
 : A copy of all tolerations specified in the request at the time when the device got allocated.
@@ -565,7 +565,7 @@ Type
   `array`
   ```
 
-### .status.allocation.devices.results\[\].tolerations\[\] {#_statusallocationdevicesresultstolerations}
+### .status.allocation.devices.results\[\].tolerations\[\] {#_status_allocation_devices_results_tolerations_2}
 
 Description
 : The ResourceClaim this DeviceToleration is attached to tolerates any taint that matches the triple &lt;key,value,effect> using the matching operator &lt;operator>.
@@ -583,7 +583,7 @@ Type
 | `tolerationSeconds` | `integer` | TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as &lt;time when taint was adedd> + &lt;toleration seconds>. |
 | `value` | `string` | Value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value. |
 
-### .status.devices {#_statusdevices}
+### .status.devices {#_status_devices}
 
 Description
 : Devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
@@ -593,7 +593,7 @@ Type
   `array`
   ```
 
-### .status.devices\[\] {#_statusdevices}
+### .status.devices\[\] {#_status_devices_2}
 
 Description
 : AllocatedDeviceStatus contains the status of an allocated device, if the driver chooses to report it. This may include driver-specific information.
@@ -620,7 +620,7 @@ Required
 | `pool` | `string` | This name together with the driver name and the device name field identify which device was allocated (`<driver name>/<pool name>/<device name>`).<br>Must not be longer than 253 characters and may contain one or more DNS sub-domains separated by slashes. |
 | `shareID` | `string` | ShareID uniquely identifies an individual allocation share of the device. |
 
-### .status.devices\[\].networkData {#_statusdevicesnetworkdata}
+### .status.devices\[\].networkData {#_status_devices_networkdata}
 
 Description
 : NetworkDeviceData provides network-related details for the allocated device. This information may be filled by drivers or other components to configure or identify the device within a network context.
@@ -636,7 +636,7 @@ Type
 | `interfaceName` | `string` | InterfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.<br>Must not be longer than 256 characters. |
 | `ips` | `array (string)` | IPs lists the network addresses assigned to the device’s network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: "192.0.2.5/24" for IPv4 and "2001:db8::5/64" for IPv6. |
 
-### .status.reservedFor {#_statusreservedfor}
+### .status.reservedFor {#_status_reservedfor}
 
 Description
 : ReservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
@@ -652,7 +652,7 @@ Type
   `array`
   ```
 
-### .status.reservedFor\[\] {#_statusreservedfor}
+### .status.reservedFor\[\] {#_status_reservedfor_2}
 
 Description
 : ResourceClaimConsumerReference contains enough information to let you locate the consumer of a ResourceClaim. The user must be a resource in the same namespace as the ResourceClaim.
@@ -700,7 +700,7 @@ The following API endpoints are available:
   - `PATCH`: partially update status of the specified ResourceClaim
   - `PUT`: replace status of the specified ResourceClaim
 
-### /apis/resource.k8s.io/v1/resourceclaims {#_apisresourcek8siov1resourceclaims}
+### /apis/resource.k8s.io/v1/resourceclaims {#_apisresource_k8s_iov1resourceclaims}
 
 HTTP method
 : ```
@@ -719,7 +719,7 @@ Description
 | 200 - OK | [`ResourceClaimList`](/docs/rest_api/objects#io-k8s-api-resource-v1-ResourceClaimList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/resource.k8s.io/v1/watch/resourceclaims {#_apisresourcek8siov1watchresourceclaims}
+### /apis/resource.k8s.io/v1/watch/resourceclaims {#_apisresource_k8s_iov1watchresourceclaims}
 
 HTTP method
 : ```
@@ -738,7 +738,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/resource.k8s.io/v1/namespaces/&#123;namespace&#125;/resourceclaims {#_apisresourcek8siov1namespaces_namespace_resourceclaims}
+### /apis/resource.k8s.io/v1/namespaces/&#123;namespace&#125;/resourceclaims {#_apisresource_k8s_iov1namespacesnamespaceresourceclaims}
 
 HTTP method
 : ```
@@ -812,7 +812,7 @@ Description
 | 202 - Accepted | [`ResourceClaim`](/docs/rest_api/schedule_and_quota_apis/resourceclaim-resource-k8s-io-v1#resourceclaim-resource-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/resource.k8s.io/v1/watch/namespaces/&#123;namespace&#125;/resourceclaims {#_apisresourcek8siov1watchnamespaces_namespace_resourceclaims}
+### /apis/resource.k8s.io/v1/watch/namespaces/&#123;namespace&#125;/resourceclaims {#_apisresource_k8s_iov1watchnamespacesnamespaceresourceclaims}
 
 HTTP method
 : ```
@@ -831,7 +831,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/resource.k8s.io/v1/namespaces/&#123;namespace&#125;/resourceclaims/&#123;name&#125; {#_apisresourcek8siov1namespaces_namespace_resourceclaims_name}
+### /apis/resource.k8s.io/v1/namespaces/&#123;namespace&#125;/resourceclaims/&#123;name&#125; {#_apisresource_k8s_iov1namespacesnamespaceresourceclaimsname}
 
 **Global path parameters**
 
@@ -936,7 +936,7 @@ Description
 | 201 - Created | [`ResourceClaim`](/docs/rest_api/schedule_and_quota_apis/resourceclaim-resource-k8s-io-v1#resourceclaim-resource-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/resource.k8s.io/v1/watch/namespaces/&#123;namespace&#125;/resourceclaims/&#123;name&#125; {#_apisresourcek8siov1watchnamespaces_namespace_resourceclaims_name}
+### /apis/resource.k8s.io/v1/watch/namespaces/&#123;namespace&#125;/resourceclaims/&#123;name&#125; {#_apisresource_k8s_iov1watchnamespacesnamespaceresourceclaimsname}
 
 **Global path parameters**
 
@@ -961,7 +961,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/resource.k8s.io/v1/namespaces/&#123;namespace&#125;/resourceclaims/&#123;name&#125;/status {#_apisresourcek8siov1namespaces_namespace_resourceclaims_name_status}
+### /apis/resource.k8s.io/v1/namespaces/&#123;namespace&#125;/resourceclaims/&#123;name&#125;/status {#_apisresource_k8s_iov1namespacesnamespaceresourceclaimsnamestatus}
 
 **Global path parameters**
 

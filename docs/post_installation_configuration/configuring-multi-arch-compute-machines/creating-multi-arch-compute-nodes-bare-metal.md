@@ -7,13 +7,13 @@ sidebar_position: 5
 
 <a id="creating-multi-arch-compute-nodes-bare-metal"></a>
 
-You can create a cluster with multi-architecture compute machines on bare metal (`x86_64` or `aarch64`), IBM Power(R) (`ppc64le`), or IBM Z(R) (`s390x`). To do this, you must have an existing single-architecture cluster on one of these platforms.
+You can create a cluster with multi-architecture compute machines on bare metal (`x86_64` or `aarch64`), IBM Power® (`ppc64le`), or IBM Z® (`s390x`). To do this, you must have an existing single-architecture cluster on one of these platforms.
 
 See the following installation procedures for your platform:
 
 - Bare metal with user-provisioned infrastructure: See "Installing a user-provisioned cluster on bare metal". You can then add 64-bit ARM compute machines to your OpenShift Container Platform cluster on bare metal.
-- IBM Power(R): See "Installing on IBM Power(R)". You can then add `x86_64` compute machines to your OpenShift Container Platform cluster on IBM Power(R).
-- IBM Z(R) and IBM(R) LinuxONE: See "Installing on IBM Z(R) and IBM(R) LinuxONE". You can then add `x86_64` compute machines to your OpenShift Container Platform cluster on IBM Z(R) and IBM(R) LinuxONE.
+- IBM Power®: See "Installing on IBM Power®". You can then add `x86_64` compute machines to your OpenShift Container Platform cluster on IBM Power®.
+- IBM Z® and IBM® LinuxONE: See "Installing on IBM Z® and IBM® LinuxONE". You can then add `x86_64` compute machines to your OpenShift Container Platform cluster on IBM Z® and IBM® LinuxONE.
 
 :::warning
 
@@ -332,7 +332,7 @@ To allow newly added machines to join your OpenShift Container Platform cluster,
 **Additional resources**
 
 - [Installing a user provisioned cluster on bare metal](/docs/installing/installing_bare_metal/upi/installing-bare-metal#installing-bare-metal)
-- [Installing a cluster on IBM Power(R)](/docs/installing/installing_ibm_power/preparing-to-install-on-ibm-power#preparing-to-install-on-ibm-power)
-- [Installing a cluster on IBM Z(R) and IBM(R) LinuxONE](/docs/installing/installing_ibm_z/preparing-to-install-on-ibm-z#preparing-to-install-on-ibm-z)
+- [Installing a cluster on IBM Power®](/docs/installing/installing_ibm_power/preparing-to-install-on-ibm-power#preparing-to-install-on-ibm-power)
+- [Installing a cluster on IBM Z® and IBM® LinuxONE](/docs/installing/installing_ibm_z/preparing-to-install-on-ibm-z#preparing-to-install-on-ibm-z)
 - [Migrating to a cluster with multi-architecture compute machines](/docs/updating/updating_a_cluster/migrating-to-multi-payload#migrating-to-multi-payload)
 - [Managing workloads on multi-architecture clusters by using the Multiarch Tuning Operator](/docs/post_installation_configuration/configuring-multi-arch-compute-machines/multiarch-tuning-operator#multiarch-tuning-operator)

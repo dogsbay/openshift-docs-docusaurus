@@ -7,7 +7,7 @@ sidebar_position: 4
 
 <a id="user-managed-encryption-ibm-cloud"></a>
 
-By default, OpenShift Container Platform uses provider-managed encryption to secure the root volumes and persistent data volumes of a cluster. You can override this by specifying an IBM(R) Key Protect root key by using the `encryptionKey` parameter in the `install-config.yaml` file.
+By default, OpenShift Container Platform uses provider-managed encryption to secure the root volumes and persistent data volumes of a cluster. You can override this by specifying an IBM® Key Protect root key by using the `encryptionKey` parameter in the `install-config.yaml` file.
 
 You can specify that:
 

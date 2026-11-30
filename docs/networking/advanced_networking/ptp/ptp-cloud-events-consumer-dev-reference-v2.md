@@ -501,7 +501,7 @@ The following table describes the PTP fast events metrics that are available fro
 </tbody>
 </table>
 
-### PTP fast event metrics only when T-GM is enabled {#_ptp_fast_event_metrics_only_when_t-gm_is_enabled}
+### PTP fast event metrics only when T-GM is enabled {#_ptp_fast_event_metrics_only_when_t_gm_is_enabled}
 
 The following table describes the PTP fast event metrics that are available only when PTP grandmaster clock (T-GM) is enabled.
 

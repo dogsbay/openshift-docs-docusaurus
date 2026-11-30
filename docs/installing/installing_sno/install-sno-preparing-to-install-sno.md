@@ -47,7 +47,7 @@ The following requirements must be met:
 
   :::note
 
-  ISO is not required for IBM Z(R) installations.
+  ISO is not required for IBM Z® installations.
 
   :::
 - **CPU Architecture:** Installing OpenShift Container Platform on a single node supports `x86_64`, `arm64`,`ppc64le`, and `s390x` CPU architectures.
@@ -84,7 +84,7 @@ The following requirements must be met:
 
   :::note
 
-  BMC is not supported on IBM Z(R) and IBM Power(R).
+  BMC is not supported on IBM Z® and IBM Power®.
 
   :::
 - **Networking:** The server must have access to the internet or access to a local registry if it is not connected to a routable network. The server must have a DHCP reservation or a static IP address for the Kubernetes API, ingress route, and cluster node domain names. You must configure the DNS to resolve the IP address to each of the following fully qualified domain names (FQDN):

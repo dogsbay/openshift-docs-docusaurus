@@ -34,7 +34,7 @@ Resolve issues with restoring Knative resources that use admission webhooks by r
 
 ## Restore IBM AppConnect resources {#migration-debugging-velero-admission-webhooks-ibm-appconnect_restoring-workarounds-for-velero-backups-that-use-admission-webhooks}
 
-Troubleshoot Velero restore failures for IBM(R) AppConnect resources that use admission webhooks. Verify your webhook rules and check that the installed Operator supports the backup’s version to successfully complete the restore.
+Troubleshoot Velero restore failures for IBM® AppConnect resources that use admission webhooks. Verify your webhook rules and check that the installed Operator supports the backup’s version to successfully complete the restore.
 
 **Procedure**
 

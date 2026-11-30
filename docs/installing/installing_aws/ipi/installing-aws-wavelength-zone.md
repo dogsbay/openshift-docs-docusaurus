@@ -125,7 +125,7 @@ By default, the machine sets for the edge compute pool define the taint of `NoSc
 - [Ingress Controller sharding](/docs/networking/ingress_load_balancing/configuring_ingress_cluster_traffic/configuring-ingress-cluster-traffic-ingress-controller#nw-ingress-sharding_configuring-ingress-cluster-traffic-ingress-controller)
 - [How AWS Wavelength works (AWS documentation)](https://docs.aws.amazon.com/wavelength/latest/developerguide/how-wavelengths-work.html)
 
-## Opting in to an AWS Wavelength Zones {#_opting_in_to_an_aws_zone_type}
+## Opting in to an AWS Wavelength Zones {#_opting_in_to_an_aws_wavelength_zones}
 
 Create a subnet in an Amazon Web Services (AWS) Wavelength Zones when you need workloads to run physically closer to users or data sources than a standard AWS Wavelength Zones. If you plan to create subnets in AWS Wavelength Zones, you must opt in to each zone group separately.
 
@@ -269,8 +269,8 @@ In OpenShift Container Platform version 4.22, RHCOS uses RHEL version 9.8, which
 
 - x86-64 architecture requires x86-64-v2 ISA
 - ARM64 architecture requires ARMv8.0-A ISA
-- ppc64le architecture requires IBM(R) Power9 ISA
-- s390x architecture requires IBM(R) z14 ISA
+- ppc64le architecture requires IBM® Power9 ISA
+- s390x architecture requires IBM® z14 ISA
 
 For more information, see [Architectures](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html-single/9.8_release_notes/index#architectures) in the RHEL documentation.
 
@@ -409,7 +409,7 @@ You can quickly install a cluster on Amazon Web Services (AWS) to extend compute
 
 By using this installation route, the installation program automatically creates network resources and Wavelength Zones subnets for each zone that you defined in your configuration file. To customize the installation, you must modify parameters in the `install-config.yaml` file before you deploy the cluster.
 
-### Modifying an installation configuration file to use Amazon Web Services (AWS) Wavelength Zones {#_modifying_an_installation_configuration_file_to_use_aws_first_wavelength_zones}
+### Modifying an installation configuration file to use Amazon Web Services (AWS) Wavelength Zones {#_modifying_an_installation_configuration_file_to_use_amazon_web_services_aws_wavelength_zones}
 
 Modify an `install-config.yaml` file to include AWS Wavelength Zones.
 
@@ -1247,7 +1247,7 @@ Outputs:
       !Join ["", [!Ref PrivateSubnet]]
 ```
 
-### Modifying an installation configuration file to use Amazon Web Services (AWS) Wavelength Zones subnets {#_modifying_an_installation_configuration_file_to_use_aws_first_wavelength_zones_subnets}
+### Modifying an installation configuration file to use Amazon Web Services (AWS) Wavelength Zones subnets {#_modifying_an_installation_configuration_file_to_use_amazon_web_services_aws_wavelength_zones_subnets}
 
 Modify your `install-config.yaml` file to include Wavelength Zones subnets.
 

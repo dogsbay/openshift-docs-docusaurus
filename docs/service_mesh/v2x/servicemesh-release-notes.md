@@ -323,7 +323,7 @@ The most current version of the Kiali Operator provided by Red Hat can be used w
 
 ### New features {#ossm-new-features-2-6-2_ossm-release-notes}
 
-- The cert-manager Operator for Red Hat OpenShift is now supported on IBM Power, IBM Z, and IBM(R) LinuxONE.
+- The cert-manager Operator for Red Hat OpenShift is now supported on IBM Power, IBM Z, and IBM® LinuxONE.
 
 ### Fixed issues {#ossm-fixed-issues-2-6-2_ossm-release-notes}
 
@@ -609,7 +609,7 @@ This release of Red Hat OpenShift Service Mesh updates the Red Hat OpenShift S
 
 This release addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.12 and later.
 
-#### Component versions for Red Hat OpenShift Service Mesh version 2.5.1 {#_component_versions_for_smproductname_version_251}
+#### Component versions for Red Hat OpenShift Service Mesh version 2.5.1 &#123;asciidoc-title="Component versions for Red Hat OpenShift Service Mesh version 2.5.1"&#125; {#component-versions-for-redhat-openshift-service-mesh-version-251-asciidoc-titlecomponent-versions-for-redhat-openshift-service-mesh-version-251}
 
 | Component | Version |
 | --- | --- |
@@ -625,7 +625,7 @@ This release adds new features, addresses Common Vulnerabilities and Exposures (
 
 This release ends maintenance support for OpenShift Service Mesh version 2.2. If you are using OpenShift Service Mesh version 2.2, you should update to a supported version.
 
-#### Component versions for Red Hat OpenShift Service Mesh version 2.5 {#_component_versions_for_smproductname_version_25}
+#### Component versions for Red Hat OpenShift Service Mesh version 2.5 &#123;asciidoc-title="Component versions for Red Hat OpenShift Service Mesh version 2.5"&#125; {#component-versions-for-redhat-openshift-service-mesh-version-25-asciidoc-titlecomponent-versions-for-redhat-openshift-service-mesh-version-25}
 
 | Component | Version |
 | --- | --- |
@@ -633,14 +633,14 @@ This release ends maintenance support for OpenShift Service Mesh version 2.2. If
 | Envoy Proxy | 1.26.8 |
 | Kiali | 1.73.4 |
 
-#### Istio 1.18 support {#_istio_118_support}
+#### Istio 1.18 support {#_istio_1_18_support}
 
 Service Mesh 2.5 is based on Istio 1.18, which brings in new features and product enhancements. While Red Hat OpenShift Service Mesh supports many Istio 1.18 features, the following exceptions should be noted:
 
 - Ambient mesh is not supported
 - QuickAssist Technology (QAT) PrivateKeyProvider in Istio is not supported
 
-#### Cluster-Wide mesh migration {#_cluster-wide_mesh_migration}
+#### Cluster-Wide mesh migration {#_cluster_wide_mesh_migration}
 
 This release adds documentation for migrating from a multitenant mesh to a cluster-wide mesh. For more information, see the following documentation:
 
@@ -649,11 +649,11 @@ This release adds documentation for migrating from a multitenant mesh to a clust
 - "Defining which namespaces receive sidecar injection in a cluster-wide mesh"
 - "Excluding individual pods from a cluster-wide mesh"
 
-#### Red Hat OpenShift Service Mesh Operator on ARM-based clusters {#_smproductname_operator_on_arm-based_clusters}
+#### Red Hat OpenShift Service Mesh Operator on ARM-based clusters &#123;asciidoc-title="Red Hat OpenShift Service Mesh Operator on ARM-based clusters"&#125; {#redhat-openshift-service-mesh-operator-on-arm-based-clusters-asciidoc-titleredhat-openshift-service-mesh-operator-on-arm-based-clusters}
 
 This release provides the Red Hat OpenShift Service Mesh Operator on ARM-based clusters as a generally available feature.
 
-#### Integration with Red Hat OpenShift Distributed Tracing Platform (Tempo) Stack {#_integration_with_dtproductname_tempo_stack}
+#### Integration with Red Hat OpenShift Distributed Tracing Platform (Tempo) Stack &#123;asciidoc-title="Integration with Red Hat OpenShift Distributed Tracing Platform (Tempo) Stack"&#125; {#integration-with-redhat-openshift-distributed-tracing-platform-tempo-stack-asciidoc-titleintegration-with-redhat-openshift-distributed-tracing-platform-tempo-stack}
 
 This release introduces a generally available integration of the tracing extension provider(s). You can expose tracing data to the Red Hat OpenShift Distributed Tracing Platform (Tempo) stack by appending a named element and the `zipkin` provider to the `spec.meshConfig.extensionProviders` specification. Then, a telemetry custom resource configures Istio proxies to collect trace spans and send them to the Tempo distributor service endpoint.
 
@@ -717,7 +717,7 @@ A new version of the Gateway API custom resource definition (CRD) is now availab
 
 This release of Red Hat OpenShift Service Mesh is included with the Red Hat OpenShift Service Mesh Operator 2.5.1, addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.12 and later.
 
-#### Component versions for Red Hat OpenShift Service Mesh version 2.4.7 {#_component_versions_for_smproductname_version_247}
+#### Component versions for Red Hat OpenShift Service Mesh version 2.4.7 &#123;asciidoc-title="Component versions for Red Hat OpenShift Service Mesh version 2.4.7"&#125; {#component-versions-for-redhat-openshift-service-mesh-version-247-asciidoc-titlecomponent-versions-for-redhat-openshift-service-mesh-version-247}
 
 | Component | Version |
 | --- | --- |
@@ -729,7 +729,7 @@ This release of Red Hat OpenShift Service Mesh is included with the Red Hat Op
 
 This release of Red Hat OpenShift Service Mesh is included with the Red Hat OpenShift Service Mesh Operator 2.5.0, addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.12 and later.
 
-#### Component versions for Red Hat OpenShift Service Mesh version 2.4.6 {#_component_versions_for_smproductname_version_246}
+#### Component versions for Red Hat OpenShift Service Mesh version 2.4.6 &#123;asciidoc-title="Component versions for Red Hat OpenShift Service Mesh version 2.4.6"&#125; {#component-versions-for-redhat-openshift-service-mesh-version-246-asciidoc-titlecomponent-versions-for-redhat-openshift-service-mesh-version-246}
 
 | Component | Version |
 | --- | --- |
@@ -737,13 +737,13 @@ This release of Red Hat OpenShift Service Mesh is included with the Red Hat Op
 | Envoy Proxy | 1.24.12 |
 | Kiali | 1.65.11 |
 
-### New features Red Hat OpenShift Service Mesh version 2.4.5 {#_new_features_smproductname_version_245}
+### New features Red Hat OpenShift Service Mesh version 2.4.5 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.4.5"&#125; {#new-features-redhat-openshift-service-mesh-version-245-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-245}
 
 This release of Red Hat OpenShift Service Mesh updates the Red Hat OpenShift Service Mesh Operator version to 2.4.5, and includes the following `ServiceMeshControlPlane` resource version updates: 2.4.5, 2.3.9 and 2.2.12.
 
 This release addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.11 and later.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.4.5 {#_component_versions_included_in_smproductname_version_245}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.4.5 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.4.5"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-245-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-245}
 
 | Component | Version |
 | --- | --- |
@@ -751,11 +751,11 @@ This release addresses Common Vulnerabilities and Exposures (CVEs), contains bug
 | Envoy Proxy | 1.24.12 |
 | Kiali | 1.65.11 |
 
-### New features Red Hat OpenShift Service Mesh version 2.4.4 {#_new_features_smproductname_version_244}
+### New features Red Hat OpenShift Service Mesh version 2.4.4 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.4.4"&#125; {#new-features-redhat-openshift-service-mesh-version-244-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-244}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.11 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.4.4 {#_component_versions_included_in_smproductname_version_244}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.4.4 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.4.4"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-244-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-244}
 
 | Component | Version |
 | --- | --- |
@@ -764,14 +764,14 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.47.0 |
 | Kiali | 1.65.10 |
 
-### New features Red Hat OpenShift Service Mesh version 2.4.3 {#_new_features_smproductname_version_243}
+### New features Red Hat OpenShift Service Mesh version 2.4.3 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.4.3"&#125; {#new-features-redhat-openshift-service-mesh-version-243-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-243}
 
 - The Red Hat OpenShift Service Mesh Operator is now available on ARM-based clusters as a Technology Preview feature.
 - The `envoyExtAuthzGrpc` field has been added, which is used to configure an external authorization provider using the gRPC API.
 - Common Vulnerabilities and Exposures (CVEs) have been addressed.
 - This release is supported on OpenShift Container Platform 4.10 and newer versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.4.3 {#_component_versions_included_in_smproductname_version_243}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.4.3 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.4.3"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-243-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-243}
 
 | Component | Version |
 | --- | --- |
@@ -780,7 +780,7 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.42.0 |
 | Kiali | 1.65.8 |
 
-#### Red Hat OpenShift Service Mesh operator to ARM-based clusters {#_smproductname_operator_to_arm-based_clusters}
+#### Red Hat OpenShift Service Mesh operator to ARM-based clusters &#123;asciidoc-title="Red Hat OpenShift Service Mesh operator to ARM-based clusters"&#125; {#redhat-openshift-service-mesh-operator-to-arm-based-clusters-asciidoc-titleredhat-openshift-service-mesh-operator-to-arm-based-clusters}
 
 :::warning
 
@@ -796,11 +796,11 @@ This release makes the Red Hat OpenShift Service Mesh Operator available on ARM
 
 This enhancement adds the `envoyExtAuthzGrpc` field to configure an external authorization provider using the gRPC API.
 
-### New features Red Hat OpenShift Service Mesh version 2.4.2 {#_new_features_smproductname_version_242}
+### New features Red Hat OpenShift Service Mesh version 2.4.2 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.4.2"&#125; {#new-features-redhat-openshift-service-mesh-version-242-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-242}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.10 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.4.2 {#_component_versions_included_in_smproductname_version_242}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.4.2 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.4.2"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-242-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-242}
 
 | Component | Version |
 | --- | --- |
@@ -809,11 +809,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.42.0 |
 | Kiali | 1.65.7 |
 
-### New features Red Hat OpenShift Service Mesh version 2.4.1 {#_new_features_smproductname_version_241}
+### New features Red Hat OpenShift Service Mesh version 2.4.1 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.4.1"&#125; {#new-features-redhat-openshift-service-mesh-version-241-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-241}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.10 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.4.1 {#_component_versions_included_in_smproductname_version_241}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.4.1 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.4.1"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-241-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-241}
 
 | Component | Version |
 | --- | --- |
@@ -822,11 +822,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.42.0 |
 | Kiali | 1.65.7 |
 
-### New features Red Hat OpenShift Service Mesh version 2.4 {#_new_features_smproductname_version_24}
+### New features Red Hat OpenShift Service Mesh version 2.4 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.4"&#125; {#new-features-redhat-openshift-service-mesh-version-24-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-24}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.10 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.4 {#_component_versions_included_in_smproductname_version_24}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.4 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.4"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-24-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-24}
 
 | Component | Version |
 | --- | --- |
@@ -835,7 +835,7 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.42.0 |
 | Kiali | 1.65.6 |
 
-#### Cluster-wide deployments {#_cluster-wide_deployments}
+#### Cluster-wide deployments {#_cluster_wide_deployments}
 
 This enhancement introduces a generally available version of cluster-wide deployments. A cluster-wide deployment contains a service mesh control plane that monitors resources for an entire cluster. The control plane uses a single query across all namespaces to monitor each Istio or Kubernetes resource that affects the mesh configuration. Reducing the number of queries the control plane performs in a cluster-wide deployment improves performance.
 
@@ -858,13 +858,13 @@ spec:
           - spark
 ```
 
-#### Integration with cert-manager istio-csr {#_integration_with_cert-manager_istio-csr}
+#### Integration with cert-manager istio-csr {#_integration_with_cert_manager_istio_csr}
 
 With this update, Red Hat OpenShift Service Mesh integrates with the `cert-manager` controller and the `istio-csr` agent. `cert-manager` adds certificates and certificate issuers as resource types in Kubernetes clusters, and simplifies the process of obtaining, renewing, and using those certificates. `cert-manager` provides and rotates an intermediate CA certificate for Istio. Integration with `istio-csr` enables users to delegate signing certificate requests from Istio proxies to `cert-manager`. `ServiceMeshControlPlane` v2.4 accepts CA certificates provided by `cert-manager` as `cacerts` secret.
 
 :::note
 
-Integration with `cert-manager` and `istio-csr` is not supported on IBM Power(R), IBM Z(R), and IBM(R) LinuxONE.
+Integration with `cert-manager` and `istio-csr` is not supported on IBM Power®, IBM Z®, and IBM® LinuxONE.
 
 :::
 
@@ -899,11 +899,11 @@ This enhancement introduces generally available support for single stack IPv6 cl
 
 :::note
 
-Single stack IPv6 support is not available on IBM Power(R), IBM Z(R), and IBM(R) LinuxONE.
+Single stack IPv6 support is not available on IBM Power®, IBM Z®, and IBM® LinuxONE.
 
 :::
 
-#### OpenShift Container Platform Gateway API support {#_product_title_gateway_api_support}
+#### OpenShift Container Platform Gateway API support {#_openshift_container_platform_gateway_api_support}
 
 :::warning
 
@@ -915,7 +915,7 @@ For more information about the support scope of Red Hat Technology Preview featu
 
 This enhancement introduces an updated Technology Preview version of the OpenShift Container Platform Gateway API. By default, the OpenShift Container Platform Gateway API is disabled.
 
-#### Enabling OpenShift Container Platform Gateway API {#_enabling_product_title_gateway_api}
+#### Enabling OpenShift Container Platform Gateway API {#_enabling_openshift_container_platform_gateway_api}
 
 To enable the OpenShift Container Platform Gateway API, set the value of the `enabled` field to `true` in the `techPreview.gatewayAPI` specification of the `ServiceMeshControlPlane` resource.
 
@@ -947,7 +947,7 @@ Service Mesh control plane deployment is now supported and documented on OpenShi
 - Configuring all Service Mesh control plane components to run on infrastructure nodes
 - Configuring individual Service Mesh control plane components to run on infrastructure nodes
 
-#### Istio 1.16 support {#_istio_116_support}
+#### Istio 1.16 support {#_istio_1_16_support}
 
 Service Mesh 2.4 is based on Istio 1.16, which brings in new features and product enhancements. While many Istio 1.16 features are supported, the following exceptions should be noted:
 
@@ -959,7 +959,7 @@ Service Mesh 2.4 is based on Istio 1.16, which brings in new features and produc
 
 This release of Red Hat OpenShift Service Mesh is included with the Red Hat OpenShift Service Mesh Operator 2.5.1, addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.12 and later.
 
-#### Component versions for Red Hat OpenShift Service Mesh version 2.3.11 {#_component_versions_for_smproductname_version_2311}
+#### Component versions for Red Hat OpenShift Service Mesh version 2.3.11 &#123;asciidoc-title="Component versions for Red Hat OpenShift Service Mesh version 2.3.11"&#125; {#component-versions-for-redhat-openshift-service-mesh-version-2311-asciidoc-titlecomponent-versions-for-redhat-openshift-service-mesh-version-2311}
 
 | Component | Version |
 | --- | --- |
@@ -971,7 +971,7 @@ This release of Red Hat OpenShift Service Mesh is included with the Red Hat Op
 
 This release of Red Hat OpenShift Service Mesh is included with the Red Hat OpenShift Service Mesh Operator 2.5.0, addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.12 and later.
 
-#### Component versions for Red Hat OpenShift Service Mesh version 2.3.10 {#_component_versions_for_smproductname_version_2310}
+#### Component versions for Red Hat OpenShift Service Mesh version 2.3.10 &#123;asciidoc-title="Component versions for Red Hat OpenShift Service Mesh version 2.3.10"&#125; {#component-versions-for-redhat-openshift-service-mesh-version-2310-asciidoc-titlecomponent-versions-for-redhat-openshift-service-mesh-version-2310}
 
 | Component | Version |
 | --- | --- |
@@ -979,11 +979,11 @@ This release of Red Hat OpenShift Service Mesh is included with the Red Hat Op
 | Envoy Proxy | 1.22.11 |
 | Kiali | 1.57.14 |
 
-### New features Red Hat OpenShift Service Mesh version 2.3.9 {#_new_features_smproductname_version_239}
+### New features Red Hat OpenShift Service Mesh version 2.3.9 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.3.9"&#125; {#new-features-redhat-openshift-service-mesh-version-239-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-239}
 
 This release of Red Hat OpenShift Service Mesh is included with the Red Hat OpenShift Service Mesh Operator 2.4.5, addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.11 and later.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.3.9 {#_component_versions_included_in_smproductname_version_239}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.3.9 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.3.9"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-239-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-239}
 
 | Component | Version |
 | --- | --- |
@@ -992,11 +992,11 @@ This release of Red Hat OpenShift Service Mesh is included with the Red Hat Op
 | Jaeger | 1.47.0 |
 | Kiali | 1.57.14 |
 
-### New features Red Hat OpenShift Service Mesh version 2.3.8 {#_new_features_smproductname_version_238}
+### New features Red Hat OpenShift Service Mesh version 2.3.8 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.3.8"&#125; {#new-features-redhat-openshift-service-mesh-version-238-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-238}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.11 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.3.8 {#_component_versions_included_in_smproductname_version_238}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.3.8 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.3.8"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-238-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-238}
 
 | Component | Version |
 | --- | --- |
@@ -1005,11 +1005,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.47.0 |
 | Kiali | 1.57.13 |
 
-### New features Red Hat OpenShift Service Mesh version 2.3.7 {#_new_features_smproductname_version_237}
+### New features Red Hat OpenShift Service Mesh version 2.3.7 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.3.7"&#125; {#new-features-redhat-openshift-service-mesh-version-237-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-237}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.10 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.3.7 {#_component_versions_included_in_smproductname_version_237}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.3.7 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.3.7"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-237-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-237}
 
 | Component | Version |
 | --- | --- |
@@ -1018,11 +1018,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.42.0 |
 | Kiali | 1.57.11 |
 
-### New features Red Hat OpenShift Service Mesh version 2.3.6 {#_new_features_smproductname_version_236}
+### New features Red Hat OpenShift Service Mesh version 2.3.6 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.3.6"&#125; {#new-features-redhat-openshift-service-mesh-version-236-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-236}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.10 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.3.6 {#_component_versions_included_in_smproductname_version_236}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.3.6 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.3.6"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-236-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-236}
 
 | Component | Version |
 | --- | --- |
@@ -1031,11 +1031,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.42.0 |
 | Kiali | 1.57.10 |
 
-### New features Red Hat OpenShift Service Mesh version 2.3.5 {#_new_features_smproductname_version_235}
+### New features Red Hat OpenShift Service Mesh version 2.3.5 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.3.5"&#125; {#new-features-redhat-openshift-service-mesh-version-235-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-235}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.10 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.3.5 {#_component_versions_included_in_smproductname_version_235}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.3.5 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.3.5"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-235-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-235}
 
 | Component | Version |
 | --- | --- |
@@ -1044,11 +1044,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.42.0 |
 | Kiali | 1.57.10 |
 
-### New features Red Hat OpenShift Service Mesh version 2.3.4 {#_new_features_smproductname_version_234}
+### New features Red Hat OpenShift Service Mesh version 2.3.4 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.3.4"&#125; {#new-features-redhat-openshift-service-mesh-version-234-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-234}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.10 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.3.4 {#_component_versions_included_in_smproductname_version_234}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.3.4 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.3.4"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-234-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-234}
 
 | Component | Version |
 | --- | --- |
@@ -1057,11 +1057,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.42.0 |
 | Kiali | 1.57.9 |
 
-### New features Red Hat OpenShift Service Mesh version 2.3.3 {#_new_features_smproductname_version_233}
+### New features Red Hat OpenShift Service Mesh version 2.3.3 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.3.3"&#125; {#new-features-redhat-openshift-service-mesh-version-233-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-233}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.9 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.3.3 {#_component_versions_included_in_smproductname_version_233}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.3.3 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.3.3"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-233-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-233}
 
 | Component | Version |
 | --- | --- |
@@ -1070,11 +1070,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.42.0 |
 | Kiali | 1.57.7 |
 
-### New features Red Hat OpenShift Service Mesh version 2.3.2 {#_new_features_smproductname_version_232}
+### New features Red Hat OpenShift Service Mesh version 2.3.2 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.3.2"&#125; {#new-features-redhat-openshift-service-mesh-version-232-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-232}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.9 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.3.2 {#_component_versions_included_in_smproductname_version_232}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.3.2 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.3.2"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-232-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-232}
 
 | Component | Version |
 | --- | --- |
@@ -1083,11 +1083,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.39 |
 | Kiali | 1.57.6 |
 
-### New features Red Hat OpenShift Service Mesh version 2.3.1 {#_new_features_smproductname_version_231}
+### New features Red Hat OpenShift Service Mesh version 2.3.1 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.3.1"&#125; {#new-features-redhat-openshift-service-mesh-version-231-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-231}
 
 This release of Red Hat OpenShift Service Mesh introduces new features, addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.9 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.3.1 {#_component_versions_included_in_smproductname_version_231}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.3.1 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.3.1"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-231-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-231}
 
 | Component | Version |
 | --- | --- |
@@ -1096,11 +1096,11 @@ This release of Red Hat OpenShift Service Mesh introduces new features, address
 | Jaeger | 1.39 |
 | Kiali | 1.57.5 |
 
-### New features Red Hat OpenShift Service Mesh version 2.3 {#_new_features_smproductname_version_23}
+### New features Red Hat OpenShift Service Mesh version 2.3 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.3"&#125; {#new-features-redhat-openshift-service-mesh-version-23-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-23}
 
 This release of Red Hat OpenShift Service Mesh introduces new features, addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.9 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.3 {#_component_versions_included_in_smproductname_version_23}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.3 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.3"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-23-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-23}
 
 | Component | Version |
 | --- | --- |
@@ -1121,7 +1121,7 @@ This name change does not affect previous releases or any `istio-cni-node` CNI D
 
 This release introduces generally available support for Gateway injection. Gateway configurations are applied to standalone Envoy proxies that are running at the edge of the mesh, rather than the sidecar Envoy proxies running alongside your service workloads. This enables the ability to customize gateway options. When using gateway injection, you must create the following resources in the namespace where you want to run your gateway proxy: `Service`, `Deployment`, `Role`, and `RoleBinding`.
 
-#### Istio 1.14 Support {#_istio_114_support}
+#### Istio 1.14 Support {#_istio_1_14_support}
 
 Service Mesh 2.3 is based on Istio 1.14, which brings in new features and product enhancements. While many Istio 1.14 features are supported, the following exceptions should be noted:
 
@@ -1141,7 +1141,7 @@ For more information about the support scope of Red Hat Technology Preview featu
 
 This release introduces a Technology Preview version of the OpenShift Container Platform Service Mesh Console, which integrates the Kiali interface directly into the OpenShift web console. For additional information, see [Introducing the OpenShift Service Mesh Console (A Technology Preview)](https://cloud.redhat.com/blog/introducing-the-openshift-service-mesh-console-a-developer-preview)
 
-#### Cluster-wide deployment {#_cluster-wide_deployment}
+#### Cluster-wide deployment {#_cluster_wide_deployment}
 
 :::warning
 
@@ -1159,7 +1159,7 @@ This cluster-wide deployment documentation is only applicable for control planes
 
 :::
 
-##### Configuring cluster-wide deployment {#_configuring_cluster-wide_deployment}
+##### Configuring cluster-wide deployment {#_configuring_cluster_wide_deployment}
 
 The following example `ServiceMeshControlPlane` object configures a cluster-wide deployment.
 
@@ -1195,11 +1195,11 @@ Additionally, the SMMR must also be configured for cluster-wide deployment. This
 
 1. Adds all namespaces to the mesh, including any namespaces you subsequently create. The following namespaces are not part of the mesh: kube, openshift, kube-\* and openshift-\*.
 
-### New features Red Hat OpenShift Service Mesh version 2.2.12 {#_new_features_smproductname_version_2212}
+### New features Red Hat OpenShift Service Mesh version 2.2.12 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.2.12"&#125; {#new-features-redhat-openshift-service-mesh-version-2212-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-2212}
 
 This release of Red Hat OpenShift Service Mesh is included with the Red Hat OpenShift Service Mesh Operator 2.4.5, addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.11 and later.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.2.12 {#_component_versions_included_in_smproductname_version_2212}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.2.12 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.2.12"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-2212-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-2212}
 
 | Component | Version |
 | --- | --- |
@@ -1208,11 +1208,11 @@ This release of Red Hat OpenShift Service Mesh is included with the Red Hat Op
 | Jaeger | 1.47.0 |
 | Kiali | 1.48.11 |
 
-### New features Red Hat OpenShift Service Mesh version 2.2.11 {#_new_features_smproductname_version_2211}
+### New features Red Hat OpenShift Service Mesh version 2.2.11 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.2.11"&#125; {#new-features-redhat-openshift-service-mesh-version-2211-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-2211}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.11 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.2.11 {#_component_versions_included_in_smproductname_version_2211}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.2.11 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.2.11"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-2211-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-2211}
 
 | Component | Version |
 | --- | --- |
@@ -1221,11 +1221,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.47.0 |
 | Kiali | 1.48.10 |
 
-### New features Red Hat OpenShift Service Mesh version 2.2.10 {#_new_features_smproductname_version_2210}
+### New features Red Hat OpenShift Service Mesh version 2.2.10 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.2.10"&#125; {#new-features-redhat-openshift-service-mesh-version-2210-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-2210}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.10 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.2.10 {#_component_versions_included_in_smproductname_version_2210}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.2.10 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.2.10"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-2210-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-2210}
 
 | Component | Version |
 | --- | --- |
@@ -1234,11 +1234,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.42.0 |
 | Kiali | 1.48.8 |
 
-### New features Red Hat OpenShift Service Mesh version 2.2.9 {#_new_features_smproductname_version_229}
+### New features Red Hat OpenShift Service Mesh version 2.2.9 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.2.9"&#125; {#new-features-redhat-openshift-service-mesh-version-229-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-229}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.10 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.2.9 {#_component_versions_included_in_smproductname_version_229}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.2.9 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.2.9"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-229-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-229}
 
 | Component | Version |
 | --- | --- |
@@ -1247,11 +1247,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.42.0 |
 | Kiali | 1.48.7 |
 
-### New features Red Hat OpenShift Service Mesh version 2.2.8 {#_new_features_smproductname_version_228}
+### New features Red Hat OpenShift Service Mesh version 2.2.8 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.2.8"&#125; {#new-features-redhat-openshift-service-mesh-version-228-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-228}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.10 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.2.8 {#_component_versions_included_in_smproductname_version_228}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.2.8 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.2.8"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-228-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-228}
 
 | Component | Version |
 | --- | --- |
@@ -1260,11 +1260,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.42.0 |
 | Kiali | 1.48.7 |
 
-### New features Red Hat OpenShift Service Mesh version 2.2.7 {#_new_features_smproductname_version_227}
+### New features Red Hat OpenShift Service Mesh version 2.2.7 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.2.7"&#125; {#new-features-redhat-openshift-service-mesh-version-227-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-227}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.10 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.2.7 {#_component_versions_included_in_smproductname_version_227}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.2.7 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.2.7"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-227-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-227}
 
 | Component | Version |
 | --- | --- |
@@ -1273,11 +1273,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.42.0 |
 | Kiali | 1.48.6 |
 
-### New features Red Hat OpenShift Service Mesh version 2.2.6 {#_new_features_smproductname_version_226}
+### New features Red Hat OpenShift Service Mesh version 2.2.6 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.2.6"&#125; {#new-features-redhat-openshift-service-mesh-version-226-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-226}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.9 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.2.6 {#_component_versions_included_in_smproductname_version_226}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.2.6 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.2.6"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-226-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-226}
 
 | Component | Version |
 | --- | --- |
@@ -1286,11 +1286,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.39 |
 | Kiali | 1.48.5 |
 
-### New features Red Hat OpenShift Service Mesh version 2.2.5 {#_new_features_smproductname_version_225}
+### New features Red Hat OpenShift Service Mesh version 2.2.5 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.2.5"&#125; {#new-features-redhat-openshift-service-mesh-version-225-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-225}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.9 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.2.5 {#_component_versions_included_in_smproductname_version_225}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.2.5 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.2.5"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-225-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-225}
 
 | Component | Version |
 | --- | --- |
@@ -1299,11 +1299,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.39 |
 | Kiali | 1.48.3 |
 
-### New features Red Hat OpenShift Service Mesh version 2.2.4 {#_new_features_smproductname_version_224}
+### New features Red Hat OpenShift Service Mesh version 2.2.4 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.2.4"&#125; {#new-features-redhat-openshift-service-mesh-version-224-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-224}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.9 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.2.4 {#_component_versions_included_in_smproductname_version_224}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.2.4 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.2.4"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-224-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-224}
 
 | Component | Version |
 | --- | --- |
@@ -1312,11 +1312,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.36.14 |
 | Kiali | 1.48.3 |
 
-### New features Red Hat OpenShift Service Mesh version 2.2.3 {#_new_features_smproductname_version_223}
+### New features Red Hat OpenShift Service Mesh version 2.2.3 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.2.3"&#125; {#new-features-redhat-openshift-service-mesh-version-223-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-223}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), bug fixes, and is supported on OpenShift Container Platform 4.9 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.2.3 {#_component_versions_included_in_smproductname_version_223}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.2.3 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.2.3"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-223-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-223}
 
 | Component | Version |
 | --- | --- |
@@ -1325,11 +1325,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.36 |
 | Kiali | 1.48.3 |
 
-### New features Red Hat OpenShift Service Mesh version 2.2.2 {#_new_features_smproductname_version_222}
+### New features Red Hat OpenShift Service Mesh version 2.2.2 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.2.2"&#125; {#new-features-redhat-openshift-service-mesh-version-222-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-222}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), bug fixes, and is supported on OpenShift Container Platform 4.9 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.2.2 {#_component_versions_included_in_smproductname_version_222}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.2.2 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.2.2"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-222-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-222}
 
 | Component | Version |
 | --- | --- |
@@ -1342,11 +1342,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 
 With this enhancement, in addition to copying annotations, you can copy specific labels for an OpenShift route. Red Hat OpenShift Service Mesh copies all labels and annotations present in the Istio Gateway resource (with the exception of annotations starting with kubectl.kubernetes.io) into the managed OpenShift Route resource.
 
-### New features Red Hat OpenShift Service Mesh version 2.2.1 {#_new_features_smproductname_version_221}
+### New features Red Hat OpenShift Service Mesh version 2.2.1 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh version 2.2.1"&#125; {#new-features-redhat-openshift-service-mesh-version-221-asciidoc-titlenew-features-redhat-openshift-service-mesh-version-221}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), bug fixes, and is supported on OpenShift Container Platform 4.9 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.2.1 {#_component_versions_included_in_smproductname_version_221}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.2.1 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.2.1"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-221-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-221}
 
 | Component | Version |
 | --- | --- |
@@ -1355,11 +1355,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.34.1 |
 | Kiali | 1.48.2-1 |
 
-### New features Red Hat OpenShift Service Mesh 2.2 {#_new_features_smproductname_22}
+### New features Red Hat OpenShift Service Mesh 2.2 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh 2.2"&#125; {#new-features-redhat-openshift-service-mesh-22-asciidoc-titlenew-features-redhat-openshift-service-mesh-22}
 
 This release of Red Hat OpenShift Service Mesh adds new features and enhancements, and is supported on OpenShift Container Platform 4.9 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.2 {#_component_versions_included_in_smproductname_version_22}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.2 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.2"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-22-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-22}
 
 | Component | Version |
 | --- | --- |
@@ -1376,7 +1376,7 @@ This release adds support for the `WasmPlugin` API and deprecates the `ServiceMe
 
 This release introduces service mesh support for Red Hat OpenShift Service on AWS, including multi-cluster federation.
 
-#### `istio-node` DaemonSet renamed {#_istio-node_daemonset_renamed}
+#### `istio-node` DaemonSet renamed {#_istio_node_daemonset_renamed}
 
 This release, the `istio-node` DaemonSet is renamed to `istio-cni-node` to match the name in upstream Istio.
 
@@ -1384,11 +1384,11 @@ This release, the `istio-node` DaemonSet is renamed to `istio-cni-node` to match
 
 Istio 1.10 updated Envoy to send traffic to the application container using `eth0` rather than `lo` by default.
 
-#### Service Mesh Control Plane 1.1 {#_service_mesh_control_plane_11}
+#### Service Mesh Control Plane 1.1 {#_service_mesh_control_plane_1_1}
 
 This release marks the end of support for Service Mesh Control Planes based on Service Mesh 1.1 for all platforms.
 
-#### Istio 1.12 Support {#_istio_112_support}
+#### Istio 1.12 Support {#_istio_1_12_support}
 
 Service Mesh 2.2 is based on Istio 1.12, which brings in new features and product enhancements. While many Istio 1.12 features are supported, the following unsupported features should be noted:
 
@@ -1455,11 +1455,11 @@ If the Kubernetes API deployment controller is disabled, you must manually deplo
       type: Hostname
 ```
 
-### New features Red Hat OpenShift Service Mesh 2.1.6 {#_new_features_smproductname_216}
+### New features Red Hat OpenShift Service Mesh 2.1.6 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh 2.1.6"&#125; {#new-features-redhat-openshift-service-mesh-216-asciidoc-titlenew-features-redhat-openshift-service-mesh-216}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.9 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.1.6 {#_component_versions_included_in_smproductname_version_216}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.1.6 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.1.6"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-216-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-216}
 
 | Component | Version |
 | --- | --- |
@@ -1468,11 +1468,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.36 |
 | Kiali | 1.36.16 |
 
-### New features Red Hat OpenShift Service Mesh 2.1.5.2 {#_new_features_smproductname_2152}
+### New features Red Hat OpenShift Service Mesh 2.1.5.2 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh 2.1.5.2"&#125; {#new-features-redhat-openshift-service-mesh-2152-asciidoc-titlenew-features-redhat-openshift-service-mesh-2152}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on OpenShift Container Platform 4.9 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.1.5.2 {#_component_versions_included_in_smproductname_version_2152}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.1.5.2 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.1.5.2"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-2152-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-2152}
 
 | Component | Version |
 | --- | --- |
@@ -1481,11 +1481,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.36 |
 | Kiali | 1.24.17 |
 
-### New features Red Hat OpenShift Service Mesh 2.1.5.1 {#_new_features_smproductname_2151}
+### New features Red Hat OpenShift Service Mesh 2.1.5.1 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh 2.1.5.1"&#125; {#new-features-redhat-openshift-service-mesh-2151-asciidoc-titlenew-features-redhat-openshift-service-mesh-2151}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), bug fixes, and is supported on OpenShift Container Platform 4.9 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.1.5.1 {#_component_versions_included_in_smproductname_version_2151}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.1.5.1 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.1.5.1"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-2151-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-2151}
 
 | Component | Version |
 | --- | --- |
@@ -1494,11 +1494,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.36 |
 | Kiali | 1.36.13 |
 
-### New features Red Hat OpenShift Service Mesh 2.1.5 {#_new_features_smproductname_215}
+### New features Red Hat OpenShift Service Mesh 2.1.5 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh 2.1.5"&#125; {#new-features-redhat-openshift-service-mesh-215-asciidoc-titlenew-features-redhat-openshift-service-mesh-215}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), bug fixes, and is supported on OpenShift Container Platform 4.9 and later versions.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.1.5 {#_component_versions_included_in_smproductname_version_215}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.1.5 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.1.5"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-215-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-215}
 
 | Component | Version |
 | --- | --- |
@@ -1507,11 +1507,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.36 |
 | Kiali | 1.36.12-1 |
 
-### New features Red Hat OpenShift Service Mesh 2.1.4 {#_new_features_smproductname_214}
+### New features Red Hat OpenShift Service Mesh 2.1.4 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh 2.1.4"&#125; {#new-features-redhat-openshift-service-mesh-214-asciidoc-titlenew-features-redhat-openshift-service-mesh-214}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.1.4 {#_component_versions_included_in_smproductname_version_214}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.1.4 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.1.4"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-214-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-214}
 
 | Component | Version |
 | --- | --- |
@@ -1520,11 +1520,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.30.2 |
 | Kiali | 1.36.12-1 |
 
-### New features Red Hat OpenShift Service Mesh 2.1.3 {#_new_features_smproductname_213}
+### New features Red Hat OpenShift Service Mesh 2.1.3 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh 2.1.3"&#125; {#new-features-redhat-openshift-service-mesh-213-asciidoc-titlenew-features-redhat-openshift-service-mesh-213}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.1.3 {#_component_versions_included_in_smproductname_version_213}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.1.3 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.1.3"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-213-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-213}
 
 | Component | Version |
 | --- | --- |
@@ -1533,11 +1533,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.30.2 |
 | Kiali | 1.36.10-2 |
 
-### New features Red Hat OpenShift Service Mesh 2.1.2.1 {#_new_features_smproductname_2121}
+### New features Red Hat OpenShift Service Mesh 2.1.2.1 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh 2.1.2.1"&#125; {#new-features-redhat-openshift-service-mesh-2121-asciidoc-titlenew-features-redhat-openshift-service-mesh-2121}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.1.2.1 {#_component_versions_included_in_smproductname_version_2121}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.1.2.1 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.1.2.1"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-2121-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-2121}
 
 | Component | Version |
 | --- | --- |
@@ -1546,13 +1546,13 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.30.2 |
 | Kiali | 1.36.9 |
 
-### New features Red Hat OpenShift Service Mesh 2.1.2 {#_new_features_smproductname_212}
+### New features Red Hat OpenShift Service Mesh 2.1.2 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh 2.1.2"&#125; {#new-features-redhat-openshift-service-mesh-212-asciidoc-titlenew-features-redhat-openshift-service-mesh-212}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
 With this release, the Red Hat OpenShift Distributed Tracing Platform (Jaeger) Operator is now installed to the `openshift-distributed-tracing` namespace by default.  Previously the default installation had been in the `openshift-operator` namespace.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.1.2 {#_component_versions_included_in_smproductname_version_212}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.1.2 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.1.2"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-212-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-212}
 
 | Component | Version |
 | --- | --- |
@@ -1561,13 +1561,13 @@ With this release, the Red Hat OpenShift Distributed Tracing Platform (Jaeger) 
 | Jaeger | 1.30.1 |
 | Kiali | 1.36.8 |
 
-### New features Red Hat OpenShift Service Mesh 2.1.1 {#_new_features_smproductname_211}
+### New features Red Hat OpenShift Service Mesh 2.1.1 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh 2.1.1"&#125; {#new-features-redhat-openshift-service-mesh-211-asciidoc-titlenew-features-redhat-openshift-service-mesh-211}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
 This release also adds the ability to disable the automatic creation of network policies.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.1.1 {#_component_versions_included_in_smproductname_version_211}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.1.1 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.1.1"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-211-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-211}
 
 | Component | Version |
 | --- | --- |
@@ -1605,11 +1605,11 @@ When you disable `spec.security.manageNetworkPolicy` Red Hat OpenShift Service 
    ```
 6. Click **Save**.
 
-### New features and enhancements Red Hat OpenShift Service Mesh 2.1 {#_new_features_and_enhancements_smproductname_21}
+### New features and enhancements Red Hat OpenShift Service Mesh 2.1 &#123;asciidoc-title="New features and enhancements Red Hat OpenShift Service Mesh 2.1"&#125; {#new-features-and-enhancements-redhat-openshift-service-mesh-21-asciidoc-titlenew-features-and-enhancements-redhat-openshift-service-mesh-21}
 
 This release of Red Hat OpenShift Service Mesh adds support for Istio 1.9.8, Envoy Proxy 1.17.1, Jaeger 1.24.1, and Kiali 1.36.5 on OpenShift Container Platform 4.6 EUS, 4.7, 4.8, 4.9, along with new features and enhancements.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.1 {#_component_versions_included_in_smproductname_version_21}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.1 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.1"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-21-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-21}
 
 | Component | Version |
 | --- | --- |
@@ -1628,7 +1628,7 @@ New Custom Resource Definitions (CRDs) have been added to support federating ser
 
 Service Mesh Federation is not supported between clusters on Red Hat OpenShift Service on AWS, Azure Red Hat OpenShift (ARO), or OpenShift Dedicated.
 
-#### OVN-Kubernetes Container Network Interface (CNI) generally available {#_ovn-kubernetes_container_network_interface_cni_generally_available}
+#### OVN-Kubernetes Container Network Interface (CNI) generally available {#_ovn_kubernetes_container_network_interface_cni_generally_available}
 
 The OVN-Kubernetes Container Network Interface (CNI) was previously introduced as a Technology Preview feature in Red Hat OpenShift Service Mesh 2.0.1 and is now generally available in Red Hat OpenShift Service Mesh 2.1 and 2.0.x for use on OpenShift Container Platform 4.7.32, OpenShift Container Platform 4.8.12, and OpenShift Container Platform 4.9.
 
@@ -1644,7 +1644,7 @@ With Mixer now officially removed, OpenShift Service Mesh 2.1 does not support t
 
 3scale 2.11 introduces an updated Service Mesh integration based on  `WebAssembly`.
 
-#### Istio 1.9 Support {#_istio_19_support}
+#### Istio 1.9 Support {#_istio_1_9_support}
 
 Service Mesh 2.1 is based on Istio 1.9, which brings in a large number of new features and product enhancements. While the majority of Istio 1.9 features are supported, the following exceptions should be noted:
 
@@ -1671,11 +1671,11 @@ Kiali 1.36 includes the following features and enhancements:
 - Namespace and cluster boxing to support federated service mesh views
 - New validations, wizards, and distributed tracing enhancements
 
-### New features Red Hat OpenShift Service Mesh 2.0.11.1 {#_new_features_smproductname_20111}
+### New features Red Hat OpenShift Service Mesh 2.0.11.1 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh 2.0.11.1"&#125; {#new-features-redhat-openshift-service-mesh-20111-asciidoc-titlenew-features-redhat-openshift-service-mesh-20111}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), bug fixes, and is supported on OpenShift Container Platform 4.9 or later.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.0.11.1 {#_component_versions_included_in_smproductname_version_20111}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.0.11.1 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.0.11.1"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-20111-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-20111}
 
 | Component | Version |
 | --- | --- |
@@ -1684,11 +1684,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.36 |
 | Kiali | 1.24.17 |
 
-### New features Red Hat OpenShift Service Mesh 2.0.11 {#_new_features_smproductname_2011}
+### New features Red Hat OpenShift Service Mesh 2.0.11 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh 2.0.11"&#125; {#new-features-redhat-openshift-service-mesh-2011-asciidoc-titlenew-features-redhat-openshift-service-mesh-2011}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs), bug fixes, and is supported on OpenShift Container Platform 4.9 or later.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.0.11 {#_component_versions_included_in_smproductname_version_2011}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.0.11 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.0.11"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-2011-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-2011}
 
 | Component | Version |
 | --- | --- |
@@ -1697,11 +1697,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.36 |
 | Kiali | 1.24.16-1 |
 
-### New features Red Hat OpenShift Service Mesh 2.0.10 {#_new_features_smproductname_2010}
+### New features Red Hat OpenShift Service Mesh 2.0.10 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh 2.0.10"&#125; {#new-features-redhat-openshift-service-mesh-2010-asciidoc-titlenew-features-redhat-openshift-service-mesh-2010}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.0.10 {#_component_versions_included_in_smproductname_version_2010}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.0.10 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.0.10"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-2010-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-2010}
 
 | Component | Version |
 | --- | --- |
@@ -1710,11 +1710,11 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.28.0 |
 | Kiali | 1.24.16-1 |
 
-### New features Red Hat OpenShift Service Mesh 2.0.9 {#_new_features_smproductname_209}
+### New features Red Hat OpenShift Service Mesh 2.0.9 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh 2.0.9"&#125; {#new-features-redhat-openshift-service-mesh-209-asciidoc-titlenew-features-redhat-openshift-service-mesh-209}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-#### Component versions included in Red Hat OpenShift Service Mesh version 2.0.9 {#_component_versions_included_in_smproductname_version_209}
+#### Component versions included in Red Hat OpenShift Service Mesh version 2.0.9 &#123;asciidoc-title="Component versions included in Red Hat OpenShift Service Mesh version 2.0.9"&#125; {#component-versions-included-in-redhat-openshift-service-mesh-version-209-asciidoc-titlecomponent-versions-included-in-redhat-openshift-service-mesh-version-209}
 
 | Component | Version |
 | --- | --- |
@@ -1723,15 +1723,15 @@ This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities
 | Jaeger | 1.24.1 |
 | Kiali | 1.24.11 |
 
-### New features Red Hat OpenShift Service Mesh 2.0.8 {#_new_features_smproductname_208}
+### New features Red Hat OpenShift Service Mesh 2.0.8 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh 2.0.8"&#125; {#new-features-redhat-openshift-service-mesh-208-asciidoc-titlenew-features-redhat-openshift-service-mesh-208}
 
 This release of Red Hat OpenShift Service Mesh addresses bug fixes.
 
-### New features Red Hat OpenShift Service Mesh 2.0.7.1 {#_new_features_smproductname_2071}
+### New features Red Hat OpenShift Service Mesh 2.0.7.1 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh 2.0.7.1"&#125; {#new-features-redhat-openshift-service-mesh-2071-asciidoc-titlenew-features-redhat-openshift-service-mesh-2071}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs).
 
-#### Change in how Red Hat OpenShift Service Mesh handles URI fragments {#_change_in_how_smproductname_handles_uri_fragments}
+#### Change in how Red Hat OpenShift Service Mesh handles URI fragments &#123;asciidoc-title="Change in how Red Hat OpenShift Service Mesh handles URI fragments"&#125; {#change-in-how-redhat-openshift-service-mesh-handles-uri-fragments-asciidoc-titlechange-in-how-redhat-openshift-service-mesh-handles-uri-fragments}
 
 Red Hat OpenShift Service Mesh contains a remotely exploitable vulnerability, [CVE-2021-39156](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-39156), where an HTTP request with a fragment (a section in the end of a URI that begins with a # character) in the URI path could bypass the Istio URI path-based authorization policies. For instance, an Istio authorization policy denies requests sent to the URI path `/user/profile`. In the vulnerable versions, a request with URI path `/user/profile#section1` bypasses the deny policy and routes to the backend (with the normalized URI `path /user/profile%23section1`), possibly leading to a security incident.
 
@@ -1798,23 +1798,23 @@ spec:
         hosts: ["httpbin.example.com:*"]
 ```
 
-### New features Red Hat OpenShift Service Mesh 2.0.7 {#_new_features_smproductname_207}
+### New features Red Hat OpenShift Service Mesh 2.0.7 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh 2.0.7"&#125; {#new-features-redhat-openshift-service-mesh-207-asciidoc-titlenew-features-redhat-openshift-service-mesh-207}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-### Red Hat OpenShift Service Mesh on Red Hat OpenShift Dedicated and Microsoft Azure Red Hat OpenShift {#_smproductname_on_product_dedicated_and_microsoft_azure_red_hat_openshift}
+### Red Hat OpenShift Service Mesh on Red Hat OpenShift Dedicated and Microsoft Azure Red Hat OpenShift &#123;asciidoc-title="Red Hat OpenShift Service Mesh on Red Hat OpenShift Dedicated and Microsoft Azure Red Hat OpenShift"&#125; {#redhat-openshift-service-mesh-on-redhat-openshift-dedicated-and-microsoft-azure-red-hat-openshift-asciidoc-titleredhat-openshift-service-mesh-on-redhat-openshift-dedicated-and-microsoft-azure-red-hat-openshift}
 
 Red Hat OpenShift Service Mesh is now supported through Red Hat OpenShift Dedicated and Microsoft Azure Red Hat OpenShift.
 
-### New features Red Hat OpenShift Service Mesh 2.0.6 {#_new_features_smproductname_206}
+### New features Red Hat OpenShift Service Mesh 2.0.6 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh 2.0.6"&#125; {#new-features-redhat-openshift-service-mesh-206-asciidoc-titlenew-features-redhat-openshift-service-mesh-206}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-### New features Red Hat OpenShift Service Mesh 2.0.5 {#_new_features_smproductname_205}
+### New features Red Hat OpenShift Service Mesh 2.0.5 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh 2.0.5"&#125; {#new-features-redhat-openshift-service-mesh-205-asciidoc-titlenew-features-redhat-openshift-service-mesh-205}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-### New features Red Hat OpenShift Service Mesh 2.0.4 {#_new_features_smproductname_204}
+### New features Red Hat OpenShift Service Mesh 2.0.4 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh 2.0.4"&#125; {#new-features-redhat-openshift-service-mesh-204-asciidoc-titlenew-features-redhat-openshift-service-mesh-204}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
@@ -1990,7 +1990,7 @@ spec:
               end
 ```
 
-### New features Red Hat OpenShift Service Mesh 2.0.3 {#_new_features_smproductname_203}
+### New features Red Hat OpenShift Service Mesh 2.0.3 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh 2.0.3"&#125; {#new-features-redhat-openshift-service-mesh-203-asciidoc-titlenew-features-redhat-openshift-service-mesh-203}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
@@ -1999,15 +1999,15 @@ In addition, this release has the following new features:
 - Added an option to the `must-gather` data collection tool that gathers information from a specified Service Mesh control plane namespace. For more information, see [OSSM-351](https://issues.redhat.com/browse/OSSM-351).
 - Improved performance for Service Mesh control planes with hundreds of namespaces
 
-### New features Red Hat OpenShift Service Mesh 2.0.2 {#_new_features_smproductname_202}
+### New features Red Hat OpenShift Service Mesh 2.0.2 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh 2.0.2"&#125; {#new-features-redhat-openshift-service-mesh-202-asciidoc-titlenew-features-redhat-openshift-service-mesh-202}
 
-This release of Red Hat OpenShift Service Mesh adds support for IBM Z(R) and IBM Power(R) Systems. It also addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
+This release of Red Hat OpenShift Service Mesh adds support for IBM Z® and IBM Power® Systems. It also addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-### New features Red Hat OpenShift Service Mesh 2.0.1 {#_new_features_smproductname_201}
+### New features Red Hat OpenShift Service Mesh 2.0.1 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh 2.0.1"&#125; {#new-features-redhat-openshift-service-mesh-201-asciidoc-titlenew-features-redhat-openshift-service-mesh-201}
 
 This release of Red Hat OpenShift Service Mesh addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-### New features Red Hat OpenShift Service Mesh 2.0 {#_new_features_smproductname_20}
+### New features Red Hat OpenShift Service Mesh 2.0 &#123;asciidoc-title="New features Red Hat OpenShift Service Mesh 2.0"&#125; {#new-features-redhat-openshift-service-mesh-20-asciidoc-titlenew-features-redhat-openshift-service-mesh-20}
 
 This release of Red Hat OpenShift Service Mesh adds support for Istio 1.6.5, Jaeger 1.20.0, Kiali 1.24.2, and the 3scale Istio Adapter 2.0 and OpenShift Container Platform 4.6.
 
@@ -2053,7 +2053,7 @@ Support for the OpenShift Elasticsearch Operator is deprecated.
 
 Istio will remove support for first-party JSON Web Tokens (JWTs). Istio will still support third-Party JWTs.
 
-### Deprecated and removed features in Red Hat OpenShift Service Mesh 2.4 {#_deprecated_and_removed_features_in_smproductname_24}
+### Deprecated and removed features in Red Hat OpenShift Service Mesh 2.4 &#123;asciidoc-title="Deprecated and removed features in Red Hat OpenShift Service Mesh 2.4"&#125; {#deprecated-and-removed-features-in-redhat-openshift-service-mesh-24-asciidoc-titledeprecated-and-removed-features-in-redhat-openshift-service-mesh-24}
 
 The v2.1 `ServiceMeshControlPlane` resource is no longer supported. Customers should upgrade their mesh deployments to use a later version of the `ServiceMeshControlPlane` resource.
 
@@ -2072,7 +2072,7 @@ Support for the following cipher suites, which were deprecated in Red Hat OpenS
 - AES256-GCM-SHA384
 - AES256-SHA
 
-### Deprecated and removed features in Red Hat OpenShift Service Mesh 2.3 {#_deprecated_and_removed_features_in_smproductname_23}
+### Deprecated and removed features in Red Hat OpenShift Service Mesh 2.3 &#123;asciidoc-title="Deprecated and removed features in Red Hat OpenShift Service Mesh 2.3"&#125; {#deprecated-and-removed-features-in-redhat-openshift-service-mesh-23-asciidoc-titledeprecated-and-removed-features-in-redhat-openshift-service-mesh-23}
 
 Support for the following cipher suites has been deprecated. In a future release, they will be removed from the default list of ciphers used in TLS negotiations on both the client and server sides.
 
@@ -2087,21 +2087,21 @@ Support for the following cipher suites has been deprecated. In a future release
 
 The `ServiceMeshExtension` API, which was deprecated in Red Hat OpenShift Service Mesh version 2.2, was removed in Red Hat OpenShift Service Mesh version 2.3. If you are using the `ServiceMeshExtension` API, you must migrate to the `WasmPlugin` API to continue using your WebAssembly extensions.
 
-### Deprecated features in Red Hat OpenShift Service Mesh 2.2 {#_deprecated_features_in_smproductname_22}
+### Deprecated features in Red Hat OpenShift Service Mesh 2.2 &#123;asciidoc-title="Deprecated features in Red Hat OpenShift Service Mesh 2.2"&#125; {#deprecated-features-in-redhat-openshift-service-mesh-22-asciidoc-titledeprecated-features-in-redhat-openshift-service-mesh-22}
 
 The `ServiceMeshExtension` API is deprecated as of release 2.2 and will be removed in a future release.  While `ServiceMeshExtension` API is still supported in release 2.2, customers should start moving to the new `WasmPlugin` API.
 
-### Removed features in Red Hat OpenShift Service Mesh 2.2 {#_removed_features_in_smproductname_22}
+### Removed features in Red Hat OpenShift Service Mesh 2.2 &#123;asciidoc-title="Removed features in Red Hat OpenShift Service Mesh 2.2"&#125; {#removed-features-in-redhat-openshift-service-mesh-22-asciidoc-titleremoved-features-in-redhat-openshift-service-mesh-22}
 
 This release marks the end of support for Service Mesh control planes based on Service Mesh 1.1 for all platforms.
 
-### Removed features in Red Hat OpenShift Service Mesh 2.1 {#_removed_features_in_smproductname_21}
+### Removed features in Red Hat OpenShift Service Mesh 2.1 &#123;asciidoc-title="Removed features in Red Hat OpenShift Service Mesh 2.1"&#125; {#removed-features-in-redhat-openshift-service-mesh-21-asciidoc-titleremoved-features-in-redhat-openshift-service-mesh-21}
 
 In Service Mesh 2.1, the Mixer component is removed. Bug fixes and support is provided through the end of the Service Mesh 2.0 life cycle.
 
 Upgrading from a Service Mesh 2.0.x release to 2.1 will not proceed if Mixer plugins are enabled. Mixer plugins must be ported to WebAssembly Extensions.
 
-### Deprecated features in Red Hat OpenShift Service Mesh 2.0 {#_deprecated_features_in_smproductname_20}
+### Deprecated features in Red Hat OpenShift Service Mesh 2.0 &#123;asciidoc-title="Deprecated features in Red Hat OpenShift Service Mesh 2.0"&#125; {#deprecated-features-in-redhat-openshift-service-mesh-20-asciidoc-titledeprecated-features-in-redhat-openshift-service-mesh-20}
 
 The Mixer component was deprecated in release 2.0 and will be removed in release 2.1. While using Mixer for implementing extensions was still supported in release 2.0, extensions should have been migrated to the new [WebAssembly](https://istio.io/latest/blog/2020/wasm-announce/) mechanism.
 
@@ -2127,10 +2127,10 @@ These limitations exist in Red Hat OpenShift Service Mesh:
 - Red Hat OpenShift Service Mesh does not yet fully support [IPv6](https://issues.redhat.com/browse/MAISTRA-1314). As a result, Red Hat OpenShift Service Mesh does not support dual-stack clusters.
 - Graph layout - The layout for the Kiali graph can render differently, depending on your application architecture and the data to display (number of graph nodes and their interactions). Because it is difficult if not impossible to create a single layout that renders nicely for every situation, Kiali offers a choice of several different layouts. To choose a different layout, you can choose a different **Layout Schema** from the **Graph Settings** menu.
 - The first time you access related services such as Distributed Tracing Platform (Jaeger) and Grafana, from the Kiali console, you must accept the certificate and re-authenticate using your OpenShift Container Platform login credentials. This happens due to an issue with how the framework displays embedded pages in the console.
-- The Bookinfo sample application cannot be installed on IBM Power(R), IBM Z(R), and IBM(R) LinuxONE.
-- WebAssembly extensions are not supported on IBM Power(R), IBM Z(R), and IBM(R) LinuxONE.
-- LuaJIT is not supported on IBM Power(R), IBM Z(R), and IBM(R) LinuxONE.
-- Single stack IPv6 support is not available on IBM Power(R), IBM Z(R), and IBM(R) LinuxONE.
+- The Bookinfo sample application cannot be installed on IBM Power®, IBM Z®, and IBM® LinuxONE.
+- WebAssembly extensions are not supported on IBM Power®, IBM Z®, and IBM® LinuxONE.
+- LuaJIT is not supported on IBM Power®, IBM Z®, and IBM® LinuxONE.
+- Single stack IPv6 support is not available on IBM Power®, IBM Z®, and IBM® LinuxONE.
 
 ### Service Mesh known issues {#ossm-rn-known-issues-ossm_ossm-release-notes}
 
@@ -2220,7 +2220,7 @@ oc label namespace istio-system istio-discovery=enabled
       - "^kiali-operator"
   ```
 - [MAISTRA-2692](https://issues.redhat.com/browse/MAISTRA-2692) With Mixer removed, custom metrics that have been defined in Service Mesh 2.0.x cannot be used in 2.1. Custom metrics can be configured using `EnvoyFilter`. Red Hat is unable to support `EnvoyFilter` configuration except where explicitly documented. This is due to tight coupling with the underlying Envoy APIs, meaning that backward compatibility cannot be maintained.
-- [MAISTRA-2648](https://issues.redhat.com/browse/MAISTRA-2648) Service mesh extensions are currently not compatible with meshes deployed on IBM Z(R).
+- [MAISTRA-2648](https://issues.redhat.com/browse/MAISTRA-2648) Service mesh extensions are currently not compatible with meshes deployed on IBM Z®.
 - [MAISTRA-1959](https://issues.jboss.org/browse/MAISTRA-1959) *Migration to 2.0* Prometheus scraping (`spec.addons.prometheus.scrape` set to `true`) does not work when mTLS is enabled. Additionally, Kiali displays extraneous graph data when mTLS is disabled.
   This problem can be addressed by excluding port 15020 from proxy configuration, for example,
 

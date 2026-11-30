@@ -63,7 +63,7 @@ Type
 | `allowedServiceAccounts` | `array` | allowedServiceAccounts returns the list of service accounts in **this** namespace that have the power to create the PodTemplateSpec. |
 | `allowedServiceAccounts[]` | `object` | ServiceAccountPodSecurityPolicyReviewStatus represents ServiceAccount name and related review status |
 
-### .status.allowedServiceAccounts {#_statusallowedserviceaccounts}
+### .status.allowedServiceAccounts {#_status_allowedserviceaccounts}
 
 Description
 : allowedServiceAccounts returns the list of service accounts in **this** namespace that have the power to create the PodTemplateSpec.
@@ -73,7 +73,7 @@ Type
   `array`
   ```
 
-### .status.allowedServiceAccounts\[\] {#_statusallowedserviceaccounts}
+### .status.allowedServiceAccounts\[\] {#_status_allowedserviceaccounts_2}
 
 Description
 : ServiceAccountPodSecurityPolicyReviewStatus represents ServiceAccount name and related review status
@@ -100,7 +100,7 @@ The following API endpoints are available:
 - `/apis/security.openshift.io/v1/namespaces/{namespace}/podsecuritypolicyreviews`
   - `POST`: create a PodSecurityPolicyReview
 
-### /apis/security.openshift.io/v1/namespaces/&#123;namespace&#125;/podsecuritypolicyreviews {#_apissecurityopenshiftiov1namespaces_namespace_podsecuritypolicyreviews}
+### /apis/security.openshift.io/v1/namespaces/&#123;namespace&#125;/podsecuritypolicyreviews {#_apissecurity_openshift_iov1namespacesnamespacepodsecuritypolicyreviews}
 
 **Global query parameters**
 

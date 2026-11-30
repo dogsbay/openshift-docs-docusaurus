@@ -105,7 +105,7 @@ If you used one of these in OpenShift Container Platform 3.11, you must choose a
 
 For more information, see [Understanding persistent storage](/docs/storage/understanding-persistent-storage#understanding-persistent-storage).
 
-#### Migration of in-tree volumes to CSI drivers {#_migration_of_in-tree_volumes_to_csi_drivers}
+#### Migration of in-tree volumes to CSI drivers {#_migration_of_in_tree_volumes_to_csi_drivers}
 
 OpenShift Container Platform 4 is migrating in-tree volume plugins to their Container Storage Interface (CSI) counterparts. In OpenShift Container Platform 4.22, CSI drivers are the new default for the following in-tree volume types:
 
@@ -137,7 +137,7 @@ If your OpenShift Container Platform 3.11 cluster used the `ovs-subnet` or `ovs-
 
 For more information, see [About network policy](/docs/networking/network_security/network_policy/about-network-policy#about-network-policy).
 
-#### OVN-Kubernetes as the default networking plugin in Red Hat OpenShift Networking {#_ovn-kubernetes_as_the_default_networking_plugin_in_red_hat_openshift_networking}
+#### OVN-Kubernetes as the default networking plugin in Red Hat OpenShift Networking {#_ovn_kubernetes_as_the_default_networking_plugin_in_red_hat_openshift_networking}
 
 In OpenShift Container Platform 3.11, OpenShift SDN was the default networking plugin in Red Hat OpenShift Networking. In OpenShift Container Platform 4.22, OVN-Kubernetes is now the default networking plugin.
 

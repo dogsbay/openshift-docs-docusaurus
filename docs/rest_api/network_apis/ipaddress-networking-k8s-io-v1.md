@@ -41,7 +41,7 @@ Required
 | --- | --- | --- |
 | `parentRef` | `object` | ParentReference describes a reference to a parent object. |
 
-### .spec.parentRef {#_specparentref}
+### .spec.parentRef {#_spec_parentref}
 
 Description
 : ParentReference describes a reference to a parent object.
@@ -80,7 +80,7 @@ The following API endpoints are available:
 - `/apis/networking.k8s.io/v1/watch/ipaddresses/{name}`
   - `GET`: watch changes to an object of kind IPAddress. deprecated: use the 'watch' parameter with a list operation instead, filtered to a single item with the 'fieldSelector' parameter.
 
-### /apis/networking.k8s.io/v1/ipaddresses {#_apisnetworkingk8siov1ipaddresses}
+### /apis/networking.k8s.io/v1/ipaddresses {#_apisnetworking_k8s_iov1ipaddresses}
 
 HTTP method
 : ```
@@ -154,7 +154,7 @@ Description
 | 202 - Accepted | [`IPAddress`](/docs/rest_api/network_apis/ipaddress-networking-k8s-io-v1#ipaddress-networking-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/networking.k8s.io/v1/watch/ipaddresses {#_apisnetworkingk8siov1watchipaddresses}
+### /apis/networking.k8s.io/v1/watch/ipaddresses {#_apisnetworking_k8s_iov1watchipaddresses}
 
 HTTP method
 : ```
@@ -173,7 +173,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/networking.k8s.io/v1/ipaddresses/&#123;name&#125; {#_apisnetworkingk8siov1ipaddresses_name}
+### /apis/networking.k8s.io/v1/ipaddresses/&#123;name&#125; {#_apisnetworking_k8s_iov1ipaddressesname}
 
 **Global path parameters**
 
@@ -278,7 +278,7 @@ Description
 | 201 - Created | [`IPAddress`](/docs/rest_api/network_apis/ipaddress-networking-k8s-io-v1#ipaddress-networking-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/networking.k8s.io/v1/watch/ipaddresses/&#123;name&#125; {#_apisnetworkingk8siov1watchipaddresses_name}
+### /apis/networking.k8s.io/v1/watch/ipaddresses/&#123;name&#125; {#_apisnetworking_k8s_iov1watchipaddressesname}
 
 **Global path parameters**
 

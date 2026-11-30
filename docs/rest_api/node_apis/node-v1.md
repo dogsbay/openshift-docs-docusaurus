@@ -46,7 +46,7 @@ Type
 | `taints[]` | `object` | The node this Taint is attached to has the "effect" on any pod that does not tolerate the Taint. |
 | `unschedulable` | `boolean` | Unschedulable controls node schedulability of new pods. By default, node is schedulable. More info: https://kubernetes.io/docs/concepts/nodes/node/#manual-node-administration |
 
-### .spec.configSource {#_specconfigsource}
+### .spec.configSource {#_spec_configsource}
 
 Description
 : NodeConfigSource specifies a source of node configuration. Exactly one subfield (excluding metadata) must be non-nil. This API is deprecated since 1.22
@@ -60,7 +60,7 @@ Type
 | --- | --- | --- |
 | `configMap` | `object` | ConfigMapNodeConfigSource contains the information to reference a ConfigMap as a config source for the Node. This API is deprecated since 1.22: https://git.k8s.io/enhancements/keps/sig-node/281-dynamic-kubelet-configuration |
 
-### .spec.configSource.configMap {#_specconfigsourceconfigmap}
+### .spec.configSource.configMap {#_spec_configsource_configmap}
 
 Description
 : ConfigMapNodeConfigSource contains the information to reference a ConfigMap as a config source for the Node. This API is deprecated since 1.22: https://git.k8s.io/enhancements/keps/sig-node/281-dynamic-kubelet-configuration
@@ -83,7 +83,7 @@ Required
 | `resourceVersion` | `string` | ResourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status. |
 | `uid` | `string` | UID is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status. |
 
-### .spec.taints {#_spectaints}
+### .spec.taints {#_spec_taints}
 
 Description
 : If specified, the node’s taints.
@@ -93,7 +93,7 @@ Type
   `array`
   ```
 
-### .spec.taints\[\] {#_spectaints}
+### .spec.taints\[\] {#_spec_taints_2}
 
 Description
 : The node this Taint is attached to has the "effect" on any pod that does not tolerate the Taint.
@@ -146,7 +146,7 @@ Type
 | `volumesAttached[]` | `object` | AttachedVolume describes a volume attached to a node |
 | `volumesInUse` | `array (string)` | List of attachable volumes in use (mounted) by the node. |
 
-### .status.addresses {#_statusaddresses}
+### .status.addresses {#_status_addresses}
 
 Description
 : List of addresses reachable to the node. Queried from cloud provider, if available. More info: https://kubernetes.io/docs/reference/node/node-status/#addresses Note: This field is declared as mergeable, but the merge key is not sufficiently unique, which can cause data corruption when it is merged. Callers should instead use a full-replacement patch. See https://pr.k8s.io/79391 for an example. Consumers should assume that addresses can change during the lifetime of a Node. However, there are some exceptions where this may not be possible, such as Pods that inherit a Node’s address in its own status or consumers of the downward API (status.hostIP).
@@ -156,7 +156,7 @@ Type
   `array`
   ```
 
-### .status.addresses\[\] {#_statusaddresses}
+### .status.addresses\[\] {#_status_addresses_2}
 
 Description
 : NodeAddress contains information for the node’s address.
@@ -175,7 +175,7 @@ Required
 | `address` | `string` | The node address. |
 | `type` | `string` | Node address type, one of Hostname, ExternalIP or InternalIP. |
 
-### .status.conditions {#_statusconditions}
+### .status.conditions {#_status_conditions}
 
 Description
 : Conditions is an array of current observed node conditions. More info: https://kubernetes.io/docs/reference/node/node-status/#condition
@@ -185,7 +185,7 @@ Type
   `array`
   ```
 
-### .status.conditions\[\] {#_statusconditions}
+### .status.conditions\[\] {#_status_conditions_2}
 
 Description
 : NodeCondition contains condition information for a node.
@@ -208,7 +208,7 @@ Required
 | `status` | `string` | Status of the condition, one of True, False, Unknown. |
 | `type` | `string` | Type of node condition. |
 
-### .status.config {#_statusconfig}
+### .status.config {#_status_config}
 
 Description
 : NodeConfigStatus describes the status of the config assigned by Node.Spec.ConfigSource.
@@ -225,7 +225,7 @@ Type
 | `error` | `string` | Error describes any problems reconciling the Spec.ConfigSource to the Active config. Errors may occur, for example, attempting to checkpoint Spec.ConfigSource to the local Assigned record, attempting to checkpoint the payload associated with Spec.ConfigSource, attempting to load or validate the Assigned config, etc. Errors may occur at different points while syncing config. Earlier errors (e.g. download or checkpointing errors) will not result in a rollback to LastKnownGood, and may resolve across Kubelet retries. Later errors (e.g. loading or validating a checkpointed config) will result in a rollback to LastKnownGood. In the latter case, it is usually possible to resolve the error by fixing the config assigned in Spec.ConfigSource. You can find additional information for debugging by searching the error message in the Kubelet log. Error is a human-readable description of the error state; machines can check whether or not Error is empty, but should not rely on the stability of the Error text across Kubelet versions. |
 | `lastKnownGood` | `object` | NodeConfigSource specifies a source of node configuration. Exactly one subfield (excluding metadata) must be non-nil. This API is deprecated since 1.22 |
 
-### .status.config.active {#_statusconfigactive}
+### .status.config.active {#_status_config_active}
 
 Description
 : NodeConfigSource specifies a source of node configuration. Exactly one subfield (excluding metadata) must be non-nil. This API is deprecated since 1.22
@@ -239,7 +239,7 @@ Type
 | --- | --- | --- |
 | `configMap` | `object` | ConfigMapNodeConfigSource contains the information to reference a ConfigMap as a config source for the Node. This API is deprecated since 1.22: https://git.k8s.io/enhancements/keps/sig-node/281-dynamic-kubelet-configuration |
 
-### .status.config.active.configMap {#_statusconfigactiveconfigmap}
+### .status.config.active.configMap {#_status_config_active_configmap}
 
 Description
 : ConfigMapNodeConfigSource contains the information to reference a ConfigMap as a config source for the Node. This API is deprecated since 1.22: https://git.k8s.io/enhancements/keps/sig-node/281-dynamic-kubelet-configuration
@@ -262,7 +262,7 @@ Required
 | `resourceVersion` | `string` | ResourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status. |
 | `uid` | `string` | UID is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status. |
 
-### .status.config.assigned {#_statusconfigassigned}
+### .status.config.assigned {#_status_config_assigned}
 
 Description
 : NodeConfigSource specifies a source of node configuration. Exactly one subfield (excluding metadata) must be non-nil. This API is deprecated since 1.22
@@ -276,7 +276,7 @@ Type
 | --- | --- | --- |
 | `configMap` | `object` | ConfigMapNodeConfigSource contains the information to reference a ConfigMap as a config source for the Node. This API is deprecated since 1.22: https://git.k8s.io/enhancements/keps/sig-node/281-dynamic-kubelet-configuration |
 
-### .status.config.assigned.configMap {#_statusconfigassignedconfigmap}
+### .status.config.assigned.configMap {#_status_config_assigned_configmap}
 
 Description
 : ConfigMapNodeConfigSource contains the information to reference a ConfigMap as a config source for the Node. This API is deprecated since 1.22: https://git.k8s.io/enhancements/keps/sig-node/281-dynamic-kubelet-configuration
@@ -299,7 +299,7 @@ Required
 | `resourceVersion` | `string` | ResourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status. |
 | `uid` | `string` | UID is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status. |
 
-### .status.config.lastKnownGood {#_statusconfiglastknowngood}
+### .status.config.lastKnownGood {#_status_config_lastknowngood}
 
 Description
 : NodeConfigSource specifies a source of node configuration. Exactly one subfield (excluding metadata) must be non-nil. This API is deprecated since 1.22
@@ -313,7 +313,7 @@ Type
 | --- | --- | --- |
 | `configMap` | `object` | ConfigMapNodeConfigSource contains the information to reference a ConfigMap as a config source for the Node. This API is deprecated since 1.22: https://git.k8s.io/enhancements/keps/sig-node/281-dynamic-kubelet-configuration |
 
-### .status.config.lastKnownGood.configMap {#_statusconfiglastknowngoodconfigmap}
+### .status.config.lastKnownGood.configMap {#_status_config_lastknowngood_configmap}
 
 Description
 : ConfigMapNodeConfigSource contains the information to reference a ConfigMap as a config source for the Node. This API is deprecated since 1.22: https://git.k8s.io/enhancements/keps/sig-node/281-dynamic-kubelet-configuration
@@ -336,7 +336,7 @@ Required
 | `resourceVersion` | `string` | ResourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status. |
 | `uid` | `string` | UID is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status. |
 
-### .status.daemonEndpoints {#_statusdaemonendpoints}
+### .status.daemonEndpoints {#_status_daemonendpoints}
 
 Description
 : NodeDaemonEndpoints lists ports opened by daemons running on the Node.
@@ -350,7 +350,7 @@ Type
 | --- | --- | --- |
 | `kubeletEndpoint` | `object` | DaemonEndpoint contains information about a single Daemon endpoint. |
 
-### .status.daemonEndpoints.kubeletEndpoint {#_statusdaemonendpointskubeletendpoint}
+### .status.daemonEndpoints.kubeletEndpoint {#_status_daemonendpoints_kubeletendpoint}
 
 Description
 : DaemonEndpoint contains information about a single Daemon endpoint.
@@ -367,7 +367,7 @@ Required
 | --- | --- | --- |
 | `Port` | `integer` | Port number of the given endpoint. |
 
-### .status.features {#_statusfeatures}
+### .status.features {#_status_features}
 
 Description
 : NodeFeatures describes the set of features implemented by the CRI implementation. The features contained in the NodeFeatures should depend only on the cri implementation independent of runtime handlers.
@@ -381,7 +381,7 @@ Type
 | --- | --- | --- |
 | `supplementalGroupsPolicy` | `boolean` | SupplementalGroupsPolicy is set to true if the runtime supports SupplementalGroupsPolicy and ContainerUser. |
 
-### .status.images {#_statusimages}
+### .status.images {#_status_images}
 
 Description
 : List of container images on this node
@@ -391,7 +391,7 @@ Type
   `array`
   ```
 
-### .status.images\[\] {#_statusimages}
+### .status.images\[\] {#_status_images_2}
 
 Description
 : Describe a container image
@@ -406,7 +406,7 @@ Type
 | `names` | `array (string)` | Names by which this image is known. e.g. \["kubernetes.example/hyperkube:v1.0.7", "cloud-vendor.registry.example/cloud-vendor/hyperkube:v1.0.7"\] |
 | `sizeBytes` | `integer` | The size of the image in bytes. |
 
-### .status.nodeInfo {#_statusnodeinfo}
+### .status.nodeInfo {#_status_nodeinfo}
 
 Description
 : NodeSystemInfo is a set of ids/uuids to uniquely identify the node.
@@ -442,7 +442,7 @@ Required
 | `swap` | `object` | NodeSwapStatus represents swap memory information. |
 | `systemUUID` | `string` | SystemUUID reported by the node. For unique machine identification MachineID is preferred. This field is specific to Red Hat hosts https://access.redhat.com/documentation/en-us/red_hat_subscription_management/1/html/rhsm/uuid |
 
-### .status.nodeInfo.swap {#_statusnodeinfoswap}
+### .status.nodeInfo.swap {#_status_nodeinfo_swap}
 
 Description
 : NodeSwapStatus represents swap memory information.
@@ -456,7 +456,7 @@ Type
 | --- | --- | --- |
 | `capacity` | `integer` | Total amount of swap memory in bytes. |
 
-### .status.runtimeHandlers {#_statusruntimehandlers}
+### .status.runtimeHandlers {#_status_runtimehandlers}
 
 Description
 : The available runtime handlers.
@@ -466,7 +466,7 @@ Type
   `array`
   ```
 
-### .status.runtimeHandlers\[\] {#_statusruntimehandlers}
+### .status.runtimeHandlers\[\] {#_status_runtimehandlers_2}
 
 Description
 : NodeRuntimeHandler is a set of runtime handler information.
@@ -481,7 +481,7 @@ Type
 | `features` | `object` | NodeRuntimeHandlerFeatures is a set of features implemented by the runtime handler. |
 | `name` | `string` | Runtime handler name. Empty for the default runtime handler. |
 
-### .status.runtimeHandlers\[\].features {#_statusruntimehandlersfeatures}
+### .status.runtimeHandlers\[\].features {#_status_runtimehandlers_features}
 
 Description
 : NodeRuntimeHandlerFeatures is a set of features implemented by the runtime handler.
@@ -496,7 +496,7 @@ Type
 | `recursiveReadOnlyMounts` | `boolean` | RecursiveReadOnlyMounts is set to true if the runtime handler supports RecursiveReadOnlyMounts. |
 | `userNamespaces` | `boolean` | UserNamespaces is set to true if the runtime handler supports UserNamespaces, including for volumes. |
 
-### .status.volumesAttached {#_statusvolumesattached}
+### .status.volumesAttached {#_status_volumesattached}
 
 Description
 : List of volumes that are attached to the node.
@@ -506,7 +506,7 @@ Type
   `array`
   ```
 
-### .status.volumesAttached\[\] {#_statusvolumesattached}
+### .status.volumesAttached\[\] {#_status_volumesattached_2}
 
 Description
 : AttachedVolume describes a volume attached to a node
@@ -640,7 +640,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/nodes/&#123;name&#125; {#_apiv1nodes_name}
+### /api/v1/nodes/&#123;name&#125; {#_apiv1nodesname}
 
 **Global path parameters**
 
@@ -745,7 +745,7 @@ Description
 | 201 - Created | [`Node`](/docs/rest_api/node_apis/node-v1#node-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/nodes/&#123;name&#125; {#_apiv1watchnodes_name}
+### /api/v1/watch/nodes/&#123;name&#125; {#_apiv1watchnodesname}
 
 **Global path parameters**
 
@@ -770,7 +770,7 @@ Description
 | 200 - OK | [`WatchEvent`](/docs/rest_api/objects#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/nodes/&#123;name&#125;/status {#_apiv1nodes_name_status}
+### /api/v1/nodes/&#123;name&#125;/status {#_apiv1nodesnamestatus}
 
 **Global path parameters**
 
