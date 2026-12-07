@@ -1,6 +1,6 @@
 ---
 title: Pausing the custom metrics autoscaler for a scaled object
-sidebar_position: 7
+sidebar_position: 8
 ---
 
 # Pausing the custom metrics autoscaler for a scaled object {#nodes-cma-autoscaling-custom-pausing}

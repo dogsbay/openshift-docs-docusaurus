@@ -1,6 +1,6 @@
 ---
 title: Gathering audit logs
-sidebar_position: 8
+sidebar_position: 9
 ---
 
 # Gathering audit logs {#nodes-cma-autoscaling-custom-audit-log}

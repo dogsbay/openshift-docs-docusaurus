@@ -328,3 +328,4 @@ For more information about the support scope of Red Hat Technology Preview featu
 
 - [Understanding custom metrics autoscaler triggers](/docs/nodes/cma/nodes-cma-autoscaling-custom-trigger#nodes-cma-autoscaling-custom-overview-trigger)
 - [Understanding custom metrics autoscaler trigger authentications](/docs/nodes/cma/nodes-cma-autoscaling-custom-trigger-auth#nodes-cma-autoscaling-custom-trigger-auth)
+- [Scaling applications based on HTTP traffic](/docs/nodes/cma/nodes-cma-autoscaling-custom-http-add-on#nodes-cma-autoscaling-custom-http-add-on)

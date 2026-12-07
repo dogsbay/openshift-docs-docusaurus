@@ -1046,6 +1046,7 @@ For more details on configuration formats, see "containers-registries.d(5) manua
 **Additional resources**
 
 - [containers-registries.d(5) manual](https://github.com/containers/container-libs/blob/main/image/docs/containers-registries.d.5.md)
+- [Manage secure signatures with Sigstore](/docs/nodes/nodes-sigstore-using#nodes-sigstore-using)
 
 ### Disabling signature mirroring for oc-mirror plugin v2 {#oc-mirror-signature-mirroring-procedure_about-installing-oc-mirror-v2}
 

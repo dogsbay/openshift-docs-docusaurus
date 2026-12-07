@@ -51,9 +51,15 @@ OpenShift Virtualization is compatible with various public cloud platforms. Each
   <td><ul><li><a href="https://access.redhat.com/articles/7118050">OpenShift Virtualization and Oracle Cloud Infrastructure (OCI) known issues and limitations</a> in the Red&#160;Hat Knowledgebase</li><li><a href="https://github.com/oracle-quickstart/oci-openshift/blob/main/docs/openshift-virtualization.md">Installing OpenShift Virtualization on OCI</a> in the <code>oracle-quickstart/oci-openshift</code> GitHub repository</li></ul></td>
 </tr>
 <tr>
-  <td>Azure Red&#160;Hat OpenShift (ARO)</td>
+  <td>Azure Red&#160;Hat OpenShift (ARO), full-service model</td>
   <td>GA</td>
-  <td><ul><li>ODF</li></ul></td>
+  <td><ul><li>ODF</li><li>ANF</li></ul></td>
+  <td><ul><li><a href="https://learn.microsoft.com/en-us/azure/openshift/howto-create-openshift-virtualization">OpenShift Virtualization for Azure Red Hat OpenShift (preview)</a> in the Microsoft documentation</li></ul></td>
+</tr>
+<tr>
+  <td>Self-managed {OCP} deployed on Microsoft Azure Boost instances</td>
+  <td>GA</td>
+  <td><ul><li>ODF</li><li>ANF</li></ul></td>
   <td><ul><li><a href="https://learn.microsoft.com/en-us/azure/openshift/howto-create-openshift-virtualization">OpenShift Virtualization for Azure Red Hat OpenShift (preview)</a> in the Microsoft documentation</li></ul></td>
 </tr>
 <tr>
@@ -70,6 +76,22 @@ Bare-metal instances or servers offered by other cloud providers are not support
 :::tip
 
 For platform-specific networking information, see "Networking overview" in the Additional resources section.
+
+:::
+
+### Support for OpenShift Virtualization on self-managed &#123;OCP&#125; on Microsoft Azure Boost instances {#self-managed-ocp-on-azure-boost-instances_preparing-cluster-for-virt}
+
+In addition to the full-service model on ARO, Red Hat supports OpenShift Virtualization on self-managed &#123;OCP&#125; running on Microsoft Azure Boost instances.
+
+This support is for a self-managed operator on a self-managed &#123;OCP_short&#125; cluster. The customer manages the control plane, underlying OS, and the cluster health.
+
+The deployment should follow the architecture, sizing, and deployment guidelines specified for ARO.
+
+:::note
+
+Running OpenShift Virtualization on self-managed &#123;OCP&#125; on Boost instances is optimized for standard enterprise applications, with no high-performance requirements.
+
+For running I/O-intensive workloads, consult with a Red Hat representative about additional tuning.
 
 :::
 

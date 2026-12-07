@@ -49,13 +49,26 @@ The size of the ISO image can vary depending on the release you select.
 5. Under **Assisted Installer**, click **Create cluster**.
 6. In the **Cluster details** page, select the toggle for "I’m installing on a disconnected/air-gapped/secured environment".
 7. Select a version from the **OpenShift version** dropdown menu.
-8. Click **Next**.
-9. Optional: Preconfigure the ISO on the **Optional configurations** page:
-   1. Enter the Rendezvous IP in the **Rendezvous IP** field.
-   2. Upload a SSH public key in the **SSH public key** field.
-   3. Click **Replace default NTP sources** and add any NTP pools or servers in the **NTP sources** field.
-10. Click **Next**.
-11. Click **Download ISO**.
+8. Select a network configuration option in the **Hosts' network configuration** section. **DHCP only** is selected by default.
+9. Click **Next**.
+10. If you selected static networking, configure your network details in the **Static network configurations** page using one of the two views:
+    - Configure details via the form view:
+      1. Select **Form view** and complete the fields in the **Network-wide configurations** section.
+      2. Click **Next**.
+      3. Complete the fields for **Host 1** in the **Host specific configurations** section.
+      4. For each additional host, click **Add another host configuration** and complete the fields for the host.
+      5. Click **Next**.
+    - Configure details via the YAML view:
+      1. Select **YAML view**.
+      2. Upload a YAML file for **Host 1** and enter details in the **MAC to interface name mapping** section.
+      3. For each additional host, click **Add another host configuration** and repeat the configuration process for the host. You can select the **Copy the YAML content** checkbox to reuse the YAML file from the previous host.
+      4. Click **Next**.
+11. Optional: Preconfigure the ISO on the **Optional configurations** page:
+    1. Enter the Rendezvous IP in the **Rendezvous IP** field.
+    2. Upload a SSH public key in the **SSH public key** field.
+    3. Click **Replace default NTP sources** and add any NTP pools or servers in the **NTP sources** field.
+12. Click **Next**.
+13. Click **Download ISO**.
 
 ## Mounting the ISO and booting the rendezvous node {#virt-installing-ove-booting_installing-ove}
 

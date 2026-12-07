@@ -4,9 +4,9 @@ Generated. Do not edit by hand; the next build overwrites everything.
 
 | | |
 |---|---|
-| Source | [dogsbay/openshift-docs-markdown@`f4ce5465`](https://github.com/dogsbay/openshift-docs-markdown/commit/f4ce546503db061a8eb508d12c038ddbae4ceaa8) (branch `enterprise-4.22`) |
-| Pages | 1806 |
-| Exported by | dogsbay 0.2.0-beta.186 (`site build --to docusaurus`) |
+| Source | [dogsbay/openshift-docs-markdown@`46f44dc5`](https://github.com/dogsbay/openshift-docs-markdown/commit/46f44dc56863247d3873797eda9c360c84b6e08f) (branch `enterprise-4.22`) |
+| Pages | 1807 |
+| Exported by | dogsbay 0.2.0-beta.189 (`site build --to docusaurus`) |
 
 `npm install && npx docusaurus build` here reproduces the published
 site. Regenerate from the [`main`](../../tree/main) branch:

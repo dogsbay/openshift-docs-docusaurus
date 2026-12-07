@@ -1,6 +1,6 @@
 ---
 title: Viewing Operator metrics
-sidebar_position: 10
+sidebar_position: 11
 ---
 
 # Viewing Operator metrics {#nodes-cma-autoscaling-custom-metrics}
@@ -8,6 +8,12 @@ sidebar_position: 10
 <a id="nodes-cma-autoscaling-custom-metrics"></a>
 
 The Custom Metrics Autoscaler Operator exposes ready-to-use metrics that it pulls from the on-cluster monitoring component. You can query the metrics by using the Prometheus Query Language (PromQL) to analyze and diagnose issues. All metrics are reset when the controller pod restarts.
+
+:::note
+
+The optional HTTP Add-on extension exposes specific HTTP metrics required for autoscaling. The HTTP add-on interceptor and scaler expose their own Prometheus metrics on port 2223. Those metrics are not the Operator metrics in this section. The autoscaler uses request counts that the scaler reads from the interceptor. The current value of that scaler metric is reported in the `keda_scaler_metrics_value` metric.
+
+:::
 
 ## Access performance metrics {#nodes-cma-autoscaling-custom-metrics-access_nodes-cma-autoscaling-custom-metrics}
 
@@ -46,3 +52,7 @@ The Custom Metrics Autoscaler Admission webhook also exposes the following Prome
 | Metric name | Description |
 | `keda_scaled_object_validation_total` | The number of scaled object validations. |
 | `keda_scaled_object_validation_errors` | The number of validation errors. |
+
+**Additional resources**
+
+- [Scaling applications based on HTTP traffic](/docs/nodes/cma/nodes-cma-autoscaling-custom-http-add-on#nodes-cma-autoscaling-custom-http-add-on)

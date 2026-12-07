@@ -1,6 +1,6 @@
 ---
 title: Gathering debugging data
-sidebar_position: 9
+sidebar_position: 10
 ---
 
 # Gathering debugging data {#nodes-cma-autoscaling-custom-debugging}
@@ -19,6 +19,8 @@ You can use the `must-gather` tool to collect data about the Custom Metrics Auto
 - The `openshift-keda` namespace and its child objects.
 - The Custom Metric Autoscaler Operator installation objects.
 - The Custom Metric Autoscaler Operator CRD objects.
+
+When the HTTP add-on is enabled, the must-gather data includes the HTTP add-on pods in that namespace.
 
 ## Gather debugging data {#nodes-cma-autoscaling-custom-debugging-gather_nodes-cma-autoscaling-custom-debugging}
 

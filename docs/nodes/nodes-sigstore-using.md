@@ -1,9 +1,9 @@
 ---
-title: Manage secure signatures with sigstore
+title: Manage secure signatures with Sigstore
 sidebar_position: 12
 ---
 
-# Manage secure signatures with sigstore {#nodes-sigstore-using}
+# Manage secure signatures with Sigstore {#nodes-sigstore-using}
 
 <a id="nodes-sigstore-using"></a>
 

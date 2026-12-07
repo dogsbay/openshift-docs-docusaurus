@@ -2134,6 +2134,7 @@ module.exports = {
             "nodes/cma/nodes-cma-autoscaling-custom-trigger",
             "nodes/cma/nodes-cma-autoscaling-custom-trigger-auth",
             "nodes/cma/nodes-cma-autoscaling-custom-adding",
+            "nodes/cma/nodes-cma-autoscaling-custom-http-add-on",
             "nodes/cma/nodes-cma-autoscaling-custom-pausing",
             "nodes/cma/nodes-cma-autoscaling-custom-audit-log",
             "nodes/cma/nodes-cma-autoscaling-custom-debugging",
